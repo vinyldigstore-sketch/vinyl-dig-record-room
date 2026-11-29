@@ -632,7 +632,7 @@ room.add(outdoorGroup);
  const palace=new THREE.Group();
  room.add(palace);
  palace.scale.z=-1;
- palace.position.z=101.3; // bring the Monaco-style palace facade one metre into the lounge and keep its portal aligned with the existing doors
+ palace.position.z=102.3; // aligns the exterior facade with the existing lounge doors at z≈35.8
  const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
  const stL=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
  const stD=new THREE.MeshStandardMaterial({color:0x8e7558,roughness:.78});
@@ -1160,7 +1160,7 @@ for(let row=0;row<shelfRows;row++){
   plane.position.set(x,y,z);plane.rotation.y=rotationY;crateGroup.add(plane);
  }
  function addDisplayCrate(side,zCenter,label,firstRecord){
-  const cx=side*7.05,w=3.00,len=8.05;
+  const cx=side*7.45,w=2.72,len=8.05;
   const yBase=.30,baseY=.12;
   // Thick base, inner and outer sideboards, end panels and brass-edged top rails.
   crateBox(w,.18,len,cx,baseY,zCenter,crateWoodDark);
@@ -1218,7 +1218,7 @@ for(let row=0;row<shelfRows;row++){
   texture.colorSpace=THREE.SRGBColorSpace;
   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   texture.needsUpdate=true;
-  const h=2.78,w=h*(texture.image.width/texture.image.height);
+  const h=2.45,w=h*(texture.image.width/texture.image.height);
   const mat=new THREE.MeshBasicMaterial({
    map:texture,transparent:true,alphaTest:.025,depthWrite:false,
    side:THREE.DoubleSide,toneMapped:false
@@ -1230,9 +1230,9 @@ for(let row=0;row<shelfRows;row++){
   shopperGroup.add(actor);shopperActors.push(actor);addGuestShadow(x,z);
  }
  const guestLoader=new THREE.TextureLoader();guestLoader.setCrossOrigin('anonymous');
- guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.45,9.2,-1.02,.7),undefined,
+ guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.25,9.2,-1.02,.7),undefined,
   err=>console.error('Female shopper transparent PNG failed to load.',err));
- guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.45,14.2,1.02,2.4),undefined,
+ guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.25,14.2,1.02,2.4),undefined,
   err=>console.error('Male shopper transparent PNG failed to load.',err));
  function animateShoppers(time){
   for(const actor of shopperActors){
