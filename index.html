@@ -7,11 +7,23 @@
 .move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
 .move-btn{width:38px;height:38px;padding:0;border-radius:8px;background:#30271e;color:#f0d5ad;border:1px solid #92724d;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
 .move-btn:active{background:#735236;color:#fff}
-.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}</style></head>
+.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
+#djPlayerModal.open{display:flex}
+.dj-player-panel{position:relative;background:#1c1915;border:1px solid #9b7849;width:min(900px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:3px;box-shadow:0 18px 65px #000b}
+.dj-player-panel h2{font-weight:400;letter-spacing:.08em;margin:8px 0 4px}
+.dj-player-intro{margin:6px 0 16px;color:#c7baa7;font-size:13px;line-height:1.7}
+.dj-player-close{position:sticky;float:right;top:0;background:#2b241c;border:1px solid #866740;color:#f1dfc5;border-radius:50%;width:38px;height:38px;padding:0;font-size:24px;line-height:1;z-index:2}
+.dj-video-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dj-video-item h3{font-size:12px;letter-spacing:.16em;color:#d6ad70;font-weight:600;margin:8px 0}
+.dj-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090807;border:1px solid #473725}
+.dj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dj-article-link{display:inline-block;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin-top:18px}
+@media(max-width:650px){.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
+@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DOORS TO OPEN</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DJ TO WATCH · TAP DOORS TO OPEN</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
@@ -24,6 +36,25 @@
 </div>
 </section></main>
 <div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
+<div id="djPlayerModal" aria-hidden="true">
+ <div class="dj-player-panel" role="dialog" aria-modal="true" aria-labelledby="djPlayerTitle">
+  <button id="djPlayerClose" class="dj-player-close" type="button" aria-label="閉じる">×</button>
+  <div class="artist">VINYL DIG · DJ SETS &amp; CULTURE</div>
+  <h2 id="djPlayerTitle">DJ SESSION</h2>
+  <p class="dj-player-intro">人物をタップして、VINYL DIGの記事で紹介しているDJセッションを視聴できます。</p>
+  <div class="dj-video-list">
+   <section class="dj-video-item">
+    <h3>SESSION 01</h3>
+    <div class="dj-video-frame"><iframe id="djSession01" title="VINYL DIG DJ Session 01" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   </section>
+   <section class="dj-video-item">
+    <h3>SESSION 02</h3>
+    <div class="dj-video-frame"><iframe id="djSession02" title="VINYL DIG DJ Session 02" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   </section>
+  </div>
+  <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
+ </div>
+</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -1012,6 +1043,13 @@ const djPhoto=new CSS3DObject(djPhotoElement);
 djPhoto.position.set(0,2.73,-1.72);
 djPhoto.scale.set(.01,.01,.01);
 room.add(djPhoto);
+const djPhotoHit=new THREE.Mesh(
+ new THREE.PlaneGeometry(2.5,2.56),
+ new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})
+);
+djPhotoHit.position.set(0,2.73,-1.705);
+djPhotoHit.name='djPhotoTapTarget';
+room.add(djPhotoHit);
 
 function animateDJ(time){
  const beat=time*2.15;
@@ -1453,6 +1491,23 @@ renderer.toneMappingExposure=1.18;
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:24.0,yaw:0,pitch:-.08});
 const pressed=new Set();
+const djPlayerModal=document.getElementById('djPlayerModal');
+const djSession01=document.getElementById('djSession01');
+const djSession02=document.getElementById('djSession02');
+function openDJPlayer(){
+ djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
+ djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ djPlayerModal.classList.add('open');
+ djPlayerModal.setAttribute('aria-hidden','false');
+}
+function closeDJPlayer(){
+ djPlayerModal.classList.remove('open');
+ djPlayerModal.setAttribute('aria-hidden','true');
+ djSession01.removeAttribute('src');
+ djSession02.removeAttribute('src');
+}
+document.getElementById('djPlayerClose').addEventListener('click',closeDJPlayer);
+djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPlayer()});
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
 let pointerStartX=0,pointerStartY=0;
@@ -1491,7 +1546,8 @@ canvas.addEventListener('pointerup',e=>{
   const rect=canvas.getBoundingClientRect();
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
-  if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
+  if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
 });
@@ -1504,6 +1560,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>pressed.clear());
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
 moveButtons.forEach(btn=>{
  const direction=btn.dataset.move;
  const keys=movementAliases[direction];
