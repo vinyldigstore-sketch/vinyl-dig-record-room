@@ -36,24 +36,27 @@ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,9,24);const camer
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
 cube(13,.25,9,0,-.35,0,material('#3c2c20'));cube(13,7,.25,0,3,-4,material('#29231d'));for(const x of [-6.5,6.5])cube(.25,7,9,x,3,0,material('#211d18'));
 const clickable=[];
+const shelfX=[-3.3,0,3.3];
 for(let row=0;row<3;row++){
  const y=1.05+row*1.65;
  cube(10.5,.13,.75,0,y,-3.35,material('#67472d'));
  cube(10.5,.1,.75,0,y+1.45,-3.35,material('#67472d'));
- records.forEach((r,i)=>{
-  const x=-4.9+i*(9.8/(records.length-1));
-  const o=cube(.92,1.25,.09,x,y+.68,-3.42,material(r[4]));
-  o.userData.idx=i;
-  clickable.push(o);
+ for(let col=0;col<3;col++){
+  const i=row*3+col;
+  const r=records[i];
+  const x=shelfX[col];
+  const backing=cube(1.15,1.25,.09,x,y+.68,-3.42,material(r[4]));
+  backing.userData.idx=i;
+  clickable.push(backing);
   const image=document.createElement('img');
   image.src=r[6];
   image.alt=r[0]+' — '+r[1];
-  image.width=92;image.height=92;
+  image.width=115; image.height=125;
   image.draggable=false;
   image.decoding='async';
   image.loading='eager';
-  image.style.width='92px';
-  image.style.height='92px';
+  image.style.width='115px';
+  image.style.height='125px';
   image.style.objectFit='cover';
   image.style.display='block';
   image.style.pointerEvents='none';
@@ -64,7 +67,7 @@ for(let row=0;row<3;row++){
   cover.userData.idx=i;
   room.add(cover);
   domCovers.push(cover);
- });
+ }
 }
 cube(2.8,.18,1.5,0,.35,1.2,material('#171513'));cube(2.5,.08,1.25,0,.48,1.2,material('#67472d'));const disc=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.08,48),material('#090909'));disc.position.set(-.65,.62,1.15);room.add(disc);
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=false,lastX=0,lastY=0,rotation=0,zoom=10;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotation+=(e.clientX-lastX)*.006;camera.position.y=Math.max(2.4,Math.min(4.2,camera.position.y-(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',e=>{down=false;const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable)[0];if(hit)showRecord(hit.object.userData.idx)});canvas.addEventListener('wheel',e=>{zoom=Math.max(7,Math.min(14,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:true});
