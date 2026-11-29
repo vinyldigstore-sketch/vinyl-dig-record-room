@@ -606,11 +606,13 @@ outsideViewImage.style.border='0';
 outsideViewImage.style.filter='saturate(1.07) contrast(1.03)';
 outsideViewImage.onerror=()=>console.error('VINYL DIG limousine exterior image failed to load.');
 const outsideViewPanel=new CSS3DObject(outsideViewImage);
-outsideViewPanel.position.set(0,2.78,39.65);
+outsideViewPanel.position.set(0,2.82,36.15);
 outsideViewPanel.rotation.y=Math.PI; // face into the listening room
-outsideViewPanel.scale.set(.0045,.0045,.0045);
+outsideViewPanel.scale.set(.0065,.0065,.0065);
 outsideViewPanel.visible=false;
 room.add(outsideViewPanel);
+outsideViewImage.style.border='6px solid rgba(188,145,84,.92)';
+outsideViewImage.style.boxSizing='border-box';
 
 // A subtle exterior apron visually connects the threshold to the parked-car backdrop.
 const outsideApron=new THREE.Mesh(
