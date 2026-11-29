@@ -1132,68 +1132,7 @@ for(let row=0;row<shelfRows;row++){
 }
 
 
- // FREE-STANDING VINYL DISPLAY BOXES — low walnut bins along both sides of the central aisle.
- const crateWood=material('#4b301f');
- const crateWoodLight=material('#765135');
- const crateWoodDark=material('#241811');
- const crateBrass=material('#b78b52');
- const crateEdge=material('#d0a96e');
- const crateInner=material('#342218');
- const crateGroup=new THREE.Group();
- crateGroup.name='VINYL DIG — aisle record display boxes';
- room.add(crateGroup);
- function crateBox(w,h,d,x,y,z,mat){
-  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-  o.position.set(x,y,z);crateGroup.add(o);return o;
- }
- function cratePlaque(label,x,y,z,rotationY){
-  const can=document.createElement('canvas');can.width=700;can.height=150;
-  const cx=can.getContext('2d');
-  cx.fillStyle='#211710';cx.fillRect(0,0,700,150);
-  cx.strokeStyle='#c49a5d';cx.lineWidth=7;cx.strokeRect(8,8,684,134);
-  cx.fillStyle='#f0d3a0';cx.font='bold 48px Georgia';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(label,350,78);
-  const tx=new THREE.CanvasTexture(can);tx.colorSpace=THREE.SRGBColorSpace;
-  const plane=new THREE.Mesh(new THREE.PlaneGeometry(1.85,.40),new THREE.MeshBasicMaterial({map:tx,transparent:false,side:THREE.DoubleSide}));
-  plane.position.set(x,y,z);plane.rotation.y=rotationY;crateGroup.add(plane);
- }
- function addDisplayCrate(side,zCenter,label,firstRecord){
-  const cx=side*7.45,w=2.72,len=8.05;
-  const yBase=.30,baseY=.12;
-  // Thick base, inner and outer sideboards, end panels and brass-edged top rails.
-  crateBox(w,.18,len,cx,baseY,zCenter,crateWoodDark);
-  const innerX=cx-side*w/2,outerX=cx+side*w/2;
-  crateBox(.16,.94,len,outerX,.52,zCenter,crateWood);
-  crateBox(.17,.72,len,innerX,.42,zCenter,crateWoodLight);
-  crateBox(w,.82,.18,cx,.46,zCenter-len/2,crateWood);
-  crateBox(w,.82,.18,cx,.46,zCenter+len/2,crateWood);
-  // Recessed inside bed, low front retaining lip, and polished brass perimeter.
-  crateBox(w-.32,.10,len-.36,cx,.30,zCenter,crateInner);
-  crateBox(.10,.16,len-.32,innerX-side*.08,.80,zCenter,crateBrass);
-  crateBox(.10,.12,len-.32,outerX+side*.08,.98,zCenter,crateBrass);
-  crateBox(.10,.12,len-.24,cx-side*(w/2-.08),.94,zCenter,crateEdge);
-  crateBox(.10,.12,len-.24,cx+side*(w/2-.08),.94,zCenter,crateEdge);
-  crateBox(w-.18,.10,.12,cx,.92,zCenter-len/2+.08,crateBrass);
-  crateBox(w-.18,.10,.12,cx,.92,zCenter+len/2-.08,crateBrass);
-  // Short angled display ledge supports, leaving the records easy to browse.
-  crateBox(.18,.48,len-.52,outerX-side*.18,1.02,zCenter,crateWoodLight);
-  // Slim decorative studs along the side.
-  for(let j=0;j<13;j++){
-   const z=zCenter-len/2+.42+j*(len-.84)/12;
-   const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),crateEdge);
-   stud.position.set(innerX-side*.12,.70,z);crateGroup.add(stud);
-  }
-  // Genre nameplate faces the main aisle.
-  cratePlaque(label,innerX-side*.10,.53,zCenter,side<0?Math.PI/2:-Math.PI/2);
-  // Keep the aisle display bins intentionally free of clickable/link record sleeves.
-  // Warm recessed strip along the inner face of the crate.
-  const led=new THREE.MeshStandardMaterial({color:0xffc789,emissive:0xffa94d,emissiveIntensity:1.7,roughness:.32});
-  crateBox(.035,.035,len-.42,innerX-side*.17,1.015,zCenter,led);
- }
- addDisplayCrate(-1,7.0,'SOUL  /  FUNK',0);
- addDisplayCrate(-1,16.6,'JAZZ  /  R&B',6);
- addDisplayCrate(1,7.0,'HIP-HOP  /  DISCO',12);
- addDisplayCrate(1,16.6,'CITY POP  /  SOUL',18);
-
+ // Aisle display boxes removed; keep the central corridor clear.
 
  // VINYL DIG SHOPPERS — separate full-body transparent PNGs, positioned beside the aisle display bins.
  const femaleShopperUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-female-guest-transparent.png';
