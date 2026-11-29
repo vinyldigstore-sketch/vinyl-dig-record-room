@@ -633,6 +633,59 @@ room.add(outsideWarmWash);
 const outdoorGroup=new THREE.Group();
 outdoorGroup.visible=false;
 room.add(outdoorGroup);
+
+// The palace facade is a depth-aware object in the 3D world, not a fixed screen background.
+const PALACE_FACADE_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-monaco-facade-3d-aligned-1.png';
+const grandFacadeMaterial=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide});
+const grandFacadePlane=new THREE.Mesh(new THREE.PlaneGeometry(34.5,19.4),grandFacadeMaterial);
+grandFacadePlane.position.set(0,9.7,68.0);
+grandFacadePlane.rotation.y=Math.PI;
+grandFacadePlane.renderOrder=-1;
+outdoorGroup.add(grandFacadePlane);
+
+// Simple three-dimensional fallback facade in case the image cannot load.
+const grandFacadeFallback=new THREE.Group();
+outdoorGroup.add(grandFacadeFallback);
+const facadeStone=new THREE.MeshStandardMaterial({color:0xd6c4a6,roughness:.7});
+const facadeTrim=new THREE.MeshStandardMaterial({color:0xb48b52,metalness:.45,roughness:.35});
+const facadeDark=new THREE.MeshStandardMaterial({color:0x173037,metalness:.45,roughness:.25});
+const facadeGlass=new THREE.MeshStandardMaterial({color:0x382b24,emissive:0x6c3c17,emissiveIntensity:.55});
+function facadeBlock(w,h,d,x,y,z,mat){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ m.position.set(x,y,z);grandFacadeFallback.add(m);return m;
+}
+facadeBlock(33,8.2,1.4,0,4.2,68,facadeStone);
+facadeBlock(13.2,5.6,1.0,0,9.5,68,facadeStone);
+for(const side of [-1,1]){
+ facadeBlock(8.3,6.2,1.0,side*11.8,7.5,68,facadeStone);
+ for(let n=0;n<3;n++)facadeBlock(1.15,2.8,.12,side*11.8+(n-1)*2.35,4.0,67.22,facadeGlass);
+ const tower=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.45,5.6,24),facadeStone);
+ tower.position.set(side*8.1,13.0,68);grandFacadeFallback.add(tower);
+ const dome=new THREE.Mesh(new THREE.SphereGeometry(2.5,24,16,0,Math.PI*2,0,Math.PI/2),facadeDark);
+ dome.scale.y=.75;dome.position.set(side*8.1,15.8,68);grandFacadeFallback.add(dome);
+}
+for(let n=0;n<5;n++)facadeBlock(1.15,3.2,.12,(n-2)*2.15,3.0,67.22,facadeGlass);
+const centralDome=new THREE.Mesh(new THREE.SphereGeometry(3.6,28,18,0,Math.PI*2,0,Math.PI/2),facadeDark);
+centralDome.scale.y=.8;centralDome.position.set(0,12.7,68);grandFacadeFallback.add(centralDome);
+const facadeClock=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.14,32),facadeTrim);
+facadeClock.rotation.x=Math.PI/2;facadeClock.position.set(0,10.9,67.15);grandFacadeFallback.add(facadeClock);
+grandFacadeFallback.visible=false;
+new THREE.TextureLoader().load(
+ PALACE_FACADE_URL,
+ texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+  grandFacadeMaterial.map=texture;
+  grandFacadeMaterial.needsUpdate=true;
+  grandFacadeFallback.visible=false;
+ },
+ undefined,
+ error=>{
+  console.warn('VINYL DIG facade texture failed to load; using the 3D fallback facade.',error);
+  grandFacadeFallback.visible=true;
+  grandFacadePlane.visible=false;
+ }
+);
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
@@ -1873,12 +1926,12 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-grand-casino-front.png")';
-  stage.style.backgroundSize='auto 100%';
+  stage.style.backgroundImage='linear-gradient(180deg,#3e3b62 0%,#bb7c91 58%,#241d2b 100%)';
+  stage.style.backgroundSize='cover';
   stage.style.backgroundPosition='center center';
   stage.style.backgroundRepeat='no-repeat';
-  stage.style.backgroundColor='#171421';
-  scene.fog.color.set(0x4b365c);scene.fog.near=28;scene.fog.far=96;
+  stage.style.backgroundColor='#241d2b';
+  scene.fog.color.set(0x4b365c);scene.fog.near=54;scene.fog.far=112;
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
   stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
@@ -1894,7 +1947,7 @@ function toggleOutdoorMode(){
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
   entranceOpen=true;
-  camera.position.set(0,3.35,39.35);yaw=Math.PI;pitch=-.045;
+  camera.position.set(0,3.35,39.35);yaw=Math.PI;pitch=-.035;
   setOutdoorVisible(true);
  }else{
   entranceOpen=false;
