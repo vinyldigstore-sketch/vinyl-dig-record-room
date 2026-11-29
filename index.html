@@ -594,6 +594,12 @@ const records=[
     "https://open.spotify.com/search/Gladys%20Knight%20The%20Pips%20The%20Way%20We%20Were%20Try%20to%20Remember",
     "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
   ]
+  ,
+  ["D’Angelo","Brown Sugar","1995","R&B","#9c745d","生演奏の温度とHip-Hopの感覚が交差するデビュー作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp?w=1000","https://open.spotify.com/track/7rt0kEDWRg3pgTZJKuszoE","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Mary J. Blige","What’s the 411?","1992","R&B / HIP-HOP","#65584f","Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411-album-cover.jpg?w=768","https://open.spotify.com/track/0v1p5iQIzXJu4CiNwcvMvl","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Aaliyah","One in a Million","1996","R&B","#a58b65","余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg?w=1024","https://open.spotify.com/track/60h6d9KbSEqZy1OKvUMh3Z","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Maxwell","Maxwell’s Urban Hang Suite","1996","NEO SOUL","#8b7665","クラシックSoulの気品を90年代の都会的な感覚で描いた作品。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg?w=1024","https://open.spotify.com/track/4Z8Jy4yzLJt2F0iJ5zK9Hg","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Erykah Badu","Baduizm","1997","NEO SOUL","#887b58","Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png?w=1000","https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"]
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
@@ -1244,6 +1250,19 @@ for(let n=0;n<14;n++){
  addRecordCover(sideRecordOrder[n],-9.8,rowY(1)+.56,z,Math.PI/2);
  addRecordCover(sideRecordOrder[14+n],9.8,rowY(1)+.56,z,-Math.PI/2);
 }
+
+
+ 
+// NEW ARRIVALS — use the existing right-wall shelving; preserve the original aisle and furniture.
+const newArrivalLabel=document.createElement('div');
+newArrivalLabel.textContent='NEW ARRIVALS';
+newArrivalLabel.style.cssText='font:600 12px/1.2 Arial,sans-serif;letter-spacing:3px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 14px;border:1px solid rgba(214,170,111,.55);';
+const newArrivalSign=new CSS3DObject(newArrivalLabel);
+newArrivalSign.position.set(9.62,3.2,15.34);
+newArrivalSign.rotation.y=-Math.PI/2;
+newArrivalSign.scale.set(.01,.01,.01);
+room.add(newArrivalSign);
+for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,13.18+i*1.08,-Math.PI/2); }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
 const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
