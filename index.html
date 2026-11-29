@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+#djVideoFallback{display:none;position:absolute;z-index:9;left:5%;right:5%;top:50%;transform:translateY(-50%);padding:14px;background:rgba(18,15,12,.94);border:2px solid #c49a5c;box-shadow:0 10px 40px #000b;color:#f0dfc6}
+#djVideoFallback.open{display:block}
+#djVideoFallback .fallback-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;letter-spacing:.1em}
+#djVideoFallback .fallback-close{padding:5px 12px;font-size:18px}
+#djVideoFallback .fallback-tabs{display:flex;gap:8px;margin:8px 0}
+#djVideoFallback .fallback-tabs button{flex:1}
+#djVideoFallback iframe{width:100%;aspect-ratio:16/9;border:0;background:#050505}
 #djScreenOpenBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:rgba(23,19,15,.9);color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#djScreenOpenBtn:active{background:#735236;color:#fff}
 #homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
@@ -39,6 +46,11 @@
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DJ FOR FLOATING YOUTUBE · TAP DOORS TO OPEN</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <button id="djScreenOpenBtn" type="button" aria-label="DJ動画スクリーンを開く">▶ DJ VIDEO</button>
+<div id="djVideoFallback" aria-hidden="true">
+ <div class="fallback-head"><span>VINYL DIG · DJ SETS &amp; CULTURE</span><button type="button" class="fallback-close" id="djVideoFallbackClose">×</button></div>
+ <div class="fallback-tabs"><button type="button" data-fallback-session="01">SESSION 01</button><button type="button" data-fallback-session="02">SESSION 02</button></div>
+ <iframe id="djVideoFallbackFrame" title="VINYL DIG DJ Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
  <div class="move-grid">
@@ -69,7 +81,47 @@
   <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
  </div>
 </div>
+<script>
+(function(){
+ const stage=document.getElementById('stage');
+ const status=document.createElement('div');
+ status.id='vinylRoomStatus';
+ status.textContent='3D空間を読み込み中…';
+ status.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;padding:12px 16px;max-width:88%;border:1px solid #a77d48;background:rgba(18,15,12,.94);color:#f0dfc6;font:13px/1.6 Arial,sans-serif;text-align:center;letter-spacing:.04em;pointer-events:none';
+ stage.appendChild(status);
+ window.__vinylRoomMarkReady=function(){window.__vinylRoomReady=true;status.remove()};
+ function showError(message){
+  status.textContent='3D起動エラー：'+String(message||'詳細不明').slice(0,220);
+  status.style.pointerEvents='auto';status.style.color='#ffd8bf';status.style.borderColor='#bd7055';
+ }
+ window.addEventListener('error',function(e){
+  if(e.target&&e.target!==window)showError('読み込み失敗 '+(e.target.src||e.target.href||e.target.tagName||'resource'));
+  else showError((e.message||'JavaScript error')+' '+(e.filename||'')+':'+(e.lineno||''));
+ },true);
+ window.addEventListener('unhandledrejection',function(e){
+  const r=e.reason;showError(r&&(r.message||String(r))||'module rejected');
+ });
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script>
+// Independent fallback video controls — remain available even if the 3D module fails.
+(function(){
+ const open=document.getElementById('djScreenOpenBtn');
+ const panel=document.getElementById('djVideoFallback');
+ const frame=document.getElementById('djVideoFallbackFrame');
+ const close=document.getElementById('djVideoFallbackClose');
+ const ids={'01':'_7bjGzbRYKk','02':'cuKlkMfP4_Q'};
+ function play(id){frame.src='https://www.youtube.com/embed/'+(ids[id]||ids['01'])+'?rel=0'}
+ open.addEventListener('click',function(){
+  if(window.__vinylRoomReady)return;
+  panel.classList.add('open');panel.setAttribute('aria-hidden','false');play('01');
+ });
+ panel.querySelectorAll('[data-fallback-session]').forEach(function(b){b.addEventListener('click',function(){play(b.dataset.fallbackSession)})});
+ function shut(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');frame.removeAttribute('src')}
+ close.addEventListener('click',shut);
+})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
@@ -1679,5 +1731,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);updateDJScreenTransform();cssRenderer.render(scene,camera)})();
+let vinylRoomFirstFrame=false;(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);updateDJScreenTransform();cssRenderer.render(scene,camera);if(!vinylRoomFirstFrame){vinylRoomFirstFrame=true;window.__vinylRoomMarkReady?.()}})();
 </script></body></html>
