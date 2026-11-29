@@ -744,6 +744,7 @@ const djHeadphone=material('#161719');
 const djLens=new THREE.MeshStandardMaterial({color:0x11151a,metalness:.18,roughness:.25});
 const djGroup=new THREE.Group();
 djGroup.position.set(0,0,-2.78);
+djGroup.visible=false; // Hide the placeholder model; use the photo cutout below.
 room.add(djGroup);
 
 function djMesh(geometry,mat,parent,x,y,z){
@@ -873,8 +874,31 @@ djRightArm.elbow.position.set(.25,-.43,.36);
 const pendant=djMesh(new THREE.TorusGeometry(.07,.012,6,18),djGold,djGroup,0,1.39,.38);
 pendant.rotation.x=Math.PI/2;
 
+// PHOTO-BASED DJ — transparent cutout derived from the user's reference image.
+const djPhotoElement=document.createElement('img');
+djPhotoElement.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png';
+djPhotoElement.alt='VINYL DIG DJ performer';
+djPhotoElement.width=370;
+djPhotoElement.height=379;
+djPhotoElement.draggable=false;
+djPhotoElement.decoding='async';
+djPhotoElement.loading='eager';
+djPhotoElement.style.width='370px';
+djPhotoElement.style.height='379px';
+djPhotoElement.style.objectFit='contain';
+djPhotoElement.style.display='block';
+djPhotoElement.style.pointerEvents='none';
+djPhotoElement.style.background='transparent';
+djPhotoElement.onerror=()=>console.error('DJ cutout photo failed to load.');
+const djPhoto=new CSS3DObject(djPhotoElement);
+djPhoto.position.set(0,2.73,-1.72);
+djPhoto.scale.set(.01,.01,.01);
+room.add(djPhoto);
+
 function animateDJ(time){
  const beat=time*2.15;
+ djPhoto.position.y=2.73+Math.sin(beat)*.012;
+ djPhoto.rotation.y=Math.sin(time*.55)*.006;
  djGroup.position.y=Math.sin(beat)*.018;
  djGroup.rotation.y=Math.sin(time*.53)*.012;
  djHeadPivot.rotation.x=.06+Math.sin(beat*1.35)*.105;
