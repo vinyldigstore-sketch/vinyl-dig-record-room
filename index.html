@@ -1200,6 +1200,23 @@ const rowY=row=>.25+row*1.2;
 const recordShelfY=rowY(1)+.56;
 const recordShelfStartZ=-2.45;
 const recordShelfStep=1.12;
+// Restore the physical browsing shelves on both sides of the DJ-booth aisle.
+const sideShelfWood=new THREE.MeshStandardMaterial({color:0x56331f,roughness:.58,metalness:.04});
+const sideShelfEdge=new THREE.MeshStandardMaterial({color:0x795034,roughness:.48,metalness:.06});
+for(const side of ['left','right']){
+ const x=side==='left'?-9.78:9.78;
+ const board=new THREE.Mesh(new THREE.BoxGeometry(.72,.16,27.8),sideShelfWood);
+ board.position.set(x,recordShelfY-.58,10.5);
+ room.add(board);
+ const frontEdge=new THREE.Mesh(new THREE.BoxGeometry(.055,.19,27.8),sideShelfEdge);
+ frontEdge.position.set(x+(side==='left'?.34:-.34),recordShelfY-.56,10.5);
+ room.add(frontEdge);
+ for(let k=0;k<10;k++){
+  const bracket=new THREE.Mesh(new THREE.BoxGeometry(.48,.10,.12),sideShelfEdge);
+  bracket.position.set(x+(side==='left'?.10:-.10),recordShelfY-.70,-2.35+k*2.82);
+  room.add(bracket);
+ }
+}
 for(let n=0;n<24;n++){
  const z=recordShelfStartZ+n*recordShelfStep;
  addRecordCover(n,-9.8,recordShelfY,z,Math.PI/2);
