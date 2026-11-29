@@ -1065,6 +1065,127 @@ realRug.position.set(0,-.135,7.9);
 realRug.receiveShadow=true;
 room.add(realRug);
 
+// FIVE-METRE FRONT-ENTRY PASSAGE — a defined warm transition into the listening lounge.
+const passageWallWood=material('#422a1c');
+const passagePanelWood=material('#68452e');
+const passageTrim=material('#a47a48');
+const passagePlaster=material('#4b3b2f');
+const passageBlack=material('#211811');
+
+// Stone-like tiled floor under the passage, over the existing timber floor.
+const passageFloor=new THREE.Mesh(new THREE.PlaneGeometry(7.15,5.45),new THREE.MeshStandardMaterial({color:0x51483e,roughness:.9}));
+passageFloor.rotation.x=-Math.PI/2;
+passageFloor.position.set(0,-.166,22.85);
+room.add(passageFloor);
+for(let row=0;row<6;row++){
+ const z=20.62+row*.89;
+ cube(7.1,.012,.018,0,-.151,z,passageTrim);
+}
+for(let col=0;col<8;col++){
+ const x=-3.55+col*1.015;
+ cube(.018,.012,5.38,x,-.151,22.85,passageTrim);
+}
+
+// Long burgundy runner with restrained gold borders and repeating diamond details.
+const runner=new THREE.Mesh(new THREE.PlaneGeometry(2.28,5.28),new THREE.MeshStandardMaterial({color:0x4a2023,roughness:1}));
+runner.rotation.x=-Math.PI/2;
+runner.position.set(0,-.139,22.85);
+room.add(runner);
+for(const x of [-1.05,1.05])cube(.045,.018,5.12,x,-.126,22.85,passageTrim);
+for(const z of [20.28,25.42])cube(2.15,.018,.045,0,-.126,z,passageTrim);
+for(let n=0;n<11;n++){
+ const diamond=cube(.24,.018,.24,0,-.119,20.56+n*.46,passageTrim);
+ diamond.rotation.y=Math.PI/4;
+ const inner=cube(.11,.02,.11,0,-.105,20.56+n*.46,material('#402021'));
+ inner.rotation.y=Math.PI/4;
+}
+
+// Walnut side walls and lower wainscoting, keeping a generous central walkway.
+for(const side of [-1,1]){
+ const x=side*3.72;
+ cube(.18,3.65,5.45,x,1.79,22.85,passageWallWood);
+ cube(.205,1.12,5.38,x-side*.045,.63,22.85,passagePanelWood);
+ cube(.23,.10,5.43,x-side*.07,1.24,22.85,passageTrim);
+ cube(.23,.10,5.43,x-side*.07,.12,22.85,passageWallWood);
+ cube(.20,2.22,5.42,x-side*.06,2.48,22.85,passagePlaster);
+ for(let n=0;n<9;n++){
+  const z=20.38+n*.615;
+  cube(.055,3.38,.075,x-side*.13,1.82,z,passagePanelWood);
+ }
+ // Picture-frame-style vinyl artwork on both walls.
+ const frameZ=22.25;
+ cube(.095,1.42,1.12,x-side*.14,2.55,frameZ,passageTrim);
+ cube(.045,1.27,.97,x-side*.205,2.55,frameZ,passageBlack);
+ const print=new THREE.Mesh(new THREE.PlaneGeometry(.84,1.12),new THREE.MeshBasicMaterial({color:side<0?0x7c4b35:0x53605a}));
+ print.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+ print.position.set(x-side*.235,2.55,frameZ);
+ room.add(print);
+ const recordDisc=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.035,48),material('#111111'));
+ recordDisc.rotation.z=Math.PI/2;
+ recordDisc.position.set(x-side*.27,2.55,frameZ);
+ room.add(recordDisc);
+ const recordLabel=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.04,24),passageTrim);
+ recordLabel.rotation.z=Math.PI/2;
+ recordLabel.position.set(x-side*.295,2.55,frameZ);
+ room.add(recordLabel);
+}
+
+// Brass wall sconces and warm light pools along the five-metre approach.
+for(const side of [-1,1]){
+ for(const z of [21.35,24.15]){
+  const x=side*3.53;
+  cube(.12,.32,.20,x,2.85,z,passageTrim);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.21,.22,24),new THREE.MeshStandardMaterial({color:0xe6c48b,emissive:0x9a5c27,emissiveIntensity:1.0}));
+  shade.position.set(x-side*.13,2.93,z);
+  room.add(shade);
+  const glow=new THREE.PointLight(0xffbd72,1.8,4.3,2);
+  glow.position.set(x-side*.22,2.8,z);
+  room.add(glow);
+ }
+}
+
+// Low lanterns and planters mark the transition where the corridor opens to the lounge.
+for(const side of [-1,1]){
+ const x=side*2.95,z=20.28;
+ cube(.62,.12,.62,x,.06,z,passageWallWood);
+ const lanternGlass=new THREE.Mesh(new THREE.BoxGeometry(.34,.7,.34),new THREE.MeshStandardMaterial({color:0xd1ad76,emissive:0x9a642c,emissiveIntensity:1.4,transparent:true,opacity:.68}));
+ lanternGlass.position.set(x,.49,z);room.add(lanternGlass);
+ const lanternTop=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.09,16),passageTrim);
+ lanternTop.position.set(x,.90,z);room.add(lanternTop);
+ const lamp=new THREE.PointLight(0xffba69,1.3,3,2);
+ lamp.position.set(x,.68,z);room.add(lamp);
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.27,.34,.48,20),material('#503326'));
+ pot.position.set(side*2.72,.24,20.95);room.add(pot);
+ for(let n=0;n<5;n++){
+  const leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.82,8),material('#4a5a39'));
+  leaf.position.set(side*2.72+(n-2)*.12,.88,20.95+(n%2)*.08);
+  leaf.rotation.z=(n-2)*.16;room.add(leaf);
+ }
+}
+
+// Timber portal at the inner end of the approach, framing the view into the lounge.
+for(const x of [-3.72,3.72]){
+ cube(.22,4.3,.24,x,2.15,20.10,passagePanelWood);
+ cube(.34,.14,.34,x,4.25,20.10,passageTrim);
+}
+cube(7.5,.25,.28,0,4.22,20.10,passageWallWood);
+cube(7.35,.045,.07,0,4.08,19.93,passageTrim);
+
+// A narrow wood-panel ceiling treatment and four warm recessed lights over the passage.
+cube(7.35,.08,5.48,0,6.79,22.85,passageWallWood);
+for(const x of [-3.58,3.58])cube(.14,.18,5.5,x,6.68,22.85,passageTrim);
+for(const z of [20.55,22.05,23.55,25.05]){
+ cube(7.18,.12,.11,0,6.69,z,passagePanelWood);
+ for(const x of [-2.35,2.35]){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),passageBlack);
+  ring.position.set(x,6.61,z);room.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.035,24),new THREE.MeshStandardMaterial({color:0xffd09a,emissive:0xffa94b,emissiveIntensity:2.0}));
+  lens.position.set(x,6.57,z);room.add(lens);
+  const light=new THREE.PointLight(0xffbd75,1.1,4.5,2);
+  light.position.set(x,6.28,z);room.add(light);
+ }
+}
+
 // Walnut and cognac leather palette.
 const leather=material('#5b3024');
 const leatherLight=material('#754333');
@@ -1277,7 +1398,7 @@ for(const z of [2.2,9.5,16.8,24.1]){
 }
 
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
-const HOME_PRESET=Object.freeze({x:0,y:3.35,z:22.2,yaw:0,pitch:-.08});
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:24.0,yaw:0,pitch:-.08});
 const pressed=new Set();
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
