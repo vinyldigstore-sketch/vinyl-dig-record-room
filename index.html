@@ -1059,6 +1059,40 @@ for(const x of [-5.45,5.45]){
  cube(1.25,.20,.52,x,.61,4.45,cushionMat);
 }
 
+// PHOTOGRAPHIC DRAGON CEILING PANEL — the user's actual reference photo crop.
+const dragonCeilingFrame=material('#a77d48');
+const dragonPanelCenter={x:2.15,z:7.475};
+cube(3.94,.045,.075,dragonPanelCenter.x,6.865,dragonPanelCenter.z-2.08,dragonCeilingFrame);
+cube(3.94,.045,.075,dragonPanelCenter.x,6.865,dragonPanelCenter.z+2.08,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelCenter.x-1.97,6.865,dragonPanelCenter.z,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelCenter.x+1.97,6.865,dragonPanelCenter.z,dragonCeilingFrame);
+
+const dragonCeilingImage=document.createElement('img');
+dragonCeilingImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dragon-ceiling-panel.jpg';
+dragonCeilingImage.alt='Dragon ceiling painting from the reference photograph';
+dragonCeilingImage.width=366;
+dragonCeilingImage.height=362;
+dragonCeilingImage.draggable=false;
+dragonCeilingImage.decoding='async';
+dragonCeilingImage.loading='eager';
+dragonCeilingImage.style.width='366px';
+dragonCeilingImage.style.height='362px';
+dragonCeilingImage.style.objectFit='cover';
+dragonCeilingImage.style.display='block';
+dragonCeilingImage.style.pointerEvents='none';
+dragonCeilingImage.style.backfaceVisibility='visible';
+dragonCeilingImage.style.border='0';
+dragonCeilingImage.onerror=()=>console.error('Dragon ceiling photograph failed to load.');
+const dragonCeilingPhoto=new CSS3DObject(dragonCeilingImage);
+dragonCeilingPhoto.position.set(dragonPanelCenter.x,6.885,dragonPanelCenter.z);
+dragonCeilingPhoto.rotation.x=Math.PI/2;
+dragonCeilingPhoto.scale.set(.01,.01,.01);
+room.add(dragonCeilingPhoto);
+
+const dragonPanelGlow=new THREE.PointLight(0xffc47c,1.1,4.5,2);
+dragonPanelGlow.position.set(dragonPanelCenter.x,6.45,dragonPanelCenter.z);
+room.add(dragonPanelGlow);
+
 // Coffered walnut ceiling with framed panels.
 const ceilingPanelA=material('#5a3b28');
 const ceilingPanelB=material('#68462f');
