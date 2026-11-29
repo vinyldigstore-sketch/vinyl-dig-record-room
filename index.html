@@ -24,7 +24,7 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO FORECOURT · TAP DJ TO WATCH</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE TO EXIT · TAP DJ TO WATCH</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
 <div id="movePad" aria-label="移動コントローラー">
@@ -775,73 +775,6 @@ for(const x of [-5.0,5.0]){
  glow.position.set(x,1.0,39.3);outdoorGroup.add(glow);
 }
 const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
-
-// Belle Époque casino-inspired forecourt details: stone plinths, gilded bollards and arrival carpet.
-const extIvory=extMaterial(0xd3c2a1,.55,.08);
-const extIvoryLight=extMaterial(0xe4d6bd,.48,.12);
-const extRedCarpet=extMaterial(0x541b27,.82,.02);
-const extMarbleDark=extMaterial(0x393039,.42,.2);
-
-// Grand arrival carpet leading toward the facade, with fine brass edging.
-extPlane(outdoorGroup,4.6,17.5,0,-.145,56.0,extRedCarpet);
-for(const x of [-2.28,2.28])extBox(outdoorGroup,.055,.025,17.2,x,-.115,56.0,extGold);
-for(const z of [47.25,64.65])extBox(outdoorGroup,4.55,.025,.06,0,-.115,z,extGold);
-
-// Symmetrical pale-stone plinths and sculptural planters flanking the entry approach.
-for(const side of [-1,1]){
- const x=side*7.05;
- extBox(outdoorGroup,1.55,.55,1.55,x,.12,58.3,extIvory);
- extBox(outdoorGroup,1.4,.10,1.4,x,.45,58.3,extGold);
- extCylinder(outdoorGroup,.58,.46,1.05,24,x,1.02,58.3,extIvoryLight);
- extCylinder(outdoorGroup,.67,.67,.12,24,x,1.60,58.3,extGold);
- extCylinder(outdoorGroup,.42,.42,.12,24,x,1.72,58.3,extMarbleDark);
- for(let n=0;n<7;n++){
-  const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),n%2?extLeaf:extLeafLight);
-  const a=n*Math.PI*2/7;
-  leaf.scale.set(.16,.11,.85);
-  leaf.position.set(x+Math.sin(a)*.32,2.05,58.3+Math.cos(a)*.32);
-  leaf.rotation.y=a;outdoorGroup.add(leaf);
- }
-}
-
-// Gold-topped arrival bollards with elegant chain rails.
-for(const side of [-1,1]){
- for(const z of [48.8,51.8,54.8]){
-  const x=side*3.45;
-  extCylinder(outdoorGroup,.12,.17,1.0,20,x,.5,z,extIvoryLight);
-  extCylinder(outdoorGroup,.19,.19,.10,20,x,1.02,z,extGold);
-  extCylinder(outdoorGroup,.09,.09,.12,20,x,1.12,z,extBlack);
- }
- for(let n=0;n<2;n++){
-  const chain=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,2.8,8),extGold);
-  chain.rotation.x=Math.PI/2;
-  chain.position.set(side*3.45,1.0,50.3+n*3.0);
-  outdoorGroup.add(chain);
- }
-}
-
-// Decorative stone columns at the far edges echo the casino's classical facade.
-for(const side of [-1,1]){
- const x=side*9.55;
- extBox(outdoorGroup,1.25,.50,1.25,x,.25,61.2,extIvory);
- extCylinder(outdoorGroup,.48,.56,4.5,24,x,2.75,61.2,extIvoryLight);
- for(let n=0;n<8;n++){
-  const a=n*Math.PI/4;
-  extCylinder(outdoorGroup,.025,.025,4.0,8,x+Math.cos(a)*.45,2.75,61.2+Math.sin(a)*.45,extGold);
- }
- extBox(outdoorGroup,1.5,.22,1.5,x,5.1,61.2,extGold);
- extBox(outdoorGroup,1.32,.28,1.32,x,5.35,61.2,extIvory);
-}
-
-// Additional architectural uplights illuminate the outer forecourt.
-for(const side of [-1,1]){
- for(const z of [45.2,56.6,61.3]){
-  const light=new THREE.PointLight(0xffc16d,1.7,7,2);
-  light.position.set(side*8.7,1.2,z);outdoorGroup.add(light);
-  extCylinder(outdoorGroup,.16,.20,.14,20,side*8.7,.07,z,extGold);
- }
-}
-
 
 
 
@@ -1895,14 +1828,12 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='linear-gradient(180deg,rgba(12,12,24,.08),rgba(10,9,14,.20)),url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-monaco-casino-facade.png")';
-  stage.style.backgroundSize='cover';
-  stage.style.backgroundPosition='center 36%';
-  stage.style.backgroundRepeat='no-repeat';
+  stage.style.backgroundImage='url("'+OUTSIDE_BACKGROUND_URL+'")';
+  stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';
   scene.fog.color.set(0x4b365c);scene.fog.near=28;scene.fog.far=96;
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
-  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';
+  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';
   scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
@@ -1994,7 +1925,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(66.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(-1.15,Math.min(61.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
