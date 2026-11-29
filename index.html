@@ -1258,11 +1258,11 @@ const newArrivalLabel=document.createElement('div');
 newArrivalLabel.textContent='NEW ARRIVALS';
 newArrivalLabel.style.cssText='font:600 12px/1.2 Arial,sans-serif;letter-spacing:3px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 14px;border:1px solid rgba(214,170,111,.55);';
 const newArrivalSign=new CSS3DObject(newArrivalLabel);
-newArrivalSign.position.set(9.62,3.2,13.64);
+newArrivalSign.position.set(9.62,3.2,14.19);
 newArrivalSign.rotation.y=-Math.PI/2;
 newArrivalSign.scale.set(.01,.01,.01);
 room.add(newArrivalSign);
-for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,12.15+i*.34,-Math.PI/2); }
+for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,12.15+i*1.02,-Math.PI/2); }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
 const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
