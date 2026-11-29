@@ -1194,39 +1194,16 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// KEEP THE ORIGINAL REAR DISPLAY — 20 records remain on the back-wall shelves.
-for(let row=0;row<shelfRows;row++){
- const y=rowY(row);
- cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
- addShelfLED('back',y);
- cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){
-  const i=row*2+col;
-  addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);
- }
- const outerLeft=30+row*2,outerRight=31+row*2;
- addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
- addRecordCover(outerRight,4.55,y+.56,-3.42,0);
-}
-
-// SIDE WALLS — arrange the remaining 28 records in a continuous sequence,
-// starting near the DJ booth and moving toward the entrance on both sides.
-for(const side of ['left','right']){
- for(let row=0;row<shelfRows;row++){
-  const y=rowY(row);
-  const x=side==='left'?-10.25:10.25;
-  cube(.75,.12,28.6,x,y,10.5,material('#67472d'));
-  addShelfLED(side,y);
-  cube(.75,.1,28.6,x,y+1.12,10.5,material('#67472d'));
- }
-}
-const sideRecordOrder=[...Array.from({length:20},(_,n)=>10+n),...Array.from({length:8},(_,n)=>40+n)];
-const sideRecordStartZ=-2.45;
-const sideRecordStep=1.12;
-for(let n=0;n<14;n++){
- const z=sideRecordStartZ+n*sideRecordStep;
- addRecordCover(sideRecordOrder[n],-9.8,rowY(1)+.56,z,Math.PI/2);
- addRecordCover(sideRecordOrder[14+n],9.8,rowY(1)+.56,z,-Math.PI/2);
+// RECORD ORDER — start at the DJ-booth end and continue toward the entrance.
+// All 48 article-linked records are arranged as one continuous browsing line
+// along each side-wall shelf: 24 on the left, then 24 on the right.
+const recordShelfY=rowY(1)+.56;
+const recordShelfStartZ=-2.45;
+const recordShelfStep=1.12;
+for(let n=0;n<24;n++){
+ const z=recordShelfStartZ+n*recordShelfStep;
+ addRecordCover(n,-9.8,recordShelfY,z,Math.PI/2);
+ addRecordCover(24+n,9.8,recordShelfY,z,-Math.PI/2);
 }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
