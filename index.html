@@ -21,6 +21,7 @@ const records=[
 ['The Whispers','And the Beat Goes On','1979','DISCO','#7b8b61','軽快なベースラインとディスコ・グルーヴ。','https://modernrecords.ocnk.net/data/modernrecords/product/20240131_655be2.JPG','https://open.spotify.com/search/The%20Whispers%20And%20the%20Beat%20Goes%20On'],
 ["Mary J. Blige","What's the 411?","1992","R&B / HIP-HOP","#6b5a4f","Mary J. Bligeのデビュー・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg","https://open.spotify.com/search/Mary%20J.%20Blige%20What's%20the%20411%3F"]
 ];
+records.splice(4,0,records.pop());
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
 cssRenderer.domElement.style.position='absolute';
