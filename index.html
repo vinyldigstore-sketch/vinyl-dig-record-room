@@ -628,6 +628,11 @@ room.add(outsideApron);
 const outsideWarmWash=new THREE.PointLight(0xffb36d,.65,8,2);
 outsideWarmWash.position.set(0,2.0,37.9);
 room.add(outsideWarmWash);
+const palaceKeyLight=new THREE.DirectionalLight(0xffd8a3,2.0);
+palaceKeyLight.position.set(-15,25,48);room.add(palaceKeyLight);
+const palaceRimLight=new THREE.PointLight(0xffa65d,20,48,2);
+palaceRimLight.position.set(0,18,59);room.add(palaceRimLight);
+
 
 // WALKABLE OUTDOOR WORLD — driveway, limousine, palms and waterfront promenade.
 const outdoorGroup=new THREE.Group();
@@ -643,29 +648,83 @@ room.add(outdoorGroup);
  const stD=new THREE.MeshStandardMaterial({color:0x8e7558,roughness:.78});
  const gold=new THREE.MeshStandardMaterial({color:0xb48a50,metalness:.68,roughness:.3});
  const goldL=new THREE.MeshStandardMaterial({color:0xe4bf7a,metalness:.72,roughness:.25,emissive:0x69451b,emissiveIntensity:.18});
- const roof=new THREE.MeshStandardMaterial({color:0x17413e,metalness:.56,roughness:.34});
- const roofL=new THREE.MeshStandardMaterial({color:0x32685c,metalness:.5,roughness:.32});
+ const roof=new THREE.MeshStandardMaterial({color:0x357766,metalness:.42,roughness:.38,emissive:0x164b38,emissiveIntensity:.48});
+ const roofL=new THREE.MeshStandardMaterial({color:0x69a18b,metalness:.38,roughness:.36,emissive:0x245b43,emissiveIntensity:.42});
  const glass=new THREE.MeshStandardMaterial({color:0x202a2c,roughness:.2,metalness:.35,emissive:0xff983e,emissiveIntensity:.72});
  const dark=new THREE.MeshStandardMaterial({color:0x201815,roughness:.42,metalness:.3});
  function b(w,h,d,x,y,z,m=st,parent=palace){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
  function c(rt,rb,h,x,y,z,m=st,n=28,parent=palace){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);parent.add(o);return o;}
  function ball(r,x,y,z,m=gold,sy=1,parent=palace){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);o.position.set(x,y,z);o.scale.y=sy;parent.add(o);return o;}
- function dome(r,h,x,y,z,m=roof){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,20,0,Math.PI*2,0,Math.PI/2),m);o.scale.y=h/r;o.position.set(x,y,z);palace.add(o);return o;}
+ function dome(r,h,x,y,z,m=roof){
+  // Elliptical copper dome with real raised meridian ribs, not a dark half-sphere.
+  const profile=[[0,0],[r*.72,.12],[r,.34],[r*.98,h*.32],[r*.88,h*.54],[r*.67,h*.74],[r*.39,h*.91],[.12,h],[0,h]];
+  const domeGeo=new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(p[0],p[1])),56);
+  const shell=new THREE.Mesh(domeGeo,m);shell.position.set(x,y,z);palace.add(shell);
+  for(let n=0;n<20;n++){
+   const a=n*Math.PI/10,pts=[];
+   for(let j=0;j<=30;j++){
+    const t=j/30*(profile.length-1),k=Math.min(profile.length-2,Math.floor(t)),f=t-k;
+    const rr=THREE.MathUtils.lerp(profile[k][0],profile[k+1][0],f);
+    const yy=THREE.MathUtils.lerp(profile[k][1],profile[k+1][1],f);
+    pts.push(new THREE.Vector3(x+Math.cos(a)*rr,y+yy,z+Math.sin(a)*rr));
+   }
+   const rib=new THREE.CatmullRomCurve3(pts);
+   palace.add(new THREE.Mesh(new THREE.TubeGeometry(rib,36,.032,7,false),goldL));
+  }
+  c(r*1.08,r*1.12,.20,x,y+.10,z,gold);
+  c(r*1.0,r*1.0,.08,x,y+.23,z,goldL);
+  return shell;
+ }
  function archWin(x,y,w,h,z,light=true){
-  b(w,h,.07,x,y,z,light?glass:dark);
-  for(const dx of [-1,1])b(.14,h+.22,.22,x+dx*(w/2+.04),y,z-.05,stL);
-  b(w+.38,.18,.25,x,y-h/2-.05,z-.05,stL);
-  b(w+.34,.13,.23,x,y+h/2+.05,z-.05,gold);
-  b(.045,h-.12,.09,x,y,z-.10,gold);
-  const a=new THREE.Mesh(new THREE.TorusGeometry(w/2,.095,8,32,Math.PI),stL);
-  a.position.set(x,y+h/2,z-.05);palace.add(a);
+  // Arched window glazing with stone archivolt and divided panes.
+  const r=w/2,shape=new THREE.Shape();
+  shape.moveTo(-r,-h/2);shape.lineTo(-r,h/2-r);
+  shape.absarc(0,h/2-r,r,Math.PI,0,true);
+  shape.lineTo(r,-h/2);shape.closePath();
+  const pane=new THREE.Mesh(new THREE.ShapeGeometry(shape,28),new THREE.MeshBasicMaterial({color:light?0xc17b3f:0x25333a,side:THREE.DoubleSide}));
+  pane.position.set(x,y,z-.14);palace.add(pane);
+  const backing=new THREE.Shape();
+  const rr=r+.18,hh=h+.28;
+  backing.moveTo(-rr,-hh/2);backing.lineTo(-rr,hh/2-rr);
+  backing.absarc(0,hh/2-rr,rr,Math.PI,0,true);
+  backing.lineTo(rr,-hh/2);backing.closePath();
+  const surround=new THREE.Mesh(new THREE.ShapeGeometry(backing,28),new THREE.MeshBasicMaterial({color:0xe8d8bd,side:THREE.DoubleSide}));
+  surround.position.set(x,y,z-.07);palace.add(surround);
+  // Re-seat the glass slightly forward, so the pale stone surround remains visible.
+  pane.position.z=z-.18;
+  b(.14,h+.12,.22,x-w/2-.075,y,z-.11,stL);
+  b(.14,h+.12,.22,x+w/2+.075,y,z-.11,stL);
+  b(w+.48,.18,.30,x,y-h/2-.08,z-.13,stL);
+  b(w+.44,.13,.28,x,y+h/2+.04,z-.13,gold);
+  const pts=[];
+  for(let i=0;i<=32;i++){const a=Math.PI-i*Math.PI/32;pts.push(new THREE.Vector3(x+Math.cos(a)*(r+.10),y+h/2-r+Math.sin(a)*(r+.10),z-.22));}
+  const arc=new THREE.CatmullRomCurve3(pts);
+  palace.add(new THREE.Mesh(new THREE.TubeGeometry(arc,40,.06,8,false),goldL));
+  b(.20,.34,.24,x,y+h/2+.14,z-.24,stL);
+  ball(.09,x,y+h/2+.26,z-.30,goldL,.85);
+  // Stone voussoirs form a visible ring around each arch.
+  for(let i=0;i<9;i++){
+   const a=Math.PI-i*Math.PI/8;
+   b(.17,.22,.24,x+Math.cos(a)*(r+.20),y+h/2-r+Math.sin(a)*(r+.20),z-.15,stL);
+  }
+  if(w>1.0){
+   b(.045,h-.22,.10,x,y,z-.25,gold);
+   b(w-.18,.055,.10,x,y-.06,z-.25,gold);
+   b(w-.18,.055,.10,x,y+h*.23,z-.25,gold);
+  }
  }
  function column(x,base,height,z,r=.22){
-  c(r*1.45,r*1.55,.28,x,base+.14,z,gold);
-  c(r,r*1.12,height-.72,x,base+height/2,z,stL,24);
-  c(r*1.62,r*1.45,.25,x,base+height-.13,z,gold);
-  b(r*4.4,.13,r*2.1,x,base+height,z,stL);
-  for(const dx of [-1,1])ball(r*.45,x+dx*r*1.25,base+height-.03,z,goldL,.7);
+  c(r*1.55,r*1.72,.28,x,base+.14,z,gold);
+  c(r*1.18,r*1.18,.18,x,base+.36,z,stL,24);
+  c(r,r*1.1,height-.82,x,base+height/2,z,stL,40);
+  // Fluted shaft: fine vertical bronze lines catch the warm facade lights.
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,groove=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,height-1.0,6),goldL);
+   groove.position.set(x+Math.cos(a)*r*.82,base+height/2,z+Math.sin(a)*r*.82);palace.add(groove);
+  }
+  c(r*1.7,r*1.45,.24,x,base+height-.28,z,gold);
+  b(r*4.8,.20,r*2.8,x,base+height-.06,z,stL);
+  for(const dx of [-1,1])ball(r*.48,x+dx*r*1.3,base+height-.02,z,goldL,.8);
  }
  function rail(x1,x2,y,z){
   b(x2-x1,.12,.18,(x1+x2)/2,y+.78,z,gold);
@@ -721,7 +780,34 @@ room.add(outdoorGroup);
  const q=sign.getContext('2d');q.fillStyle='#171310';q.fillRect(0,0,1200,250);q.strokeStyle='#d7b36e';q.lineWidth=10;q.strokeRect(8,8,1184,234);q.textAlign='center';q.textBaseline='middle';q.fillStyle='#f1d79f';q.font='bold 98px Georgia';q.fillText('VINYL DIG',600,105);q.fillStyle='#d5b47b';q.font='35px Georgia';q.fillText('THE ART OF DISCOVERY',600,190);
  const signTex=new THREE.CanvasTexture(sign);signTex.colorSpace=THREE.SRGBColorSpace;
  const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.6,.72),new THREE.MeshBasicMaterial({map:signTex}));signMesh.position.set(0,7.84,65.08);palace.add(signMesh);
- // Twin domed towers with drums, green copper roofs and finials.
+ // Additional Beaux-Arts articulation: paired pilasters, balconettes, carved friezes and dormer caps.
+for(const side of [-1,1]){
+ for(const x of [side*10.0,side*6.3]){
+  b(.42,7.9,.52,x,5.05,66.54,stL);
+  b(.62,.24,.68,x,9.12,66.38,gold);
+  b(.62,.20,.68,x,1.08,66.38,gold);
+  for(let n=0;n<9;n++)b(.035,.06,.48,x+(n-4)*.065,5.05,66.28,goldL);
+ }
+ for(const x of [side*8.9,side*12.0]){
+  // carved console beneath the upper balcony
+  b(.42,.58,.38,x,8.95,66.44,stD);
+  ball(.18,x,9.20,66.18,goldL,1.4);
+ }
+}
+for(let n=0;n<24;n++){
+ const x=-11.6+n*.99;
+ const med=new THREE.Mesh(new THREE.TorusGeometry(.20,.052,8,22),gold);
+ med.position.set(x,9.58,66.40);palace.add(med);
+ ball(.075,x,9.58,66.30,goldL,1.1);
+}
+for(const side of [-1,1]){
+ for(let n=0;n<5;n++){
+  const x=side*(4.0+n*1.85);
+  b(.18,.44,.25,x,13.42,66.36,gold);
+  ball(.13,x,13.70,66.28,goldL,1.3);
+ }
+}
+// Twin domed towers with drums, green copper roofs and finials.
  for(const side of [-1,1]){
   const x=side*7.1;
   c(2.25,2.42,1.65,x,14.96,68,stL,36);
@@ -794,7 +880,7 @@ extBox(outdoorGroup,21,.07,.07,0,.22,59.6,extChrome);
 
 // A long black luxury limousine faces back toward the entrance.
 const exteriorLimo=new THREE.Group();
-exteriorLimo.position.set(-4.2,0,47.1);
+exteriorLimo.position.set(5.5,0,48.0);
 outdoorGroup.add(exteriorLimo);
 extBox(exteriorLimo,2.48,.82,8.35,0,.92,0,extBlack);
 extBox(exteriorLimo,2.32,.32,8.15,0,.48,0,extBlack);
@@ -1994,13 +2080,13 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='linear-gradient(180deg,#4b3b65 0%,#c47e91 42%,#e19a72 67%,#30232b 100%)';
+  stage.style.backgroundImage='linear-gradient(180deg,#343b59 0%,#75516f 34%,#d27b72 70%,#34242d 100%)';
   stage.style.backgroundSize='cover';
   stage.style.backgroundPosition='center center';
   stage.style.backgroundRepeat='no-repeat';
   stage.style.backgroundColor='#241d2b';
-  scene.fog.color.set(0x4b365c);scene.fog.near=54;scene.fog.far=112;
-  camera.fov=88;camera.updateProjectionMatrix();
+  scene.fog.color.set(0x65475a);scene.fog.near=78;scene.fog.far=145;
+  camera.fov=82;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
   stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
@@ -2017,7 +2103,7 @@ function toggleOutdoorMode(){
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
   entranceOpen=true;
-  camera.position.set(0,3.35,39.35);yaw=Math.PI;pitch=-.035;
+  camera.position.set(0,4.25,39.0);yaw=Math.PI;pitch=.14;
   setOutdoorVisible(true);
  }else{
   entranceOpen=false;
@@ -2111,5 +2197,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
