@@ -602,7 +602,7 @@ cssRenderer.domElement.style.zIndex='2';
 stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,14.5);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
 cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
@@ -2169,7 +2169,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.18;
 
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
-const HOME_PRESET=Object.freeze({x:0,y:3.35,z:14.5,yaw:0,pitch:-.08});
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:16.5,yaw:0,pitch:-.08});
 const pressed=new Set();
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djSession01=document.getElementById('djSession01');
