@@ -1207,6 +1207,19 @@ for(let row=0;row<shelfRows;row++){
  const outerLeft=30+row*2,outerRight=31+row*2;
  addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
  addRecordCover(outerRight,4.55,y+.56,-3.42,0);
+ // Native WebGL artwork planes keep the rear display visible on mobile Safari.
+ for(const [idx,x] of [[row*2,-3.25],[row*2+1,3.25],[outerLeft,-4.55],[outerRight,4.55]]){
+  const imageTextureLoader=new THREE.TextureLoader();
+  imageTextureLoader.load(records[idx][6],texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const artwork=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.08),
+    new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false}));
+   artwork.position.set(x,y+.56,-3.305);
+   artwork.renderOrder=5;
+   room.add(artwork);
+  });
+ }
 }
 
 // SIDE WALLS — arrange the remaining 28 records in a continuous sequence,
