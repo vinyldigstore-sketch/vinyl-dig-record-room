@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}
-.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:calc(5vw + 205px);top:62px;width:min(64px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:calc(5vw + 205px);top:62px;width:min(240px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
 #outsideModeBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#outsideModeBtn:active{background:#735236;color:#fff}
 #homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
@@ -22,7 +22,7 @@
 .dj-article-link{display:inline-block;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin-top:18px}
 @media(max-width:650px){.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
 @media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}
-#loungeMusic{position:static;z-index:20;align-items:center;gap:5px;padding:3px 7px;background:#17130feF;border:1px solid #b08a55;border-radius:16px;color:#f0d5ad;font-size:9px;letter-spacing:0;box-shadow:none;touch-action:manipulation}#loungeMusic .music-dot{width:8px;height:8px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){.tag-music-slot #loungeMusic{padding:3px 6px}#loungeMusicFrame{left:5vw;top:72px;width:min(56px,calc(100% - 20px))}}</style></head>
+#loungeMusic{position:static;z-index:20;align-items:center;gap:5px;padding:3px 7px;background:#17130feF;border:1px solid #b08a55;border-radius:16px;color:#f0d5ad;font-size:9px;letter-spacing:0;box-shadow:none;touch-action:manipulation}#loungeMusic .music-dot{width:8px;height:8px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){.tag-music-slot #loungeMusic{padding:3px 6px}#loungeMusicFrame{left:5vw;top:72px;width:min(220px,calc(100% - 20px))}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY. <span class="tag-music-slot" id="tagMusicSlot"><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">PLAY LOUNGE MUSIC</span></button></span></div></div><div class="sub">VIRTUAL RECORD ROOM</div></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><iframe id="loungeMusicVideo" title="VINYL DIG Lounge Music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 48 RECORDS</div><div class="sub" id="recordCount">48 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
@@ -1264,96 +1264,68 @@ newArrivalSign.scale.set(.01,.01,.01);
 room.add(newArrivalSign);
 for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,13.18+i*1.08,-Math.PI/2); }
 
-// VINYL DIG SHOPPERS — fully modeled 3D guests, not flat image cutouts.
+// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
+const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
 const shopperGroup=new THREE.Group();
-shopperGroup.name='VINYL DIG — 3D record browsers';
+shopperGroup.name='VINYL DIG — two record browsers';
 room.add(shopperGroup);
 const shopperActors=[];
-const shopperMat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
-const skinWarm=shopperMat('#bd896d');
-const skinDeep=shopperMat('#8d5d48');
-const hairDark=shopperMat('#211a18');
-const hairBrown=shopperMat('#493027');
-const ivory=shopperMat('#e8dfd0');
-const jacketOlive=shopperMat('#58604b');
-const jacketCamel=shopperMat('#a8794f');
-const jacketBlack=shopperMat('#25282b');
-const denim=shopperMat('#344451');
-const trousers=shopperMat('#272729');
-const shoeLeather=shopperMat('#282321');
-const shoeCream=shopperMat('#e5dfd3');
-const brassDetail=shopperMat('#b38a51',.38,.45);
-function shopperMesh(parent,geometry,mat,x,y,z,sx=1,sy=1,sz=1){
- const mesh=new THREE.Mesh(geometry,mat);
- mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;
+const shopperShadowMaterial=new THREE.MeshBasicMaterial({
+ color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
+});
+function addShopperShadow(x,z){
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
+ shadow.rotation.x=-Math.PI/2;
+ shadow.scale.set(1.0,.34,1.0);
+ shadow.position.set(x,-.192,z);
+ shopperGroup.add(shadow);
+ return shadow;
 }
-function shopperLimb(parent,mat,a,b,r1,r2){
- const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b);
- const dir=bv.clone().sub(av);
- const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,dir.length(),10),mat);
- mesh.position.copy(av.add(bv).multiplyScalar(.5));
- mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
- parent.add(mesh);return mesh;
+function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
+ const tex=baseTexture.clone();
+ tex.wrapS=THREE.ClampToEdgeWrapping;
+ tex.wrapT=THREE.ClampToEdgeWrapping;
+ tex.repeat.set(widthFraction,1);
+ tex.offset.set(offset,0);
+ tex.colorSpace=THREE.SRGBColorSpace;
+ tex.needsUpdate=true;
+ const height=2.24;
+ const width=height*1.5*widthFraction;
+ const figureMaterial=new THREE.MeshBasicMaterial({
+  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
+  side:THREE.DoubleSide,toneMapped:false
+ });
+ const figure=new THREE.Group();
+ figure.name=kind;
+ figure.position.set(x,y,z);
+ figure.rotation.y=rotationY;
+ const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
+ body.position.y=height/2;
+ figure.add(body);
+ figure.userData.baseY=y;
+ figure.userData.baseRotation=rotationY;
+ figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
+ shopperGroup.add(figure);
+ shopperActors.push(figure);
+ addShopperShadow(x,z);
 }
-function shopperShadow(x,z){
- const mat=new THREE.MeshBasicMaterial({color:0x100c09,transparent:true,opacity:.28,depthWrite:false});
- const sh=new THREE.Mesh(new THREE.CircleGeometry(.48,28),mat);
- sh.rotation.x=-Math.PI/2;sh.scale.set(1,.38,1);sh.position.set(x,-.19,z);shopperGroup.add(sh);
-}
-function create3DShopper(kind,x,z,rotation,style){
- const root=new THREE.Group();root.name=kind;root.position.set(x,-.20,z);root.rotation.y=rotation;shopperGroup.add(root);
- const body=new THREE.Group();body.position.y=0;root.add(body);
- const skin=style==='woman'?skinWarm:skinDeep;
- const hair=style==='woman'?hairDark:hairBrown;
- const coat=style==='woman'?jacketCamel:jacketOlive;
- const pants=style==='woman'?trousers:denim;
- // Legs and shoes: articulated-looking tapered segments with clear footwear.
- for(const side of [-1,1]){
-  const hip=[side*.115,.91,0],knee=[side*.13,.51,.025],ankle=[side*.15,.12,.035];
-  shopperLimb(body,pants,hip,knee,.105,.082);
-  shopperLimb(body,pants,knee,ankle,.078,.055);
-  shopperMesh(body,new THREE.SphereGeometry(1,14,10),style==='woman'?shoeLeather:shoeCream,side*.15,.075,.12,.105,.07,.19);
- }
- // Tailored upper body, shoulders, neck and head.
- shopperMesh(body,new THREE.SphereGeometry(1,18,14),style==='woman'?coat:jacketBlack,0,1.20,0,.29,.39,.17);
- shopperMesh(body,new THREE.SphereGeometry(1,16,12),style==='woman'?ivory:coat,0,1.31,.105,.205,.30,.105);
- shopperMesh(body,new THREE.CylinderGeometry(.065,.07,.13,12),skin,0,1.61,0);
- shopperMesh(body,new THREE.SphereGeometry(1,18,14),skin,0,1.79,.015,.145,.19,.14);
- // Hair silhouette and hairstyle.
- if(style==='woman'){
-  shopperMesh(body,new THREE.SphereGeometry(1,18,14),hair,0,1.91,-.018,.16,.13,.15);
-  shopperMesh(body,new THREE.SphereGeometry(1,14,10),hair,-.12,1.72,-.015,.065,.22,.075);
-  shopperMesh(body,new THREE.SphereGeometry(1,14,10),hair,.12,1.72,-.015,.065,.22,.075);
- }else{
-  shopperMesh(body,new THREE.SphereGeometry(1,16,12),hair,0,1.91,-.01,.15,.07,.14);
-  shopperMesh(body,new THREE.CylinderGeometry(.17,.17,.045,18),jacketBlack,0,1.98,.005);
- }
- // Sleeves and hands, posed forward as if browsing a record.
- const armL=[[-.25,1.48,0],[-.37,1.18,.12],[-.25,1.02,.32]];
- const armR=[[.25,1.48,0],[.36,1.22,.12],[.28,1.12,.36]];
- for(const arm of [armL,armR]){
-  shopperLimb(body,coat,arm[0],arm[1],.085,.065);
-  shopperLimb(body,coat,arm[1],arm[2],.065,.05);
-  shopperMesh(body,new THREE.SphereGeometry(1,12,10),skin,...arm[2],.055,.065,.055);
- }
- // Record sleeve held visibly in front of the torso.
- const sleeve=shopperMesh(body,new THREE.BoxGeometry(.34,.36,.025),shopperMat(style==='woman'?'#9a5540':'#4e5a63'),.02,1.12,.39);
- sleeve.rotation.y=-.12;sleeve.rotation.z=-.10;
- shopperMesh(body,new THREE.BoxGeometry(.29,.31,.008),shopperMat('#d4b887'),.02,1.12,.407);
- shopperMesh(body,new THREE.CylinderGeometry(.045,.045,.012,24),shopperMat('#27211c'),.02,1.12,.416);
- root.userData.phase=style==='woman'?.8:2.3;
- root.userData.body=body;
- shopperActors.push(root);
- shopperShadow(x,z);
-}
-create3DShopper('VINYL DIG — female 3D guest',-1.15,13.2,-Math.PI/2,'woman');
-create3DShopper('VINYL DIG — male 3D guest',1.15,15.0,Math.PI/2,'man');
+const shopperLoader=new THREE.TextureLoader();
+shopperLoader.load(
+ shopperImageUrl,
+ texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
+  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
+ },
+ undefined,
+ error=>console.warn('VINYL DIG shopper PNG did not load.',error)
+);
 function animateShoppers(time){
  for(const actor of shopperActors){
   const phase=actor.userData.phase;
-  actor.position.y=-.20+Math.sin(time*1.1+phase)*.008;
-  actor.userData.body.rotation.y=Math.sin(time*.55+phase)*.035;
-  actor.userData.body.rotation.z=Math.sin(time*.9+phase)*.008;
+  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
+  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
  }
 }
 
