@@ -6,7 +6,8 @@
 <div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="apple-link" id="appleLink" target="_blank" rel="noopener">Apple Musicで作品情報を見る ↗</a><div class="sub">VINYL DIGの記事・試聴リンクは次の段階で接続します。</div></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
-import * as THREE from 'three';\nimport { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import * as THREE from 'three';
+import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
 const records=[
 ['Herbie Hancock','Head Hunters','1973','JAZZ / FUNK','#b56a35','ジャズとファンクの境界を押し広げたグルーヴの強い一枚。',null,null],
 ['A Tribe Called Quest','The Low End Theory','1991','HIP-HOP','#b5a17a','ジャズの質感とヒップホップのビートが溶け合うクラシック。',null,null],
@@ -42,7 +43,7 @@ function showRecord(i){
  document.querySelector('#detail').style.display='flex';
 }
 function normalizeAlbumText(value){
- return String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]/gu,'');
+ return String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[^a-z0-9ぁ-んァ-ヶ一-龠]/g,'');
 }
 function searchAppleArtwork(record,index){
  const aliases={'山下達郎':'Tatsuro Yamashita'};
