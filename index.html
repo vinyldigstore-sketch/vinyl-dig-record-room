@@ -1194,12 +1194,12 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// RECORD ORDER — start at the DJ-booth end and continue toward the entrance.
-// All 48 article-linked records are arranged as one continuous browsing line
-// along each side-wall shelf: 24 on the left, then 24 on the right.
+// RECORD ORDER — begin beside the front edge of the DJ booth, then proceed toward the entrance.
+// Each side wall has one continuous, front-facing sequence: 24 covers on the left and 24 on the right.
+// The first covers sit clear of the booth itself; the final covers stay within the shelf run.
 const recordShelfY=rowY(1)+.56;
-const recordShelfStartZ=-2.45;
-const recordShelfStep=1.12;
+const recordShelfStartZ=-.80;
+const recordShelfStep=1.08;
 for(let n=0;n<24;n++){
  const z=recordShelfStartZ+n*recordShelfStep;
  addRecordCover(n,-9.8,recordShelfY,z,Math.PI/2);
