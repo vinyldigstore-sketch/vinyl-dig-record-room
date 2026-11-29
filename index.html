@@ -1112,10 +1112,7 @@ for(let row=0;row<shelfRows;row++){
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);}
- const outerLeft=30+row*2,outerRight=31+row*2;
- addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
- addRecordCover(outerRight,4.55,y+.56,-3.42,0);
+ // Empty wall shelving: no clickable/link record sleeves are displayed.
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1123,7 +1120,7 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,-10.25,y,10.5,material('#67472d'));
  addShelfLED('left',y);
  cube(.75,.1,28.6,-10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
+ // Empty wall shelving: no clickable/link record sleeves are displayed.
 }
 // RIGHT WALL: final 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1131,7 +1128,7 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,10.25,y,10.5,material('#67472d'));
  addShelfLED('right',y);
  cube(.75,.1,28.6,10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
+ // Empty wall shelving: no clickable/link record sleeves are displayed.
 }
 
 
@@ -1187,12 +1184,7 @@ for(let row=0;row<shelfRows;row++){
   }
   // Genre nameplate faces the main aisle.
   cratePlaque(label,innerX-side*.10,.53,zCenter,side<0?Math.PI/2:-Math.PI/2);
-  // Six album sleeves stand along the aisle-facing side, gently leaning back into the bin.
-  for(let n=0;n<6;n++){
-   const albumZ=zCenter-len*.34+n*(len*.68/5);
-   const albumX=innerX-side*.20;
-   addRecordCover((firstRecord+n)%records.length,albumX,1.47,albumZ,side<0?Math.PI/2:-Math.PI/2,side*.13);
-  }
+  // Keep the aisle display bins intentionally free of clickable/link record sleeves.
   // Warm recessed strip along the inner face of the crate.
   const led=new THREE.MeshStandardMaterial({color:0xffc789,emissive:0xffa94d,emissiveIntensity:1.7,roughness:.32});
   crateBox(.035,.035,len-.42,innerX-side*.17,1.015,zCenter,led);
@@ -1230,9 +1222,9 @@ for(let row=0;row<shelfRows;row++){
   shopperGroup.add(actor);shopperActors.push(actor);addGuestShadow(x,z);
  }
  const guestLoader=new THREE.TextureLoader();guestLoader.setCrossOrigin('anonymous');
- guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.25,9.2,-1.02,.7),undefined,
+ guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.15,11.7,-1.02,.7),undefined,
   err=>console.error('Female shopper transparent PNG failed to load.',err));
- guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.25,14.2,1.02,2.4),undefined,
+ guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.15,11.7,1.02,2.4),undefined,
   err=>console.error('Male shopper transparent PNG failed to load.',err));
  function animateShoppers(time){
   for(const actor of shopperActors){
