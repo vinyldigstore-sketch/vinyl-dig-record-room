@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
-*{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(74vh,760px);min-height:430px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block}.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 0 12px}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:68vh;min-height:430px}.panel{padding:22px}}</style></head>
+*{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(74vh,760px);min-height:430px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block}.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:68vh;min-height:430px}.panel{padding:22px}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
-<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div id="filters"></div><section id="stage"><canvas id="view"></canvas><div class="hint">DRAG TO LOOK AROUND · TAP A RECORD TO EXPLORE</div></section></main>
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="recordCount">30 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage"><canvas id="view"></canvas><div class="hint">DRAG TO LOOK AROUND · TAP A RECORD TO EXPLORE</div></section></main>
 <div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -207,6 +207,138 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg",
     "https://open.spotify.com/search/Roy%20Ayers%20Ubiquity%20Everybody%20Loves%20the%20Sunshine",
     "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Herbie Hancock",
+    "Thrust",
+    "1974",
+    "JAZZ / FUNK",
+    "#9d788d",
+    "『Head Hunters』の次に聴きたい、Mike Clarkを迎えたジャズ・ファンクの推進力。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/herbie-hancock-thrust.jpg",
+    "https://open.spotify.com/search/Herbie%20Hancock%20Thrust",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "The Headhunters",
+    "Survival of the Fittest",
+    "1975",
+    "JAZZ / FUNK",
+    "#668047",
+    "Herbie Hancockのバンドから発展したThe Headhuntersのグルーヴ。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/the-headhunters-survival-of-the-fittest.jpg",
+    "https://open.spotify.com/search/The%20Headhunters%20Survival%20of%20the%20Fittest",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Lonnie Liston Smith & The Cosmic Echoes",
+    "Expansions",
+    "1975",
+    "JAZZ / FUNK",
+    "#7d8b9a",
+    "スピリチュアル・ジャズからフロアへ広がるコズミックな一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lonnie-liston-smith-expansions.jpg.png",
+    "https://open.spotify.com/search/Lonnie%20Liston%20Smith%20%26%20The%20Cosmic%20Echoes%20Expansions",
+    "https://vinyldigstore.wordpress.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/"
+  ],
+  [
+    "Gang Starr",
+    "Daily Operation",
+    "1992",
+    "HIP-HOP",
+    "#4c4e52",
+    "DJ Premierのサンプル選びとGuruの言葉が生む、硬質なNYサウンド。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gang-starr-daily-operation.jpg",
+    "https://open.spotify.com/search/Gang%20Starr%20Daily%20Operation",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Black Sheep",
+    "A Wolf in Sheep’s Clothing",
+    "1991",
+    "HIP-HOP",
+    "#b2a48c",
+    "遊び心と独特のキャラクターが光るNative Tonguesのクラシック。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/black-sheep-a-wolf-in-sheeps-clothing.jpg",
+    "https://open.spotify.com/search/Black%20Sheep%20A%20Wolf%20in%20Sheep%E2%80%99s%20Clothing",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Eric B. & Rakim",
+    "Paid in Full",
+    "1987",
+    "HIP-HOP",
+    "#688b65",
+    "Rakimの革新的なフロウとEric B.のサンプル感覚を刻んだデビュー作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-paid-in-full.jpg",
+    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Paid%20in%20Full",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Nas",
+    "Illmatic",
+    "1994",
+    "HIP-HOP",
+    "#a16a58",
+    "Queensbridgeの日常を鮮烈に描いた、90年代NYヒップホップの金字塔。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/nas-illmatic-cover.webp",
+    "https://open.spotify.com/search/Nas%20Illmatic",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Wu-Tang Clan",
+    "Enter the Wu-Tang (36 Chambers)",
+    "1993",
+    "HIP-HOP",
+    "#9a8044",
+    "荒々しいビートと9人のMCの個性が交差するWu-Tangの原点。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/wu-tang-clan-enter-the-wu-tang-36-chambers.jpg",
+    "https://open.spotify.com/search/Wu-Tang%20Clan%20Enter%20the%20Wu-Tang%20(36%20Chambers)",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "GZA",
+    "Liquid Swords",
+    "1995",
+    "HIP-HOP",
+    "#557a89",
+    "冷たい空気感と緻密な言葉。Wu-Tang世界の奥へ潜るソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gza-liquid-swords.webp",
+    "https://open.spotify.com/search/GZA%20Liquid%20Swords",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Ghostface Killah",
+    "Ironman",
+    "1996",
+    "HIP-HOP / SOUL",
+    "#7e6b4f",
+    "ソウルの色とドラマのような語り口が広がるWu-Tangソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ghostface-killah-ironman.jpg",
+    "https://open.spotify.com/search/Ghostface%20Killah%20Ironman",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "A Tribe Called Quest",
+    "Midnight Marauders",
+    "1993",
+    "HIP-HOP",
+    "#8b785b",
+    "ジャズの断片と低音のグルーヴを磨き上げた3作目。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-midnight-marauders.webp",
+    "https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20Midnight%20Marauders",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Pete Rock & CL Smooth",
+    "Mecca and the Soul Brother",
+    "1992",
+    "HIP-HOP / SOUL",
+    "#9f8251",
+    "ジャズやソウルの断片が温かく厚みのあるビートへ変わる一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/pete-rock-cl-smooth-mecca-and-the-soul-brother.jpg",
+    "https://open.spotify.com/search/Pete%20Rock%20%26%20CL%20Smooth%20Mecca%20and%20the%20Soul%20Brother",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
   ]
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -223,36 +355,40 @@ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,9,24);const camer
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
 cube(13,.25,9,0,-.35,0,material('#3c2c20'));cube(13,7,.25,0,3,-4,material('#29231d'));for(const x of [-6.5,6.5])cube(.25,7,9,x,3,0,material('#211d18'));
 const clickable=[];
-const shelfRows=4;
-const shelfColumns=5;
+const shelfRows=5;
+const shelfColumns=6;
 for(let row=0;row<shelfRows;row++){
- const y=.35+row*1.4;
- cube(10.5,.13,.75,0,y,-3.35,material('#67472d'));
- cube(10.5,.1,.75,0,y+1.35,-3.35,material('#67472d'));
+ const y=.25+row*1.2;
+ cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
+ cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
  const count=Math.min(shelfColumns,records.length-row*shelfColumns);
- const gap=2.0;
+ const gap=1.55;
  for(let col=0;col<count;col++){
   const i=row*shelfColumns+col;
   const r=records[i];
   const x=-(count-1)*gap/2+col*gap;
-  const backing=cube(1.12,1.2,.09,x,y+.68,-3.42,material(r[4]));
+  const backing=cube(1.04,1.08,.09,x,y+.56,-3.42,material(r[4]));
   backing.userData.idx=i;
   clickable.push(backing);
   const image=document.createElement('img');
   image.src=r[6];
   image.alt=r[0]+' — '+r[1];
-  image.width=110; image.height=118;
+  image.width=100; image.height=105;
   image.draggable=false;
   image.decoding='async';
   image.loading='eager';
-  image.style.width='110px';
-  image.style.height='118px';
+  image.style.width='100px';
+  image.style.height='105px';
   image.style.objectFit='cover';
   image.style.display='block';
-  image.style.pointerEvents='none';
+  image.style.pointerEvents='auto';
+  image.style.cursor='pointer';
+  image.style.touchAction='manipulation';
+  image.style.userSelect='none';
   image.onerror=()=>{image.style.display='none'};
+  image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(i)});
   const cover=new CSS3DObject(image);
-  cover.position.set(x,y+.68,-3.365);
+  cover.position.set(x,y+.56,-3.365);
   cover.scale.set(.01,.01,.01);
   cover.userData.idx=i;
   room.add(cover);
@@ -263,7 +399,7 @@ cube(2.8,.18,1.5,0,.35,1.2,material('#171513'));cube(2.5,.08,1.25,0,.48,1.2,mate
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=false,lastX=0,lastY=0,rotation=0,zoom=10;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotation+=(e.clientX-lastX)*.006;camera.position.y=Math.max(2.4,Math.min(4.2,camera.position.y-(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',e=>{down=false;const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable)[0];if(hit)showRecord(hit.object.userData.idx)});canvas.addEventListener('wheel',e=>{zoom=Math.max(7,Math.min(14,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:true});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
-function showRecord(i){const d=records[i];['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]);const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
 (function animate(){requestAnimationFrame(animate);room.rotation.y+=(rotation-room.rotation.y)*.06;camera.lookAt(0,2,0);renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
