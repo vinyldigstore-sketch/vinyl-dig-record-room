@@ -20,13 +20,15 @@
 .dj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dj-article-link{display:inline-block;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin-top:18px}
 @media(max-width:650px){.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
-@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}</style></head>
+@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}
+#loungeMusic{position:absolute;left:14px;bottom:14px;z-index:6;display:flex;align-items:center;gap:9px;padding:9px 12px;background:#17130feF;border:1px solid #b08a55;border-radius:24px;color:#f0d5ad;font-size:11px;letter-spacing:.08em;box-shadow:0 3px 14px #0009;touch-action:manipulation}#loungeMusic .music-dot{width:8px;height:8px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame{position:absolute;left:14px;bottom:58px;width:min(300px,calc(100% - 28px));aspect-ratio:16/9;z-index:7;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){#loungeMusic{left:10px;bottom:12px;padding:9px 11px}#loungeMusicFrame{left:10px;bottom:58px;width:min(280px,calc(100% - 20px))}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 48 RECORDS</div><div class="sub" id="recordCount">48 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
+<button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">PLAY LOUNGE MUSIC</span></button><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><iframe id="loungeMusicVideo" title="VINYL DIG Lounge Music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
  <div class="move-grid">
@@ -2243,6 +2245,32 @@ let pointerStartX=0,pointerStartY=0;
 function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
 const homeButton=document.getElementById('homeViewBtn');
 const outsideModeBtn=document.getElementById('outsideModeBtn');
+const loungeMusicButton=document.getElementById('loungeMusic');
+const loungeMusicLabel=document.getElementById('loungeMusicLabel');
+const loungeMusicFrame=document.getElementById('loungeMusicFrame');
+const loungeMusicVideo=document.getElementById('loungeMusicVideo');
+let loungeMusicPlaying=false;
+function startLoungeMusic(){
+ loungeMusicVideo.src='https://www.youtube.com/embed/bZOaoGk7QmA?autoplay=1&playsinline=1&rel=0';
+ loungeMusicFrame.classList.add('open');
+ loungeMusicButton.classList.add('playing');
+ loungeMusicLabel.textContent='LOUNGE MUSIC ON · STOP';
+ loungeMusicButton.setAttribute('aria-label','ラウンジBGMを停止');
+ loungeMusicPlaying=true;
+}
+function stopLoungeMusic(){
+ loungeMusicVideo.removeAttribute('src');
+ loungeMusicFrame.classList.remove('open');
+ loungeMusicButton.classList.remove('playing');
+ loungeMusicLabel.textContent='PLAY LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');
+ loungeMusicPlaying=false;
+}
+loungeMusicButton.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(loungeMusicPlaying)stopLoungeMusic();else startLoungeMusic();
+});
+
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
