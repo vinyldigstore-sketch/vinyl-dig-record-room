@@ -858,19 +858,19 @@ for(let row=0;row<24;row++){
  }
 }
 
-// REAL PHOTO RUG — cropped from the user's supplied listening-room photograph.
+// REAL PHOTO RUG — locally hosted alongside the 3D room to avoid cross-origin WebGL texture blocking.
 const rugTextureLoader=new THREE.TextureLoader();
-rugTextureLoader.setCrossOrigin('anonymous');
 const rugTexture=rugTextureLoader.load(
- 'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-authentic-reference-rug.jpg',
+ './assets/vinyl-dig-reference-rug.jpg',
+ ()=>console.info('Reference-photo rug loaded.'),
  undefined,
- undefined,
- error=>console.warn('Reference rug image could not be loaded:',error)
+ error=>console.error('Reference-photo rug failed to load:',error)
 );
 rugTexture.colorSpace=THREE.SRGBColorSpace;
 rugTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const realRugMaterial=new THREE.MeshStandardMaterial({
  map:rugTexture,
+ color:0xffffff,
  roughness:1,
  metalness:0,
  side:THREE.DoubleSide
