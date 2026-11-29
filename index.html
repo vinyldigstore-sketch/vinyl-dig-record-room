@@ -1264,68 +1264,96 @@ newArrivalSign.scale.set(.01,.01,.01);
 room.add(newArrivalSign);
 for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,13.18+i*1.08,-Math.PI/2); }
 
-// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
-const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
+// VINYL DIG SHOPPERS — fully modeled 3D guests, not flat image cutouts.
 const shopperGroup=new THREE.Group();
-shopperGroup.name='VINYL DIG — two record browsers';
+shopperGroup.name='VINYL DIG — 3D record browsers';
 room.add(shopperGroup);
 const shopperActors=[];
-const shopperShadowMaterial=new THREE.MeshBasicMaterial({
- color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
-});
-function addShopperShadow(x,z){
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
- shadow.rotation.x=-Math.PI/2;
- shadow.scale.set(1.0,.34,1.0);
- shadow.position.set(x,-.192,z);
- shopperGroup.add(shadow);
- return shadow;
+const shopperMat=(color,roughness=.78,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const skinWarm=shopperMat('#bd896d');
+const skinDeep=shopperMat('#8d5d48');
+const hairDark=shopperMat('#211a18');
+const hairBrown=shopperMat('#493027');
+const ivory=shopperMat('#e8dfd0');
+const jacketOlive=shopperMat('#58604b');
+const jacketCamel=shopperMat('#a8794f');
+const jacketBlack=shopperMat('#25282b');
+const denim=shopperMat('#344451');
+const trousers=shopperMat('#272729');
+const shoeLeather=shopperMat('#282321');
+const shoeCream=shopperMat('#e5dfd3');
+const brassDetail=shopperMat('#b38a51',.38,.45);
+function shopperMesh(parent,geometry,mat,x,y,z,sx=1,sy=1,sz=1){
+ const mesh=new THREE.Mesh(geometry,mat);
+ mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;
 }
-function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
- const tex=baseTexture.clone();
- tex.wrapS=THREE.ClampToEdgeWrapping;
- tex.wrapT=THREE.ClampToEdgeWrapping;
- tex.repeat.set(widthFraction,1);
- tex.offset.set(offset,0);
- tex.colorSpace=THREE.SRGBColorSpace;
- tex.needsUpdate=true;
- const height=2.24;
- const width=height*1.5*widthFraction;
- const figureMaterial=new THREE.MeshBasicMaterial({
-  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
-  side:THREE.DoubleSide,toneMapped:false
- });
- const figure=new THREE.Group();
- figure.name=kind;
- figure.position.set(x,y,z);
- figure.rotation.y=rotationY;
- const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
- body.position.y=height/2;
- figure.add(body);
- figure.userData.baseY=y;
- figure.userData.baseRotation=rotationY;
- figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
- shopperGroup.add(figure);
- shopperActors.push(figure);
- addShopperShadow(x,z);
+function shopperLimb(parent,mat,a,b,r1,r2){
+ const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b);
+ const dir=bv.clone().sub(av);
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,dir.length(),10),mat);
+ mesh.position.copy(av.add(bv).multiplyScalar(.5));
+ mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());
+ parent.add(mesh);return mesh;
 }
-const shopperLoader=new THREE.TextureLoader();
-shopperLoader.load(
- shopperImageUrl,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
-  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
- },
- undefined,
- error=>console.warn('VINYL DIG shopper PNG did not load.',error)
-);
+function shopperShadow(x,z){
+ const mat=new THREE.MeshBasicMaterial({color:0x100c09,transparent:true,opacity:.28,depthWrite:false});
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(.48,28),mat);
+ sh.rotation.x=-Math.PI/2;sh.scale.set(1,.38,1);sh.position.set(x,-.19,z);shopperGroup.add(sh);
+}
+function create3DShopper(kind,x,z,rotation,style){
+ const root=new THREE.Group();root.name=kind;root.position.set(x,-.20,z);root.rotation.y=rotation;shopperGroup.add(root);
+ const body=new THREE.Group();body.position.y=0;root.add(body);
+ const skin=style==='woman'?skinWarm:skinDeep;
+ const hair=style==='woman'?hairDark:hairBrown;
+ const coat=style==='woman'?jacketCamel:jacketOlive;
+ const pants=style==='woman'?trousers:denim;
+ // Legs and shoes: articulated-looking tapered segments with clear footwear.
+ for(const side of [-1,1]){
+  const hip=[side*.115,.91,0],knee=[side*.13,.51,.025],ankle=[side*.15,.12,.035];
+  shopperLimb(body,pants,hip,knee,.105,.082);
+  shopperLimb(body,pants,knee,ankle,.078,.055);
+  shopperMesh(body,new THREE.SphereGeometry(1,14,10),style==='woman'?shoeLeather:shoeCream,side*.15,.075,.12,.105,.07,.19);
+ }
+ // Tailored upper body, shoulders, neck and head.
+ shopperMesh(body,new THREE.SphereGeometry(1,18,14),style==='woman'?coat:jacketBlack,0,1.20,0,.29,.39,.17);
+ shopperMesh(body,new THREE.SphereGeometry(1,16,12),style==='woman'?ivory:coat,0,1.31,.105,.205,.30,.105);
+ shopperMesh(body,new THREE.CylinderGeometry(.065,.07,.13,12),skin,0,1.61,0);
+ shopperMesh(body,new THREE.SphereGeometry(1,18,14),skin,0,1.79,.015,.145,.19,.14);
+ // Hair silhouette and hairstyle.
+ if(style==='woman'){
+  shopperMesh(body,new THREE.SphereGeometry(1,18,14),hair,0,1.91,-.018,.16,.13,.15);
+  shopperMesh(body,new THREE.SphereGeometry(1,14,10),hair,-.12,1.72,-.015,.065,.22,.075);
+  shopperMesh(body,new THREE.SphereGeometry(1,14,10),hair,.12,1.72,-.015,.065,.22,.075);
+ }else{
+  shopperMesh(body,new THREE.SphereGeometry(1,16,12),hair,0,1.91,-.01,.15,.07,.14);
+  shopperMesh(body,new THREE.CylinderGeometry(.17,.17,.045,18),jacketBlack,0,1.98,.005);
+ }
+ // Sleeves and hands, posed forward as if browsing a record.
+ const armL=[[-.25,1.48,0],[-.37,1.18,.12],[-.25,1.02,.32]];
+ const armR=[[.25,1.48,0],[.36,1.22,.12],[.28,1.12,.36]];
+ for(const arm of [armL,armR]){
+  shopperLimb(body,coat,arm[0],arm[1],.085,.065);
+  shopperLimb(body,coat,arm[1],arm[2],.065,.05);
+  shopperMesh(body,new THREE.SphereGeometry(1,12,10),skin,...arm[2],.055,.065,.055);
+ }
+ // Record sleeve held visibly in front of the torso.
+ const sleeve=shopperMesh(body,new THREE.BoxGeometry(.34,.36,.025),shopperMat(style==='woman'?'#9a5540':'#4e5a63'),.02,1.12,.39);
+ sleeve.rotation.y=-.12;sleeve.rotation.z=-.10;
+ shopperMesh(body,new THREE.BoxGeometry(.29,.31,.008),shopperMat('#d4b887'),.02,1.12,.407);
+ shopperMesh(body,new THREE.CylinderGeometry(.045,.045,.012,24),shopperMat('#27211c'),.02,1.12,.416);
+ root.userData.phase=style==='woman'?.8:2.3;
+ root.userData.body=body;
+ shopperActors.push(root);
+ shopperShadow(x,z);
+}
+create3DShopper('VINYL DIG — female 3D guest',-1.15,13.2,-Math.PI/2,'woman');
+create3DShopper('VINYL DIG — male 3D guest',1.15,15.0,Math.PI/2,'man');
 function animateShoppers(time){
  for(const actor of shopperActors){
   const phase=actor.userData.phase;
-  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
-  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
+  actor.position.y=-.20+Math.sin(time*1.1+phase)*.008;
+  actor.userData.body.rotation.y=Math.sin(time*.55+phase)*.035;
+  actor.userData.body.rotation.z=Math.sin(time*.9+phase)*.008;
  }
 }
 
