@@ -1,0 +1,2420 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
+*{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}
+.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:calc(5vw + 205px);top:62px;width:min(64px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+#outsideModeBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#outsideModeBtn:active{background:#735236;color:#fff}
+#homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
+#movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
+.move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
+.move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
+.move-btn{width:38px;height:38px;padding:0;border-radius:8px;background:#30271e;color:#f0d5ad;border:1px solid #92724d;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
+.move-btn:active{background:#735236;color:#fff}
+.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.apple-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
+#djPlayerModal.open{display:flex}
+.dj-player-panel{position:relative;background:#1c1915;border:1px solid #9b7849;width:min(900px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:3px;box-shadow:0 18px 65px #000b}
+.dj-player-panel h2{font-weight:400;letter-spacing:.08em;margin:8px 0 4px}
+.dj-player-intro{margin:6px 0 16px;color:#c7baa7;font-size:13px;line-height:1.7}
+.dj-player-close{position:sticky;float:right;top:0;background:#2b241c;border:1px solid #866740;color:#f1dfc5;border-radius:50%;width:38px;height:38px;padding:0;font-size:24px;line-height:1;z-index:2}
+.dj-video-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dj-video-item h3{font-size:12px;letter-spacing:.16em;color:#d6ad70;font-weight:600;margin:8px 0}
+.dj-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090807;border:1px solid #473725}
+.dj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dj-article-link{display:inline-block;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin-top:18px}
+@media(max-width:650px){.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
+@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}
+#loungeMusic{position:static;z-index:20;align-items:center;gap:5px;padding:3px 7px;background:#17130feF;border:1px solid #b08a55;border-radius:16px;color:#f0d5ad;font-size:9px;letter-spacing:0;box-shadow:none;touch-action:manipulation}#loungeMusic .music-dot{width:8px;height:8px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){.tag-music-slot #loungeMusic{padding:3px 6px}#loungeMusicFrame{left:5vw;top:72px;width:min(56px,calc(100% - 20px))}}</style></head>
+<body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY. <span class="tag-music-slot" id="tagMusicSlot"><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">PLAY LOUNGE MUSIC</span></button></span></div></div><div class="sub">VIRTUAL RECORD ROOM</div></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><iframe id="loungeMusicVideo" title="VINYL DIG Lounge Music" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 48 RECORDS</div><div class="sub" id="recordCount">48 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
+<canvas id="view"></canvas>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
+<button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
+<button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
+
+<div id="movePad" aria-label="移動コントローラー">
+ <div class="move-label">MOVE</div>
+ <div class="move-grid">
+  <span></span><button class="move-btn" data-move="forward" aria-label="前へ">▲</button><span></span>
+  <button class="move-btn" data-move="left" aria-label="左へ">◀</button>
+  <button class="move-btn" data-move="back" aria-label="後ろへ">▼</button>
+  <button class="move-btn" data-move="right" aria-label="右へ">▶</button>
+ </div>
+</div>
+</section></main>
+<div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="apple-link" id="appleLink" target="_blank" rel="noopener">Apple Musicで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
+<div id="djPlayerModal" aria-hidden="true">
+ <div class="dj-player-panel" role="dialog" aria-modal="true" aria-labelledby="djPlayerTitle">
+  <button id="djPlayerClose" class="dj-player-close" type="button" aria-label="閉じる">×</button>
+  <div class="artist">VINYL DIG · DJ SETS &amp; CULTURE</div>
+  <h2 id="djPlayerTitle">DJ SESSION</h2>
+  <p class="dj-player-intro">人物をタップして、VINYL DIGの記事で紹介しているDJセッションを視聴できます。</p>
+  <div class="dj-video-list">
+   <section class="dj-video-item">
+    <h3>SESSION 01</h3>
+    <div class="dj-video-frame"><iframe id="djSession01" title="VINYL DIG DJ Session 01" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   </section>
+   <section class="dj-video-item">
+    <h3>SESSION 02</h3>
+    <div class="dj-video-frame"><iframe id="djSession02" title="VINYL DIG DJ Session 02" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+   </section>
+  </div>
+  <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
+ </div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+
+const records=[
+  [
+    "D’Angelo",
+    "Brown Sugar",
+    "1995",
+    "R&B / SOUL",
+    "#9c745d",
+    "生演奏の温度とHip-Hopの感覚が交差するデビュー作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp",
+    "https://open.spotify.com/search/D%E2%80%99Angelo%20Brown%20Sugar",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+  ],
+  [
+    "Mary J. Blige",
+    "What’s the 411?",
+    "1992",
+    "R&B / HIP-HOP",
+    "#65584f",
+    "Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg",
+    "https://open.spotify.com/search/Mary%20J.%20Blige%20What%E2%80%99s%20the%20411%3F",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+  ],
+  [
+    "Aaliyah",
+    "One in a Million",
+    "1996",
+    "R&B",
+    "#a58b65",
+    "余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg",
+    "https://open.spotify.com/search/Aaliyah%20One%20in%20a%20Million",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+  ],
+  [
+    "Maxwell",
+    "Maxwell’s Urban Hang Suite",
+    "1996",
+    "NEO SOUL",
+    "#8b7665",
+    "クラシックSoulの気品を90年代の都会的な感覚で描いた作品。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg",
+    "https://open.spotify.com/search/Maxwell%20Maxwell%E2%80%99s%20Urban%20Hang%20Suite",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+  ],
+  [
+    "Erykah Badu",
+    "Baduizm",
+    "1997",
+    "NEO SOUL",
+    "#887b58",
+    "Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png",
+    "https://open.spotify.com/search/Erykah%20Badu%20Baduizm",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+  ],
+  [
+    "Eiichi Ohtaki",
+    "A LONG VACATION",
+    "1981",
+    "CITY POP",
+    "#6d96a1",
+    "永井博のジャケットが音楽の世界へ誘う、シティポップの名盤。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-long-vacation.jpg",
+    "https://open.spotify.com/search/Eiichi%20Ohtaki%20A%20LONG%20VACATION",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+  ],
+  [
+    "Tatsuro Yamashita",
+    "FOR YOU",
+    "1982",
+    "CITY POP",
+    "#4d8b9b",
+    "鈴木英人のカバー・イラストレーションも印象的な夏の名盤。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-for-you.jpg",
+    "https://open.spotify.com/search/Tatsuro%20Yamashita%20FOR%20YOU",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+  ],
+  [
+    "Sonny Clark",
+    "Cool Struttin’",
+    "1958",
+    "JAZZ",
+    "#9b7654",
+    "Reid MilesとFrancis WolffによるBlue Note黄金期の象徴的なジャケット。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-cool-struttin.jpg",
+    "https://open.spotify.com/search/Sonny%20Clark%20Cool%20Struttin%E2%80%99",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+  ],
+  [
+    "Marvin Gaye",
+    "What’s Going On",
+    "1971",
+    "SOUL",
+    "#8b755f",
+    "音楽と社会へのまなざしを一枚に刻んだSoulの傑作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-whats-going-on.jpg",
+    "https://open.spotify.com/search/Marvin%20Gaye%20What%E2%80%99s%20Going%20On",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+  ],
+  [
+    "De La Soul",
+    "3 Feet High and Rising",
+    "1989",
+    "HIP-HOP",
+    "#8a9b69",
+    "色彩と遊び心に満ちた、Hip-Hopのジャケット・アートを代表する一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-three-feet.jpg",
+    "https://open.spotify.com/search/De%20La%20Soul%203%20Feet%20High%20and%20Rising",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+  ],
+  [
+    "Mobb Deep",
+    "The Infamous",
+    "1995",
+    "HIP-HOP",
+    "#58544f",
+    "Queensbridgeの夜の空気を刻んだ90年代NYヒップホップの金字塔。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-the-infamous-original-cover.jpeg",
+    "https://open.spotify.com/search/Mobb%20Deep%20The%20Infamous",
+    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/"
+  ],
+  [
+    "Mobb Deep",
+    "INFINITE",
+    "2025",
+    "HIP-HOP",
+    "#9b6339",
+    "Prodigyの未発表ヴォーカルを受け継ぎ、HavocとThe Alchemistが制作した作品。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-infinite-album-artwork.jpeg",
+    "https://open.spotify.com/search/Mobb%20Deep%20INFINITE",
+    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/"
+  ],
+  [
+    "Curtis Mayfield",
+    "Super Fly",
+    "1972",
+    "SOUL / FUNK",
+    "#bd7d8c",
+    "映画の枠を超え、後のHip-Hopにも影響を与えたソウルの傑作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/curtis-mayfield-super-fly-original-artwork.jpeg",
+    "https://open.spotify.com/search/Curtis%20Mayfield%20Super%20Fly",
+    "https://vinyldigstore.wordpress.com/2026/11/26/curtis-mayfield-super-fly-1972-vinyl-dig/"
+  ],
+  [
+    "Mariya Takeuchi",
+    "VARIETY",
+    "1984",
+    "CITY POP",
+    "#557e9c",
+    "山下達郎のプロデュースで生まれた1984年のシティポップ作品。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mariya-takeuchi-variety-vinyl.jpg",
+    "https://open.spotify.com/search/Mariya%20Takeuchi%20VARIETY",
+    "https://vinyldigstore.wordpress.com/2026/11/24/mariya-takeuchi-variety-city-pop-vinyl-dig/"
+  ],
+  [
+    "Bob James",
+    "One",
+    "1974",
+    "JAZZ / FUNK",
+    "#b18b51",
+    "「Nautilus」がヒップホップのサンプリング史へ渡した音。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/bob-james-one-original-vinyl-cover.jpg",
+    "https://open.spotify.com/search/Bob%20James%20One",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Herbie Hancock",
+    "Head Hunters",
+    "1973",
+    "JAZZ / FUNK",
+    "#b56a35",
+    "ジャズとファンクが出会い、グルーヴを手にした歴史的アルバム。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/03ec0cc4-866e-480c-821e-72967a15b2ba.jpeg",
+    "https://open.spotify.com/search/Herbie%20Hancock%20Head%20Hunters",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "A Tribe Called Quest",
+    "The Low End Theory",
+    "1991",
+    "HIP-HOP",
+    "#b5a17a",
+    "ジャズの質感とヒップホップのビートが溶け合うクラシック。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-the-low-end-theory.jpg",
+    "https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20The%20Low%20End%20Theory",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Roy Ayers Ubiquity",
+    "Everybody Loves the Sunshine",
+    "1976",
+    "SOUL / FUNK",
+    "#c28a43",
+    "柔らかなヴァイブと心地よいリズム。Herbie Hancock特集の次に掘りたい一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg",
+    "https://open.spotify.com/search/Roy%20Ayers%20Ubiquity%20Everybody%20Loves%20the%20Sunshine",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Herbie Hancock",
+    "Thrust",
+    "1974",
+    "JAZZ / FUNK",
+    "#9d788d",
+    "『Head Hunters』の次に聴きたい、Mike Clarkを迎えたジャズ・ファンクの推進力。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/herbie-hancock-thrust.jpg",
+    "https://open.spotify.com/search/Herbie%20Hancock%20Thrust",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "The Headhunters",
+    "Survival of the Fittest",
+    "1975",
+    "JAZZ / FUNK",
+    "#668047",
+    "Herbie Hancockのバンドから発展したThe Headhuntersのグルーヴ。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/the-headhunters-survival-of-the-fittest.jpg",
+    "https://open.spotify.com/search/The%20Headhunters%20Survival%20of%20the%20Fittest",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Lonnie Liston Smith & The Cosmic Echoes",
+    "Expansions",
+    "1975",
+    "JAZZ / FUNK",
+    "#7d8b9a",
+    "スピリチュアル・ジャズからフロアへ広がるコズミックな一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lonnie-liston-smith-expansions.jpg.png",
+    "https://open.spotify.com/search/Lonnie%20Liston%20Smith%20%26%20The%20Cosmic%20Echoes%20Expansions",
+    "https://vinyldigstore.wordpress.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/"
+  ],
+  [
+    "Gang Starr",
+    "Daily Operation",
+    "1992",
+    "HIP-HOP",
+    "#4c4e52",
+    "DJ Premierのサンプル選びとGuruの言葉が生む、硬質なNYサウンド。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gang-starr-daily-operation.jpg",
+    "https://open.spotify.com/search/Gang%20Starr%20Daily%20Operation",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Black Sheep",
+    "A Wolf in Sheep’s Clothing",
+    "1991",
+    "HIP-HOP",
+    "#b2a48c",
+    "遊び心と独特のキャラクターが光るNative Tonguesのクラシック。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/black-sheep-a-wolf-in-sheeps-clothing.jpg",
+    "https://open.spotify.com/search/Black%20Sheep%20A%20Wolf%20in%20Sheep%E2%80%99s%20Clothing",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Eric B. & Rakim",
+    "Paid in Full",
+    "1987",
+    "HIP-HOP",
+    "#688b65",
+    "Rakimの革新的なフロウとEric B.のサンプル感覚を刻んだデビュー作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-paid-in-full.jpg",
+    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Paid%20in%20Full",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Nas",
+    "Illmatic",
+    "1994",
+    "HIP-HOP",
+    "#a16a58",
+    "Queensbridgeの日常を鮮烈に描いた、90年代NYヒップホップの金字塔。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/nas-illmatic-front-cover.jpg",
+    "https://open.spotify.com/search/Nas%20Illmatic",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Wu-Tang Clan",
+    "Enter the Wu-Tang (36 Chambers)",
+    "1993",
+    "HIP-HOP",
+    "#9a8044",
+    "荒々しいビートと9人のMCの個性が交差するWu-Tangの原点。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/wu-tang-clan-enter-the-wu-tang-36-chambers.jpg",
+    "https://open.spotify.com/search/Wu-Tang%20Clan%20Enter%20the%20Wu-Tang%20(36%20Chambers)",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "GZA",
+    "Liquid Swords",
+    "1995",
+    "HIP-HOP",
+    "#557a89",
+    "冷たい空気感と緻密な言葉。Wu-Tang世界の奥へ潜るソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gza-liquid-swords.webp",
+    "https://open.spotify.com/search/GZA%20Liquid%20Swords",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Ghostface Killah",
+    "Ironman",
+    "1996",
+    "HIP-HOP / SOUL",
+    "#7e6b4f",
+    "ソウルの色とドラマのような語り口が広がるWu-Tangソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ghostface-killah-ironman.jpg",
+    "https://open.spotify.com/search/Ghostface%20Killah%20Ironman",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "A Tribe Called Quest",
+    "Midnight Marauders",
+    "1993",
+    "HIP-HOP",
+    "#8b785b",
+    "ジャズの断片と低音のグルーヴを磨き上げた3作目。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-midnight-marauders.webp",
+    "https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20Midnight%20Marauders",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Pete Rock & CL Smooth",
+    "Mecca and the Soul Brother",
+    "1992",
+    "HIP-HOP / SOUL",
+    "#9f8251",
+    "ジャズやソウルの断片が温かく厚みのあるビートへ変わる一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/pete-rock-cl-smooth-mecca-and-the-soul-brother.jpg",
+    "https://open.spotify.com/search/Pete%20Rock%20%26%20CL%20Smooth%20Mecca%20and%20the%20Soul%20Brother",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "EPMD",
+    "Business As Usual",
+    "1990",
+    "HIP-HOP",
+    "#5e554b",
+    "EPMDの3作目。余白を生かしたファンクのビートと、Erick Sermon、Parrish Smithのタイトなラップが光る。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/epmd-business-as-usual.jpg",
+    "https://open.spotify.com/search/EPMD%20Business%20As%20Usual",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Run-D.M.C.",
+    "Tougher Than Leather",
+    "1988",
+    "HIP-HOP",
+    "#557b9e",
+    "『Nautilus』のドラム・ブレイクがヒップホップへ姿を変えた「Beats to the Rhyme」を収録。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/run-dmc-tougher-than-leather.jpg",
+    "https://open.spotify.com/search/Run-D.M.C.%20Tougher%20Than%20Leather",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Eric B. & Rakim",
+    "Follow the Leader",
+    "1988",
+    "HIP-HOP",
+    "#d6cbb5",
+    "サンプルを重ねてリズムを組み上げる、Eric B. & Rakimのセカンド・アルバム。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-follow-the-leader.jpg",
+    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Follow%20the%20Leader",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Main Source",
+    "Breaking Atoms",
+    "1991",
+    "HIP-HOP",
+    "#a65b99",
+    "「Live at the Barbeque」にNasも参加。90年代初頭のNYヒップホップを象徴する一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/main-source-breaking-atoms.jpg",
+    "https://open.spotify.com/search/Main%20Source%20Breaking%20Atoms",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "The Ahmad Jamal Trio",
+    "The Awakening",
+    "1970",
+    "JAZZ",
+    "#d3a54c",
+    "Nas「The World Is Yours」のサンプル元“I Love Music”を収録したジャズ・アルバム。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ahmad-jamal-trio-the-awakening.png",
+    "https://open.spotify.com/search/The%20Ahmad%20Jamal%20Trio%20The%20Awakening",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Ronnie Foster",
+    "Two-Headed Freap",
+    "1972",
+    "JAZZ / FUNK",
+    "#76548a",
+    "“Mystic Brew”のオルガンとグルーヴがA Tribe Called QuestへつながるBlue Note作品。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ronnie-foster-two-headed-freap.jpg",
+    "https://open.spotify.com/search/Ronnie%20Foster%20Two-Headed%20Freap",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Lou Reed",
+    "Transformer",
+    "1972",
+    "ROCK",
+    "#7d837f",
+    "“Walk on the Wild Side”のベースラインがA Tribe Called Quest「Can I Kick It?」へつながる。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lou-reed-transformer.jpg",
+    "https://open.spotify.com/search/Lou%20Reed%20Transformer",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Donald Byrd",
+    "Black Byrd",
+    "1973",
+    "JAZZ / FUNK",
+    "#a33e35",
+    "Larry MizellがプロデュースしたBlue Noteのジャズ・ファンク名盤。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/donald-byrd-black-byrd.jpg",
+    "https://open.spotify.com/search/Donald%20Byrd%20Black%20Byrd",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Raekwon",
+    "Only Built 4 Cuban Linx…",
+    "1995",
+    "HIP-HOP",
+    "#bb6742",
+    "Wu-Tangの物語性をさらに深める、Raekwonのソロ・デビュー作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/raekwon-only-built-4-cuban-linx.jpg",
+    "https://open.spotify.com/search/Raekwon%20Only%20Built%204%20Cuban%20Linx%E2%80%A6",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Method Man",
+    "Tical",
+    "1994",
+    "HIP-HOP",
+    "#454c50",
+    "深く響く声と独特の存在感。Wu-Tangの世界から広がるMethod Manのソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/method-man-tical.jpg",
+    "https://open.spotify.com/search/Method%20Man%20Tical",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Melvin Bliss",
+    "Synthetic Substitution",
+    "1973",
+    "SOUL / FUNK",
+    "#8294a3",
+    "Wu-Tang Clan「Bring da Ruckus」のドラムブレイクにつながる、サンプリング史の重要な7インチ。",
+    "https://propermusic.com/cdn/shop/files/0840401711828_7B02_7D.jpg?v=1739959002&width=1024",
+    "https://open.spotify.com/search/Melvin%20Bliss%20Synthetic%20Substitution",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "The Dramatics",
+    "Whatcha See Is Whatcha Get",
+    "1971",
+    "SOUL",
+    "#b77a39",
+    "「In the Rain」を収録。Wu-Tangのサンプル元をたどるソウル・アルバム。",
+    "https://www.joesalbums.com/cdn/shop/files/Dramatics-The-Whatcha-See-Is-Whatcha-Get_1200x1200.jpg?v=1703085969",
+    "https://open.spotify.com/search/The%20Dramatics%20Whatcha%20See%20Is%20Whatcha%20Get",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Syl Johnson",
+    "Dresses Too Short",
+    "1969",
+    "SOUL / FUNK",
+    "#8d9a62",
+    "「Different Strokes」を収録。Wu-Tangの「Shame on a Nigga」へつながるファンク・ソウル。",
+    "https://i.scdn.co/image/ab67616d0000b2730508aac1219522aeb05d1582",
+    "https://open.spotify.com/search/Syl%20Johnson%20Dresses%20Too%20Short",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Thelonious Monk",
+    "Plays Duke Ellington",
+    "1955",
+    "JAZZ",
+    "#d9c78e",
+    "「Black and Tan Fantasy」の原曲をたどる一枚。Monkのピアノで聴くEllington作品集。",
+    "https://londonjazzcollector.wordpress.com/wp-content/uploads/2012/08/thelonious-monk-plays-duke-ellington-rlp12-201-front-1920pc-ljc.jpg?w=640",
+    "https://open.spotify.com/search/Thelonious%20Monk%20Plays%20Duke%20Ellington",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "The Charmels",
+    "As Long as I’ve Got You",
+    "1967",
+    "SOUL",
+    "#8c7859",
+    "「C.R.E.A.M.」の印象的なソウル・サンプル。Voltの45回転シングル。",
+    "https://i1.sndcdn.com/artworks-000068117844-sx4v0y-t1080x1080.jpg",
+    "https://open.spotify.com/search/The%20Charmels%20As%20Long%20As%20I%27ve%20Got%20You",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Jimmy Spicer",
+    "Money (Dollar Bill Y’all)",
+    "1983",
+    "HIP-HOP",
+    "#6f7776",
+    "Wu-Tang「C.R.E.A.M.」のサンプル接点として紹介された初期Hip-Hopの一枚。",
+    "https://i.scdn.co/image/ab67616d0000b273aa749aa8037c768df4294410",
+    "https://open.spotify.com/search/Jimmy%20Spicer%20Money%20Dollar%20Bill%20Yall",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Wendy Rene",
+    "After Laughter (Comes Tears)",
+    "1964",
+    "SOUL",
+    "#b5a28a",
+    "「Tearz」のサンプル元。Memphis Soulの切なさが刻まれた一曲。",
+    "https://cdn1.dustygroove.org/images/products/r/rene_wendy~_afterlaug_101b.jpg",
+    "https://open.spotify.com/search/Wendy%20Rene%20After%20Laughter%20Comes%20Tears",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Gladys Knight & The Pips",
+    "The Way We Were / Try to Remember",
+    "1974",
+    "SOUL",
+    "#9a6b7d",
+    "「Can It Be All So Simple」のサンプル元として紹介されたBuddahの7インチ。",
+    "https://cdn11.bigcommerce.com/s-4tttfnu09c/products/504637/images/2614305/NC5qcGVn__36933.1696974573.386.513.jpg?c=1",
+    "https://open.spotify.com/search/Gladys%20Knight%20The%20Pips%20The%20Way%20We%20Were%20Try%20to%20Remember",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ]
+  ,
+  ["D’Angelo","Brown Sugar","1995","R&B","#9c745d","生演奏の温度とHip-Hopの感覚が交差するデビュー作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp?w=1000","https://open.spotify.com/track/7rt0kEDWRg3pgTZJKuszoE","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Mary J. Blige","What’s the 411?","1992","R&B / HIP-HOP","#65584f","Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411-album-cover.jpg?w=768","https://open.spotify.com/track/0v1p5iQIzXJu4CiNwcvMvl","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Aaliyah","One in a Million","1996","R&B","#a58b65","余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg?w=1024","https://open.spotify.com/track/60h6d9KbSEqZy1OKvUMh3Z","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Maxwell","Maxwell’s Urban Hang Suite","1996","NEO SOUL","#8b7665","クラシックSoulの気品を90年代の都会的な感覚で描いた作品。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg?w=1024","https://open.spotify.com/track/4Z8Jy4yzLJt2F0iJ5zK9Hg","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"],
+  ["Erykah Badu","Baduizm","1997","NEO SOUL","#887b58","Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png?w=1000","https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"]
+];
+const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const cssRenderer=new CSS3DRenderer();
+cssRenderer.domElement.style.position='absolute';
+cssRenderer.domElement.style.left='0';
+cssRenderer.domElement.style.top='0';
+cssRenderer.domElement.style.pointerEvents='none';
+cssRenderer.domElement.style.zIndex='2';
+stage.appendChild(cssRenderer.domElement);
+const domCovers=[];
+
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
+cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
+cube(22,7,.25,0,3,-4.6,material('#29231d'));
+for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
+
+// FRONT ENTRANCE — walnut double doors, glazed transom, brass hardware and a small porch.
+const entryWalnut=new THREE.MeshStandardMaterial({color:0xf0dfbc,roughness:.68,emissive:0x8a7049,emissiveIntensity:.38});
+const entryWalnutDark=new THREE.MeshStandardMaterial({color:0xe1cfaa,roughness:.72,emissive:0x78613e,emissiveIntensity:.30});
+const entryWalnutLight=new THREE.MeshStandardMaterial({color:0xf8ebd0,roughness:.58,emissive:0x92784e,emissiveIntensity:.30});
+const entryBrass=material('#b99055');
+const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
+const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
+const entryWall=material('#211b16');
+// The palace facade now surrounds the original hinged double doors.
+// Retain the brass-framed glazed transom immediately above the doors.
+cube(5.55,.08,.18,0,5.90,35.53,entryBrass);
+cube(5.55,.08,.18,0,6.92,35.53,entryBrass);
+cube(.08,1.02,.18,-2.78,6.41,35.53,entryBrass);
+cube(.08,1.02,.18,2.78,6.41,35.53,entryBrass);
+cube(5.38,.86,.035,0,6.41,35.52,entryGlass);
+for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,35.48,entryWalnutLight);
+
+const entranceDoorHitMeshes=[];
+const entranceDoorLeaves=[];
+let entranceOpen=false;
+function entryPart(parent,w,h,d,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function makeEntranceLeaf(side){
+ const hinge=new THREE.Group();
+ hinge.position.set(side<0?-2.83:2.83,0,35.58);
+ room.add(hinge);
+ const centerX=side<0?1.385:-1.385;
+ const body=entryPart(hinge,2.72,5.55,.22,centerX,2.82,0,entryWalnut);
+ entranceDoorHitMeshes.push(body);
+ entryPart(hinge,2.38,1.68,.035,centerX,4.23,-.132,entryDarkGlass);
+ for(const dx of [-1.25,1.25])entryPart(hinge,.12,1.88,.075,centerX+dx,4.23,-.16,entryWalnutLight);
+ for(const yy of [3.28,5.18])entryPart(hinge,2.58,.12,.075,centerX,yy,-.16,entryWalnutLight);
+ entryPart(hinge,2.32,.055,.045,centerX,4.23,-.19,entryBrass);
+ entryPart(hinge,2.34,.92,.04,centerX,1.16,-.135,entryWalnutDark);
+ entryPart(hinge,2.34,.92,.04,centerX,2.25,-.135,entryWalnutDark);
+ for(const yy of [.66,1.65,2.76])entryPart(hinge,2.56,.075,.055,centerX,yy,-.17,entryWalnutLight);
+ for(const xx of [-1.25,1.25])entryPart(hinge,.07,2.18,.055,centerX+xx,1.70,-.17,entryWalnutLight);
+ const handleX=side<0?centerX+1.13:centerX-1.13;
+ entryPart(hinge,.16,.72,.05,handleX,2.85,-.22,entryBrass);
+ const pull=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.48,16),entryBrass);
+ pull.position.set(handleX,2.85,-.29);hinge.add(pull);
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),entryBrass);
+ knob.position.set(side<0?centerX+.94:centerX-.94,2.85,-.29);hinge.add(knob);
+ entryPart(hinge,2.45,.10,.06,centerX,.24,-.17,entryBrass);
+ for(const xx of [-.85,.85])entryPart(hinge,.025,4.85,.025,centerX+xx,2.8,-.14,entryWalnutLight);
+ entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.12:-1.12});
+}
+makeEntranceLeaf(-1);
+makeEntranceLeaf(1);
+function animateEntrance(){
+ for(const leaf of entranceDoorLeaves){
+  leaf.group.visible=true;
+  const target=entranceOpen?leaf.openAngle:0;
+  leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
+ }
+}
+// OUTSIDE VIEW — a photographic City Pop scene with the VINYL DIG limousine.
+const outsideViewImage=document.createElement('img');
+outsideViewImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-approved-limousine-entrance.jpg';
+outsideViewImage.alt='Black stretch limousine waiting on a wet waterfront street at a pink and blue city-pop sunset';
+outsideViewImage.width=1200;
+outsideViewImage.height=675;
+outsideViewImage.draggable=false;
+outsideViewImage.decoding='async';
+outsideViewImage.loading='eager';
+outsideViewImage.style.width='1200px';
+outsideViewImage.style.height='675px';
+outsideViewImage.style.objectFit='cover';
+outsideViewImage.style.display='block';
+outsideViewImage.style.pointerEvents='none';
+outsideViewImage.style.backfaceVisibility='visible';
+outsideViewImage.style.border='0';
+outsideViewImage.style.filter='saturate(1.10) contrast(1.05)';
+outsideViewImage.onerror=()=>console.error('VINYL DIG limousine exterior image failed to load.');
+const outsideViewPanel=new CSS3DObject(outsideViewImage);
+outsideViewPanel.position.set(0,2.78,36.18);
+outsideViewPanel.rotation.y=Math.PI; // face into the listening room
+outsideViewPanel.scale.set(.0047,.0047,.0047);
+outsideViewPanel.visible=false;
+room.add(outsideViewPanel);
+outsideViewImage.style.border='0';
+outsideViewImage.style.boxSizing='border-box';
+
+// A subtle exterior apron visually connects the threshold to the parked-car backdrop.
+const outsideApron=new THREE.Mesh(
+ new THREE.PlaneGeometry(8.4,7.8),
+ new THREE.MeshStandardMaterial({color:0x28282a,roughness:.32,metalness:.12})
+);
+outsideApron.rotation.x=-Math.PI/2;
+outsideApron.position.set(0,-.165,39.45);
+room.add(outsideApron);
+const outsideWarmWash=new THREE.PointLight(0xffb36d,.65,8,2);
+outsideWarmWash.position.set(0,2.0,37.9);
+room.add(outsideWarmWash);
+const palaceKeyLight=new THREE.DirectionalLight(0xffd8a3,2.0);
+palaceKeyLight.position.set(-15,25,48);room.add(palaceKeyLight);
+const palaceRimLight=new THREE.PointLight(0xffa65d,20,48,2);
+palaceRimLight.position.set(0,18,59);room.add(palaceRimLight);
+
+
+// WALKABLE OUTDOOR WORLD — driveway, limousine, palms and waterfront promenade.
+const outdoorGroup=new THREE.Group();
+outdoorGroup.visible=false;
+room.add(outdoorGroup);
+
+
+ // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
+ const palace=new THREE.Group();
+ room.add(palace);
+ palace.scale.z=-1;
+ palace.position.z=102.3; // aligns the exterior facade with the existing lounge doors at z≈35.8
+ const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
+ const stL=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
+ const stD=new THREE.MeshStandardMaterial({color:0x8e7558,roughness:.78});
+ const gold=new THREE.MeshStandardMaterial({color:0xb48a50,metalness:.68,roughness:.3});
+ const goldL=new THREE.MeshStandardMaterial({color:0xe4bf7a,metalness:.72,roughness:.25,emissive:0x69451b,emissiveIntensity:.18});
+ const roof=new THREE.MeshStandardMaterial({color:0x357766,metalness:.42,roughness:.38,emissive:0x164b38,emissiveIntensity:.48});
+ const roofL=new THREE.MeshStandardMaterial({color:0x69a18b,metalness:.38,roughness:.36,emissive:0x245b43,emissiveIntensity:.42});
+ const glass=new THREE.MeshStandardMaterial({color:0x202a2c,roughness:.2,metalness:.35,emissive:0xff983e,emissiveIntensity:.72});
+ const dark=new THREE.MeshStandardMaterial({color:0x201815,roughness:.42,metalness:.3});
+ function b(w,h,d,x,y,z,m=st,parent=palace){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
+ function c(rt,rb,h,x,y,z,m=st,n=28,parent=palace){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);parent.add(o);return o;}
+ function ball(r,x,y,z,m=gold,sy=1,parent=palace){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);o.position.set(x,y,z);o.scale.y=sy;parent.add(o);return o;}
+ function dome(r,h,x,y,z,m=roof){
+  // Elliptical copper dome with real raised meridian ribs, not a dark half-sphere.
+  const profile=[[0,0],[r*.72,.12],[r,.34],[r*.98,h*.32],[r*.88,h*.54],[r*.67,h*.74],[r*.39,h*.91],[.12,h],[0,h]];
+  const domeGeo=new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(p[0],p[1])),56);
+  const shell=new THREE.Mesh(domeGeo,m);shell.position.set(x,y,z);palace.add(shell);
+  for(let n=0;n<20;n++){
+   const a=n*Math.PI/10,pts=[];
+   for(let j=0;j<=30;j++){
+    const t=j/30*(profile.length-1),k=Math.min(profile.length-2,Math.floor(t)),f=t-k;
+    const rr=THREE.MathUtils.lerp(profile[k][0],profile[k+1][0],f);
+    const yy=THREE.MathUtils.lerp(profile[k][1],profile[k+1][1],f);
+    pts.push(new THREE.Vector3(x+Math.cos(a)*rr,y+yy,z+Math.sin(a)*rr));
+   }
+   const rib=new THREE.CatmullRomCurve3(pts);
+   palace.add(new THREE.Mesh(new THREE.TubeGeometry(rib,36,.032,7,false),goldL));
+  }
+  c(r*1.08,r*1.12,.20,x,y+.10,z,gold);
+  c(r*1.0,r*1.0,.08,x,y+.23,z,goldL);
+  return shell;
+ }
+ function archWin(x,y,w,h,z,light=true){
+  // Arched window glazing with stone archivolt and divided panes.
+  const r=w/2,shape=new THREE.Shape();
+  shape.moveTo(-r,-h/2);shape.lineTo(-r,h/2-r);
+  shape.absarc(0,h/2-r,r,Math.PI,0,true);
+  shape.lineTo(r,-h/2);shape.closePath();
+  const pane=new THREE.Mesh(new THREE.ShapeGeometry(shape,28),new THREE.MeshBasicMaterial({color:light?0xc17b3f:0x25333a,side:THREE.DoubleSide}));
+  pane.position.set(x,y,z-.14);palace.add(pane);
+  const backing=new THREE.Shape();
+  const rr=r+.18,hh=h+.28;
+  backing.moveTo(-rr,-hh/2);backing.lineTo(-rr,hh/2-rr);
+  backing.absarc(0,hh/2-rr,rr,Math.PI,0,true);
+  backing.lineTo(rr,-hh/2);backing.closePath();
+  const surround=new THREE.Mesh(new THREE.ShapeGeometry(backing,28),new THREE.MeshBasicMaterial({color:0xe8d8bd,side:THREE.DoubleSide}));
+  surround.position.set(x,y,z-.07);palace.add(surround);
+  // Re-seat the glass slightly forward, so the pale stone surround remains visible.
+  pane.position.z=z-.18;
+  b(.14,h+.12,.22,x-w/2-.075,y,z-.11,stL);
+  b(.14,h+.12,.22,x+w/2+.075,y,z-.11,stL);
+  b(w+.48,.18,.30,x,y-h/2-.08,z-.13,stL);
+  b(w+.44,.13,.28,x,y+h/2+.04,z-.13,gold);
+  const pts=[];
+  for(let i=0;i<=32;i++){const a=Math.PI-i*Math.PI/32;pts.push(new THREE.Vector3(x+Math.cos(a)*(r+.10),y+h/2-r+Math.sin(a)*(r+.10),z-.22));}
+  const arc=new THREE.CatmullRomCurve3(pts);
+  palace.add(new THREE.Mesh(new THREE.TubeGeometry(arc,40,.06,8,false),goldL));
+  b(.20,.34,.24,x,y+h/2+.14,z-.24,stL);
+  ball(.09,x,y+h/2+.26,z-.30,goldL,.85);
+  // Stone voussoirs form a visible ring around each arch.
+  for(let i=0;i<9;i++){
+   const a=Math.PI-i*Math.PI/8;
+   b(.17,.22,.24,x+Math.cos(a)*(r+.20),y+h/2-r+Math.sin(a)*(r+.20),z-.15,stL);
+  }
+  if(w>1.0){
+   b(.045,h-.22,.10,x,y,z-.25,gold);
+   b(w-.18,.055,.10,x,y-.06,z-.25,gold);
+   b(w-.18,.055,.10,x,y+h*.23,z-.25,gold);
+  }
+ }
+ function column(x,base,height,z,r=.22){
+  c(r*1.55,r*1.72,.28,x,base+.14,z,gold);
+  c(r*1.18,r*1.18,.18,x,base+.36,z,stL,24);
+  c(r,r*1.1,height-.82,x,base+height/2,z,stL,40);
+  // Fluted shaft: fine vertical bronze lines catch the warm facade lights.
+  for(let i=0;i<16;i++){
+   const a=i*Math.PI/8,groove=new THREE.Mesh(new THREE.CylinderGeometry(.013,.013,height-1.0,6),goldL);
+   groove.position.set(x+Math.cos(a)*r*.82,base+height/2,z+Math.sin(a)*r*.82);palace.add(groove);
+  }
+  c(r*1.7,r*1.45,.24,x,base+height-.28,z,gold);
+  b(r*4.8,.20,r*2.8,x,base+height-.06,z,stL);
+  for(const dx of [-1,1])ball(r*.48,x+dx*r*1.3,base+height-.02,z,goldL,.8);
+ }
+ function rail(x1,x2,y,z){
+  b(x2-x1,.12,.18,(x1+x2)/2,y+.78,z,gold);
+  b(x2-x1,.15,.22,(x1+x2)/2,y,z,stL);
+  const n=Math.max(4,Math.floor((x2-x1)/.34));
+  for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;c(.07,.09,.62,x,y+.39,z,stL,12);ball(.075,x,y+.72,z,goldL,.8);}
+ }
+ function statue(x,y,z){
+  const g=new THREE.Group();g.position.set(x,y,z);palace.add(g);
+  b(.72,.25,.62,0,.13,0,gold,g);b(.48,.84,.42,0,.67,0,stD,g);
+  c(.20,.28,.58,0,1.38,0,gold,18,g);ball(.19,0,1.82,0,goldL,.9,g);
+  c(.09,.13,.78,-.28,1.42,0,gold,14,g);c(.09,.13,.78,.28,1.42,0,gold,14,g);
+ }
+ // Wide stone foundation and main two-storey body.
+ b(12.4,.65,2.5,-9.2,.1,68,stD);
+ b(12.4,.65,2.5,9.2,.1,68,stD);
+ b(12.35,.25,2.55,-9.2,.58,68,gold);
+ b(12.35,.25,2.55,9.2,.58,68,gold);
+ b(12.1,.14,2.2,0,-.22,68,stD); // low threshold below the door leaves
+ b(11.8,8.55,1.95,-9.0,4.95,68,st);
+ b(11.8,8.55,1.95,9.0,4.95,68,st);
+ b(6.2,2.25,1.95,0,8.10,68,st); // upper lintel above the glazed transom
+ b(24.3,.32,2.24,0,9.42,68,stL);
+ b(24.55,.18,2.38,0,9.68,68,gold);
+ b(24.1,.32,2.24,0,9.94,68,stL);
+ // Two projecting side wings and upper mansard roof shoulders.
+ for(const side of [-1,1]){
+  const x=side*8.85;
+  b(6.8,2.3,1.8,x,10.95,68,st);
+  b(7,.22,2.0,x,12.18,68,gold);
+  b(6.9,.28,1.95,x,12.42,68,stL);
+  const r=new THREE.Mesh(new THREE.ConeGeometry(4.15,1.55,4),roof);r.rotation.y=Math.PI/4;r.position.set(x,13.12,68);palace.add(r);
+  for(let j=0;j<3;j++){
+   const wx=x+(j-1)*1.78;
+   b(.95,1.08,.30,wx,11.18,66.96,roof);
+   b(.78,.78,.10,wx,11.18,66.78,glass);
+   b(1.10,.12,.32,wx,11.80,66.90,gold);
+   const top=new THREE.Mesh(new THREE.ConeGeometry(.58,.5,4),roofL);top.rotation.y=Math.PI/4;top.position.set(wx,12.10,66.95);palace.add(top);
+  }
+ }
+ // Raised central pavilion and its upper clock chamber.
+ b(12.6,4.35,2.0,0,12.02,68,st);
+ b(13.0,.25,2.2,0,14.30,68,gold);
+ b(13.15,.32,2.2,0,14.58,68,stL);
+ // Symmetrical ground and upper-floor arched windows.
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
+ // Grand portico frames the existing working double doors and transom.
+ const portalCurve=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-3.12,5.48,66.10),
+  new THREE.Vector3(-2.95,6.10,66.10),
+  new THREE.Vector3(-2.20,6.62,66.10),
+  new THREE.Vector3(0,6.86,66.10),
+  new THREE.Vector3(2.20,6.62,66.10),
+  new THREE.Vector3(2.95,6.10,66.10),
+  new THREE.Vector3(3.12,5.48,66.10)
+ ]);
+ palace.add(new THREE.Mesh(new THREE.TubeGeometry(portalCurve,56,.12,12,false),stL));
+ palace.add(new THREE.Mesh(new THREE.TubeGeometry(portalCurve,56,.045,10,false),goldL));
+ for(const x of [-5.25,-3.25,3.25,5.25])column(x,.72,6.4,66.12,.21);
+ b(11.4,.28,1.15,0,7.25,66.18,stL);
+ b(11.8,.18,1.22,0,7.48,66.18,gold);
+ // Deep entrance canopy and illuminated VINYL DIG sign.
+ b(8.35,.26,1.55,0,7.18,66.05,dark);
+ b(8.55,.15,1.62,0,7.38,66.05,gold);
+ b(8.1,.78,.18,0,7.84,65.20,dark);
+ const sign=document.createElement('canvas');sign.width=1200;sign.height=250;
+ const q=sign.getContext('2d');q.fillStyle='#171310';q.fillRect(0,0,1200,250);q.strokeStyle='#d7b36e';q.lineWidth=10;q.strokeRect(8,8,1184,234);q.textAlign='center';q.textBaseline='middle';q.fillStyle='#f1d79f';q.font='bold 98px Georgia';q.fillText('VINYL DIG',600,105);q.fillStyle='#d5b47b';q.font='35px Georgia';q.fillText('THE ART OF DISCOVERY',600,190);
+ const signTex=new THREE.CanvasTexture(sign);signTex.colorSpace=THREE.SRGBColorSpace;
+ const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.6,.72),new THREE.MeshBasicMaterial({map:signTex,side:THREE.DoubleSide}));
+ signMesh.rotation.y=Math.PI;signMesh.scale.x=-1;
+ signMesh.position.set(0,7.84,65.08);palace.add(signMesh);
+ // Additional Beaux-Arts articulation: paired pilasters, balconettes, carved friezes and dormer caps.
+for(const side of [-1,1]){
+ for(const x of [side*10.0,side*6.3]){
+  b(.42,7.9,.52,x,5.05,66.54,stL);
+  b(.62,.24,.68,x,9.12,66.38,gold);
+  b(.62,.20,.68,x,1.08,66.38,gold);
+  for(let n=0;n<9;n++)b(.035,.06,.48,x+(n-4)*.065,5.05,66.28,goldL);
+ }
+ for(const x of [side*8.9,side*12.0]){
+  // carved console beneath the upper balcony
+  b(.42,.58,.38,x,8.95,66.44,stD);
+  ball(.18,x,9.20,66.18,goldL,1.4);
+ }
+}
+for(let n=0;n<24;n++){
+ const x=-11.6+n*.99;
+ const med=new THREE.Mesh(new THREE.TorusGeometry(.20,.052,8,22),gold);
+ med.position.set(x,9.58,66.40);palace.add(med);
+ ball(.075,x,9.58,66.30,goldL,1.1);
+}
+for(const side of [-1,1]){
+ for(let n=0;n<5;n++){
+  const x=side*(4.0+n*1.85);
+  b(.18,.44,.25,x,13.42,66.36,gold);
+  ball(.13,x,13.70,66.28,goldL,1.3);
+ }
+}
+// Twin domed towers with drums, green copper roofs and finials.
+ for(const side of [-1,1]){
+  const x=side*7.1;
+  c(2.25,2.42,1.65,x,14.96,68,stL,36);
+  c(2.34,2.34,.20,x,15.82,68,gold);
+  dome(2.28,3.35,x,15.90,68,roof);
+  c(.70,.84,.7,x,19.18,68,gold);
+  dome(.68,.94,x,19.48,68,roofL);
+  c(.12,.16,1.0,x,20.50,68,goldL,16);ball(.19,x,21.10,68,goldL,1.5);
+  for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,16.0,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
+  const tx=side*11.35;c(.80,.95,1.08,tx,13.40,68,stL);dome(.88,1.18,tx,13.95,68,roofL);c(.10,.14,.80,tx,15.0,68,goldL,16);
+ }
+ // Central green dome, lantern and crown.
+ c(3.68,3.94,1.62,0,15.02,68,stL,40);
+ c(3.82,3.82,.20,0,15.91,68,gold);
+ dome(3.82,3.58,0,16.00,68,roof);
+ c(1.0,1.18,.84,0,19.38,68,gold);
+ dome(1.02,1.18,0,19.77,68,roofL);
+ c(.15,.20,1.05,0,20.88,68,goldL,16);ball(.23,0,21.50,68,goldL,1.5);
+ // Central clock face on the upper facade, facing the arrival court.
+ const clockR=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,.16,48),goldL);clockR.rotation.x=Math.PI/2;clockR.position.set(0,12.0,66.78);palace.add(clockR);
+ const clockF=new THREE.Mesh(new THREE.CylinderGeometry(.83,.83,.17,48),new THREE.MeshStandardMaterial({color:0xe9dcc1,roughness:.48}));clockF.rotation.x=Math.PI/2;clockF.position.set(0,12.0,66.64);palace.add(clockF);
+ for(let j=0;j<12;j++){const a=j*Math.PI/6;b(.055,.18,.04,Math.sin(a)*.65,12+Math.cos(a)*.65,66.51,dark);}
+ b(.055,.44,.05,0,12.15,66.48,dark);b(.36,.055,.05,.14,11.94,66.48,dark);
+ // Statues, relief medallions and decorative balustrades.
+ for(const side of [-1,1]){b(.78,.92,.38,side*3.95,10.35,66.85,stD);statue(side*3.95,10.80,66.48);}
+ for(let i=0;i<10;i++){const x=-10.5+i*2.33;const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,20),gold);ring.position.set(x,9.58,66.68);palace.add(ring);ball(.105,x,9.58,66.59,goldL);}
+ rail(-11.2,-6.4,9.02,66.55);rail(6.4,11.2,9.02,66.55);
+ for(const y of [1.0,5.05]){
+  for(const side of [-1,1]){
+   b(11.8,.12,.34,side*9.0,y,66.78,gold);
+   b(11.6,.18,.30,side*9.0,y+.15,66.78,stL);
+  }
+ }
+ for(const y of [9.40,9.92,14.45]){
+  b(24,.12,.34,0,y,66.78,gold);
+  b(23.6,.18,.30,0,y+.15,66.78,stL);
+ }
+ // Warm facade sconces and uplights.
+ for(const x of [-5.8,-2.8,2.8,5.8]){b(.16,.62,.16,x,5.5,65.72,gold);ball(.17,x,5.92,65.70,goldL,1.2);const L=new THREE.PointLight(0xffc16d,1.2,5.5,2);L.position.set(x,5.5,64.9);palace.add(L);}
+ for(const x of [-10.2,-7,0,7,10.2]){const L=new THREE.PointLight(0xffbd6d,1.8,7,2);L.position.set(x,.75,65.2);palace.add(L);}
+ for(const x of [-11,-5.4,5.4,11]){c(.09,.13,.8,x,13.35,68,goldL,16);ball(.15,x,13.85,68,goldL,1.4);}
+const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const extAsphalt=extMaterial(0x202633,.25,.22);
+const extPaving=extMaterial(0x554b46,.72,.03);
+const extGold=extMaterial(0xb18a55,.34,.62);
+const extBlack=extMaterial(0x07090d,.22,.42);
+const extChrome=extMaterial(0xbcc6ce,.2,.82);
+const extRubber=extMaterial(0x07080a,.9,.02);
+const extGlass=new THREE.MeshStandardMaterial({color:0x172a3c,metalness:.72,roughness:.16,transparent:true,opacity:.82});
+const extLeaf=extMaterial(0x294735,.72,.01);
+const extLeafLight=extMaterial(0x496442,.74,.01);
+const extTrunk=extMaterial(0x65472f,.92,.0);
+const extLightMat=new THREE.MeshStandardMaterial({color:0xffd29a,emissive:0xffa84b,emissiveIntensity:2.6,roughness:.3});
+function extBox(parent,w,h,d,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function extCylinder(parent,rt,rb,height,radial,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,height,radial),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function extPlane(parent,w,h,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+ mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+extPlane(outdoorGroup,21.5,29.5,0,-.205,51.0,extAsphalt);
+extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
+extPlane(outdoorGroup,21.0,4.0,0,-.19,60.0,extPaving);
+for(const x of [-10.25,10.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extGold);
+for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
+for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
+extBox(outdoorGroup,21,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+for(let n=0;n<13;n++){
+ const x=-9.6+n*1.6;
+ extBox(outdoorGroup,.07,1.05,.07,x,.52,59.6,extChrome);
+}
+extBox(outdoorGroup,21,.07,.07,0,1.02,59.6,extChrome);
+extBox(outdoorGroup,21,.07,.07,0,.22,59.6,extChrome);
+
+// A long black luxury limousine faces back toward the entrance.
+const exteriorLimo=new THREE.Group();
+exteriorLimo.position.set(5.5,0,48.0);
+outdoorGroup.add(exteriorLimo);
+extBox(exteriorLimo,2.48,.82,8.35,0,.92,0,extBlack);
+extBox(exteriorLimo,2.32,.32,8.15,0,.48,0,extBlack);
+extBox(exteriorLimo,2.30,.42,1.65,0,1.30,-3.25,extBlack);
+extBox(exteriorLimo,2.28,.39,1.42,0,1.28,3.35,extBlack);
+extBox(exteriorLimo,2.12,.92,4.95,0,1.70,.15,extBlack);
+extBox(exteriorLimo,2.05,.16,4.92,0,2.23,.15,extBlack);
+for(const side of [-1,1]){
+ const x=side*1.075;
+ for(const z of [-1.55,-.42,.72,1.86]){
+  extBox(exteriorLimo,.035,.58,.96,x,1.78,z,extGlass);
+  extBox(exteriorLimo,.055,.68,.055,x,1.75,z-.51,extChrome);
+ }
+ extBox(exteriorLimo,.045,.07,6.8,side*1.245,.87,0,extChrome);
+ extBox(exteriorLimo,.04,.055,6.5,side*1.25,1.12,0,extGold);
+}
+const extWindshield=extBox(exteriorLimo,1.92,.62,.035,0,1.78,-2.35,extGlass);
+extWindshield.rotation.x=-.14;
+const extRearGlass=extBox(exteriorLimo,1.92,.60,.035,0,1.76,2.62,extGlass);
+extRearGlass.rotation.x=.13;
+for(const side of [-1,1]){
+ for(const z of [-2.72,2.72]){
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.34,36),extRubber);
+  tire.rotation.z=Math.PI/2;tire.position.set(side*1.25,.49,z);exteriorLimo.add(tire);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.30,.045,12,32),extChrome);
+  rim.rotation.y=Math.PI/2;rim.position.set(side*1.43,.49,z);exteriorLimo.add(rim);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.06,24),extGold);
+  hub.rotation.z=Math.PI/2;hub.position.set(side*1.45,.49,z);exteriorLimo.add(hub);
+ }
+}
+extBox(exteriorLimo,2.42,.16,.20,0,.53,-4.22,extChrome);
+extBox(exteriorLimo,.72,.60,.075,0,1.02,-4.20,extChrome);
+extBox(exteriorLimo,.62,.49,.04,0,1.02,-4.25,extBlack);
+for(let n=0;n<9;n++)extBox(exteriorLimo,.025,.48,.045,-.27+n*.067,1.02,-4.285,extChrome);
+for(const side of [-1,1]){
+ extBox(exteriorLimo,.46,.28,.07,side*.84,1.13,-4.20,extLightMat);
+ extBox(exteriorLimo,.20,.20,.075,side*.84,.80,-4.20,extLightMat);
+ const headlight=new THREE.PointLight(0xffd28a,1.7,7,2);
+ headlight.position.set(side*.82,1.18,-4.35);exteriorLimo.add(headlight);
+ extBox(exteriorLimo,.16,.24,.06,side*.88,1.06,4.19,material('#8c2220'));
+}
+const limoPlateCanvas=document.createElement('canvas');
+limoPlateCanvas.width=512;limoPlateCanvas.height=112;
+const plateCtx=limoPlateCanvas.getContext('2d');
+plateCtx.fillStyle='#11100f';plateCtx.fillRect(0,0,512,112);
+plateCtx.strokeStyle='#c4a06b';plateCtx.lineWidth=7;plateCtx.strokeRect(5,5,502,102);
+plateCtx.fillStyle='#e4c28d';plateCtx.font='bold 54px Georgia';plateCtx.textAlign='center';plateCtx.textBaseline='middle';
+plateCtx.fillText('VINYL DIG',256,58);
+const plateTex=new THREE.CanvasTexture(limoPlateCanvas);
+plateTex.colorSpace=THREE.SRGBColorSpace;
+const plateMesh=new THREE.Mesh(new THREE.PlaneGeometry(.92,.22),new THREE.MeshBasicMaterial({map:plateTex}));
+plateMesh.position.set(0,.79,-4.255);exteriorLimo.add(plateMesh);
+
+function addExteriorPalm(x,z,height=8.2){
+ const trunk=extCylinder(outdoorGroup,.13,.29,height,10,x,height/2-.16,z,extTrunk);
+ trunk.rotation.z=x<0?.045:-.045;
+ const crownY=height-.25;
+ for(let n=0;n<9;n++){
+  const angle=n*Math.PI*2/9;
+  const frond=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),n%2?extLeaf:extLeafLight);
+  frond.scale.set(.18,.085,1.95);
+  frond.position.set(x+Math.sin(angle)*.88,crownY-.36,z+Math.cos(angle)*.88);
+  frond.rotation.y=angle;frond.rotation.x=.22;outdoorGroup.add(frond);
+ }
+ for(let n=0;n<4;n++){
+  const coconut=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),extTrunk);
+  coconut.position.set(x+Math.cos(n*Math.PI/2)*.18,crownY-.05,z+Math.sin(n*Math.PI/2)*.18);
+  outdoorGroup.add(coconut);
+ }
+}
+addExteriorPalm(-7.6,44.8,8.4);
+addExteriorPalm(7.6,44.8,8.4);
+addExteriorPalm(-8.5,54.5,9.2);
+addExteriorPalm(8.5,54.5,9.2);
+
+for(const side of [-1,1]){
+ for(const z of [43.3,54.4]){
+  const x=side*8.45;
+  extCylinder(outdoorGroup,.12,.19,5.5,12,x,2.75,z,extMaterial(0x25232a,.35,.62));
+  extBox(outdoorGroup,.85,.08,.12,x-side*.32,5.42,z,extChrome);
+  extCylinder(outdoorGroup,.22,.28,.34,20,x-side*.66,5.36,z,extLightMat);
+  const glow=new THREE.PointLight(0xffc16d,1.4,8,2);
+  glow.position.set(x-side*.66,5.1,z);outdoorGroup.add(glow);
+ }
+ for(const z of [40.1,53.2]){
+  const x=side*5.5;
+  extCylinder(outdoorGroup,.35,.43,.68,20,x,.13,z,extMaterial(0x48352b,.88,.0));
+  for(let n=0;n<5;n++){
+   const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),extLeaf);
+   leaf.scale.set(.15,.10,.75);leaf.position.set(x+(n-2)*.16,.80,z+(n%2)*.18);
+   leaf.rotation.y=(n-2)*.28;outdoorGroup.add(leaf);
+  }
+ }
+}
+for(const x of [-5.0,5.0]){
+ extCylinder(outdoorGroup,.10,.15,.85,16,x,.42,39.3,extMaterial(0x2c251f,.4,.4));
+ extCylinder(outdoorGroup,.16,.16,.08,16,x,.86,39.3,extLightMat);
+ const glow=new THREE.PointLight(0xffbd73,1.2,4,2);
+ glow.position.set(x,1.0,39.3);outdoorGroup.add(glow);
+}
+// GRAND CASINO ARRIVAL — 3D red carpet, pale-stone steps, gold rails and warm uplights.
+const casinoStone=extMaterial(0xd8c6a9,.48,.08);
+const casinoStoneLight=extMaterial(0xe6d7c0,.42,.12);
+const casinoGold=extMaterial(0xb18a55,.30,.62);
+const casinoCarpet=extMaterial(0x551925,.88,.02);
+const casinoCarpetEdge=extMaterial(0xd0a45f,.33,.58);
+
+// A broad central red-carpet approach leads from the parked limousine toward the palace.
+extPlane(outdoorGroup,4.8,15.2,0,-.132,46.0,casinoCarpet);
+for(const x of [-2.38,2.38])extBox(outdoorGroup,.055,.025,15.0,x,-.108,46.0,casinoCarpetEdge);
+for(const z of [38.4,53.6])extBox(outdoorGroup,4.78,.025,.065,0,-.108,z,casinoCarpetEdge);
+
+// Low marble steps sit at the far end of the forecourt, beneath the palace entrance.
+for(let n=0;n<5;n++){
+ const z=39.0-n*.58;
+ const y=.09+n*.105;
+ extBox(outdoorGroup,9.4,.18,.82,0,y,z,casinoStone);
+ extBox(outdoorGroup,9.55,.055,.86,0,y+.105,z,casinoStoneLight);
+ extBox(outdoorGroup,.07,.035,.84,-4.72,y+.14,z,casinoGold);
+ extBox(outdoorGroup,.07,.035,.84,4.72,y+.14,z,casinoGold);
+}
+
+// The portico columns are part of the palace itself; no second detached facade is placed in the courtyard.
+
+// Ornate gold arrival lamps flank the carpet.
+for(const side of [-1,1]){
+ const x=side*4.0;
+ extBox(outdoorGroup,.42,.22,.42,x,.11,49.2,casinoStone);
+ extCylinder(outdoorGroup,.11,.16,2.45,20,x,1.42,49.2,casinoGold);
+ extCylinder(outdoorGroup,.30,.30,.30,24,x,2.72,49.2,casinoStoneLight);
+ extCylinder(outdoorGroup,.19,.19,.16,24,x,2.94,49.2,extLightMat);
+ const glow=new THREE.PointLight(0xffc77b,1.8,5.5,2);
+ glow.position.set(x,2.8,49.2);outdoorGroup.add(glow);
+}
+
+const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
+
+
+
+// The palace's own stone portal and columns replace the old separate wooden outdoor frame.
+cube(6.8,.10,.12,0,6.24,25.92,entryBrass);
+
+cube(22,.16,41,0,7.05,15.5,material('#211a14'));
+for(let n=0;n<22;n++){
+ const z=-4.0+n*1.9;
+ cube(21.7,.035,.055,0,6.93,z,material('#39271b'));
+}
+for(let n=0;n<21;n++){
+ const z=-4.0+n*2.0;
+ cube(21.7,.018,.035,0,-.205,z,material('#67472d'));
+}
+const clickable=[];
+function addRecordCover(index,x,y,z,rotationY=0){
+ const r=records[index];
+ const backing=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.08,.09),material(r[4]));
+ backing.position.set(x,y,z);
+ backing.rotation.y=rotationY;
+ room.add(backing);
+ backing.userData.idx=index;
+ clickable.push(backing);
+ const image=document.createElement('img');
+ image.src=r[6];
+ image.alt=r[0]+' — '+r[1];
+ image.width=100; image.height=105;
+ image.draggable=false;
+ image.decoding='async';
+ image.loading='eager';
+ image.style.width='100px';
+ image.style.height='105px';
+ image.style.objectFit='cover';
+ image.style.display='block';
+ image.style.pointerEvents='auto';
+ image.style.cursor='pointer';
+ image.style.touchAction='manipulation';
+ image.style.userSelect='none';
+ image.onerror=()=>{image.style.display='none'};
+ image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(index)});
+ const cover=new CSS3DObject(image);
+ cover.position.set(x,y,z+.055);
+ cover.rotation.y=rotationY;
+ if(rotationY===Math.PI/2||rotationY===-Math.PI/2){cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;}
+ cover.scale.set(.01,.01,.01);
+ cover.userData.idx=index;
+ room.add(cover);
+ domCovers.push(cover);
+}
+const ledStripMaterial=new THREE.MeshStandardMaterial({
+ color:0xffc78a,
+ emissive:0xffa94d,
+ emissiveIntensity:2.6,
+ roughness:.35
+});
+function addShelfLED(side,y){
+ const stripGeometry=side==='back'
+  ?new THREE.BoxGeometry(10.15,.035,.045)
+  :new THREE.BoxGeometry(.045,.035,27.8);
+ const strip=new THREE.Mesh(stripGeometry,ledStripMaterial);
+ if(side==='back')strip.position.set(0,y+1.035,-2.99);
+ if(side==='left')strip.position.set(-10.12,y+1.035,10.5);
+ if(side==='right')strip.position.set(10.12,y+1.035,10.5);
+ room.add(strip);
+ const glow=new THREE.PointLight(0xffb86b,2.8,4.6,2);
+ if(side==='back')glow.position.set(0,y+.91,-2.55);
+ if(side==='left')glow.position.set(-9.55,y+.91,10.5);
+ if(side==='right')glow.position.set(9.55,y+.91,10.5);
+ room.add(glow);
+}
+const shelfRows=5;
+const rowY=row=>.25+row*1.2;
+// KEEP THE ORIGINAL REAR DISPLAY — 20 records remain on the back-wall shelves.
+for(let row=0;row<shelfRows;row++){
+ const y=rowY(row);
+ cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
+ addShelfLED('back',y);
+ cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
+ for(let col=0;col<2;col++){
+  const i=row*2+col;
+  addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);
+ }
+ const outerLeft=30+row*2,outerRight=31+row*2;
+ addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
+ addRecordCover(outerRight,4.55,y+.56,-3.42,0);
+ // Native WebGL artwork planes keep the rear display visible on mobile Safari.
+ for(const [idx,x] of [[row*2,-3.25],[row*2+1,3.25],[outerLeft,-4.55],[outerRight,4.55]]){
+  const imageTextureLoader=new THREE.TextureLoader();
+  imageTextureLoader.load(records[idx][6],texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const artwork=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.08),
+    new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false}));
+   artwork.position.set(x,y+.56,-3.305);
+   artwork.renderOrder=5;
+   room.add(artwork);
+  });
+ }
+}
+
+// SIDE WALLS — arrange the remaining 28 records in a continuous sequence,
+// starting near the DJ booth and moving toward the entrance on both sides.
+for(const side of ['left','right']){
+ for(let row=0;row<shelfRows;row++){
+  const y=rowY(row);
+  const x=side==='left'?-10.25:10.25;
+  cube(.75,.12,28.6,x,y,10.5,material('#67472d'));
+  addShelfLED(side,y);
+  cube(.75,.1,28.6,x,y+1.12,10.5,material('#67472d'));
+ }
+}
+const sideRecordOrder=[...Array.from({length:20},(_,n)=>10+n),...Array.from({length:8},(_,n)=>40+n)];
+const sideRecordStartZ=-2.45;
+const sideRecordStep=1.12;
+for(let n=0;n<14;n++){
+ const z=sideRecordStartZ+n*sideRecordStep;
+ addRecordCover(sideRecordOrder[n],-9.8,rowY(1)+.56,z,Math.PI/2);
+ addRecordCover(sideRecordOrder[14+n],9.8,rowY(1)+.56,z,-Math.PI/2);
+}
+
+
+ 
+// NEW ARRIVALS — use the existing right-wall shelving; preserve the original aisle and furniture.
+const newArrivalLabel=document.createElement('div');
+newArrivalLabel.textContent='NEW ARRIVALS';
+newArrivalLabel.style.cssText='font:600 12px/1.2 Arial,sans-serif;letter-spacing:3px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 14px;border:1px solid rgba(214,170,111,.55);';
+const newArrivalSign=new CSS3DObject(newArrivalLabel);
+newArrivalSign.position.set(9.62,3.2,13.45);
+newArrivalSign.rotation.y=-Math.PI/2;
+newArrivalSign.scale.set(.01,.01,.01);
+room.add(newArrivalSign);
+for(let i=0;i<5;i++){ addRecordCover(48+i,9.8,rowY(1)+.56,14.15+i*1.45,-Math.PI/2); }
+
+// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
+const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
+const shopperGroup=new THREE.Group();
+shopperGroup.name='VINYL DIG — two record browsers';
+room.add(shopperGroup);
+const shopperActors=[];
+const shopperShadowMaterial=new THREE.MeshBasicMaterial({
+ color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
+});
+function addShopperShadow(x,z){
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
+ shadow.rotation.x=-Math.PI/2;
+ shadow.scale.set(1.0,.34,1.0);
+ shadow.position.set(x,-.192,z);
+ shopperGroup.add(shadow);
+ return shadow;
+}
+function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
+ const tex=baseTexture.clone();
+ tex.wrapS=THREE.ClampToEdgeWrapping;
+ tex.wrapT=THREE.ClampToEdgeWrapping;
+ tex.repeat.set(widthFraction,1);
+ tex.offset.set(offset,0);
+ tex.colorSpace=THREE.SRGBColorSpace;
+ tex.needsUpdate=true;
+ const height=2.24;
+ const width=height*1.5*widthFraction;
+ const figureMaterial=new THREE.MeshBasicMaterial({
+  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
+  side:THREE.DoubleSide,toneMapped:false
+ });
+ const figure=new THREE.Group();
+ figure.name=kind;
+ figure.position.set(x,y,z);
+ figure.rotation.y=rotationY;
+ const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
+ body.position.y=height/2;
+ figure.add(body);
+ figure.userData.baseY=y;
+ figure.userData.baseRotation=rotationY;
+ figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
+ shopperGroup.add(figure);
+ shopperActors.push(figure);
+ addShopperShadow(x,z);
+}
+const shopperLoader=new THREE.TextureLoader();
+shopperLoader.load(
+ shopperImageUrl,
+ texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.needsUpdate=true;
+  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
+  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
+ },
+ undefined,
+ error=>console.warn('VINYL DIG shopper PNG did not load.',error)
+);
+function animateShoppers(time){
+ for(const actor of shopperActors){
+  const phase=actor.userData.phase;
+  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
+  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
+ }
+}
+
+// REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
+const walnut=material('#56331f');
+const walnutDark=material('#2b1a12');
+const walnutLight=material('#795034');
+const brass=material('#b78b52');
+const metal=material('#9b9a91');
+const black=material('#111111');
+const vinylBlack=material('#080808');
+const ledGold=new THREE.MeshStandardMaterial({color:0xffc77b,emissive:0xff9d42,emissiveIntensity:3.1,roughness:.3});
+
+// Backdrop: a framed walnut panel and narrow vertical wood slats.
+cube(4.85,3.15,.13,0,3.55,-3.82,walnutDark);
+for(let n=0;n<19;n++){
+ const x=-2.28+n*.253;
+ cube(.105,3.0,.045,x,3.55,-3.735,n%3===0?walnutLight:walnut);
+}
+cube(5.0,.12,.22,0,2.15,-3.68,walnutLight);
+cube(5.0,.12,.22,0,4.75,-3.68,walnutLight);
+cube(4.65,.06,.07,0,2.06,-3.55,ledGold);
+const backGlow=new THREE.PointLight(0xffb66b,3.2,5.5,2);
+backGlow.position.set(0,2.25,-3.1);room.add(backGlow);
+
+// Floating record ledge behind the booth, with decorative LP spines.
+cube(4.45,.12,.55,0,4.0,-3.42,walnutLight);
+for(let n=0;n<22;n++){
+ const colors=['#8d4931','#b18a50','#475b57','#9a7555','#6b3930','#c4a36d','#38454a'];
+ const spine=cube(.13,.72,.055,-2.02+n*.192,4.41,-3.59,material(colors[n%colors.length]));
+ spine.rotation.z=(n%2===0?-.035:.035);
+}
+cube(4.45,.09,.5,0,4.82,-3.42,walnut);
+for(let n=0;n<4;n++){
+ const decor=cube(.52,.26,.3,-1.55+n*1.03,5.0,-3.42,n%2?brass:walnutDark);
+}
+
+// Main counter: substantial wood-fronted booth with a dark stone-like worktop.
+cube(4.55,.18,1.12,0,.83,-1.88,walnutDark);
+cube(4.38,1.05,.86,0,.29,-1.95,walnut);
+cube(4.52,.11,1.08,0,.88,-1.91,walnutLight);
+cube(4.68,.08,1.16,0,.98,-1.91,walnutDark);
+// Recessed front panel and slim vertical walnut fluting.
+cube(4.05,.78,.045,0,.31,-1.505,walnutDark);
+cube(3.92,.67,.035,0,.31,-1.475,walnut);
+for(let n=0;n<25;n++){
+ const x=-1.88+n*.157;
+ cube(.025,.63,.018,x,.31,-1.445,n%4===0?walnutLight:walnutDark);
+}
+cube(4.12,.055,.06,0,.73,-1.435,brass);
+cube(4.12,.055,.06,0,-.015,-1.435,brass);
+for(const x of [-2.08,2.08])cube(.055,.88,.06,x,.34,-1.43,walnutLight);
+
+// Turntable decks, platter and tonearm.
+function addTurntable(x){
+ cube(1.12,.10,.82,x,1.055,-1.98,black);
+ cube(1.02,.035,.73,x,1.115,-1.98,metal);
+ const platter=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.035,48),metal);
+ platter.position.set(x,1.15,-1.98);room.add(platter);
+ const record=new THREE.Mesh(new THREE.CylinderGeometry(.285,.285,.018,64),vinylBlack);
+ record.position.set(x,1.177,-1.98);room.add(record);
+ const label=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.021,32),brass);
+ label.position.set(x,1.19,-1.98);room.add(label);
+ const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.035,12),metal);
+ spindle.position.set(x,1.205,-1.98);room.add(spindle);
+ const armBase=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,20),brass);
+ armBase.position.set(x+.37,1.15,-2.24);room.add(armBase);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(.025,.025,.39),metal);
+ arm.position.set(x+.25,1.18,-2.08);arm.rotation.y=-.32;room.add(arm);
+ const headshell=new THREE.Mesh(new THREE.BoxGeometry(.07,.025,.12),brass);
+ headshell.position.set(x+.13,1.18,-1.91);headshell.rotation.y=-.32;room.add(headshell);
+}
+addTurntable(-1.1);
+addTurntable(1.1);
+
+// Central mixer with faders and knobs.
+cube(.88,.095,.78,0,1.07,-1.98,black);
+cube(.82,.025,.72,0,1.13,-1.98,material('#292929'));
+for(let ch=0;ch<4;ch++){
+ const x=-.28+ch*.185;
+ const track=cube(.025,.014,.31,x,1.15,-1.98,metal);
+ const fader=cube(.065,.035,.07,x,1.17,-2.04+(ch%2)*.1,brass);
+}
+for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+ const knob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.045,16),col%2?metal:brass);
+ knob.position.set(-.27+col*.18,1.17,-2.27+row*.14);room.add(knob);
+}
+
+// Studio monitors at both ends of the booth.
+function addMonitor(x){
+ cube(.42,.63,.42,x,1.42,-2.38,black);
+ for(const y of [1.28,1.55]){
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.035,32),metal);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.15);room.add(cone);
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.058,.058,.04,32),black);
+  inner.rotation.x=Math.PI/2;inner.position.set(x,y,-2.125);room.add(inner);
+ }
+}
+addMonitor(-2.02);
+addMonitor(2.02);
+
+// Large vintage three-way floor-standing speakers flanking the DJ booth.
+const speakerCabinet=material('#201b18');
+const speakerFront=material('#302922');
+const speakerCone=material('#111315');
+const speakerRubber=material('#08090a');
+const speakerMetal=material('#a8895a');
+function addLargeSpeaker(x){
+ cube(1.36,3.72,.98,x,1.91,-2.78,speakerCabinet);
+ cube(1.22,3.54,.055,x,1.91,-2.265,speakerFront);
+ cube(.055,3.56,.07,x-.65,1.91,-2.23,walnutLight);
+ cube(.055,3.56,.07,x+.65,1.91,-2.23,walnutLight);
+ cube(.20,.12,.025,x,3.42,-2.225,speakerMetal);
+ function driver(y,radius){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,40),speakerMetal);
+  ring.position.set(x,y,-2.205);room.add(ring);
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(radius*.92,radius*.92,.09,48),speakerRubber);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);
+  const dust=new THREE.Mesh(new THREE.CylinderGeometry(radius*.24,radius*.24,.095,32),speakerCone);
+  dust.rotation.x=Math.PI/2;dust.position.set(x,y,-2.275);room.add(dust);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.10,radius*.10,.10,24),speakerMetal);
+  cap.rotation.x=Math.PI/2;cap.position.set(x,y,-2.33);room.add(cap);
+ }
+ driver(.92,.43);
+ driver(2.02,.34);
+ const horn=new THREE.Mesh(new THREE.CylinderGeometry(.12,.20,.13,32),speakerMetal);
+ horn.rotation.x=Math.PI/2;horn.position.set(x,3.03,-2.22);room.add(horn);
+ const tweeter=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.14,24),speakerRubber);
+ tweeter.rotation.x=Math.PI/2;tweeter.position.set(x,3.03,-2.30);room.add(tweeter);
+ const port=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.07,24),speakerRubber);
+ port.rotation.x=Math.PI/2;port.position.set(x,.28,-2.21);room.add(port);
+ cube(1.48,.16,1.05,x,.08,-2.78,walnutDark);
+}
+addLargeSpeaker(-6.15);
+addLargeSpeaker(6.15);
+
+// Warm pendant-style spotlights over the booth.
+for(const x of [-2.05,2.05]){
+ const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.62,8),black);
+ cord.position.set(x,5.93,-2.35);room.add(cord);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.18,24),brass);
+ shade.position.set(x,5.58,-2.35);room.add(shade);
+ const glow=new THREE.PointLight(0xffc17a,2.2,4.5,2);
+ glow.position.set(x,5.42,-2.35);room.add(glow);
+}
+
+
+
+// VINYL DIG brand sign above the DJ booth.
+const signBoard=cube(4.28,.92,.16,0,5.92,-3.72,walnutDark);
+const signFace=cube(4.12,.76,.025,0,5.92,-3.625,material('#1c1713'));
+const signFrame=material('#a77d48');
+cube(4.3,.035,.035,0,6.39,-3.60,signFrame);
+cube(4.3,.035,.035,0,5.45,-3.60,signFrame);
+cube(.035,.94,.035,-2.13,5.92,-3.60,signFrame);
+cube(.035,.94,.035,2.13,5.92,-3.60,signFrame);
+
+// Draw the exact brand wording onto a local canvas texture so no external font or image is required.
+const signCanvas=document.createElement('canvas');
+signCanvas.width=1440;
+signCanvas.height=300;
+const signCtx=signCanvas.getContext('2d');
+signCtx.fillStyle='#1c1713';
+signCtx.fillRect(0,0,1440,300);
+signCtx.textAlign='center';
+signCtx.textBaseline='middle';
+signCtx.shadowColor='rgba(221,169,92,.42)';
+signCtx.shadowBlur=18;
+signCtx.fillStyle='#e1bd83';
+signCtx.font='600 112px Georgia, serif';
+signCtx.letterSpacing='18px';
+signCtx.fillText('VINYL DIG',720,126);
+signCtx.shadowBlur=5;
+signCtx.fillStyle='#c3a77c';
+signCtx.font='32px Arial, sans-serif';
+signCtx.letterSpacing='8px';
+signCtx.fillText('THE ART OF DISCOVERY.',720,232);
+const signTexture=new THREE.CanvasTexture(signCanvas);
+signTexture.colorSpace=THREE.SRGBColorSpace;
+signTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const signPanel=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.08,.85),
+ new THREE.MeshBasicMaterial({map:signTexture,side:THREE.DoubleSide,toneMapped:false})
+);
+signPanel.position.set(0,5.92,-3.585);
+room.add(signPanel);
+const signHalo=new THREE.PointLight(0xffc47c,1.6,3.8,2);
+signHalo.position.set(0,5.92,-3.25);
+room.add(signHalo);
+
+// ORIGINAL 3D DJ PERFORMER — headphone cap, tailored jacket, subtle live mixing motion.
+const djSkin=material('#b98768');
+const djHair=material('#171514');
+const djCap=material('#111214');
+const djJacket=material('#9b958b');
+const djJacketDark=material('#5b5650');
+const djShirt=material('#e7dfcf');
+const djDenim=material('#292a2b');
+const djGold=material('#c59a4e');
+const djHeadphone=material('#161719');
+const djLens=new THREE.MeshStandardMaterial({color:0x11151a,metalness:.18,roughness:.25});
+const djGroup=new THREE.Group();
+djGroup.position.set(0,0,-2.78);
+djGroup.visible=false; // Hide the placeholder model; use the photo cutout below.
+room.add(djGroup);
+
+function djMesh(geometry,mat,parent,x,y,z){
+ const mesh=new THREE.Mesh(geometry,mat);
+ mesh.position.set(x,y,z);
+ parent.add(mesh);
+ return mesh;
+}
+function djCapsule(radius,length,mat,parent,x,y,z){
+ return djMesh(new THREE.CapsuleGeometry(radius,length,5,10),mat,parent,x,y,z);
+}
+
+// Legs, mostly concealed by the booth counter.
+for(const x of [-.19,.19]){
+ const leg=djCapsule(.115,.76,djDenim,djGroup,x,.54,0);
+ leg.rotation.x=.04;
+ djMesh(new THREE.BoxGeometry(.26,.12,.42),djHair,djGroup,x,.12,.08);
+}
+
+// Jacket torso and white shirt front.
+djMesh(new THREE.CylinderGeometry(.35,.43,.98,18,1),djJacket,djGroup,0,1.72,0);
+djMesh(new THREE.BoxGeometry(.31,.78,.035),djShirt,djGroup,0,1.73,.333);
+djMesh(new THREE.BoxGeometry(.08,.82,.055),djJacketDark,djGroup,-.19,1.72,.33).rotation.z=-.18;
+djMesh(new THREE.BoxGeometry(.08,.82,.055),djJacketDark,djGroup,.19,1.72,.33).rotation.z=.18;
+// Lapels, jacket buttons and necklace detail.
+const lapelL=djMesh(new THREE.BoxGeometry(.16,.48,.045),djShirt,djGroup,-.16,2.0,.37);lapelL.rotation.z=-.35;
+const lapelR=djMesh(new THREE.BoxGeometry(.16,.48,.045),djShirt,djGroup,.16,2.0,.37);lapelR.rotation.z=.35;
+for(const y of [1.48,1.72,1.96]){
+ const button=djMesh(new THREE.SphereGeometry(.025,10,8),djGold,djGroup,.27,y,.37);
+}
+const chain=djMesh(new THREE.TorusGeometry(.105,.012,6,28,Math.PI),djGold,djGroup,0,2.0,.39);
+chain.rotation.x=Math.PI;
+
+// Neck and animated head pivot.
+djCapsule(.12,.22,djSkin,djGroup,0,2.31,.015);
+const djHeadPivot=new THREE.Group();
+djHeadPivot.position.set(0,2.53,.03);
+djGroup.add(djHeadPivot);
+djMesh(new THREE.SphereGeometry(.275,24,18),djSkin,djHeadPivot,0,.12,.015);
+// Ears and hair around the rear of the head.
+for(const x of [-.27,.27]){
+ djMesh(new THREE.SphereGeometry(.07,12,10),djSkin,djHeadPivot,x,.12,0);
+}
+djMesh(new THREE.SphereGeometry(.275,20,14,0,Math.PI*2,0,Math.PI*.52),djHair,djHeadPivot,0,.19,-.045);
+// Face details: understated nose, beard and dark sunglasses.
+djMesh(new THREE.SphereGeometry(.042,12,10),djSkin,djHeadPivot,0,.075,.27);
+djMesh(new THREE.SphereGeometry(.19,18,10,0,Math.PI*2,Math.PI*.53,Math.PI*.44),djHair,djHeadPivot,0,-.015,.11);
+for(const x of [-.105,.105]){
+ djMesh(new THREE.BoxGeometry(.16,.075,.035),djLens,djHeadPivot,x,.17,.245);
+ djMesh(new THREE.BoxGeometry(.18,.018,.045),djHair,djHeadPivot,x,.215,.24);
+}
+djMesh(new THREE.BoxGeometry(.055,.025,.04),djGold,djHeadPivot,0,.19,.26);
+
+// Black cap with a small warm-gold front mark.
+djMesh(new THREE.SphereGeometry(.29,20,12,0,Math.PI*2,0,Math.PI*.52),djCap,djHeadPivot,0,.36,-.01);
+djMesh(new THREE.BoxGeometry(.38,.045,.22),djCap,djHeadPivot,0,.34,.19);
+djMesh(new THREE.BoxGeometry(.095,.045,.012),djGold,djHeadPivot,0,.37,.246);
+
+// Over-ear headphones: padded cups and a curved head band.
+const headphoneBand=djMesh(new THREE.TorusGeometry(.31,.035,8,40,Math.PI),djHeadphone,djHeadPivot,0,.25,-.005);
+for(const x of [-.305,.305]){
+ const cup=djMesh(new THREE.CylinderGeometry(.105,.105,.095,24),djHeadphone,djHeadPivot,x,.12,.015);
+ cup.rotation.z=Math.PI/2;
+ djMesh(new THREE.CylinderGeometry(.07,.07,.1,24),djJacketDark,djHeadPivot,x*1.03,.12,.015).rotation.z=Math.PI/2;
+}
+
+// Articulated arms, bent forward toward the mixer and decks.
+// Articulated arms reach forward and rest naturally on both turntables.
+function makeLimbSegment(parent,start,end,radius,mat){
+ const a=new THREE.Vector3(...start),b=new THREE.Vector3(...end);
+ const delta=new THREE.Vector3().subVectors(b,a);
+ const length=delta.length();
+ const mesh=new THREE.Mesh(
+  new THREE.CapsuleGeometry(radius,Math.max(.01,length-radius*2),5,10),
+  mat
+ );
+ mesh.position.copy(a).add(b).multiplyScalar(.5);
+ mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+ parent.add(mesh);
+ return mesh;
+}
+function makeDJArm(side){
+ const shoulder=new THREE.Group();
+ shoulder.position.set(side*.39,2.08,.025);
+ djGroup.add(shoulder);
+
+ const elbowPos=[side*.25,-.43,.36];
+ makeLimbSegment(shoulder,[0,0,0],elbowPos,.135,djJacket);
+ const elbow=new THREE.Group();
+ elbow.position.set(...elbowPos);
+ shoulder.add(elbow);
+
+ const wristPos=[side*.43,-.39,.43];
+ makeLimbSegment(elbow,[0,0,0],wristPos,.094,djJacket);
+ // Cuff and skin wrist connect the sleeve to a horizontal palm.
+ const cuff=djMesh(new THREE.CylinderGeometry(.105,.11,.13,14),djJacketDark,
+  elbow,wristPos[0]*.82,wristPos[1]*.82,wristPos[2]*.82);
+ const wrist=djMesh(new THREE.CapsuleGeometry(.065,.10,4,8),djSkin,
+  elbow,wristPos[0]*.94,wristPos[1]*.94,wristPos[2]*.94);
+ const hand=new THREE.Group();
+ hand.position.set(...wristPos);
+ elbow.add(hand);
+
+ // Palm is parallel to the record surface; fingers reach toward the front edge.
+ djMesh(new THREE.BoxGeometry(.22,.065,.19),djSkin,hand,0,0,0);
+ for(let n=0;n<4;n++){
+  const finger=djMesh(new THREE.CapsuleGeometry(.022,.105,4,8),djSkin,
+   hand,(n-1.5)*.052,-.012,.135);
+  finger.rotation.x=Math.PI/2;
+ }
+ const thumb=djMesh(new THREE.CapsuleGeometry(.025,.085,4,8),djSkin,
+  hand,side*.135,-.012,.035);
+ thumb.rotation.y=side*.55;
+ thumb.rotation.x=Math.PI/2;
+ // Fingertips and palm make light contact with the vinyl, not a fist.
+ return {shoulder,elbow,hand,side};
+}
+const djLeftArm=makeDJArm(-1);
+const djRightArm=makeDJArm(1);
+const djHands=[djLeftArm.hand,djRightArm.hand];
+
+// The wrists finish directly over the two platter surfaces.
+djLeftArm.elbow.position.set(-.25,-.43,.36);
+djRightArm.elbow.position.set(.25,-.43,.36);
+
+// Small DJ jewellery catches the shelf lighting.
+const pendant=djMesh(new THREE.TorusGeometry(.07,.012,6,18),djGold,djGroup,0,1.39,.38);
+pendant.rotation.x=Math.PI/2;
+
+// PHOTO-BASED DJ — transparent cutout derived from the user's reference image.
+const djPhotoElement=document.createElement('img');
+djPhotoElement.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png';
+djPhotoElement.alt='VINYL DIG DJ performer';
+djPhotoElement.width=250;
+djPhotoElement.height=256;
+djPhotoElement.draggable=false;
+djPhotoElement.decoding='async';
+djPhotoElement.loading='eager';
+djPhotoElement.style.width='250px';
+djPhotoElement.style.height='256px';
+djPhotoElement.style.objectFit='contain';
+djPhotoElement.style.display='block';
+djPhotoElement.style.position='relative';
+djPhotoElement.style.zIndex='10';
+djPhotoElement.style.pointerEvents='auto';
+djPhotoElement.style.cursor='pointer';
+djPhotoElement.title='タップしてDJ SETSを視聴';
+djPhotoElement.style.background='transparent';
+djPhotoElement.onerror=()=>console.error('DJ cutout photo failed to load.');
+const djPhoto=new CSS3DObject(djPhotoElement);
+djPhoto.position.set(0,2.73,-1.72);
+djPhoto.scale.set(.01,.01,.01);
+room.add(djPhoto);
+const djPhotoHit=new THREE.Mesh(
+ new THREE.PlaneGeometry(2.5,2.56),
+ new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})
+);
+djPhotoHit.position.set(0,2.73,-1.705);
+djPhotoHit.name='djPhotoTapTarget';
+room.add(djPhotoHit);
+
+function animateDJ(time){
+ const beat=time*2.15;
+ djPhoto.position.y=2.73+Math.sin(beat)*.012;
+ djPhoto.rotation.y=Math.sin(time*.55)*.006;
+ djGroup.position.y=Math.sin(beat)*.018;
+ djGroup.rotation.y=Math.sin(time*.53)*.012;
+ djHeadPivot.rotation.x=.06+Math.sin(beat*1.35)*.105;
+ djHeadPivot.rotation.y=Math.sin(time*.72)*.07;
+ // Keep both arms extended toward the platters; only add subtle beat-driven motion.
+ djLeftArm.shoulder.rotation.x=.025+Math.sin(beat+.5)*.025;
+ djRightArm.shoulder.rotation.x=.025+Math.sin(beat*1.12+1.1)*.025;
+ djLeftArm.shoulder.rotation.z=-.025+Math.sin(beat*.82)*.025;
+ djRightArm.shoulder.rotation.z=.025-Math.sin(beat*.9+1)*.025;
+ djLeftArm.elbow.rotation.x=.015+Math.sin(beat*1.45)*.025;
+ djRightArm.elbow.rotation.x=.015+Math.sin(beat*1.25+1.4)*.025;
+ djLeftArm.hand.rotation.y=Math.sin(beat*1.35)*.035;
+ djRightArm.hand.rotation.y=Math.sin(beat*1.55+1.3)*.035;
+}
+
+// LOUNGE INTERIOR — warm walnut floor, leather seating, tables and coffered ceiling.
+const floorWood=[material('#68462f'),material('#79543a'),material('#5b3b29'),material('#875f40'),material('#714a32')];
+for(let row=0;row<30;row++){
+ const z=-4.0+row*1.02;
+ for(let col=0;col<7;col++){
+  const x=-9.0+col*3.0+(row%2)*.12;
+  cube(2.88,.035,.98,x,-.195,z,floorWood[(row*2+col)%floorWood.length]);
+ }
+}
+
+// REAL PHOTO RUG — locally hosted alongside the 3D room to avoid cross-origin WebGL texture blocking.
+const rugTextureLoader=new THREE.TextureLoader();
+const rugTexture=rugTextureLoader.load(
+ './assets/vinyl-dig-reference-rug.jpg',
+ ()=>console.info('Reference-photo rug loaded.'),
+ undefined,
+ error=>console.error('Reference-photo rug failed to load:',error)
+);
+rugTexture.colorSpace=THREE.SRGBColorSpace;
+rugTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const realRugMaterial=new THREE.MeshStandardMaterial({
+ map:rugTexture,
+ color:0xffffff,
+ roughness:1,
+ metalness:0,
+ side:THREE.DoubleSide
+});
+const realRug=new THREE.Mesh(new THREE.PlaneGeometry(11,7.6),realRugMaterial);
+realRug.rotation.x=-Math.PI/2;
+realRug.position.set(0,-.135,7.9);
+realRug.receiveShadow=true;
+room.add(realRug);
+
+// 15.5-METRE FRONT-ENTRY PASSAGE — a defined warm transition into the listening lounge.
+const passageWallWood=material('#422a1c');
+const passagePanelWood=material('#68452e');
+const passageTrim=material('#a47a48');
+const passagePlaster=material('#4b3b2f');
+const passageBlack=material('#211811');
+
+// Stone-like tiled floor under the passage, over the existing timber floor.
+const passageFloor=new THREE.Mesh(new THREE.PlaneGeometry(7.15,5.45),new THREE.MeshStandardMaterial({color:0x51483e,roughness:.9}));
+passageFloor.rotation.x=-Math.PI/2;
+passageFloor.position.set(0,-.166,22.85);
+room.add(passageFloor);
+for(let row=0;row<6;row++){
+ const z=20.62+row*.89;
+ cube(7.1,.012,.018,0,-.151,z,passageTrim);
+}
+for(let col=0;col<8;col++){
+ const x=-3.55+col*1.015;
+ cube(.018,.012,5.38,x,-.151,22.85,passageTrim);
+}
+
+// Long burgundy runner with restrained gold borders and repeating diamond details.
+const runner=new THREE.Mesh(new THREE.PlaneGeometry(2.28,5.28),new THREE.MeshStandardMaterial({color:0x4a2023,roughness:1}));
+runner.rotation.x=-Math.PI/2;
+runner.position.set(0,-.139,22.85);
+room.add(runner);
+for(const x of [-1.05,1.05])cube(.045,.018,5.12,x,-.126,22.85,passageTrim);
+for(const z of [20.28,25.42])cube(2.15,.018,.045,0,-.126,z,passageTrim);
+for(let n=0;n<11;n++){
+ const diamond=cube(.24,.018,.24,0,-.119,20.56+n*.46,passageTrim);
+ diamond.rotation.y=Math.PI/4;
+ const inner=cube(.11,.02,.11,0,-.105,20.56+n*.46,material('#402021'));
+ inner.rotation.y=Math.PI/4;
+}
+
+// Walnut side walls and lower wainscoting, keeping a generous central walkway.
+for(const side of [-1,1]){
+ const x=side*3.72;
+ cube(.18,3.65,5.45,x,1.79,22.85,passageWallWood);
+ cube(.205,1.12,5.38,x-side*.045,.63,22.85,passagePanelWood);
+ cube(.23,.10,5.43,x-side*.07,1.24,22.85,passageTrim);
+ cube(.23,.10,5.43,x-side*.07,.12,22.85,passageWallWood);
+ cube(.20,2.22,5.42,x-side*.06,2.48,22.85,passagePlaster);
+ for(let n=0;n<9;n++){
+  const z=20.38+n*.615;
+  cube(.055,3.38,.075,x-side*.13,1.82,z,passagePanelWood);
+ }
+ // Picture-frame-style vinyl artwork on both walls.
+ const frameZ=22.25;
+ cube(.095,1.42,1.12,x-side*.14,2.55,frameZ,passageTrim);
+ cube(.045,1.27,.97,x-side*.205,2.55,frameZ,passageBlack);
+ // Original Japanese City Pop artwork, mounted as real photographs inside the existing brass frames.
+ const cityPopPoster=document.createElement('img');
+ cityPopPoster.src=side<0
+  ?'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-coastal-poster.jpg'
+  :'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-portrait-poster.jpg';
+ cityPopPoster.alt=side<0
+  ?'City Pop coastal skyline at sunset with palm trees'
+  :'City Pop era illustrated portrait against a summer sunset';
+ cityPopPoster.width=420;
+ cityPopPoster.height=560;
+ cityPopPoster.draggable=false;
+ cityPopPoster.decoding='async';
+ cityPopPoster.loading='eager';
+ cityPopPoster.style.width='420px';
+ cityPopPoster.style.height='560px';
+ cityPopPoster.style.objectFit='cover';
+ cityPopPoster.style.display='block';
+ cityPopPoster.style.pointerEvents='none';
+ cityPopPoster.style.border='0';
+ const cityPopArtwork=new CSS3DObject(cityPopPoster);
+ cityPopArtwork.position.set(x-side*.235,2.55,frameZ);
+ cityPopArtwork.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+ cityPopArtwork.scale.set(.002,.002,.002);
+ room.add(cityPopArtwork);
+}
+
+// Brass wall sconces and warm light pools along the five-metre approach.
+for(const side of [-1,1]){
+ for(const z of [21.35,24.15]){
+  const x=side*3.53;
+  cube(.12,.32,.20,x,2.85,z,passageTrim);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.21,.22,24),new THREE.MeshStandardMaterial({color:0xe6c48b,emissive:0x9a5c27,emissiveIntensity:1.0}));
+  shade.position.set(x-side*.13,2.93,z);
+  room.add(shade);
+  const glow=new THREE.PointLight(0xffbd72,1.8,4.3,2);
+  glow.position.set(x-side*.22,2.8,z);
+  room.add(glow);
+ }
+}
+
+// Low lanterns and planters mark the transition where the corridor opens to the lounge.
+for(const side of [-1,1]){
+ const x=side*2.95,z=20.28;
+ cube(.62,.12,.62,x,.06,z,passageWallWood);
+ const lanternGlass=new THREE.Mesh(new THREE.BoxGeometry(.34,.7,.34),new THREE.MeshStandardMaterial({color:0xd1ad76,emissive:0x9a642c,emissiveIntensity:1.4,transparent:true,opacity:.68}));
+ lanternGlass.position.set(x,.49,z);room.add(lanternGlass);
+ const lanternTop=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.09,16),passageTrim);
+ lanternTop.position.set(x,.90,z);room.add(lanternTop);
+ const lamp=new THREE.PointLight(0xffba69,1.3,3,2);
+ lamp.position.set(x,.68,z);room.add(lamp);
+ const pot=new THREE.Mesh(new THREE.CylinderGeometry(.27,.34,.48,20),material('#503326'));
+ pot.position.set(side*2.72,.24,20.95);room.add(pot);
+ for(let n=0;n<5;n++){
+  const leaf=new THREE.Mesh(new THREE.ConeGeometry(.12,.82,8),material('#4a5a39'));
+  leaf.position.set(side*2.72+(n-2)*.12,.88,20.95+(n%2)*.08);
+  leaf.rotation.z=(n-2)*.16;room.add(leaf);
+ }
+}
+
+// Timber portal at the inner end of the approach, framing the view into the lounge.
+for(const x of [-3.72,3.72]){
+ cube(.22,4.3,.24,x,2.15,20.10,passagePanelWood);
+ cube(.34,.14,.34,x,4.25,20.10,passageTrim);
+}
+cube(7.5,.25,.28,0,4.22,20.10,passageWallWood);
+cube(7.35,.045,.07,0,4.08,19.93,passageTrim);
+
+// A narrow wood-panel ceiling treatment and four warm recessed lights over the passage.
+cube(7.35,.08,5.48,0,6.79,22.85,passageWallWood);
+for(const x of [-3.58,3.58])cube(.14,.18,5.5,x,6.68,22.85,passageTrim);
+for(const z of [20.55,22.05,23.55,25.05]){
+ cube(7.18,.12,.11,0,6.69,z,passagePanelWood);
+ for(const x of [-2.35,2.35]){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),passageBlack);
+  ring.position.set(x,6.61,z);room.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.035,24),new THREE.MeshStandardMaterial({color:0xffd09a,emissive:0xffa94b,emissiveIntensity:2.0}));
+  lens.position.set(x,6.57,z);room.add(lens);
+  const light=new THREE.PointLight(0xffbd75,1.1,4.5,2);
+  light.position.set(x,6.28,z);room.add(light);
+ }
+}
+
+// ADDITIONAL 10-METRE FRONT PASSAGE — total passage length is now approximately 15.45m.
+const passageExtensionCenter=30.60;
+const passageExtensionLength=10.0;
+
+// Tiled floor and brass grid continue seamlessly from the original corridor.
+const extensionFloor=new THREE.Mesh(new THREE.PlaneGeometry(7.15,passageExtensionLength),new THREE.MeshStandardMaterial({color:0x51483e,roughness:.9}));
+extensionFloor.rotation.x=-Math.PI/2;
+extensionFloor.position.set(0,-.166,passageExtensionCenter);
+room.add(extensionFloor);
+for(let row=0;row<11;row++)cube(7.1,.012,.018,0,-.151,25.62+row*.98,passageTrim);
+for(let col=0;col<8;col++)cube(.018,.012,9.92,-3.55+col*1.015,-.151,passageExtensionCenter);
+
+// Burgundy runner, matching gold borders and diamond pattern.
+const extensionRunner=new THREE.Mesh(new THREE.PlaneGeometry(2.28,9.82),new THREE.MeshStandardMaterial({color:0x4a2023,roughness:1}));
+extensionRunner.rotation.x=-Math.PI/2;
+extensionRunner.position.set(0,-.139,passageExtensionCenter);
+room.add(extensionRunner);
+for(const x of [-1.05,1.05])cube(.045,.018,9.65,x,-.126,passageExtensionCenter,passageTrim);
+for(const z of [25.72,35.48])cube(2.15,.018,.045,0,-.126,z,passageTrim);
+for(let n=0;n<21;n++){
+ const z=25.88+n*.46;
+ const diamond=cube(.24,.018,.24,0,-.119,z,passageTrim);diamond.rotation.y=Math.PI/4;
+ const inner=cube(.11,.02,.11,0,-.105,z,material('#402021'));inner.rotation.y=Math.PI/4;
+}
+
+// Walnut side walls, wainscoting and vertical battens extend ten metres.
+for(const side of [-1,1]){
+ const x=side*3.72;
+ cube(.18,3.65,10.02,x,1.79,passageExtensionCenter,passageWallWood);
+ cube(.205,1.12,9.96,x-side*.045,.63,passageExtensionCenter,passagePanelWood);
+ cube(.23,.10,10.0,x-side*.07,1.24,passageExtensionCenter,passageTrim);
+ cube(.23,.10,10.0,x-side*.07,.12,passageExtensionCenter,passageWallWood);
+ cube(.20,2.22,10.0,x-side*.06,2.48,passageExtensionCenter,passagePlaster);
+ for(let n=0;n<17;n++)cube(.055,3.38,.075,x-side*.13,1.82,25.78+n*.60,passagePanelWood);
+
+ // Repeat the two City Pop photo posters along both sides of the extension.
+ for(const z of [28.0,33.0]){
+  cube(.095,1.42,1.12,x-side*.14,2.55,z,passageTrim);
+  cube(.045,1.27,.97,x-side*.205,2.55,z,passageBlack);
+  const poster=document.createElement('img');
+  poster.src=side<0
+   ?'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-coastal-poster.jpg'
+   :'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-portrait-poster.jpg';
+  poster.alt=side<0?'City Pop coastal skyline poster':'City Pop portrait poster';
+  poster.width=420;poster.height=560;poster.draggable=false;poster.decoding='async';poster.loading='eager';
+  poster.style.width='420px';poster.style.height='560px';poster.style.objectFit='cover';
+  poster.style.display='block';poster.style.pointerEvents='none';poster.style.border='0';
+  const posterObject=new CSS3DObject(poster);
+  posterObject.position.set(x-side*.235,2.55,z);
+  posterObject.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+  posterObject.scale.set(.002,.002,.002);
+  room.add(posterObject);
+ }
+}
+
+// Warm brass sconces and ceiling lights continue at regular intervals.
+for(const side of [-1,1]){
+ for(const z of [27.0,30.5,34.0]){
+  const x=side*3.53;
+  cube(.12,.32,.20,x,2.85,z,passageTrim);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.21,.22,24),new THREE.MeshStandardMaterial({color:0xe6c48b,emissive:0x9a5c27,emissiveIntensity:1.0}));
+  shade.position.set(x-side*.13,2.93,z);room.add(shade);
+  const glow=new THREE.PointLight(0xffbd72,1.8,4.3,2);
+  glow.position.set(x-side*.22,2.8,z);room.add(glow);
+ }
+}
+cube(7.35,.08,10.02,0,6.79,passageExtensionCenter,passageWallWood);
+for(const x of [-3.58,3.58])cube(.14,.18,10.0,x,6.68,passageExtensionCenter,passageTrim);
+for(const z of [27.0,29.8,32.6,34.8]){
+ cube(7.18,.12,.11,0,6.69,z,passagePanelWood);
+ for(const x of [-2.35,2.35]){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),passageBlack);ring.position.set(x,6.61,z);room.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.035,24),new THREE.MeshStandardMaterial({color:0xffd09a,emissive:0xffa94b,emissiveIntensity:2.0}));
+  lens.position.set(x,6.57,z);room.add(lens);
+  const light=new THREE.PointLight(0xffbd75,1.1,4.5,2);light.position.set(x,6.28,z);room.add(light);
+ }
+}
+
+// Timber portal connects the original passage and its extension.
+for(const x of [-3.72,3.72]){
+ cube(.22,4.3,.24,x,2.15,25.62,passagePanelWood);
+ cube(.34,.14,.34,x,4.25,25.62,passageTrim);
+}
+cube(7.5,.25,.28,0,4.22,25.62,passageWallWood);
+cube(7.35,.045,.07,0,4.08,25.45,passageTrim);
+
+// Walnut and cognac leather palette.
+const leather=material('#5b3024');
+const leatherLight=material('#754333');
+const leatherDark=material('#321b16');
+const cushionMat=material('#875644');
+const sofaSeam=material('#3b211b');
+const tableWood=material('#44291d');
+const tableTop=material('#785033');
+const brassTrim=material('#b18a54');
+const creamShade=new THREE.MeshStandardMaterial({color:0xd9b784,emissive:0x6f4520,emissiveIntensity:.35,roughness:.75});
+
+function addSofa(){
+ // Low walnut plinth and leather base.
+ cube(5.15,.28,1.55,0,.28,8.55,leatherDark);
+ cube(4.92,.29,1.42,0,.49,8.48,leather);
+ // Three distinct seat cushions.
+ for(let n=0;n<3;n++){
+  const x=-1.62+n*1.62;
+  cube(1.54,.22,1.17,x,.70,8.36,cushionMat);
+  cube(1.42,.035,.035,x,.815,7.79,sofaSeam);
+  // Back cushion with a subtle lean.
+  const back=cube(1.54,.91,.34,x,1.14,9.12,leatherLight);
+  back.rotation.x=-.08;
+  cube(1.25,.035,.025,x,1.35,8.935,sofaSeam);
+ }
+ // Thick upholstered arms and a tailored top roll.
+ cube(.42,.83,1.58,-2.37,.79,8.52,leather);
+ cube(.42,.83,1.58,2.37,.79,8.52,leather);
+ cube(4.48,.09,.13,0,1.60,9.13,leatherLight);
+ for(const x of [-2.12,2.12])for(const z of [7.95,9.05]){
+  cube(.16,.32,.16,x,.02,z,tableWood);
+ }
+ // A pair of soft accent pillows.
+ const pillow1=cube(.72,.48,.22,-1.72,1.27,8.83,material('#9a7655'));
+ pillow1.rotation.z=-.18;
+ const pillow2=cube(.72,.48,.22,1.72,1.27,8.83,material('#6a5140'));
+ pillow2.rotation.z=.18;
+}
+addSofa();
+
+function addLoungeChair(x,z,angle){
+ const g=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.BoxGeometry(1.62,.27,1.48),leatherDark);
+ base.position.set(0,.36,0);g.add(base);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(1.48,.23,1.20),cushionMat);
+ seat.position.set(0,.57,-.06);g.add(seat);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,.95,.32),leatherLight);
+ back.position.set(0,1.04,.55);back.rotation.x=-.1;g.add(back);
+ for(const sx of [-.72,.72]){
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.22,.62,1.35),leather);
+  arm.position.set(sx,.72,0);g.add(arm);
+ }
+ for(const sx of [-.62,.62])for(const sz of [-.55,.52]){
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.32,.12),tableWood);
+  leg.position.set(sx,.04,sz);g.add(leg);
+ }
+ g.position.set(x,0,z);g.rotation.y=angle;room.add(g);
+}
+addLoungeChair(-5.0,6.1,Math.PI/2);
+addLoungeChair(5.0,6.1,-Math.PI/2);
+
+// Main low coffee table with a dark walnut top.
+cube(3.1,.15,1.32,0,.72,5.85,tableWood);
+cube(3.18,.065,1.38,0,.82,5.85,tableTop);
+for(const x of [-1.32,1.32])for(const z of [5.35,6.35]){
+ cube(.12,.62,.12,x,.38,z,tableWood);
+}
+cube(2.86,.025,.035,0,.865,5.19,brassTrim);
+
+// Coffee-table styling: two small candle lamps and a ceramic vase.
+function addCandle(x,z){
+ const cup=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.16,24),brassTrim);
+ cup.position.set(x,.93,z);room.add(cup);
+ const wax=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.08,20),creamShade);
+ wax.position.set(x,1.04,z);room.add(wax);
+ const flame=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),new THREE.MeshBasicMaterial({color:0xffc16d}));
+ flame.position.set(x,1.11,z);room.add(flame);
+}
+addCandle(-.92,5.82);addCandle(.92,5.82);
+const vase=new THREE.Mesh(new THREE.CylinderGeometry(.11,.17,.35,24),material('#8c6547'));
+vase.position.set(0,1.02,5.76);room.add(vase);
+for(let n=0;n<5;n++){
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,.62,8),material('#435039'));
+ stem.position.set((n-2)*.08,1.45,5.76+(n%2)*.06);
+ stem.rotation.z=(n-2)*.16;room.add(stem);
+ const flower=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),material(n%2?'#b98e66':'#d2b07b'));
+ flower.position.set((n-2)*.11,1.76+(n%2)*.04,5.76+(n%2)*.06);room.add(flower);
+}
+
+// Matching walnut side tables and glowing table lamps.
+function addSideTable(x,z){
+ cube(.9,.12,.9,x,.64,z,tableWood);
+ cube(.96,.07,.96,x,.73,z,tableTop);
+ for(const dx of [-.32,.32])for(const dz of [-.32,.32])cube(.09,.63,.09,x+dx,.30,z+dz,tableWood);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.42,16),brassTrim);
+ stem.position.set(x,.99,z);room.add(stem);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.16,.28,.24,24),creamShade);
+ shade.position.set(x,1.30,z);room.add(shade);
+ const light=new THREE.PointLight(0xffc47c,2.0,4.2,2);
+ light.position.set(x,1.35,z);room.add(light);
+}
+addSideTable(-5.85,8.6);
+addSideTable(5.85,8.6);
+
+// A low reading bench near the side lounge corners.
+for(const x of [-5.45,5.45]){
+ cube(1.35,.18,.58,x,.43,4.45,leatherDark);
+ cube(1.25,.20,.52,x,.61,4.45,cushionMat);
+}
+
+// PHOTOGRAPHIC DRAGON CEILING PANEL — the user's actual reference photo crop.
+const dragonCeilingFrame=material('#a77d48');
+const dragonPanelCenter={x:2.15,z:7.475};
+cube(3.94,.045,.075,dragonPanelCenter.x,6.865,dragonPanelCenter.z-2.08,dragonCeilingFrame);
+cube(3.94,.045,.075,dragonPanelCenter.x,6.865,dragonPanelCenter.z+2.08,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelCenter.x-1.97,6.865,dragonPanelCenter.z,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelCenter.x+1.97,6.865,dragonPanelCenter.z,dragonCeilingFrame);
+
+const dragonCeilingImage=document.createElement('img');
+dragonCeilingImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dragon-ceiling-panel.jpg';
+dragonCeilingImage.alt='Dragon ceiling painting from the reference photograph';
+dragonCeilingImage.width=366;
+dragonCeilingImage.height=362;
+dragonCeilingImage.draggable=false;
+dragonCeilingImage.decoding='async';
+dragonCeilingImage.loading='eager';
+dragonCeilingImage.style.width='366px';
+dragonCeilingImage.style.height='362px';
+dragonCeilingImage.style.objectFit='cover';
+dragonCeilingImage.style.display='block';
+dragonCeilingImage.style.pointerEvents='none';
+dragonCeilingImage.style.backfaceVisibility='visible';
+dragonCeilingImage.style.border='0';
+dragonCeilingImage.onerror=()=>console.error('Dragon ceiling photograph failed to load.');
+const dragonCeilingPhoto=new CSS3DObject(dragonCeilingImage);
+dragonCeilingPhoto.position.set(dragonPanelCenter.x,6.885,dragonPanelCenter.z);
+dragonCeilingPhoto.rotation.x=Math.PI/2;
+dragonCeilingPhoto.scale.set(.01,.01,.01);
+room.add(dragonCeilingPhoto);
+
+// MATCHING LEFT-SIDE DRAGON PANEL — paired across the center ceiling beam.
+const dragonPanelLeft={x:-2.15,z:7.475};
+cube(3.94,.045,.075,dragonPanelLeft.x,6.865,dragonPanelLeft.z-2.08,dragonCeilingFrame);
+cube(3.94,.045,.075,dragonPanelLeft.x,6.865,dragonPanelLeft.z+2.08,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelLeft.x-1.97,6.865,dragonPanelLeft.z,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelLeft.x+1.97,6.865,dragonPanelLeft.z,dragonCeilingFrame);
+
+const dragonCeilingImageLeft=document.createElement('img');
+dragonCeilingImageLeft.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dragon-ceiling-panel.jpg';
+dragonCeilingImageLeft.alt='Matching dragon ceiling painting on the left side';
+dragonCeilingImageLeft.width=366;
+dragonCeilingImageLeft.height=362;
+dragonCeilingImageLeft.draggable=false;
+dragonCeilingImageLeft.decoding='async';
+dragonCeilingImageLeft.loading='eager';
+dragonCeilingImageLeft.style.width='366px';
+dragonCeilingImageLeft.style.height='362px';
+dragonCeilingImageLeft.style.objectFit='cover';
+dragonCeilingImageLeft.style.transform='scaleX(-1)'; // mirror toward the centerline for bilateral symmetry.
+dragonCeilingImageLeft.style.display='block';
+dragonCeilingImageLeft.style.pointerEvents='none';
+dragonCeilingImageLeft.style.backfaceVisibility='visible';
+dragonCeilingImageLeft.style.border='0';
+dragonCeilingImageLeft.onerror=()=>console.error('Left dragon ceiling photograph failed to load.');
+const dragonCeilingPhotoLeft=new CSS3DObject(dragonCeilingImageLeft);
+dragonCeilingPhotoLeft.position.set(dragonPanelLeft.x,6.885,dragonPanelLeft.z);
+dragonCeilingPhotoLeft.rotation.x=Math.PI/2;
+dragonCeilingPhotoLeft.scale.set(.01,.01,.01);
+room.add(dragonCeilingPhotoLeft);
+const dragonPanelGlowLeft=new THREE.PointLight(0xffc47c,1.1,4.5,2);
+dragonPanelGlowLeft.position.set(dragonPanelLeft.x,6.45,dragonPanelLeft.z);
+room.add(dragonPanelGlowLeft);
+
+const dragonPanelGlow=new THREE.PointLight(0xffc47c,1.1,4.5,2);
+dragonPanelGlow.position.set(dragonPanelCenter.x,6.45,dragonPanelCenter.z);
+room.add(dragonPanelGlow);
+
+// Coffered walnut ceiling with framed panels.
+const ceilingPanelA=material('#5a3b28');
+const ceilingPanelB=material('#68462f');
+for(let row=0;row<6;row++){
+ const z=-2.45+row*4.75;
+ for(let col=0;col<6;col++){
+  const x=-9.75+col*3.9;
+  cube(3.72,.035,4.48,x,6.925,z,((row+col)%2)?ceilingPanelA:ceilingPanelB);
+ }
+}
+const ceilingBeam=material('#3c261b');
+for(const x of [-11,-7.8,-3.9,0,3.9,7.8,11]){
+ cube(.16,.22,24.5,x,6.82,7.5,ceilingBeam);
+}
+for(const z of [-4.35,.35,5.1,9.85,14.6,19.1,23.6]){
+ cube(17.2,.22,.18,0,6.82,z,ceilingBeam);
+}
+const ceilingBrass=material('#b58a54');
+const downlightHousing=material('#2b2119');
+for(const z of [-1.8,5.8,13.4,21.0]){
+ for(const x of [-6.35,-2.15,2.15,6.35]){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.055,32),downlightHousing);
+  ring.position.set(x,6.67,z);room.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.035,32),new THREE.MeshStandardMaterial({color:0xffd39a,emissive:0xffb45c,emissiveIntensity:2.2}));
+  lens.position.set(x,6.635,z);room.add(lens);
+  const pool=new THREE.PointLight(0xffbd75,1.35,6.2,2);
+  pool.position.set(x,6.35,z);room.add(pool);
+ }
+}
+for(const z of [2.2,9.5,16.8,24.1]){
+ const cove=new THREE.Mesh(new THREE.BoxGeometry(20,.045,.07),new THREE.MeshStandardMaterial({color:0xffc77b,emissive:0xff9d42,emissiveIntensity:1.25}));
+ cove.position.set(0,6.76,z);room.add(cove);
+}
+
+// FULL LIGHTING SCENE — switch on and balance every fixture throughout the entrance and lounge.
+const indirectLedMat=new THREE.MeshStandardMaterial({
+ color:0xffc47c,
+ emissive:0xffa94b,
+ emissiveIntensity:3.0,
+ roughness:.28
+});
+const ledFloorMat=new THREE.MeshStandardMaterial({
+ color:0xffbd73,
+ emissive:0xffa346,
+ emissiveIntensity:2.7,
+ roughness:.35
+});
+
+// Continuous warm indirect lines along the entrance passage ceiling and skirting.
+for(const side of [-1,1]){
+ const ceilingEdge=new THREE.Mesh(new THREE.BoxGeometry(.055,.045,5.25),indirectLedMat);
+ ceilingEdge.position.set(side*3.39,6.64,22.85);room.add(ceilingEdge);
+ const skirtingEdge=new THREE.Mesh(new THREE.BoxGeometry(.045,.055,5.22),ledFloorMat);
+ skirtingEdge.position.set(side*3.48,.19,22.85);room.add(skirtingEdge);
+}
+// Soft luminous wash on the passage floor, not just bright bulbs.
+for(const z of [21.0,23.0,25.0]){
+ const wash=new THREE.PointLight(0xffb96d,2.15,5.2,2);
+ wash.position.set(0,1.55,z);room.add(wash);
+}
+// Additional warm pools between the lounge furniture and the DJ booth.
+for(const p of [
+ [-7.2,2.2,8.0],[7.2,2.2,8.0],
+ [-7.4,2.3,14.0],[7.4,2.3,14.0],
+ [-4.8,2.0,3.2],[4.8,2.0,3.2]
+]){
+ const fill=new THREE.PointLight(0xffb96d,1.65,6.2,2);
+ fill.position.set(p[0],p[1],p[2]);room.add(fill);
+}
+
+// Raise every existing lamp and LED output in one pass so no fixture is left dim.
+scene.traverse(object=>{
+ if(object.isPointLight){
+  object.intensity*=object.distance>20?1.12:1.32;
+  if(object.distance>0)object.distance*=1.14;
+ }
+ if(object.isHemisphereLight)object.intensity*=1.12;
+ const mats=Array.isArray(object.material)?object.material:(object.material?[object.material]:[]);
+ for(const mat of mats){
+  if(mat.emissive && mat.emissiveIntensity>0){
+   mat.emissiveIntensity=Math.min(3.8,mat.emissiveIntensity*1.22);
+  }
+ }
+});
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.18;
+
+let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:16.5,yaw:0,pitch:-.08});
+const pressed=new Set();
+const djPlayerModal=document.getElementById('djPlayerModal');
+const djSession01=document.getElementById('djSession01');
+const djSession02=document.getElementById('djSession02');
+function openDJPlayer(){
+ djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
+ djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ djPlayerModal.classList.add('open');
+ djPlayerModal.setAttribute('aria-hidden','false');
+}
+function closeDJPlayer(){
+ djPlayerModal.classList.remove('open');
+ djPlayerModal.setAttribute('aria-hidden','true');
+ djSession01.removeAttribute('src');
+ djSession02.removeAttribute('src');
+}
+// Bind the video player directly to the visible DJ photo, not only to an invisible raycast plane.
+djPhotoElement.addEventListener('pointerdown',e=>{e.stopPropagation();});
+djPhotoElement.addEventListener('click',e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ openDJPlayer();
+});
+djPhotoElement.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();openDJPlayer();}
+});
+djPhotoElement.tabIndex=0;
+djPhotoElement.setAttribute('role','button');
+djPhotoElement.setAttribute('aria-label','DJをタップしてDJセッション動画を開く');
+document.getElementById('djPlayerClose').addEventListener('click',closeDJPlayer);
+djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPlayer()});
+const entranceRaycaster=new THREE.Raycaster();
+const entrancePointer=new THREE.Vector2();
+let pointerStartX=0,pointerStartY=0;
+function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
+const homeButton=document.getElementById('homeViewBtn');
+const outsideModeBtn=document.getElementById('outsideModeBtn');
+const loungeMusicButton=document.getElementById('loungeMusic');
+const loungeMusicLabel=document.getElementById('loungeMusicLabel');
+const loungeMusicFrame=document.getElementById('loungeMusicFrame');
+const loungeMusicVideo=document.getElementById('loungeMusicVideo');
+let loungeMusicPlaying=false;
+function startLoungeMusic(){
+ loungeMusicVideo.src='https://www.youtube.com/embed/bZOaoGk7QmA?autoplay=1&playsinline=1&rel=0';
+ loungeMusicFrame.classList.add('open');
+ loungeMusicButton.classList.add('playing');
+ loungeMusicLabel.textContent='LOUNGE MUSIC ON · STOP';
+ loungeMusicButton.setAttribute('aria-label','ラウンジBGMを停止');
+ loungeMusicPlaying=true;
+}
+function stopLoungeMusic(){
+ loungeMusicVideo.removeAttribute('src');
+ loungeMusicFrame.classList.remove('open');
+ loungeMusicButton.classList.remove('playing');
+ loungeMusicLabel.textContent='PLAY LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');
+ loungeMusicPlaying=false;
+}
+loungeMusicButton.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(loungeMusicPlaying)stopLoungeMusic();else startLoungeMusic();
+});
+
+let outdoorVisible=false;
+function setOutdoorVisible(show){
+ outdoorVisible=!!show;
+ outdoorGroup.visible=outdoorVisible;
+ outsideApron.visible=outdoorVisible;
+ outsideWarmWash.visible=outdoorVisible;
+ outsideViewPanel.visible=false;
+ if(outdoorVisible){
+  stage.style.backgroundImage='linear-gradient(180deg,rgba(10,12,32,.04),rgba(18,12,26,.12)),url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
+  stage.style.backgroundSize='cover';
+  stage.style.backgroundPosition='center center';
+  stage.style.backgroundRepeat='no-repeat';
+  stage.style.backgroundColor='#34242d';
+  scene.fog.color.set(0x65475a);scene.fog.near=78;scene.fog.far=145;
+  camera.fov=82;camera.updateProjectionMatrix();
+  outsideModeBtn.textContent='↩ LOUNGE';
+ }else{
+  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
+  scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
+  camera.fov=68;camera.updateProjectionMatrix();
+  outsideModeBtn.textContent='↗ OUTSIDE';
+ }
+}
+function syncOutdoorVisibility(){
+ const shouldShow=entranceOpen||camera.position.z>36.1;
+ if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
+}
+function toggleOutdoorMode(){
+ pressed.clear();lookActive=false;
+ if(!outdoorVisible){
+  entranceOpen=true;
+  camera.position.set(0,4.35,64.0);yaw=0;pitch=.10;
+  setOutdoorVisible(true);
+ }else{
+  entranceOpen=false;
+  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+  setOutdoorVisible(false);
+ }
+ updateCameraLook();
+}
+outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+function resetToHome(){
+ pressed.clear();lookActive=false;entranceOpen=false;
+ camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+ yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+ setOutdoorVisible(false);updateCameraLook();
+}
+homeButton.addEventListener('click',e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ resetToHome();
+});
+const moveButtons=[...document.querySelectorAll('[data-move]')];
+const movementAliases={forward:['w','arrowup'],back:['s','arrowdown'],left:['a','arrowleft'],right:['d','arrowright']};
+canvas.addEventListener('pointerdown',e=>{
+ lookActive=true;lastX=e.clientX;lastY=e.clientY;
+ pointerStartX=e.clientX;pointerStartY=e.clientY;
+ try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!lookActive)return;
+ yaw-=(e.clientX-lastX)*.004;
+ pitch=Math.max(-.62,Math.min(.48,pitch-(e.clientY-lastY)*.003));
+ lastX=e.clientX;lastY=e.clientY;
+});
+const stopLook=()=>{lookActive=false};
+canvas.addEventListener('pointerup',e=>{
+ const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;
+ if(Math.hypot(dx,dy)<9){
+  const rect=canvas.getBoundingClientRect();
+  entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
+  entranceRaycaster.setFromCamera(entrancePointer,camera);
+  if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
+ }
+ stopLook();
+});
+canvas.addEventListener('pointercancel',stopLook);
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){
+  e.preventDefault();pressed.add(k);
+ }
+});
+window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
+window.addEventListener('blur',()=>pressed.clear());
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
+moveButtons.forEach(btn=>{
+ const direction=btn.dataset.move;
+ const keys=movementAliases[direction];
+ const down=e=>{e.preventDefault();e.stopPropagation();keys.forEach(k=>pressed.add(k));try{btn.setPointerCapture(e.pointerId)}catch(_){}};
+ const up=e=>{e.preventDefault();keys.forEach(k=>pressed.delete(k))};
+ btn.addEventListener('pointerdown',down);
+ btn.addEventListener('pointerup',up);
+ btn.addEventListener('pointercancel',up);
+ btn.addEventListener('lostpointercapture',up);
+});
+function updateMovement(){
+ let forward=0,strafe=0;
+ if(movementAliases.forward.some(k=>pressed.has(k)))forward+=1;
+ if(movementAliases.back.some(k=>pressed.has(k)))forward-=1;
+ if(movementAliases.right.some(k=>pressed.has(k)))strafe+=1;
+ if(movementAliases.left.some(k=>pressed.has(k)))strafe-=1;
+ if(forward||strafe){
+  const len=Math.hypot(forward,strafe);forward/=len;strafe/=len;
+  const speed=.105;
+  const fx=Math.sin(yaw),fz=-Math.cos(yaw);
+  const rx=Math.cos(yaw),rz=Math.sin(yaw);
+  camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
+  camera.position.z=Math.max(-1.15,Math.min(82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+ }
+}
+function updateCameraLook(){
+ const cp=Math.cos(pitch);
+ camera.lookAt(
+  camera.position.x+Math.sin(yaw)*cp,
+  camera.position.y+Math.sin(pitch),
+  camera.position.z-Math.cos(yaw)*cp
+ );
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
+
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+</script></body></html>
