@@ -24,23 +24,65 @@ cube(2.8,.18,1.5,0,.35,1.2,material('#171513'));cube(2.5,.08,1.25,0,.48,1.2,mate
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=false,lastX=0,lastY=0,rotation=0,zoom=10;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotation+=(e.clientX-lastX)*.006;camera.position.y=Math.max(2.4,Math.min(4.2,camera.position.y-(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',e=>{down=false;const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable)[0];if(hit)showRecord(hit.object.userData.idx)});canvas.addEventListener('wheel',e=>{zoom=Math.max(7,Math.min(14,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:true});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
-function showRecord(i){const d=records[i];['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]);const img=document.getElementById('artwork'),link=document.getElementById('appleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}document.querySelector('#detail').style.display='flex'}
+function showRecord(i){
+ const d=records[i];
+ ['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]);
+ const img=document.getElementById('artwork'),link=document.getElementById('appleLink');
+ if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}
+ if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}
+ document.querySelector('#detail').style.display='flex';
+}
+function normalizeAlbumText(value){
+ return String(value||'').toLocaleLowerCase().normalize('NFKD').replace(/[^\\p{L}\\p{N}]/gu,'');
+}
 function searchAppleArtwork(record,index){
+ const aliases={'山下達郎':'Tatsuro Yamashita'};
+ const artistQuery=aliases[record[0]]||record[0];
  const callback='__vinylAppleCallback'+index,script=document.createElement('script');
- window[callback]=payload=>{try{
-  const results=Array.isArray(payload.results)?payload.results:[];
-  const title=record[1].toLocaleLowerCase(),artist=record[0].toLocaleLowerCase();
-  let item=results.find(x=>x.wrapperType==='collection'&&x.collectionName&&x.collectionName.toLocaleLowerCase().includes(title)&&x.artistName&&x.artistName.toLocaleLowerCase().includes(artist));
-  if(!item)item=results.find(x=>x.wrapperType==='collection'&&x.collectionName&&x.collectionName.toLocaleLowerCase().includes(title));
-  if(item&&item.artworkUrl100){
-   record[6]=item.artworkUrl100.replace(/100x100/g,'600x600');
-   record[7]=item.collectionViewUrl||'';
-   const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
-   loader.load(record[6],texture=>{texture.colorSpace=THREE.SRGBColorSpace;clickable.filter(o=>o.userData.idx===index).forEach(o=>{o.material=new THREE.MeshStandardMaterial({map:texture,roughness:.9});});},undefined,()=>{});
-  }
- }finally{delete window[callback];script.remove();}};
- const url='https://itunes.apple.com/search?term='+encodeURIComponent(record[0]+' '+record[1])+'&entity=album&country=jp&limit=10&lang=ja_jp&callback='+callback;
- script.src=url;script.onerror=()=>{delete window[callback];script.remove()};document.head.appendChild(script);
+ let completed=false;
+ const finish=()=>{if(completed)return;completed=true;delete window[callback];script.remove()};
+ window[callback]=payload=>{
+  try{
+   const results=Array.isArray(payload.results)?payload.results:[];
+   const wantedTitle=normalizeAlbumText(record[1]);
+   const wantedArtist=normalizeAlbumText(artistQuery);
+   let best=null,bestScore=-1;
+   for(const item of results){
+    if(!item.artworkUrl100||!item.collectionName)continue;
+    const title=normalizeAlbumText(item.collectionName);
+    const artist=normalizeAlbumText(item.artistName);
+    let score=0;
+    if(title===wantedTitle)score+=10;
+    else if(title.includes(wantedTitle)||wantedTitle.includes(title))score+=6;
+    if(artist && (artist.includes(wantedArtist)||wantedArtist.includes(artist)))score+=7;
+    if(score>bestScore){best=item;bestScore=score;}
+   }
+   if(best&&bestScore>=6){
+    record[6]=best.artworkUrl100.replace(/100x100/g,'600x600');
+    record[7]=best.collectionViewUrl||'';
+    const matches=clickable.filter(o=>o.userData.idx===index);
+    const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+    loader.load(record[6],texture=>{
+     texture.colorSpace=THREE.SRGBColorSpace;
+     matches.forEach(base=>{
+      const front=new THREE.Mesh(
+       new THREE.PlaneGeometry(.86,1.17),
+       new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide})
+      );
+      front.position.set(base.position.x,base.position.y,base.position.z+.052);
+      front.userData.idx=index;
+      front.visible=base.visible;
+      room.add(front);
+      clickable.push(front);
+     });
+    },undefined,()=>{});
+   }
+  }catch(error){}
+  finish();
+ };
+ const query=encodeURIComponent(artistQuery+' '+record[1]);
+ const url='https://itunes.apple.com/search?term='+query+'&media=music&entity=album&country=us&limit=25&lang=en_us&callback='+callback;
+ script.async=true;script.src=url;script.onerror=finish;document.head.appendChild(script);
 }
 records.forEach((record,index)=>searchAppleArtwork(record,index));
 
