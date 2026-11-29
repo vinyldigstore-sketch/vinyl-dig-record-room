@@ -769,40 +769,63 @@ for(const x of [-.305,.305]){
 }
 
 // Articulated arms, bent forward toward the mixer and decks.
+// Articulated arms reach forward and rest naturally on both turntables.
+function makeLimbSegment(parent,start,end,radius,mat){
+ const a=new THREE.Vector3(...start),b=new THREE.Vector3(...end);
+ const delta=new THREE.Vector3().subVectors(b,a);
+ const length=delta.length();
+ const mesh=new THREE.Mesh(
+  new THREE.CapsuleGeometry(radius,Math.max(.01,length-radius*2),5,10),
+  mat
+ );
+ mesh.position.copy(a).add(b).multiplyScalar(.5);
+ mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+ parent.add(mesh);
+ return mesh;
+}
 function makeDJArm(side){
  const shoulder=new THREE.Group();
- shoulder.position.set(side*.39,2.08,.015);
+ shoulder.position.set(side*.39,2.08,.025);
  djGroup.add(shoulder);
- djCapsule(.145,.46,djJacket,shoulder,0,-.25,.08);
- const cuff=djMesh(new THREE.CylinderGeometry(.125,.13,.13,14),djJacketDark,shoulder,0,-.49,.27);
- cuff.rotation.x=2.18;
+
+ const elbowPos=[side*.25,-.43,.36];
+ makeLimbSegment(shoulder,[0,0,0],elbowPos,.135,djJacket);
  const elbow=new THREE.Group();
- elbow.position.set(0,-.48,.34);
+ elbow.position.set(...elbowPos);
  shoulder.add(elbow);
- djCapsule(.105,.43,djJacket,elbow,0,-.22,.055);
- djCapsule(.078,.15,djSkin,elbow,0,-.44,.22);
- djMesh(new THREE.SphereGeometry(.105,16,12),djSkin,elbow,0,-.49,.26);
- // Jacket sleeve seam.
- const seam=djMesh(new THREE.TorusGeometry(.12,.012,6,20),djGold,elbow,0,-.39,.17);
- seam.rotation.x=Math.PI/2;
- return {shoulder,elbow};
+
+ const wristPos=[side*.43,-.39,.43];
+ makeLimbSegment(elbow,[0,0,0],wristPos,.094,djJacket);
+ // Cuff and skin wrist connect the sleeve to a horizontal palm.
+ const cuff=djMesh(new THREE.CylinderGeometry(.105,.11,.13,14),djJacketDark,
+  elbow,wristPos[0]*.82,wristPos[1]*.82,wristPos[2]*.82);
+ const wrist=djMesh(new THREE.CapsuleGeometry(.065,.10,4,8),djSkin,
+  elbow,wristPos[0]*.94,wristPos[1]*.94,wristPos[2]*.94);
+ const hand=new THREE.Group();
+ hand.position.set(...wristPos);
+ elbow.add(hand);
+
+ // Palm is parallel to the record surface; fingers reach toward the front edge.
+ djMesh(new THREE.BoxGeometry(.22,.065,.19),djSkin,hand,0,0,0);
+ for(let n=0;n<4;n++){
+  const finger=djMesh(new THREE.CapsuleGeometry(.022,.105,4,8),djSkin,
+   hand,(n-1.5)*.052,-.012,.135);
+  finger.rotation.x=Math.PI/2;
+ }
+ const thumb=djMesh(new THREE.CapsuleGeometry(.025,.085,4,8),djSkin,
+  hand,side*.135,-.012,.035);
+ thumb.rotation.y=side*.55;
+ thumb.rotation.x=Math.PI/2;
+ // Fingertips and palm make light contact with the vinyl, not a fist.
+ return {shoulder,elbow,hand,side};
 }
 const djLeftArm=makeDJArm(-1);
 const djRightArm=makeDJArm(1);
+const djHands=[djLeftArm.hand,djRightArm.hand];
 
-// Slim wrists and hands visible over the mixer controls.
-const djHands=[];
-for(const side of [-1,1]){
- const hand=new THREE.Group();
- hand.position.set(side*.72,1.23,-2.12);
- djGroup.add(hand);
- djMesh(new THREE.SphereGeometry(.11,14,10),djSkin,hand,0,0,.02);
- for(let n=0;n<4;n++){
-  const finger=djCapsule(.026,.11,djSkin,hand,(n-1.5)*.045,-.075,.085);
-  finger.rotation.x=1.0;
- }
- djHands.push(hand);
-}
+// The wrists finish directly over the two platter surfaces.
+djLeftArm.elbow.position.set(-.25,-.43,.36);
+djRightArm.elbow.position.set(.25,-.43,.36);
 
 // Small DJ jewellery catches the shelf lighting.
 const pendant=djMesh(new THREE.TorusGeometry(.07,.012,6,18),djGold,djGroup,0,1.39,.38);
@@ -810,18 +833,19 @@ pendant.rotation.x=Math.PI/2;
 
 function animateDJ(time){
  const beat=time*2.15;
- djGroup.position.y=Math.sin(beat)*.024;
- djGroup.rotation.y=Math.sin(time*.53)*.025;
+ djGroup.position.y=Math.sin(beat)*.018;
+ djGroup.rotation.y=Math.sin(time*.53)*.012;
  djHeadPivot.rotation.x=.06+Math.sin(beat*1.35)*.105;
  djHeadPivot.rotation.y=Math.sin(time*.72)*.07;
- djLeftArm.shoulder.rotation.x=2.15+Math.sin(beat+0.5)*.13;
- djRightArm.shoulder.rotation.x=2.05+Math.sin(beat*1.12+1.1)*.16;
- djLeftArm.shoulder.rotation.z=-.12+Math.sin(beat*.82)*.08;
- djRightArm.shoulder.rotation.z=.12-Math.sin(beat*.9+1)*.08;
- djLeftArm.elbow.rotation.x=.22+Math.sin(beat*1.45)*.15;
- djRightArm.elbow.rotation.x=.28+Math.sin(beat*1.25+1.4)*.17;
- djHands[0].rotation.y=Math.sin(beat*1.35)*.24;
- djHands[1].rotation.y=Math.sin(beat*1.55+1.3)*.3;
+ // Keep both arms extended toward the platters; only add subtle beat-driven motion.
+ djLeftArm.shoulder.rotation.x=.025+Math.sin(beat+.5)*.025;
+ djRightArm.shoulder.rotation.x=.025+Math.sin(beat*1.12+1.1)*.025;
+ djLeftArm.shoulder.rotation.z=-.025+Math.sin(beat*.82)*.025;
+ djRightArm.shoulder.rotation.z=.025-Math.sin(beat*.9+1)*.025;
+ djLeftArm.elbow.rotation.x=.015+Math.sin(beat*1.45)*.025;
+ djRightArm.elbow.rotation.x=.015+Math.sin(beat*1.25+1.4)*.025;
+ djLeftArm.hand.rotation.y=Math.sin(beat*1.35)*.035;
+ djRightArm.hand.rotation.y=Math.sin(beat*1.55+1.3)*.035;
 }
 
 // LOUNGE INTERIOR — warm walnut floor, leather seating, tables and coffered ceiling.
