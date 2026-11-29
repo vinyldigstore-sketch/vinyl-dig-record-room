@@ -583,13 +583,17 @@ makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
 function animateEntrance(){
  for(const leaf of entranceDoorLeaves){
+  // The approved photograph already depicts the doors standing open.
+  // Hide the physical leaves while the full entrance composition is displayed,
+  // so two sets of doors do not overlap.
+  leaf.group.visible=!entranceOpen;
   const target=entranceOpen?leaf.openAngle:0;
   leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
  }
 }
 // OUTSIDE VIEW — a photographic City Pop scene with the VINYL DIG limousine.
 const outsideViewImage=document.createElement('img');
-outsideViewImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-limousine-street.jpg.png';
+outsideViewImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-approved-limousine-entrance.jpg';
 outsideViewImage.alt='Black stretch limousine waiting on a wet waterfront street at a pink and blue city-pop sunset';
 outsideViewImage.width=1200;
 outsideViewImage.height=675;
