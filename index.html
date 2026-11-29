@@ -1,33 +1,13 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
-#djVideoFallback{display:none;position:absolute;z-index:9;left:5%;right:5%;top:50%;transform:translateY(-50%);padding:14px;background:rgba(18,15,12,.94);border:2px solid #c49a5c;box-shadow:0 10px 40px #000b;color:#f0dfc6}
-#djVideoFallback.open{display:block}
-#djVideoFallback .fallback-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;letter-spacing:.1em}
-#djVideoFallback .fallback-close{padding:5px 12px;font-size:18px}
-#djVideoFallback .fallback-tabs{display:flex;gap:8px;margin:8px 0}
-#djVideoFallback .fallback-tabs button{flex:1}
-#djVideoFallback iframe{width:100%;aspect-ratio:16/9;border:0;background:#050505}
-#djScreenOpenBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:rgba(23,19,15,.9);color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#djScreenOpenBtn:active{background:#735236;color:#fff}
 #homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
 .move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
 .move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
 .move-btn{width:38px;height:38px;padding:0;border-radius:8px;background:#30271e;color:#f0d5ad;border:1px solid #92724d;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
 .move-btn:active{background:#735236;color:#fff}
-.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}.world-dj-screen{width:760px;min-height:430px;padding:18px 20px 16px;background:rgba(20,17,14,.9);border:3px solid rgba(214,173,112,.98);box-shadow:0 18px 65px rgba(0,0,0,.78),0 0 28px rgba(218,167,97,.25),inset 0 0 38px rgba(218,167,97,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;pointer-events:auto;user-select:none}
-.world-dj-screen-top{display:flex;align-items:center;justify-content:space-between;padding:0 0 13px;border-bottom:1px solid rgba(183,143,86,.5)}
-.world-dj-eyebrow{font-size:12px;letter-spacing:.24em;color:#c69b5b}
-.world-dj-title{font-family:Georgia,serif;font-size:25px;letter-spacing:.14em;margin-top:5px;color:#f1e5d2}
-.world-dj-close{width:42px;height:42px;border-radius:50%;padding:0;font-size:28px;line-height:1;background:rgba(33,27,21,.86);border:1px solid #9a7546;color:#f0dfc6;pointer-events:auto}
-.world-dj-player-shell{position:relative;margin-top:15px;width:100%;aspect-ratio:16/9;background:#080706;border:1px solid rgba(206,167,108,.38);overflow:hidden}
-.world-dj-iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.world-dj-screen-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px}
-.world-dj-tabs{display:flex;gap:9px}
-.world-dj-tab{padding:10px 17px;border:1px solid rgba(186,145,86,.7);background:rgba(45,35,26,.84);color:#d4c3aa;font-size:12px;letter-spacing:.1em;pointer-events:auto}
-.world-dj-tab.active{background:rgba(155,111,58,.72);border-color:#e0b873;color:#fff1d6}
-.world-dj-article{color:#d6ad70;font-size:13px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;pointer-events:auto}
-#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
+.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
 #djPlayerModal.open{display:flex}
 .dj-player-panel{position:relative;background:#1c1915;border:1px solid #9b7849;width:min(900px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:3px;box-shadow:0 18px 65px #000b}
 .dj-player-panel h2{font-weight:400;letter-spacing:.08em;margin:8px 0 4px}
@@ -43,14 +23,8 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DJ FOR FLOATING YOUTUBE · TAP DOORS TO OPEN</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DJ TO WATCH · TAP DOORS TO OPEN</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
-<button id="djScreenOpenBtn" type="button" aria-label="DJ動画スクリーンを開く">▶ DJ VIDEO</button>
-<div id="djVideoFallback" aria-hidden="true">
- <div class="fallback-head"><span>VINYL DIG · DJ SETS &amp; CULTURE</span><button type="button" class="fallback-close" id="djVideoFallbackClose">×</button></div>
- <div class="fallback-tabs"><button type="button" data-fallback-session="01">SESSION 01</button><button type="button" data-fallback-session="02">SESSION 02</button></div>
- <iframe id="djVideoFallbackFrame" title="VINYL DIG DJ Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</div>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
  <div class="move-grid">
@@ -81,47 +55,7 @@
   <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
  </div>
 </div>
-<script>
-(function(){
- const stage=document.getElementById('stage');
- const status=document.createElement('div');
- status.id='vinylRoomStatus';
- status.textContent='3D空間を読み込み中…';
- status.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;padding:12px 16px;max-width:88%;border:1px solid #a77d48;background:rgba(18,15,12,.94);color:#f0dfc6;font:13px/1.6 Arial,sans-serif;text-align:center;letter-spacing:.04em;pointer-events:none';
- stage.appendChild(status);
- window.__vinylRoomMarkReady=function(){window.__vinylRoomReady=true;status.remove()};
- function showError(message){
-  status.textContent='3D起動エラー：'+String(message||'詳細不明').slice(0,220);
-  status.style.pointerEvents='auto';status.style.color='#ffd8bf';status.style.borderColor='#bd7055';
- }
- window.addEventListener('error',function(e){
-  if(e.target&&e.target!==window)showError('読み込み失敗 '+(e.target.src||e.target.href||e.target.tagName||'resource'));
-  else showError((e.message||'JavaScript error')+' '+(e.filename||'')+':'+(e.lineno||''));
- },true);
- window.addEventListener('unhandledrejection',function(e){
-  const r=e.reason;showError(r&&(r.message||String(r))||'module rejected');
- });
-})();
-</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script>
-// Independent fallback video controls — remain available even if the 3D module fails.
-(function(){
- const open=document.getElementById('djScreenOpenBtn');
- const panel=document.getElementById('djVideoFallback');
- const frame=document.getElementById('djVideoFallbackFrame');
- const close=document.getElementById('djVideoFallbackClose');
- const ids={'01':'_7bjGzbRYKk','02':'cuKlkMfP4_Q'};
- function play(id){frame.src='https://www.youtube.com/embed/'+(ids[id]||ids['01'])+'?rel=0'}
- open.addEventListener('click',function(){
-  if(window.__vinylRoomReady)return;
-  panel.classList.add('open');panel.setAttribute('aria-hidden','false');play('01');
- });
- panel.querySelectorAll('[data-fallback-session]').forEach(function(b){b.addEventListener('click',function(){play(b.dataset.fallbackSession)})});
- function shut(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');frame.removeAttribute('src')}
- close.addEventListener('click',shut);
-})();
-</script>
 <script type="module">
 import * as THREE from 'three';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
@@ -1561,67 +1495,21 @@ renderer.toneMappingExposure=1.18;
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:24.0,yaw:0,pitch:-.08});
 const pressed=new Set();
-// IN-WORLD SEMI-TRANSPARENT DJ SCREEN — a CSS3D YouTube player placed inside the room.
-const djScreenElement=document.createElement('div');
-djScreenElement.className='world-dj-screen';
-djScreenElement.innerHTML=`
- <div class="world-dj-screen-top">
-  <div>
-   <div class="world-dj-eyebrow">VINYL DIG · LIVE SESSION</div>
-   <div class="world-dj-title">DJ SETS &amp; CULTURE</div>
-  </div>
-  <button class="world-dj-close" type="button" aria-label="スクリーンを閉じる">×</button>
- </div>
- <div class="world-dj-player-shell">
-  <iframe class="world-dj-iframe" title="VINYL DIG DJ Session" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
- </div>
- <div class="world-dj-screen-bottom">
-  <div class="world-dj-tabs">
-   <button class="world-dj-tab active" type="button" data-session="01">SESSION 01</button>
-   <button class="world-dj-tab" type="button" data-session="02">SESSION 02</button>
-  </div>
-  <a class="world-dj-article" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">記事を読む ↗</a>
- </div>
-`;
-const djScreenFrame=djScreenElement.querySelector('.world-dj-iframe');
-const djScreenTabs=[...djScreenElement.querySelectorAll('[data-session]')];
-const djVideoIds={01:'_7bjGzbRYKk',02:'cuKlkMfP4_Q'};
-function playDJSession(id){
- const videoId=djVideoIds[id]||djVideoIds['01'];
- djScreenFrame.src='https://www.youtube.com/embed/'+videoId+'?rel=0';
- djScreenTabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.session===id));
-}
-const djVideoScreen=new CSS3DObject(djScreenElement);
-djVideoScreen.scale.set(.0047,.0047,.0047);
-djVideoScreen.visible=false;
-scene.add(djVideoScreen);
-const djScreenDirection=new THREE.Vector3();
-const djScreenPosition=new THREE.Vector3();
-const djScreenDown=new THREE.Vector3(0,-.18,0);
-function updateDJScreenTransform(){
- if(!djVideoScreen.visible)return;
- camera.getWorldDirection(djScreenDirection);
- djScreenPosition.copy(camera.position).addScaledVector(djScreenDirection,4.6);
- djScreenDown.set(0,-.16,0).applyQuaternion(camera.quaternion);
- djScreenPosition.add(djScreenDown);
- djVideoScreen.position.copy(djScreenPosition);
- djVideoScreen.quaternion.copy(camera.quaternion);
-}
+const djPlayerModal=document.getElementById('djPlayerModal');
+const djSession01=document.getElementById('djSession01');
+const djSession02=document.getElementById('djSession02');
 function openDJPlayer(){
- djVideoScreen.visible=true;
- updateDJScreenTransform();
- playDJSession('01');
+ djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
+ djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ djPlayerModal.classList.add('open');
+ djPlayerModal.setAttribute('aria-hidden','false');
 }
 function closeDJPlayer(){
- djVideoScreen.visible=false;
- djScreenFrame.removeAttribute('src');
+ djPlayerModal.classList.remove('open');
+ djPlayerModal.setAttribute('aria-hidden','true');
+ djSession01.removeAttribute('src');
+ djSession02.removeAttribute('src');
 }
-djScreenElement.addEventListener('pointerdown',e=>e.stopPropagation());
-djScreenElement.addEventListener('click',e=>e.stopPropagation());
-djScreenTabs.forEach(tab=>tab.addEventListener('click',()=>{
- playDJSession(tab.dataset.session);
-}));
-djScreenElement.querySelector('.world-dj-close').addEventListener('click',closeDJPlayer);
 // Bind the video player directly to the visible DJ photo, not only to an invisible raycast plane.
 djPhotoElement.addEventListener('pointerdown',e=>{e.stopPropagation();});
 djPhotoElement.addEventListener('click',e=>{
@@ -1635,7 +1523,8 @@ djPhotoElement.addEventListener('keydown',e=>{
 djPhotoElement.tabIndex=0;
 djPhotoElement.setAttribute('role','button');
 djPhotoElement.setAttribute('aria-label','DJをタップしてDJセッション動画を開く');
-
+document.getElementById('djPlayerClose').addEventListener('click',closeDJPlayer);
+djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPlayer()});
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
 let pointerStartX=0,pointerStartY=0;
@@ -1653,11 +1542,6 @@ homeButton.addEventListener('click',e=>{
  e.preventDefault();
  e.stopPropagation();
  resetToHome();
-});
-document.getElementById('djScreenOpenBtn').addEventListener('click',e=>{
- e.preventDefault();
- e.stopPropagation();
- openDJPlayer();
 });
 const moveButtons=[...document.querySelectorAll('[data-move]')];
 const movementAliases={forward:['w','arrowup'],back:['s','arrowdown'],left:['a','arrowleft'],right:['d','arrowright']};
@@ -1693,7 +1577,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>pressed.clear());
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djVideoScreen.visible)closeDJPlayer()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
 moveButtons.forEach(btn=>{
  const direction=btn.dataset.move;
  const keys=movementAliases[direction];
@@ -1731,5 +1615,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-let vinylRoomFirstFrame=false;(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);updateDJScreenTransform();cssRenderer.render(scene,camera);if(!vinylRoomFirstFrame){vinylRoomFirstFrame=true;window.__vinylRoomMarkReady?.()}})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
