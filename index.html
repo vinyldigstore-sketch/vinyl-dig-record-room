@@ -447,7 +447,7 @@ for(let row=0;row<shelfRows;row++){
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-4.15:4.15,y+.56,-3.42,0);}
+ for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);}
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -455,7 +455,7 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,22.6,-8.25,y,7.5,material('#67472d'));
  addShelfLED('left',y);
  cube(.75,.1,22.6,-8.25,y+1.12,7.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-7.8,y+.56,col===0?1.1:14.0,Math.PI/2);}
+ for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-7.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
 }
 // RIGHT WALL: final 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -463,7 +463,7 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,22.6,8.25,y,7.5,material('#67472d'));
  addShelfLED('right',y);
  cube(.75,.1,22.6,8.25,y+1.12,7.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,7.8,y+.56,col===0?1.1:14.0,-Math.PI/2);}
+ for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,7.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
 }
 
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
