@@ -389,12 +389,34 @@ function addRecordCover(index,x,y,z,rotationY=0){
  room.add(cover);
  domCovers.push(cover);
 }
+const ledStripMaterial=new THREE.MeshStandardMaterial({
+ color:0xffc78a,
+ emissive:0xffa94d,
+ emissiveIntensity:2.6,
+ roughness:.35
+});
+function addShelfLED(side,y){
+ const stripGeometry=side==='back'
+  ?new THREE.BoxGeometry(10.15,.035,.045)
+  :new THREE.BoxGeometry(.045,.035,7.35);
+ const strip=new THREE.Mesh(stripGeometry,ledStripMaterial);
+ if(side==='back')strip.position.set(0,y+1.035,-2.99);
+ if(side==='left')strip.position.set(-5.58,y+1.035,.25);
+ if(side==='right')strip.position.set(5.58,y+1.035,.25);
+ room.add(strip);
+ const glow=new THREE.PointLight(0xffb86b,2.8,4.6,2);
+ if(side==='back')glow.position.set(0,y+.91,-2.55);
+ if(side==='left')glow.position.set(-5.05,y+.91,.25);
+ if(side==='right')glow.position.set(5.05,y+.91,.25);
+ room.add(glow);
+}
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
 // BACK WALL: first 10 records, two unique jackets per tier.
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
+ addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
  for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-1.55:1.55,y+.56,-3.42,0);}
 }
@@ -402,6 +424,7 @@ for(let row=0;row<shelfRows;row++){
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
  cube(.75,.12,7.7,-5.95,y,.25,material('#67472d'));
+ addShelfLED('left',y);
  cube(.75,.1,7.7,-5.95,y+1.12,.25,material('#67472d'));
  for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-5.53,y+.56,col===0?-1.55:2.05,Math.PI/2);}
 }
@@ -409,6 +432,7 @@ for(let row=0;row<shelfRows;row++){
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
  cube(.75,.12,7.7,5.95,y,.25,material('#67472d'));
+ addShelfLED('right',y);
  cube(.75,.1,7.7,5.95,y+1.12,.25,material('#67472d'));
  for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,5.53,y+.56,col===0?-1.55:2.05,-Math.PI/2);}
 }
