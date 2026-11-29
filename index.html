@@ -1089,6 +1089,38 @@ dragonCeilingPhoto.rotation.x=Math.PI/2;
 dragonCeilingPhoto.scale.set(.01,.01,.01);
 room.add(dragonCeilingPhoto);
 
+// MATCHING LEFT-SIDE DRAGON PANEL — paired across the center ceiling beam.
+const dragonPanelLeft={x:-2.15,z:7.475};
+cube(3.94,.045,.075,dragonPanelLeft.x,6.865,dragonPanelLeft.z-2.08,dragonCeilingFrame);
+cube(3.94,.045,.075,dragonPanelLeft.x,6.865,dragonPanelLeft.z+2.08,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelLeft.x-1.97,6.865,dragonPanelLeft.z,dragonCeilingFrame);
+cube(.075,.045,4.08,dragonPanelLeft.x+1.97,6.865,dragonPanelLeft.z,dragonCeilingFrame);
+
+const dragonCeilingImageLeft=document.createElement('img');
+dragonCeilingImageLeft.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dragon-ceiling-panel.jpg';
+dragonCeilingImageLeft.alt='Matching dragon ceiling painting on the left side';
+dragonCeilingImageLeft.width=366;
+dragonCeilingImageLeft.height=362;
+dragonCeilingImageLeft.draggable=false;
+dragonCeilingImageLeft.decoding='async';
+dragonCeilingImageLeft.loading='eager';
+dragonCeilingImageLeft.style.width='366px';
+dragonCeilingImageLeft.style.height='362px';
+dragonCeilingImageLeft.style.objectFit='cover';
+dragonCeilingImageLeft.style.display='block';
+dragonCeilingImageLeft.style.pointerEvents='none';
+dragonCeilingImageLeft.style.backfaceVisibility='visible';
+dragonCeilingImageLeft.style.border='0';
+dragonCeilingImageLeft.onerror=()=>console.error('Left dragon ceiling photograph failed to load.');
+const dragonCeilingPhotoLeft=new CSS3DObject(dragonCeilingImageLeft);
+dragonCeilingPhotoLeft.position.set(dragonPanelLeft.x,6.885,dragonPanelLeft.z);
+dragonCeilingPhotoLeft.rotation.x=Math.PI/2;
+dragonCeilingPhotoLeft.scale.set(.01,.01,.01);
+room.add(dragonCeilingPhotoLeft);
+const dragonPanelGlowLeft=new THREE.PointLight(0xffc47c,1.1,4.5,2);
+dragonPanelGlowLeft.position.set(dragonPanelLeft.x,6.45,dragonPanelLeft.z);
+room.add(dragonPanelGlowLeft);
+
 const dragonPanelGlow=new THREE.PointLight(0xffc47c,1.1,4.5,2);
 dragonPanelGlow.position.set(dragonPanelCenter.x,6.45,dragonPanelCenter.z);
 room.add(dragonPanelGlow);
