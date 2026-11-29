@@ -858,27 +858,28 @@ for(let row=0;row<24;row++){
  }
 }
 
-// Large Persian-inspired rug beneath the lounge seating.
-const rugBase=material('#3b2020');
-const rugBorder=material('#b08a55');
-const rugAccent=material('#6d3d32');
-cube(11,.035,7.6,0,-.158,7.9,rugBase);
-cube(10.7,.018,.09,0,-.132,4.18,rugBorder);
-cube(10.7,.018,.09,0,-.132,11.62,rugBorder);
-cube(.09,.018,7.35,-5.35,-.132,7.9,rugBorder);
-cube(.09,.018,7.35,5.35,-.132,7.9,rugBorder);
-cube(10.25,.012,.035,0,-.119,4.55,rugAccent);
-cube(10.25,.012,.035,0,-.119,11.25,rugAccent);
-for(let n=0;n<11;n++){
- const medallion=cube(.46,.014,.46,-4.5+n*.9,-.117,7.9,rugAccent);
- medallion.rotation.y=Math.PI/4;
-}
-const rugCenter=cube(2.0,.015,2.0,0,-.116,7.9,rugAccent);
-rugCenter.rotation.y=Math.PI/4;
-for(const x of [-4.9,4.9]){
- const motif=cube(.72,.016,.72,x,-.116,7.9,rugBorder);
- motif.rotation.y=Math.PI/4;
-}
+// REAL PHOTO RUG — cropped from the user's supplied listening-room photograph.
+const rugTextureLoader=new THREE.TextureLoader();
+rugTextureLoader.setCrossOrigin('anonymous');
+const rugTexture=rugTextureLoader.load(
+ 'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-authentic-reference-rug.jpg',
+ undefined,
+ undefined,
+ error=>console.warn('Reference rug image could not be loaded:',error)
+);
+rugTexture.colorSpace=THREE.SRGBColorSpace;
+rugTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const realRugMaterial=new THREE.MeshStandardMaterial({
+ map:rugTexture,
+ roughness:1,
+ metalness:0,
+ side:THREE.DoubleSide
+});
+const realRug=new THREE.Mesh(new THREE.PlaneGeometry(11,7.6),realRugMaterial);
+realRug.rotation.x=-Math.PI/2;
+realRug.position.set(0,-.135,7.9);
+realRug.receiveShadow=true;
+room.add(realRug);
 
 // Walnut and cognac leather palette.
 const leather=material('#5b3024');
