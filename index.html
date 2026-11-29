@@ -1397,6 +1397,59 @@ for(const z of [2.2,9.5,16.8,24.1]){
  cove.position.set(0,6.76,z);room.add(cove);
 }
 
+// FULL LIGHTING SCENE — switch on and balance every fixture throughout the entrance and lounge.
+const indirectLedMat=new THREE.MeshStandardMaterial({
+ color:0xffc47c,
+ emissive:0xffa94b,
+ emissiveIntensity:3.0,
+ roughness:.28
+});
+const ledFloorMat=new THREE.MeshStandardMaterial({
+ color:0xffbd73,
+ emissive:0xffa346,
+ emissiveIntensity:2.7,
+ roughness:.35
+});
+
+// Continuous warm indirect lines along the entrance passage ceiling and skirting.
+for(const side of [-1,1]){
+ const ceilingEdge=new THREE.Mesh(new THREE.BoxGeometry(.055,.045,5.25),indirectLedMat);
+ ceilingEdge.position.set(side*3.39,6.64,22.85);room.add(ceilingEdge);
+ const skirtingEdge=new THREE.Mesh(new THREE.BoxGeometry(.045,.055,5.22),ledFloorMat);
+ skirtingEdge.position.set(side*3.48,.19,22.85);room.add(skirtingEdge);
+}
+// Soft luminous wash on the passage floor, not just bright bulbs.
+for(const z of [21.0,23.0,25.0]){
+ const wash=new THREE.PointLight(0xffb96d,2.15,5.2,2);
+ wash.position.set(0,1.55,z);room.add(wash);
+}
+// Additional warm pools between the lounge furniture and the DJ booth.
+for(const p of [
+ [-7.2,2.2,8.0],[7.2,2.2,8.0],
+ [-7.4,2.3,14.0],[7.4,2.3,14.0],
+ [-4.8,2.0,3.2],[4.8,2.0,3.2]
+]){
+ const fill=new THREE.PointLight(0xffb96d,1.65,6.2,2);
+ fill.position.set(p[0],p[1],p[2]);room.add(fill);
+}
+
+// Raise every existing lamp and LED output in one pass so no fixture is left dim.
+scene.traverse(object=>{
+ if(object.isPointLight){
+  object.intensity*=object.distance>20?1.12:1.32;
+  if(object.distance>0)object.distance*=1.14;
+ }
+ if(object.isHemisphereLight)object.intensity*=1.12;
+ const mats=Array.isArray(object.material)?object.material:(object.material?[object.material]:[]);
+ for(const mat of mats){
+  if(mat.emissive && mat.emissiveIntensity>0){
+   mat.emissiveIntensity=Math.min(3.8,mat.emissiveIntensity*1.22);
+  }
+ }
+});
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.18;
+
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:24.0,yaw:0,pitch:-.08});
 const pressed=new Set();
