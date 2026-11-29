@@ -481,19 +481,19 @@ cssRenderer.domElement.style.zIndex='2';
 stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,18,42);const camera=new THREE.PerspectiveCamera(68,1,.1,120);camera.position.set(0,3.35,17.8);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,22.2);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
-cube(18,.25,25,0,-.35,7.5,material('#3c2c20'));
-cube(18,7,.25,0,3,-4.6,material('#29231d'));
-for(const x of [-9,9])cube(.25,7,25,x,3,7.5,material('#211d18'));
-cube(18,.16,25,0,7.05,7.5,material('#211a14'));
-for(let n=0;n<13;n++){
+cube(22,.25,31,0,-.35,10.5,material('#3c2c20'));
+cube(22,7,.25,0,3,-4.6,material('#29231d'));
+for(const x of [-11,11])cube(.25,7,31,x,3,10.5,material('#211d18'));
+cube(22,.16,31,0,7.05,10.5,material('#211a14'));
+for(let n=0;n<16;n++){
  const z=-4.0+n*1.9;
- cube(17.7,.035,.055,0,6.93,z,material('#39271b'));
+ cube(21.7,.035,.055,0,6.93,z,material('#39271b'));
 }
-for(let n=0;n<12;n++){
+for(let n=0;n<15;n++){
  const z=-4.0+n*2.0;
- cube(17.7,.018,.035,0,-.205,z,material('#67472d'));
+ cube(21.7,.018,.035,0,-.205,z,material('#67472d'));
 }
 const clickable=[];
 function addRecordCover(index,x,y,z,rotationY=0){
@@ -539,16 +539,16 @@ const ledStripMaterial=new THREE.MeshStandardMaterial({
 function addShelfLED(side,y){
  const stripGeometry=side==='back'
   ?new THREE.BoxGeometry(10.15,.035,.045)
-  :new THREE.BoxGeometry(.045,.035,21.8);
+  :new THREE.BoxGeometry(.045,.035,27.8);
  const strip=new THREE.Mesh(stripGeometry,ledStripMaterial);
  if(side==='back')strip.position.set(0,y+1.035,-2.99);
- if(side==='left')strip.position.set(-8.12,y+1.035,7.5);
- if(side==='right')strip.position.set(8.12,y+1.035,7.5);
+ if(side==='left')strip.position.set(-10.12,y+1.035,10.5);
+ if(side==='right')strip.position.set(10.12,y+1.035,10.5);
  room.add(strip);
  const glow=new THREE.PointLight(0xffb86b,2.8,4.6,2);
  if(side==='back')glow.position.set(0,y+.91,-2.55);
- if(side==='left')glow.position.set(-7.55,y+.91,7.5);
- if(side==='right')glow.position.set(7.55,y+.91,7.5);
+ if(side==='left')glow.position.set(-9.55,y+.91,10.5);
+ if(side==='right')glow.position.set(9.55,y+.91,10.5);
  room.add(glow);
 }
 const shelfRows=5;
@@ -567,18 +567,18 @@ for(let row=0;row<shelfRows;row++){
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
- cube(.75,.12,22.6,-8.25,y,7.5,material('#67472d'));
+ cube(.75,.12,28.6,-10.25,y,10.5,material('#67472d'));
  addShelfLED('left',y);
- cube(.75,.1,22.6,-8.25,y+1.12,7.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-7.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
+ cube(.75,.1,28.6,-10.25,y+1.12,10.5,material('#67472d'));
+ for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
 }
 // RIGHT WALL: final 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
- cube(.75,.12,22.6,8.25,y,7.5,material('#67472d'));
+ cube(.75,.12,28.6,10.25,y,10.5,material('#67472d'));
  addShelfLED('right',y);
- cube(.75,.1,22.6,8.25,y+1.12,7.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,7.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
+ cube(.75,.1,28.6,10.25,y+1.12,10.5,material('#67472d'));
+ for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
 }
 
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
@@ -918,10 +918,10 @@ function animateDJ(time){
 
 // LOUNGE INTERIOR — warm walnut floor, leather seating, tables and coffered ceiling.
 const floorWood=[material('#68462f'),material('#79543a'),material('#5b3b29'),material('#875f40'),material('#714a32')];
-for(let row=0;row<24;row++){
+for(let row=0;row<30;row++){
  const z=-4.0+row*1.02;
- for(let col=0;col<6;col++){
-  const x=-7.5+col*3.0+(row%2)*.12;
+ for(let col=0;col<7;col++){
+  const x=-9.0+col*3.0+(row%2)*.12;
   cube(2.88,.035,.98,x,-.195,z,floorWood[(row*2+col)%floorWood.length]);
  }
 }
@@ -1128,23 +1128,23 @@ room.add(dragonPanelGlow);
 // Coffered walnut ceiling with framed panels.
 const ceilingPanelA=material('#5a3b28');
 const ceilingPanelB=material('#68462f');
-for(let row=0;row<5;row++){
- const z=-.15+row*4.75;
- for(let col=0;col<4;col++){
-  const x=-6.45+col*4.3;
-  cube(4.08,.035,4.48,x,6.925,z,((row+col)%2)?ceilingPanelA:ceilingPanelB);
+for(let row=0;row<6;row++){
+ const z=-2.45+row*4.75;
+ for(let col=0;col<6;col++){
+  const x=-9.75+col*3.9;
+  cube(3.72,.035,4.48,x,6.925,z,((row+col)%2)?ceilingPanelA:ceilingPanelB);
  }
 }
 const ceilingBeam=material('#3c261b');
-for(const x of [-8.55,-4.3,0,4.3,8.55]){
+for(const x of [-11,-7.8,-3.9,0,3.9,7.8,11]){
  cube(.16,.22,24.5,x,6.82,7.5,ceilingBeam);
 }
-for(const z of [-4.35,.35,5.1,9.85,14.6,19.1]){
+for(const z of [-4.35,.35,5.1,9.85,14.6,19.1,23.6]){
  cube(17.2,.22,.18,0,6.82,z,ceilingBeam);
 }
 const ceilingBrass=material('#b58a54');
 const downlightHousing=material('#2b2119');
-for(const z of [-1.8,5.8,13.4]){
+for(const z of [-1.8,5.8,13.4,21.0]){
  for(const x of [-6.35,-2.15,2.15,6.35]){
   const ring=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.055,32),downlightHousing);
   ring.position.set(x,6.67,z);room.add(ring);
@@ -1154,13 +1154,13 @@ for(const z of [-1.8,5.8,13.4]){
   pool.position.set(x,6.35,z);room.add(pool);
  }
 }
-for(const z of [2.2,9.5,16.8]){
- const cove=new THREE.Mesh(new THREE.BoxGeometry(16,.045,.07),new THREE.MeshStandardMaterial({color:0xffc77b,emissive:0xff9d42,emissiveIntensity:1.25}));
+for(const z of [2.2,9.5,16.8,24.1]){
+ const cove=new THREE.Mesh(new THREE.BoxGeometry(20,.045,.07),new THREE.MeshStandardMaterial({color:0xffc77b,emissive:0xff9d42,emissiveIntensity:1.25}));
  cove.position.set(0,6.76,z);room.add(cove);
 }
 
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
-const HOME_PRESET=Object.freeze({x:0,y:3.35,z:17.8,yaw:0,pitch:-.08});
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:22.2,yaw:0,pitch:-.08});
 const pressed=new Set();
 const homeButton=document.getElementById('homeViewBtn');
 function resetToHome(){
@@ -1220,8 +1220,8 @@ function updateMovement(){
   const speed=.105;
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
-  camera.position.x=Math.max(-7.25,Math.min(7.25,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(18.2,camera.position.z+(fz*forward+rz*strafe)*speed));
+  camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
+  camera.position.z=Math.max(-1.15,Math.min(24.8,camera.position.z+(fz*forward+rz*strafe)*speed));
  }
 }
 function updateCameraLook(){
