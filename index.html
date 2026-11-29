@@ -688,6 +688,142 @@ for(const x of [-1.45,0,1.45]){
 }
 
 
+
+// ORIGINAL 3D DJ PERFORMER — headphone cap, tailored jacket, subtle live mixing motion.
+const djSkin=material('#b98768');
+const djHair=material('#171514');
+const djCap=material('#111214');
+const djJacket=material('#9b958b');
+const djJacketDark=material('#5b5650');
+const djShirt=material('#e7dfcf');
+const djDenim=material('#292a2b');
+const djGold=material('#c59a4e');
+const djHeadphone=material('#161719');
+const djLens=new THREE.MeshStandardMaterial({color:0x11151a,metalness:.18,roughness:.25});
+const djGroup=new THREE.Group();
+djGroup.position.set(0,0,-2.78);
+room.add(djGroup);
+
+function djMesh(geometry,mat,parent,x,y,z){
+ const mesh=new THREE.Mesh(geometry,mat);
+ mesh.position.set(x,y,z);
+ parent.add(mesh);
+ return mesh;
+}
+function djCapsule(radius,length,mat,parent,x,y,z){
+ return djMesh(new THREE.CapsuleGeometry(radius,length,5,10),mat,parent,x,y,z);
+}
+
+// Legs, mostly concealed by the booth counter.
+for(const x of [-.19,.19]){
+ const leg=djCapsule(.115,.76,djDenim,djGroup,x,.54,0);
+ leg.rotation.x=.04;
+ djMesh(new THREE.BoxGeometry(.26,.12,.42),djHair,djGroup,x,.12,.08);
+}
+
+// Jacket torso and white shirt front.
+djMesh(new THREE.CylinderGeometry(.35,.43,.98,18,1),djJacket,djGroup,0,1.72,0);
+djMesh(new THREE.BoxGeometry(.31,.78,.035),djShirt,djGroup,0,1.73,.333);
+djMesh(new THREE.BoxGeometry(.08,.82,.055),djJacketDark,djGroup,-.19,1.72,.33).rotation.z=-.18;
+djMesh(new THREE.BoxGeometry(.08,.82,.055),djJacketDark,djGroup,.19,1.72,.33).rotation.z=.18;
+// Lapels, jacket buttons and necklace detail.
+const lapelL=djMesh(new THREE.BoxGeometry(.16,.48,.045),djShirt,djGroup,-.16,2.0,.37);lapelL.rotation.z=-.35;
+const lapelR=djMesh(new THREE.BoxGeometry(.16,.48,.045),djShirt,djGroup,.16,2.0,.37);lapelR.rotation.z=.35;
+for(const y of [1.48,1.72,1.96]){
+ const button=djMesh(new THREE.SphereGeometry(.025,10,8),djGold,djGroup,.27,y,.37);
+}
+const chain=djMesh(new THREE.TorusGeometry(.105,.012,6,28,Math.PI),djGold,djGroup,0,2.0,.39);
+chain.rotation.x=Math.PI;
+
+// Neck and animated head pivot.
+djCapsule(.12,.22,djSkin,djGroup,0,2.31,.015);
+const djHeadPivot=new THREE.Group();
+djHeadPivot.position.set(0,2.53,.03);
+djGroup.add(djHeadPivot);
+djMesh(new THREE.SphereGeometry(.275,24,18),djSkin,djHeadPivot,0,.12,.015);
+// Ears and hair around the rear of the head.
+for(const x of [-.27,.27]){
+ djMesh(new THREE.SphereGeometry(.07,12,10),djSkin,djHeadPivot,x,.12,0);
+}
+djMesh(new THREE.SphereGeometry(.275,20,14,0,Math.PI*2,0,Math.PI*.52),djHair,djHeadPivot,0,.19,-.045);
+// Face details: understated nose, beard and dark sunglasses.
+djMesh(new THREE.SphereGeometry(.042,12,10),djSkin,djHeadPivot,0,.075,.27);
+djMesh(new THREE.SphereGeometry(.19,18,10,0,Math.PI*2,Math.PI*.53,Math.PI*.44),djHair,djHeadPivot,0,-.015,.11);
+for(const x of [-.105,.105]){
+ djMesh(new THREE.BoxGeometry(.16,.075,.035),djLens,djHeadPivot,x,.17,.245);
+ djMesh(new THREE.BoxGeometry(.18,.018,.045),djHair,djHeadPivot,x,.215,.24);
+}
+djMesh(new THREE.BoxGeometry(.055,.025,.04),djGold,djHeadPivot,0,.19,.26);
+
+// Black cap with a small warm-gold front mark.
+djMesh(new THREE.SphereGeometry(.29,20,12,0,Math.PI*2,0,Math.PI*.52),djCap,djHeadPivot,0,.36,-.01);
+djMesh(new THREE.BoxGeometry(.38,.045,.22),djCap,djHeadPivot,0,.34,.19);
+djMesh(new THREE.BoxGeometry(.095,.045,.012),djGold,djHeadPivot,0,.37,.246);
+
+// Over-ear headphones: padded cups and a curved head band.
+const headphoneBand=djMesh(new THREE.TorusGeometry(.31,.035,8,40,Math.PI),djHeadphone,djHeadPivot,0,.25,-.005);
+for(const x of [-.305,.305]){
+ const cup=djMesh(new THREE.CylinderGeometry(.105,.105,.095,24),djHeadphone,djHeadPivot,x,.12,.015);
+ cup.rotation.z=Math.PI/2;
+ djMesh(new THREE.CylinderGeometry(.07,.07,.1,24),djJacketDark,djHeadPivot,x*1.03,.12,.015).rotation.z=Math.PI/2;
+}
+
+// Articulated arms, bent forward toward the mixer and decks.
+function makeDJArm(side){
+ const shoulder=new THREE.Group();
+ shoulder.position.set(side*.39,2.08,.015);
+ djGroup.add(shoulder);
+ djCapsule(.145,.46,djJacket,shoulder,0,-.25,.08);
+ const cuff=djMesh(new THREE.CylinderGeometry(.125,.13,.13,14),djJacketDark,shoulder,0,-.49,.27);
+ cuff.rotation.x=2.18;
+ const elbow=new THREE.Group();
+ elbow.position.set(0,-.48,.34);
+ shoulder.add(elbow);
+ djCapsule(.105,.43,djJacket,elbow,0,-.22,.055);
+ djCapsule(.078,.15,djSkin,elbow,0,-.44,.22);
+ djMesh(new THREE.SphereGeometry(.105,16,12),djSkin,elbow,0,-.49,.26);
+ // Jacket sleeve seam.
+ const seam=djMesh(new THREE.TorusGeometry(.12,.012,6,20),djGold,elbow,0,-.39,.17);
+ seam.rotation.x=Math.PI/2;
+ return {shoulder,elbow};
+}
+const djLeftArm=makeDJArm(-1);
+const djRightArm=makeDJArm(1);
+
+// Slim wrists and hands visible over the mixer controls.
+const djHands=[];
+for(const side of [-1,1]){
+ const hand=new THREE.Group();
+ hand.position.set(side*.72,1.23,-2.12);
+ djGroup.add(hand);
+ djMesh(new THREE.SphereGeometry(.11,14,10),djSkin,hand,0,0,.02);
+ for(let n=0;n<4;n++){
+  const finger=djCapsule(.026,.11,djSkin,hand,(n-1.5)*.045,-.075,.085);
+  finger.rotation.x=1.0;
+ }
+ djHands.push(hand);
+}
+
+// Small DJ jewellery catches the shelf lighting.
+const pendant=djMesh(new THREE.TorusGeometry(.07,.012,6,18),djGold,djGroup,0,1.39,.38);
+pendant.rotation.x=Math.PI/2;
+
+function animateDJ(time){
+ const beat=time*2.15;
+ djGroup.position.y=Math.sin(beat)*.024;
+ djGroup.rotation.y=Math.sin(time*.53)*.025;
+ djHeadPivot.rotation.x=.06+Math.sin(beat*1.35)*.105;
+ djHeadPivot.rotation.y=Math.sin(time*.72)*.07;
+ djLeftArm.shoulder.rotation.x=2.15+Math.sin(beat+0.5)*.13;
+ djRightArm.shoulder.rotation.x=2.05+Math.sin(beat*1.12+1.1)*.16;
+ djLeftArm.shoulder.rotation.z=-.12+Math.sin(beat*.82)*.08;
+ djRightArm.shoulder.rotation.z=.12-Math.sin(beat*.9+1)*.08;
+ djLeftArm.elbow.rotation.x=.22+Math.sin(beat*1.45)*.15;
+ djRightArm.elbow.rotation.x=.28+Math.sin(beat*1.25+1.4)*.17;
+ djHands[0].rotation.y=Math.sin(beat*1.35)*.24;
+ djHands[1].rotation.y=Math.sin(beat*1.55+1.3)*.3;
+}
+
 // LOUNGE INTERIOR — warm walnut floor, leather seating, tables and coffered ceiling.
 const floorWood=[material('#68462f'),material('#79543a'),material('#5b3b29'),material('#875f40'),material('#714a32')];
 for(let row=0;row<24;row++){
@@ -926,5 +1062,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);updateMovement();updateCameraLook();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
