@@ -1200,28 +1200,24 @@ const rowY=row=>.25+row*1.2;
 const recordShelfY=rowY(1)+.56;
 const recordShelfStartZ=-2.45;
 const recordShelfStep=1.12;
-// Restore four-tier record shelving on both sides of the DJ-booth aisle.
+// Four-tier walnut record shelves on both sides of the DJ-booth aisle.
 const sideShelfWood=new THREE.MeshStandardMaterial({color:0x56331f,roughness:.58,metalness:.04});
 const sideShelfEdge=new THREE.MeshStandardMaterial({color:0x795034,roughness:.48,metalness:.06});
-const sideShelfBaseY=recordShelfY-.58-1.2;
 for(const side of ['left','right']){
  const x=side==='left'?-9.78:9.78;
- // Four continuous walnut shelves, stacked vertically.
  for(let tier=0;tier<4;tier++){
-  const y=sideShelfBaseY+tier*1.2;
-  const board=new THREE.Mesh(new THREE.BoxGeometry(.72,.16,27.8),sideShelfWood);
+  const y=rowY(tier)-.08;
+  const board=new THREE.Mesh(new THREE.BoxGeometry(.78,.14,27.8),sideShelfWood);
   board.position.set(x,y,10.5);
   room.add(board);
-  const frontEdge=new THREE.Mesh(new THREE.BoxGeometry(.055,.19,27.8),sideShelfEdge);
-  frontEdge.position.set(x+(side==='left'?.34:-.34),y+.01,10.5);
-  room.add(frontEdge);
-  // Warm LED accent above each shelf tier.
-  addShelfLED(side,y-.46);
+  const edge=new THREE.Mesh(new THREE.BoxGeometry(.06,.17,27.8),sideShelfEdge);
+  edge.position.set(x+(side==='left'?.37:-.37),y+.01,10.5);
+  room.add(edge);
+  addShelfLED(side,y);
  }
- // Vertical supports tie the four tiers together.
  for(let k=0;k<10;k++){
-  const upright=new THREE.Mesh(new THREE.BoxGeometry(.12,3.78,.14),sideShelfEdge);
-  upright.position.set(x,sideShelfBaseY+1.8,-2.35+k*2.82);
+  const upright=new THREE.Mesh(new THREE.BoxGeometry(.12,3.75,.14),sideShelfEdge);
+  upright.position.set(x,rowY(1)+.95,-2.35+k*2.82);
   room.add(upright);
  }
 }
