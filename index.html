@@ -418,7 +418,7 @@ for(let row=0;row<shelfRows;row++){
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-1.55:1.55,y+.56,-3.42,0);}
+ for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-4.15:4.15,y+.56,-3.42,0);}
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -436,7 +436,115 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.1,7.7,5.95,y+1.12,.25,material('#67472d'));
  for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,5.53,y+.56,col===0?-1.55:2.05,-Math.PI/2);}
 }
-cube(2.8,.18,1.5,0,.35,1.2,material('#171513'));cube(2.5,.08,1.25,0,.48,1.2,material('#67472d'));const disc=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.08,48),material('#090909'));disc.position.set(-.65,.62,1.15);room.add(disc);
+
+// REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
+const walnut=material('#56331f');
+const walnutDark=material('#2b1a12');
+const walnutLight=material('#795034');
+const brass=material('#b78b52');
+const metal=material('#9b9a91');
+const black=material('#111111');
+const vinylBlack=material('#080808');
+const ledGold=new THREE.MeshStandardMaterial({color:0xffc77b,emissive:0xff9d42,emissiveIntensity:3.1,roughness:.3});
+
+// Backdrop: a framed walnut panel and narrow vertical wood slats.
+cube(4.85,3.15,.13,0,3.55,-3.82,walnutDark);
+for(let n=0;n<19;n++){
+ const x=-2.28+n*.253;
+ cube(.105,3.0,.045,x,3.55,-3.735,n%3===0?walnutLight:walnut);
+}
+cube(5.0,.12,.22,0,2.15,-3.68,walnutLight);
+cube(5.0,.12,.22,0,4.75,-3.68,walnutLight);
+cube(4.65,.06,.07,0,2.06,-3.55,ledGold);
+const backGlow=new THREE.PointLight(0xffb66b,3.2,5.5,2);
+backGlow.position.set(0,2.25,-3.1);room.add(backGlow);
+
+// Floating record ledge behind the booth, with decorative LP spines.
+cube(4.45,.12,.55,0,4.0,-3.42,walnutLight);
+for(let n=0;n<22;n++){
+ const colors=['#8d4931','#b18a50','#475b57','#9a7555','#6b3930','#c4a36d','#38454a'];
+ const spine=cube(.13,.72,.055,-2.02+n*.192,4.41,-3.59,material(colors[n%colors.length]));
+ spine.rotation.z=(n%2===0?-.035:.035);
+}
+cube(4.45,.09,.5,0,4.82,-3.42,walnut);
+for(let n=0;n<4;n++){
+ const decor=cube(.52,.26,.3,-1.55+n*1.03,5.0,-3.42,n%2?brass:walnutDark);
+}
+
+// Main counter: substantial wood-fronted booth with a dark stone-like worktop.
+cube(4.55,.18,1.12,0,.83,-1.88,walnutDark);
+cube(4.38,1.05,.86,0,.29,-1.95,walnut);
+cube(4.52,.11,1.08,0,.88,-1.91,walnutLight);
+cube(4.68,.08,1.16,0,.98,-1.91,walnutDark);
+// Recessed front panel and slim vertical walnut fluting.
+cube(4.05,.78,.045,0,.31,-1.505,walnutDark);
+cube(3.92,.67,.035,0,.31,-1.475,walnut);
+for(let n=0;n<25;n++){
+ const x=-1.88+n*.157;
+ cube(.025,.63,.018,x,.31,-1.445,n%4===0?walnutLight:walnutDark);
+}
+cube(4.12,.055,.06,0,.73,-1.435,brass);
+cube(4.12,.055,.06,0,-.015,-1.435,brass);
+for(const x of [-2.08,2.08])cube(.055,.88,.06,x,.34,-1.43,walnutLight);
+
+// Turntable decks, platter and tonearm.
+function addTurntable(x){
+ cube(1.12,.10,.82,x,1.055,-1.98,black);
+ cube(1.02,.035,.73,x,1.115,-1.98,metal);
+ const platter=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.035,48),metal);
+ platter.position.set(x,1.15,-1.98);room.add(platter);
+ const record=new THREE.Mesh(new THREE.CylinderGeometry(.285,.285,.018,64),vinylBlack);
+ record.position.set(x,1.177,-1.98);room.add(record);
+ const label=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.021,32),brass);
+ label.position.set(x,1.19,-1.98);room.add(label);
+ const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.035,12),metal);
+ spindle.position.set(x,1.205,-1.98);room.add(spindle);
+ const armBase=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.035,20),brass);
+ armBase.position.set(x+.37,1.15,-2.24);room.add(armBase);
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(.025,.025,.39),metal);
+ arm.position.set(x+.25,1.18,-2.08);arm.rotation.y=-.32;room.add(arm);
+ const headshell=new THREE.Mesh(new THREE.BoxGeometry(.07,.025,.12),brass);
+ headshell.position.set(x+.13,1.18,-1.91);headshell.rotation.y=-.32;room.add(headshell);
+}
+addTurntable(-1.1);
+addTurntable(1.1);
+
+// Central mixer with faders and knobs.
+cube(.88,.095,.78,0,1.07,-1.98,black);
+cube(.82,.025,.72,0,1.13,-1.98,material('#292929'));
+for(let ch=0;ch<4;ch++){
+ const x=-.28+ch*.185;
+ const track=cube(.025,.014,.31,x,1.15,-1.98,metal);
+ const fader=cube(.065,.035,.07,x,1.17,-2.04+(ch%2)*.1,brass);
+}
+for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+ const knob=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.045,16),col%2?metal:brass);
+ knob.position.set(-.27+col*.18,1.17,-2.27+row*.14);room.add(knob);
+}
+
+// Studio monitors at both ends of the booth.
+function addMonitor(x){
+ cube(.42,.63,.42,x,1.42,-2.38,black);
+ for(const y of [1.28,1.55]){
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.035,32),metal);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.15);room.add(cone);
+  const inner=new THREE.Mesh(new THREE.CylinderGeometry(.058,.058,.04,32),black);
+  inner.rotation.x=Math.PI/2;inner.position.set(x,y,-2.125);room.add(inner);
+ }
+}
+addMonitor(-2.02);
+addMonitor(2.02);
+
+// Warm pendant-style spotlights over the booth.
+for(const x of [-1.45,0,1.45]){
+ const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.62,8),black);
+ cord.position.set(x,5.93,-2.35);room.add(cord);
+ const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.18,24),brass);
+ shade.position.set(x,5.58,-2.35);room.add(shade);
+ const glow=new THREE.PointLight(0xffc17a,2.2,4.5,2);
+ glow.position.set(x,5.42,-2.35);room.add(glow);
+}
+
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=false,lastX=0,lastY=0,rotation=0,zoom=10;canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!down)return;rotation+=(e.clientX-lastX)*.006;camera.position.y=Math.max(2.4,Math.min(4.2,camera.position.y-(e.clientY-lastY)*.009));lastX=e.clientX;lastY=e.clientY});canvas.addEventListener('pointerup',e=>{down=false;const r=canvas.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(clickable)[0];if(hit)showRecord(hit.object.userData.idx)});canvas.addEventListener('wheel',e=>{zoom=Math.max(7,Math.min(14,zoom+e.deltaY*.008));camera.position.z=zoom},{passive:true});
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
