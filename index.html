@@ -512,11 +512,11 @@ cssRenderer.domElement.style.zIndex='2';
 stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,22.2);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,34.0);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
-cube(22,.25,31,0,-.35,10.5,material('#3c2c20'));
+cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
-for(const x of [-11,11])cube(.25,7,31,x,3,10.5,material('#211d18'));
+for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
 
 // FRONT ENTRANCE — walnut double doors, glazed transom, brass hardware and a small porch.
 const entryWalnut=material('#563521');
@@ -526,26 +526,26 @@ const entryBrass=material('#b99055');
 const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
 const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
 const entryWall=material('#211b16');
-cube(7.85,7,.28,-7.075,3.5,25.82,entryWall);
-cube(7.85,7,.28,7.075,3.5,25.82,entryWall);
-cube(6.35,1.0,.42,0,6.48,25.82,entryWalnutDark);
+cube(7.85,7,.28,-7.075,3.5,35.82,entryWall);
+cube(7.85,7,.28,7.075,3.5,35.82,entryWall);
+cube(6.35,1.0,.42,0,6.48,35.82,entryWalnutDark);
 for(const x of [-3.05,3.05]){
- cube(.32,6.15,.48,x,3.02,25.78,entryWalnutLight);
- cube(.42,.18,.62,x,6.12,25.78,entryBrass);
- cube(.42,.18,.62,x,.12,25.78,entryWalnutDark);
+ cube(.32,6.15,.48,x,3.02,35.78,entryWalnutLight);
+ cube(.42,.18,.62,x,6.12,35.78,entryBrass);
+ cube(.42,.18,.62,x,.12,35.78,entryWalnutDark);
 }
-cube(5.95,.16,.78,0,-.12,25.72,entryWalnutDark);
-cube(5.65,.05,.62,0,-.025,25.53,entryBrass);
-cube(7.1,.18,2.2,0,-.22,27.05,entryWalnutDark);
-cube(6.9,.07,2.0,0,-.105,27.05,entryWalnutLight);
-cube(7.65,.18,.58,0,-.30,28.40,entryWalnutDark);
-cube(7.4,.08,.48,0,-.20,28.40,entryWalnutLight);
-cube(5.55,.08,.18,0,5.90,25.53,entryBrass);
-cube(5.55,.08,.18,0,6.92,25.53,entryBrass);
-cube(.08,1.02,.18,-2.78,6.41,25.53,entryBrass);
-cube(.08,1.02,.18,2.78,6.41,25.53,entryBrass);
-cube(5.38,.86,.035,0,6.41,25.52,entryGlass);
-for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,25.48,entryWalnutLight);
+cube(5.95,.16,.78,0,-.12,35.72,entryWalnutDark);
+cube(5.65,.05,.62,0,-.025,35.53,entryBrass);
+cube(7.1,.18,2.2,0,-.22,37.05,entryWalnutDark);
+cube(6.9,.07,2.0,0,-.105,37.05,entryWalnutLight);
+cube(7.65,.18,.58,0,-.30,38.40,entryWalnutDark);
+cube(7.4,.08,.48,0,-.20,38.40,entryWalnutLight);
+cube(5.55,.08,.18,0,5.90,35.53,entryBrass);
+cube(5.55,.08,.18,0,6.92,35.53,entryBrass);
+cube(.08,1.02,.18,-2.78,6.41,35.53,entryBrass);
+cube(.08,1.02,.18,2.78,6.41,35.53,entryBrass);
+cube(5.38,.86,.035,0,6.41,35.52,entryGlass);
+for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,35.48,entryWalnutLight);
 
 const entranceDoorHitMeshes=[];
 const entranceDoorLeaves=[];
@@ -556,7 +556,7 @@ function entryPart(parent,w,h,d,x,y,z,mat){
 }
 function makeEntranceLeaf(side){
  const hinge=new THREE.Group();
- hinge.position.set(side<0?-2.83:2.83,0,25.58);
+ hinge.position.set(side<0?-2.83:2.83,0,35.58);
  room.add(hinge);
  const centerX=side<0?1.385:-1.385;
  const body=entryPart(hinge,2.72,5.55,.22,centerX,2.82,0,entryWalnut);
@@ -587,23 +587,23 @@ function animateEntrance(){
   leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
  }
 }
-cube(7.7,.22,2.25,0,6.10,27.0,entryWalnutDark);
-cube(7.45,.08,2.05,0,6.24,27.0,entryWalnutLight);
+cube(7.7,.22,2.25,0,6.10,37.0,entryWalnutDark);
+cube(7.45,.08,2.05,0,6.24,37.0,entryWalnutLight);
 for(const x of [-3.45,3.45]){
- cube(.22,5.9,.24,x,2.95,27.75,entryWalnutDark);
- cube(.28,.16,.32,x,5.95,27.75,entryBrass);
- cube(.16,.48,.16,x<0?-3.32:3.32,4.95,25.30,entryBrass);
+ cube(.22,5.9,.24,x,2.95,37.75,entryWalnutDark);
+ cube(.28,.16,.32,x,5.95,37.75,entryBrass);
+ cube(.16,.48,.16,x<0?-3.32:3.32,4.95,35.30,entryBrass);
  const glow=new THREE.PointLight(0xffc47c,2.1,4.5,2);
- glow.position.set(x<0?-3.32:3.32,4.95,25.05);room.add(glow);
+ glow.position.set(x<0?-3.32:3.32,4.95,35.05);room.add(glow);
 }
 cube(6.8,.10,.12,0,6.24,25.92,entryBrass);
 
-cube(22,.16,31,0,7.05,10.5,material('#211a14'));
-for(let n=0;n<16;n++){
+cube(22,.16,41,0,7.05,15.5,material('#211a14'));
+for(let n=0;n<22;n++){
  const z=-4.0+n*1.9;
  cube(21.7,.035,.055,0,6.93,z,material('#39271b'));
 }
-for(let n=0;n<15;n++){
+for(let n=0;n<21;n++){
  const z=-4.0+n*2.0;
  cube(21.7,.018,.035,0,-.205,z,material('#67472d'));
 }
@@ -1107,7 +1107,7 @@ realRug.position.set(0,-.135,7.9);
 realRug.receiveShadow=true;
 room.add(realRug);
 
-// FIVE-METRE FRONT-ENTRY PASSAGE — a defined warm transition into the listening lounge.
+// 15.5-METRE FRONT-ENTRY PASSAGE — a defined warm transition into the listening lounge.
 const passageWallWood=material('#422a1c');
 const passagePanelWood=material('#68452e');
 const passageTrim=material('#a47a48');
@@ -1239,6 +1239,92 @@ for(const z of [20.55,22.05,23.55,25.05]){
   light.position.set(x,6.28,z);room.add(light);
  }
 }
+
+// ADDITIONAL 10-METRE FRONT PASSAGE — total passage length is now approximately 15.45m.
+const passageExtensionCenter=30.60;
+const passageExtensionLength=10.0;
+
+// Tiled floor and brass grid continue seamlessly from the original corridor.
+const extensionFloor=new THREE.Mesh(new THREE.PlaneGeometry(7.15,passageExtensionLength),new THREE.MeshStandardMaterial({color:0x51483e,roughness:.9}));
+extensionFloor.rotation.x=-Math.PI/2;
+extensionFloor.position.set(0,-.166,passageExtensionCenter);
+room.add(extensionFloor);
+for(let row=0;row<11;row++)cube(7.1,.012,.018,0,-.151,25.62+row*.98,passageTrim);
+for(let col=0;col<8;col++)cube(.018,.012,9.92,-3.55+col*1.015,-.151,passageExtensionCenter);
+
+// Burgundy runner, matching gold borders and diamond pattern.
+const extensionRunner=new THREE.Mesh(new THREE.PlaneGeometry(2.28,9.82),new THREE.MeshStandardMaterial({color:0x4a2023,roughness:1}));
+extensionRunner.rotation.x=-Math.PI/2;
+extensionRunner.position.set(0,-.139,passageExtensionCenter);
+room.add(extensionRunner);
+for(const x of [-1.05,1.05])cube(.045,.018,9.65,x,-.126,passageExtensionCenter,passageTrim);
+for(const z of [25.72,35.48])cube(2.15,.018,.045,0,-.126,z,passageTrim);
+for(let n=0;n<21;n++){
+ const z=25.88+n*.46;
+ const diamond=cube(.24,.018,.24,0,-.119,z,passageTrim);diamond.rotation.y=Math.PI/4;
+ const inner=cube(.11,.02,.11,0,-.105,z,material('#402021'));inner.rotation.y=Math.PI/4;
+}
+
+// Walnut side walls, wainscoting and vertical battens extend ten metres.
+for(const side of [-1,1]){
+ const x=side*3.72;
+ cube(.18,3.65,10.02,x,1.79,passageExtensionCenter,passageWallWood);
+ cube(.205,1.12,9.96,x-side*.045,.63,passageExtensionCenter,passagePanelWood);
+ cube(.23,.10,10.0,x-side*.07,1.24,passageExtensionCenter,passageTrim);
+ cube(.23,.10,10.0,x-side*.07,.12,passageExtensionCenter,passageWallWood);
+ cube(.20,2.22,10.0,x-side*.06,2.48,passageExtensionCenter,passagePlaster);
+ for(let n=0;n<17;n++)cube(.055,3.38,.075,x-side*.13,1.82,25.78+n*.60,passagePanelWood);
+
+ // Repeat the two City Pop photo posters along both sides of the extension.
+ for(const z of [28.0,33.0]){
+  cube(.095,1.42,1.12,x-side*.14,2.55,z,passageTrim);
+  cube(.045,1.27,.97,x-side*.205,2.55,z,passageBlack);
+  const poster=document.createElement('img');
+  poster.src=side<0
+   ?'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-coastal-poster.jpg'
+   :'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-portrait-poster.jpg';
+  poster.alt=side<0?'City Pop coastal skyline poster':'City Pop portrait poster';
+  poster.width=420;poster.height=560;poster.draggable=false;poster.decoding='async';poster.loading='eager';
+  poster.style.width='420px';poster.style.height='560px';poster.style.objectFit='cover';
+  poster.style.display='block';poster.style.pointerEvents='none';poster.style.border='0';
+  const posterObject=new CSS3DObject(poster);
+  posterObject.position.set(x-side*.235,2.55,z);
+  posterObject.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+  posterObject.scale.set(.002,.002,.002);
+  room.add(posterObject);
+ }
+}
+
+// Warm brass sconces and ceiling lights continue at regular intervals.
+for(const side of [-1,1]){
+ for(const z of [27.0,30.5,34.0]){
+  const x=side*3.53;
+  cube(.12,.32,.20,x,2.85,z,passageTrim);
+  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.21,.22,24),new THREE.MeshStandardMaterial({color:0xe6c48b,emissive:0x9a5c27,emissiveIntensity:1.0}));
+  shade.position.set(x-side*.13,2.93,z);room.add(shade);
+  const glow=new THREE.PointLight(0xffbd72,1.8,4.3,2);
+  glow.position.set(x-side*.22,2.8,z);room.add(glow);
+ }
+}
+cube(7.35,.08,10.02,0,6.79,passageExtensionCenter,passageWallWood);
+for(const x of [-3.58,3.58])cube(.14,.18,10.0,x,6.68,passageExtensionCenter,passageTrim);
+for(const z of [27.0,29.8,32.6,34.8]){
+ cube(7.18,.12,.11,0,6.69,z,passagePanelWood);
+ for(const x of [-2.35,2.35]){
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.055,24),passageBlack);ring.position.set(x,6.61,z);room.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.035,24),new THREE.MeshStandardMaterial({color:0xffd09a,emissive:0xffa94b,emissiveIntensity:2.0}));
+  lens.position.set(x,6.57,z);room.add(lens);
+  const light=new THREE.PointLight(0xffbd75,1.1,4.5,2);light.position.set(x,6.28,z);room.add(light);
+ }
+}
+
+// Timber portal connects the original passage and its extension.
+for(const x of [-3.72,3.72]){
+ cube(.22,4.3,.24,x,2.15,25.62,passagePanelWood);
+ cube(.34,.14,.34,x,4.25,25.62,passageTrim);
+}
+cube(7.5,.25,.28,0,4.22,25.62,passageWallWood);
+cube(7.35,.045,.07,0,4.08,25.45,passageTrim);
 
 // Walnut and cognac leather palette.
 const leather=material('#5b3024');
@@ -1505,7 +1591,7 @@ renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.18;
 
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
-const HOME_PRESET=Object.freeze({x:0,y:3.35,z:24.0,yaw:0,pitch:-.08});
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:34.0,yaw:0,pitch:-.08});
 const pressed=new Set();
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djSession01=document.getElementById('djSession01');
@@ -1612,7 +1698,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(24.8,camera.position.z+(fz*forward+rz*strafe)*speed));
+  camera.position.z=Math.max(-1.15,Math.min(35.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
