@@ -11,7 +11,7 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP A RECORD</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DOORS TO OPEN</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
@@ -486,6 +486,87 @@ const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshSta
 cube(22,.25,31,0,-.35,10.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
 for(const x of [-11,11])cube(.25,7,31,x,3,10.5,material('#211d18'));
+
+// FRONT ENTRANCE — walnut double doors, glazed transom, brass hardware and a small porch.
+const entryWalnut=material('#563521');
+const entryWalnutDark=material('#2b1a12');
+const entryWalnutLight=material('#805638');
+const entryBrass=material('#b99055');
+const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
+const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
+const entryWall=material('#211b16');
+cube(7.85,7,.28,-7.075,3.5,25.82,entryWall);
+cube(7.85,7,.28,7.075,3.5,25.82,entryWall);
+cube(6.35,1.0,.42,0,6.48,25.82,entryWalnutDark);
+for(const x of [-3.05,3.05]){
+ cube(.32,6.15,.48,x,3.02,25.78,entryWalnutLight);
+ cube(.42,.18,.62,x,6.12,25.78,entryBrass);
+ cube(.42,.18,.62,x,.12,25.78,entryWalnutDark);
+}
+cube(5.95,.16,.78,0,-.12,25.72,entryWalnutDark);
+cube(5.65,.05,.62,0,-.025,25.53,entryBrass);
+cube(7.1,.18,2.2,0,-.22,27.05,entryWalnutDark);
+cube(6.9,.07,2.0,0,-.105,27.05,entryWalnutLight);
+cube(7.65,.18,.58,0,-.30,28.40,entryWalnutDark);
+cube(7.4,.08,.48,0,-.20,28.40,entryWalnutLight);
+cube(5.55,.08,.18,0,5.90,25.53,entryBrass);
+cube(5.55,.08,.18,0,6.92,25.53,entryBrass);
+cube(.08,1.02,.18,-2.78,6.41,25.53,entryBrass);
+cube(.08,1.02,.18,2.78,6.41,25.53,entryBrass);
+cube(5.38,.86,.035,0,6.41,25.52,entryGlass);
+for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,25.48,entryWalnutLight);
+
+const entranceDoorHitMeshes=[];
+const entranceDoorLeaves=[];
+let entranceOpen=false;
+function entryPart(parent,w,h,d,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function makeEntranceLeaf(side){
+ const hinge=new THREE.Group();
+ hinge.position.set(side<0?-2.83:2.83,0,25.58);
+ room.add(hinge);
+ const centerX=side<0?1.385:-1.385;
+ const body=entryPart(hinge,2.72,5.55,.22,centerX,2.82,0,entryWalnut);
+ entranceDoorHitMeshes.push(body);
+ entryPart(hinge,2.38,1.68,.035,centerX,4.23,-.132,entryDarkGlass);
+ for(const dx of [-1.25,1.25])entryPart(hinge,.12,1.88,.075,centerX+dx,4.23,-.16,entryWalnutLight);
+ for(const yy of [3.28,5.18])entryPart(hinge,2.58,.12,.075,centerX,yy,-.16,entryWalnutLight);
+ entryPart(hinge,2.32,.055,.045,centerX,4.23,-.19,entryBrass);
+ entryPart(hinge,2.34,.92,.04,centerX,1.16,-.135,entryWalnutDark);
+ entryPart(hinge,2.34,.92,.04,centerX,2.25,-.135,entryWalnutDark);
+ for(const yy of [.66,1.65,2.76])entryPart(hinge,2.56,.075,.055,centerX,yy,-.17,entryWalnutLight);
+ for(const xx of [-1.25,1.25])entryPart(hinge,.07,2.18,.055,centerX+xx,1.70,-.17,entryWalnutLight);
+ const handleX=side<0?centerX+1.13:centerX-1.13;
+ entryPart(hinge,.16,.72,.05,handleX,2.85,-.22,entryBrass);
+ const pull=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.48,16),entryBrass);
+ pull.position.set(handleX,2.85,-.29);hinge.add(pull);
+ const knob=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),entryBrass);
+ knob.position.set(side<0?centerX+.94:centerX-.94,2.85,-.29);hinge.add(knob);
+ entryPart(hinge,2.45,.10,.06,centerX,.24,-.17,entryBrass);
+ for(const xx of [-.85,.85])entryPart(hinge,.025,4.85,.025,centerX+xx,2.8,-.14,entryWalnutLight);
+ entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.12:-1.12});
+}
+makeEntranceLeaf(-1);
+makeEntranceLeaf(1);
+function animateEntrance(){
+ for(const leaf of entranceDoorLeaves){
+  const target=entranceOpen?leaf.openAngle:0;
+  leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
+ }
+}
+cube(7.7,.22,2.25,0,6.10,27.0,entryWalnutDark);
+cube(7.45,.08,2.05,0,6.24,27.0,entryWalnutLight);
+for(const x of [-3.45,3.45]){
+ cube(.22,5.9,.24,x,2.95,27.75,entryWalnutDark);
+ cube(.28,.16,.32,x,5.95,27.75,entryBrass);
+ cube(.16,.48,.16,x<0?-3.32:3.32,4.95,25.30,entryBrass);
+ const glow=new THREE.PointLight(0xffc47c,2.1,4.5,2);
+ glow.position.set(x<0?-3.32:3.32,4.95,25.05);room.add(glow);
+}
+cube(6.8,.10,.12,0,6.24,25.92,entryBrass);
+
 cube(22,.16,31,0,7.05,10.5,material('#211a14'));
 for(let n=0;n<16;n++){
  const z=-4.0+n*1.9;
@@ -678,6 +759,41 @@ function addMonitor(x){
 }
 addMonitor(-2.02);
 addMonitor(2.02);
+
+// Large vintage three-way floor-standing speakers flanking the DJ booth.
+const speakerCabinet=material('#201b18');
+const speakerFront=material('#302922');
+const speakerCone=material('#111315');
+const speakerRubber=material('#08090a');
+const speakerMetal=material('#a8895a');
+function addLargeSpeaker(x){
+ cube(1.36,3.72,.98,x,1.91,-2.78,speakerCabinet);
+ cube(1.22,3.54,.055,x,1.91,-2.265,speakerFront);
+ cube(.055,3.56,.07,x-.65,1.91,-2.23,walnutLight);
+ cube(.055,3.56,.07,x+.65,1.91,-2.23,walnutLight);
+ cube(.20,.12,.025,x,3.42,-2.225,speakerMetal);
+ function driver(y,radius){
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,40),speakerMetal);
+  ring.position.set(x,y,-2.205);room.add(ring);
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(radius*.92,radius*.92,.09,48),speakerRubber);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);
+  const dust=new THREE.Mesh(new THREE.CylinderGeometry(radius*.24,radius*.24,.095,32),speakerCone);
+  dust.rotation.x=Math.PI/2;dust.position.set(x,y,-2.275);room.add(dust);
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.10,radius*.10,.10,24),speakerMetal);
+  cap.rotation.x=Math.PI/2;cap.position.set(x,y,-2.33);room.add(cap);
+ }
+ driver(.92,.43);
+ driver(2.02,.34);
+ const horn=new THREE.Mesh(new THREE.CylinderGeometry(.12,.20,.13,32),speakerMetal);
+ horn.rotation.x=Math.PI/2;horn.position.set(x,3.03,-2.22);room.add(horn);
+ const tweeter=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.14,24),speakerRubber);
+ tweeter.rotation.x=Math.PI/2;tweeter.position.set(x,3.03,-2.30);room.add(tweeter);
+ const port=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.07,24),speakerRubber);
+ port.rotation.x=Math.PI/2;port.position.set(x,.28,-2.21);room.add(port);
+ cube(1.48,.16,1.05,x,.08,-2.78,walnutDark);
+}
+addLargeSpeaker(-6.15);
+addLargeSpeaker(6.15);
 
 // Warm pendant-style spotlights over the booth.
 for(const x of [-2.05,2.05]){
@@ -1162,6 +1278,10 @@ for(const z of [2.2,9.5,16.8,24.1]){
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:22.2,yaw:0,pitch:-.08});
 const pressed=new Set();
+const entranceRaycaster=new THREE.Raycaster();
+const entrancePointer=new THREE.Vector2();
+let pointerStartX=0,pointerStartY=0;
+function toggleEntrance(){entranceOpen=!entranceOpen;}
 const homeButton=document.getElementById('homeViewBtn');
 function resetToHome(){
  pressed.clear();
@@ -1180,6 +1300,7 @@ const moveButtons=[...document.querySelectorAll('[data-move]')];
 const movementAliases={forward:['w','arrowup'],back:['s','arrowdown'],left:['a','arrowleft'],right:['d','arrowright']};
 canvas.addEventListener('pointerdown',e=>{
  lookActive=true;lastX=e.clientX;lastY=e.clientY;
+ pointerStartX=e.clientX;pointerStartY=e.clientY;
  try{canvas.setPointerCapture(e.pointerId)}catch(_){}
 });
 canvas.addEventListener('pointermove',e=>{
@@ -1189,7 +1310,16 @@ canvas.addEventListener('pointermove',e=>{
  lastX=e.clientX;lastY=e.clientY;
 });
 const stopLook=()=>{lookActive=false};
-canvas.addEventListener('pointerup',stopLook);
+canvas.addEventListener('pointerup',e=>{
+ const dx=e.clientX-pointerStartX,dy=e.clientY-pointerStartY;
+ if(Math.hypot(dx,dy)<9){
+  const rect=canvas.getBoundingClientRect();
+  entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
+  entranceRaycaster.setFromCamera(entrancePointer,camera);
+  if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
+ }
+ stopLook();
+});
 canvas.addEventListener('pointercancel',stopLook);
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
@@ -1236,5 +1366,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
