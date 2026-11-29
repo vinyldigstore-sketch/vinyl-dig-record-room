@@ -1049,11 +1049,11 @@ for(let n=0;n<21;n++){
  cube(21.7,.018,.035,0,-.205,z,material('#67472d'));
 }
 const clickable=[];
-function addRecordCover(index,x,y,z,rotationY=0){
+function addRecordCover(index,x,y,z,rotationY=0,tilt=0){
  const r=records[index];
  const backing=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.08,.09),material(r[4]));
  backing.position.set(x,y,z);
- backing.rotation.y=rotationY;
+ backing.rotation.set(tilt,rotationY,0);
  room.add(backing);
  backing.userData.idx=index;
  clickable.push(backing);
@@ -1076,7 +1076,7 @@ function addRecordCover(index,x,y,z,rotationY=0){
  image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(index)});
  const cover=new CSS3DObject(image);
  cover.position.set(x,y,z+.055);
- cover.rotation.y=rotationY;
+ cover.rotation.set(tilt,rotationY,0);
  if(rotationY===Math.PI/2||rotationY===-Math.PI/2){cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;}
  cover.scale.set(.01,.01,.01);
  cover.userData.idx=index;
@@ -1134,70 +1134,113 @@ for(let row=0;row<shelfRows;row++){
  for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
 }
 
-// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
-const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
-const shopperGroup=new THREE.Group();
-shopperGroup.name='VINYL DIG — two record browsers';
-room.add(shopperGroup);
-const shopperActors=[];
-const shopperShadowMaterial=new THREE.MeshBasicMaterial({
- color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
-});
-function addShopperShadow(x,z){
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
- shadow.rotation.x=-Math.PI/2;
- shadow.scale.set(1.0,.34,1.0);
- shadow.position.set(x,-.192,z);
- shopperGroup.add(shadow);
- return shadow;
-}
-function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
- const tex=baseTexture.clone();
- tex.wrapS=THREE.ClampToEdgeWrapping;
- tex.wrapT=THREE.ClampToEdgeWrapping;
- tex.repeat.set(widthFraction,1);
- tex.offset.set(offset,0);
- tex.colorSpace=THREE.SRGBColorSpace;
- tex.needsUpdate=true;
- const height=2.24;
- const width=height*1.5*widthFraction;
- const figureMaterial=new THREE.MeshBasicMaterial({
-  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
-  side:THREE.DoubleSide,toneMapped:false
- });
- const figure=new THREE.Group();
- figure.name=kind;
- figure.position.set(x,y,z);
- figure.rotation.y=rotationY;
- const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
- body.position.y=height/2;
- figure.add(body);
- figure.userData.baseY=y;
- figure.userData.baseRotation=rotationY;
- figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
- shopperGroup.add(figure);
- shopperActors.push(figure);
- addShopperShadow(x,z);
-}
-const shopperLoader=new THREE.TextureLoader();
-shopperLoader.load(
- shopperImageUrl,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
-  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
- },
- undefined,
- error=>console.warn('VINYL DIG shopper PNG did not load.',error)
-);
-function animateShoppers(time){
- for(const actor of shopperActors){
-  const phase=actor.userData.phase;
-  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
-  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
+
+ // FREE-STANDING VINYL DISPLAY BOXES — low walnut bins along both sides of the central aisle.
+ const crateWood=material('#4b301f');
+ const crateWoodLight=material('#765135');
+ const crateWoodDark=material('#241811');
+ const crateBrass=material('#b78b52');
+ const crateEdge=material('#d0a96e');
+ const crateInner=material('#342218');
+ const crateGroup=new THREE.Group();
+ crateGroup.name='VINYL DIG — aisle record display boxes';
+ room.add(crateGroup);
+ function crateBox(w,h,d,x,y,z,mat){
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  o.position.set(x,y,z);crateGroup.add(o);return o;
  }
-}
+ function cratePlaque(label,x,y,z,rotationY){
+  const can=document.createElement('canvas');can.width=700;can.height=150;
+  const cx=can.getContext('2d');
+  cx.fillStyle='#211710';cx.fillRect(0,0,700,150);
+  cx.strokeStyle='#c49a5d';cx.lineWidth=7;cx.strokeRect(8,8,684,134);
+  cx.fillStyle='#f0d3a0';cx.font='bold 48px Georgia';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(label,350,78);
+  const tx=new THREE.CanvasTexture(can);tx.colorSpace=THREE.SRGBColorSpace;
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(1.85,.40),new THREE.MeshBasicMaterial({map:tx,transparent:false,side:THREE.DoubleSide}));
+  plane.position.set(x,y,z);plane.rotation.y=rotationY;crateGroup.add(plane);
+ }
+ function addDisplayCrate(side,zCenter,label,firstRecord){
+  const cx=side*7.45,w=2.72,len=8.05;
+  const yBase=.30,baseY=.12;
+  // Thick base, inner and outer sideboards, end panels and brass-edged top rails.
+  crateBox(w,.18,len,cx,baseY,zCenter,crateWoodDark);
+  const innerX=cx-side*w/2,outerX=cx+side*w/2;
+  crateBox(.16,.94,len,outerX,.52,zCenter,crateWood);
+  crateBox(.17,.72,len,innerX,.42,zCenter,crateWoodLight);
+  crateBox(w,.82,.18,cx,.46,zCenter-len/2,crateWood);
+  crateBox(w,.82,.18,cx,.46,zCenter+len/2,crateWood);
+  // Recessed inside bed, low front retaining lip, and polished brass perimeter.
+  crateBox(w-.32,.10,len-.36,cx,.30,zCenter,crateInner);
+  crateBox(.10,.16,len-.32,innerX-side*.08,.80,zCenter,crateBrass);
+  crateBox(.10,.12,len-.32,outerX+side*.08,.98,zCenter,crateBrass);
+  crateBox(.10,.12,len-.24,cx-side*(w/2-.08),.94,zCenter,crateEdge);
+  crateBox(.10,.12,len-.24,cx+side*(w/2-.08),.94,zCenter,crateEdge);
+  crateBox(w-.18,.10,.12,cx,.92,zCenter-len/2+.08,crateBrass);
+  crateBox(w-.18,.10,.12,cx,.92,zCenter+len/2-.08,crateBrass);
+  // Short angled display ledge supports, leaving the records easy to browse.
+  crateBox(.18,.48,len-.52,outerX-side*.18,1.02,zCenter,crateWoodLight);
+  // Slim decorative studs along the side.
+  for(let j=0;j<13;j++){
+   const z=zCenter-len/2+.42+j*(len-.84)/12;
+   const stud=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),crateEdge);
+   stud.position.set(innerX-side*.12,.70,z);crateGroup.add(stud);
+  }
+  // Genre nameplate faces the main aisle.
+  cratePlaque(label,innerX-side*.10,.53,zCenter,side<0?Math.PI/2:-Math.PI/2);
+  // Six album sleeves stand along the aisle-facing side, gently leaning back into the bin.
+  for(let n=0;n<6;n++){
+   const albumZ=zCenter-len*.34+n*(len*.68/5);
+   const albumX=innerX-side*.20;
+   addRecordCover((firstRecord+n)%records.length,albumX,1.47,albumZ,side<0?Math.PI/2:-Math.PI/2,side*.13);
+  }
+  // Warm recessed strip along the inner face of the crate.
+  const led=new THREE.MeshStandardMaterial({color:0xffc789,emissive:0xffa94d,emissiveIntensity:1.7,roughness:.32});
+  crateBox(.035,.035,len-.42,innerX-side*.17,1.015,zCenter,led);
+ }
+ addDisplayCrate(-1,7.0,'SOUL  /  FUNK',0);
+ addDisplayCrate(-1,16.6,'JAZZ  /  R&B',6);
+ addDisplayCrate(1,7.0,'HIP-HOP  /  DISCO',12);
+ addDisplayCrate(1,16.6,'CITY POP  /  SOUL',18);
+
+
+ // VINYL DIG SHOPPERS — separate full-body transparent PNGs, positioned beside the aisle display bins.
+ const femaleShopperUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-female-guest-transparent.png';
+ const maleShopperUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-male-guest-transparent.png';
+ const shopperGroup=new THREE.Group();shopperGroup.name='VINYL DIG — two stylish guests';room.add(shopperGroup);
+ const shopperActors=[];
+ const shopperShadowMat=new THREE.MeshBasicMaterial({color:0x130d08,transparent:true,opacity:.30,depthWrite:false,side:THREE.DoubleSide});
+ function addGuestShadow(x,z){
+  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.58,32),shopperShadowMat);
+  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.05,.36,1);
+  shadow.position.set(x,-.178,z);shopperGroup.add(shadow);
+ }
+ function addGuest(texture,name,x,z,yaw,phase){
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  texture.needsUpdate=true;
+  const h=2.45,w=h*(texture.image.width/texture.image.height);
+  const mat=new THREE.MeshBasicMaterial({
+   map:texture,transparent:true,alphaTest:.025,depthWrite:false,
+   side:THREE.DoubleSide,toneMapped:false
+  });
+  const actor=new THREE.Group();actor.name=name;actor.position.set(x,-.19,z);actor.rotation.y=yaw;
+  const image=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+  image.position.y=h/2;
+  actor.add(image);actor.userData.baseY=-.19;actor.userData.baseYaw=yaw;actor.userData.phase=phase;
+  shopperGroup.add(actor);shopperActors.push(actor);addGuestShadow(x,z);
+ }
+ const guestLoader=new THREE.TextureLoader();guestLoader.setCrossOrigin('anonymous');
+ guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.25,9.2,-1.02,.7),undefined,
+  err=>console.error('Female shopper transparent PNG failed to load.',err));
+ guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.25,14.2,1.02,2.4),undefined,
+  err=>console.error('Male shopper transparent PNG failed to load.',err));
+ function animateShoppers(time){
+  for(const actor of shopperActors){
+   const p=actor.userData.phase;
+   actor.position.y=actor.userData.baseY+Math.sin(time*1.05+p)*.012;
+   actor.rotation.y=actor.userData.baseYaw+Math.sin(time*.68+p)*.018;
+  }
+ }
 
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
 const walnut=material('#56331f');
