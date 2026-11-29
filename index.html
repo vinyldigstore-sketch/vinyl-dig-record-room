@@ -634,58 +634,126 @@ const outdoorGroup=new THREE.Group();
 outdoorGroup.visible=false;
 room.add(outdoorGroup);
 
-// The palace facade is a depth-aware object in the 3D world, not a fixed screen background.
-const PALACE_FACADE_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-monaco-facade-3d-aligned-1.png';
-const grandFacadeMaterial=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide});
-const grandFacadePlane=new THREE.Mesh(new THREE.PlaneGeometry(34.5,19.4),grandFacadeMaterial);
-grandFacadePlane.position.set(0,9.7,68.0);
-grandFacadePlane.rotation.y=Math.PI;
-grandFacadePlane.renderOrder=-1;
-outdoorGroup.add(grandFacadePlane);
 
-// Simple three-dimensional fallback facade in case the image cannot load.
-const grandFacadeFallback=new THREE.Group();
-outdoorGroup.add(grandFacadeFallback);
-const facadeStone=new THREE.MeshStandardMaterial({color:0xd6c4a6,roughness:.7});
-const facadeTrim=new THREE.MeshStandardMaterial({color:0xb48b52,metalness:.45,roughness:.35});
-const facadeDark=new THREE.MeshStandardMaterial({color:0x173037,metalness:.45,roughness:.25});
-const facadeGlass=new THREE.MeshStandardMaterial({color:0x382b24,emissive:0x6c3c17,emissiveIntensity:.55});
-function facadeBlock(w,h,d,x,y,z,mat){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
- m.position.set(x,y,z);grandFacadeFallback.add(m);return m;
-}
-facadeBlock(33,8.2,1.4,0,4.2,68,facadeStone);
-facadeBlock(13.2,5.6,1.0,0,9.5,68,facadeStone);
-for(const side of [-1,1]){
- facadeBlock(8.3,6.2,1.0,side*11.8,7.5,68,facadeStone);
- for(let n=0;n<3;n++)facadeBlock(1.15,2.8,.12,side*11.8+(n-1)*2.35,4.0,67.22,facadeGlass);
- const tower=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.45,5.6,24),facadeStone);
- tower.position.set(side*8.1,13.0,68);grandFacadeFallback.add(tower);
- const dome=new THREE.Mesh(new THREE.SphereGeometry(2.5,24,16,0,Math.PI*2,0,Math.PI/2),facadeDark);
- dome.scale.y=.75;dome.position.set(side*8.1,15.8,68);grandFacadeFallback.add(dome);
-}
-for(let n=0;n<5;n++)facadeBlock(1.15,3.2,.12,(n-2)*2.15,3.0,67.22,facadeGlass);
-const centralDome=new THREE.Mesh(new THREE.SphereGeometry(3.6,28,18,0,Math.PI*2,0,Math.PI/2),facadeDark);
-centralDome.scale.y=.8;centralDome.position.set(0,12.7,68);grandFacadeFallback.add(centralDome);
-const facadeClock=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.14,32),facadeTrim);
-facadeClock.rotation.x=Math.PI/2;facadeClock.position.set(0,10.9,67.15);grandFacadeFallback.add(facadeClock);
-grandFacadeFallback.visible=false;
-new THREE.TextureLoader().load(
- PALACE_FACADE_URL,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-  grandFacadeMaterial.map=texture;
-  grandFacadeMaterial.needsUpdate=true;
-  grandFacadeFallback.visible=false;
- },
- undefined,
- error=>{
-  console.warn('VINYL DIG facade texture failed to load; using the 3D fallback facade.',error);
-  grandFacadeFallback.visible=true;
-  grandFacadePlane.visible=false;
+ // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
+ const palace=new THREE.Group();
+ outdoorGroup.add(palace);
+ const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
+ const stL=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
+ const stD=new THREE.MeshStandardMaterial({color:0x8e7558,roughness:.78});
+ const gold=new THREE.MeshStandardMaterial({color:0xb48a50,metalness:.68,roughness:.3});
+ const goldL=new THREE.MeshStandardMaterial({color:0xe4bf7a,metalness:.72,roughness:.25,emissive:0x69451b,emissiveIntensity:.18});
+ const roof=new THREE.MeshStandardMaterial({color:0x17413e,metalness:.56,roughness:.34});
+ const roofL=new THREE.MeshStandardMaterial({color:0x32685c,metalness:.5,roughness:.32});
+ const glass=new THREE.MeshStandardMaterial({color:0x202a2c,roughness:.2,metalness:.35,emissive:0xff983e,emissiveIntensity:.72});
+ const dark=new THREE.MeshStandardMaterial({color:0x201815,roughness:.42,metalness:.3});
+ function b(w,h,d,x,y,z,m=st,parent=palace){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
+ function c(rt,rb,h,x,y,z,m=st,n=28,parent=palace){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);parent.add(o);return o;}
+ function ball(r,x,y,z,m=gold,sy=1,parent=palace){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);o.position.set(x,y,z);o.scale.y=sy;parent.add(o);return o;}
+ function dome(r,h,x,y,z,m=roof){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,20,0,Math.PI*2,0,Math.PI/2),m);o.scale.y=h/r;o.position.set(x,y,z);palace.add(o);return o;}
+ function archWin(x,y,w,h,z,light=true){
+  b(w,h,.07,x,y,z,light?glass:dark);
+  for(const dx of [-1,1])b(.14,h+.22,.22,x+dx*(w/2+.04),y,z-.05,stL);
+  b(w+.38,.18,.25,x,y-h/2-.05,z-.05,stL);
+  b(w+.34,.13,.23,x,y+h/2+.05,z-.05,gold);
+  b(.045,h-.12,.09,x,y,z-.10,gold);
+  const a=new THREE.Mesh(new THREE.TorusGeometry(w/2,.095,8,32,Math.PI),stL);
+  a.position.set(x,y+h/2,z-.05);palace.add(a);
  }
-);
+ function column(x,base,height,z,r=.22){
+  c(r*1.45,r*1.55,.28,x,base+.14,z,gold);
+  c(r,r*1.12,height-.72,x,base+height/2,z,stL,24);
+  c(r*1.62,r*1.45,.25,x,base+height-.13,z,gold);
+  b(r*4.4,.13,r*2.1,x,base+height,z,stL);
+  for(const dx of [-1,1])ball(r*.45,x+dx*r*1.25,base+height-.03,z,goldL,.7);
+ }
+ function rail(x1,x2,y,z){
+  b(x2-x1,.12,.18,(x1+x2)/2,y+.78,z,gold);
+  b(x2-x1,.15,.22,(x1+x2)/2,y,z,stL);
+  const n=Math.max(4,Math.floor((x2-x1)/.34));
+  for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;c(.07,.09,.62,x,y+.39,z,stL,12);ball(.075,x,y+.72,z,goldL,.8);}
+ }
+ function statue(x,y,z){
+  const g=new THREE.Group();g.position.set(x,y,z);palace.add(g);
+  b(.72,.25,.62,0,.13,0,gold,g);b(.48,.84,.42,0,.67,0,stD,g);
+  c(.20,.28,.58,0,1.38,0,gold,18,g);ball(.19,0,1.82,0,goldL,.9,g);
+  c(.09,.13,.78,-.28,1.42,0,gold,14,g);c(.09,.13,.78,.28,1.42,0,gold,14,g);
+ }
+ // Wide stone foundation and main two-storey body.
+ b(24,.65,2.5,0,.1,68,stD);
+ b(24.3,.25,2.55,0,.58,68,gold);
+ b(23.6,8.55,1.95,0,4.95,68,st);
+ b(24.3,.32,2.24,0,9.42,68,stL);
+ b(24.55,.18,2.38,0,9.68,68,gold);
+ b(24.1,.32,2.24,0,9.94,68,stL);
+ // Two projecting side wings and upper mansard roof shoulders.
+ for(const side of [-1,1]){
+  const x=side*8.85;
+  b(6.8,2.3,1.8,x,10.95,68,st);
+  b(7,.22,2.0,x,12.18,68,gold);
+  b(6.9,.28,1.95,x,12.42,68,stL);
+  const r=new THREE.Mesh(new THREE.ConeGeometry(4.15,1.55,4),roof);r.rotation.y=Math.PI/4;r.position.set(x,13.12,68);palace.add(r);
+  for(let j=0;j<3;j++){
+   const wx=x+(j-1)*1.78;
+   b(.95,1.08,.30,wx,11.18,66.96,roof);
+   b(.78,.78,.10,wx,11.18,66.78,glass);
+   b(1.10,.12,.32,wx,11.80,66.90,gold);
+   const top=new THREE.Mesh(new THREE.ConeGeometry(.58,.5,4),roofL);top.rotation.y=Math.PI/4;top.position.set(wx,12.10,66.95);palace.add(top);
+  }
+ }
+ // Raised central pavilion and its upper clock chamber.
+ b(12.6,4.35,2.0,0,12.02,68,st);
+ b(13.0,.25,2.2,0,14.30,68,gold);
+ b(13.15,.32,2.2,0,14.58,68,stL);
+ // Symmetrical ground and upper-floor arched windows.
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
+ // Grand triple entrance with four Corinthian-style columns.
+ for(const x of [-1.62,0,1.62])archWin(x,2.82,1.34,3.35,66.50,true);
+ for(const x of [-5.25,-3.25,3.25,5.25])column(x,.72,6.4,66.12,.21);
+ b(11.4,.28,1.15,0,7.25,66.18,stL);
+ b(11.8,.18,1.22,0,7.48,66.18,gold);
+ // Deep entrance canopy and illuminated VINYL DIG sign.
+ b(8.35,.26,1.55,0,7.18,66.05,dark);
+ b(8.55,.15,1.62,0,7.38,66.05,gold);
+ b(8.1,.78,.18,0,7.84,65.20,dark);
+ const sign=document.createElement('canvas');sign.width=1200;sign.height=250;
+ const q=sign.getContext('2d');q.fillStyle='#171310';q.fillRect(0,0,1200,250);q.strokeStyle='#d7b36e';q.lineWidth=10;q.strokeRect(8,8,1184,234);q.textAlign='center';q.textBaseline='middle';q.fillStyle='#f1d79f';q.font='bold 98px Georgia';q.fillText('VINYL DIG',600,105);q.fillStyle='#d5b47b';q.font='35px Georgia';q.fillText('THE ART OF DISCOVERY',600,190);
+ const signTex=new THREE.CanvasTexture(sign);signTex.colorSpace=THREE.SRGBColorSpace;
+ const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(7.6,.72),new THREE.MeshBasicMaterial({map:signTex}));signMesh.position.set(0,7.84,65.08);palace.add(signMesh);
+ // Twin domed towers with drums, green copper roofs and finials.
+ for(const side of [-1,1]){
+  const x=side*7.1;
+  c(2.25,2.42,1.65,x,14.96,68,stL,36);
+  c(2.34,2.34,.20,x,15.82,68,gold);
+  dome(2.28,3.35,x,15.90,68,roof);
+  c(.70,.84,.7,x,19.18,68,gold);
+  dome(.68,.94,x,19.48,68,roofL);
+  c(.12,.16,1.0,x,20.50,68,goldL,16);ball(.19,x,21.10,68,goldL,1.5);
+  for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,16.0,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
+  const tx=side*11.35;c(.80,.95,1.08,tx,13.40,68,stL);dome(.88,1.18,tx,13.95,68,roofL);c(.10,.14,.80,tx,15.0,68,goldL,16);
+ }
+ // Central green dome, lantern and crown.
+ c(3.68,3.94,1.62,0,15.02,68,stL,40);
+ c(3.82,3.82,.20,0,15.91,68,gold);
+ dome(3.82,3.58,0,16.00,68,roof);
+ c(1.0,1.18,.84,0,19.38,68,gold);
+ dome(1.02,1.18,0,19.77,68,roofL);
+ c(.15,.20,1.05,0,20.88,68,goldL,16);ball(.23,0,21.50,68,goldL,1.5);
+ // Central clock face on the upper facade, facing the arrival court.
+ const clockR=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,.16,48),goldL);clockR.rotation.x=Math.PI/2;clockR.position.set(0,12.0,66.78);palace.add(clockR);
+ const clockF=new THREE.Mesh(new THREE.CylinderGeometry(.83,.83,.17,48),new THREE.MeshStandardMaterial({color:0xe9dcc1,roughness:.48}));clockF.rotation.x=Math.PI/2;clockF.position.set(0,12.0,66.64);palace.add(clockF);
+ for(let j=0;j<12;j++){const a=j*Math.PI/6;b(.055,.18,.04,Math.sin(a)*.65,12+Math.cos(a)*.65,66.51,dark);}
+ b(.055,.44,.05,0,12.15,66.48,dark);b(.36,.055,.05,.14,11.94,66.48,dark);
+ // Statues, relief medallions and decorative balustrades.
+ for(const side of [-1,1]){b(.78,.92,.38,side*3.95,10.35,66.85,stD);statue(side*3.95,10.80,66.48);}
+ for(let i=0;i<10;i++){const x=-10.5+i*2.33;const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,20),gold);ring.position.set(x,9.58,66.68);palace.add(ring);ball(.105,x,9.58,66.59,goldL);}
+ rail(-11.2,-6.4,9.02,66.55);rail(6.4,11.2,9.02,66.55);
+ for(const y of [1.0,5.05,9.40,9.92,14.45]){b(24,.12,.34,0,y,66.78,gold);b(23.6,.18,.30,0,y+.15,66.78,stL);}
+ // Warm facade sconces and uplights.
+ for(const x of [-5.8,-2.8,2.8,5.8]){b(.16,.62,.16,x,5.5,65.72,gold);ball(.17,x,5.92,65.70,goldL,1.2);const L=new THREE.PointLight(0xffc16d,1.2,5.5,2);L.position.set(x,5.5,64.9);palace.add(L);}
+ for(const x of [-10.2,-7,0,7,10.2]){const L=new THREE.PointLight(0xffbd6d,1.8,7,2);L.position.set(x,.75,65.2);palace.add(L);}
+ for(const x of [-11,-5.4,5.4,11]){c(.09,.13,.8,x,13.35,68,goldL,16);ball(.15,x,13.85,68,goldL,1.4);}
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
@@ -726,7 +794,7 @@ extBox(outdoorGroup,21,.07,.07,0,.22,59.6,extChrome);
 
 // A long black luxury limousine faces back toward the entrance.
 const exteriorLimo=new THREE.Group();
-exteriorLimo.position.set(0,0,47.1);
+exteriorLimo.position.set(-4.2,0,47.1);
 outdoorGroup.add(exteriorLimo);
 extBox(exteriorLimo,2.48,.82,8.35,0,.92,0,extBlack);
 extBox(exteriorLimo,2.32,.32,8.15,0,.48,0,extBlack);
@@ -1926,16 +1994,18 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='linear-gradient(180deg,#3e3b62 0%,#bb7c91 58%,#241d2b 100%)';
+  stage.style.backgroundImage='linear-gradient(180deg,#4b3b65 0%,#c47e91 42%,#e19a72 67%,#30232b 100%)';
   stage.style.backgroundSize='cover';
   stage.style.backgroundPosition='center center';
   stage.style.backgroundRepeat='no-repeat';
   stage.style.backgroundColor='#241d2b';
   scene.fog.color.set(0x4b365c);scene.fog.near=54;scene.fog.far=112;
+  camera.fov=88;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
   stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
   scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
+  camera.fov=68;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
 }
