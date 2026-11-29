@@ -1036,7 +1036,11 @@ djPhotoElement.style.width='250px';
 djPhotoElement.style.height='256px';
 djPhotoElement.style.objectFit='contain';
 djPhotoElement.style.display='block';
-djPhotoElement.style.pointerEvents='none';
+djPhotoElement.style.position='relative';
+djPhotoElement.style.zIndex='10';
+djPhotoElement.style.pointerEvents='auto';
+djPhotoElement.style.cursor='pointer';
+djPhotoElement.title='タップしてDJ SETSを視聴';
 djPhotoElement.style.background='transparent';
 djPhotoElement.onerror=()=>console.error('DJ cutout photo failed to load.');
 const djPhoto=new CSS3DObject(djPhotoElement);
@@ -1506,6 +1510,19 @@ function closeDJPlayer(){
  djSession01.removeAttribute('src');
  djSession02.removeAttribute('src');
 }
+// Bind the video player directly to the visible DJ photo, not only to an invisible raycast plane.
+djPhotoElement.addEventListener('pointerdown',e=>{e.stopPropagation();});
+djPhotoElement.addEventListener('click',e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ openDJPlayer();
+});
+djPhotoElement.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();openDJPlayer();}
+});
+djPhotoElement.tabIndex=0;
+djPhotoElement.setAttribute('role','button');
+djPhotoElement.setAttribute('aria-label','DJをタップしてDJセッション動画を開く');
 document.getElementById('djPlayerClose').addEventListener('click',closeDJPlayer);
 djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPlayer()});
 const entranceRaycaster=new THREE.Raycaster();
