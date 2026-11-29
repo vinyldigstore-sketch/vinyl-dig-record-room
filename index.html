@@ -8,7 +8,7 @@
 .move-btn:active{background:#735236;color:#fff}
 .hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
-<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED RECORD ROOM · 30 RECORDS</div><div class="sub" id="recordCount">30 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED RECORD ROOM · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · HOLD ARROWS TO MOVE · TAP A RECORD TO EXPLORE</div>
 <div id="movePad" aria-label="移動コントローラー">
@@ -357,6 +357,116 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/pete-rock-cl-smooth-mecca-and-the-soul-brother.jpg",
     "https://open.spotify.com/search/Pete%20Rock%20%26%20CL%20Smooth%20Mecca%20and%20the%20Soul%20Brother",
     "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "EPMD",
+    "Business As Usual",
+    "1990",
+    "HIP-HOP",
+    "#5e554b",
+    "EPMDの3作目。余白を生かしたファンクのビートと、Erick Sermon、Parrish Smithのタイトなラップが光る。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/epmd-business-as-usual.jpg",
+    "https://open.spotify.com/search/EPMD%20Business%20As%20Usual",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+  ],
+  [
+    "Run-D.M.C.",
+    "Tougher Than Leather",
+    "1988",
+    "HIP-HOP",
+    "#557b9e",
+    "『Nautilus』のドラム・ブレイクがヒップホップへ姿を変えた「Beats to the Rhyme」を収録。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/run-dmc-tougher-than-leather.jpg",
+    "https://open.spotify.com/search/Run-D.M.C.%20Tougher%20Than%20Leather",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Eric B. & Rakim",
+    "Follow the Leader",
+    "1988",
+    "HIP-HOP",
+    "#d6cbb5",
+    "サンプルを重ねてリズムを組み上げる、Eric B. & Rakimのセカンド・アルバム。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-follow-the-leader.jpg",
+    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Follow%20the%20Leader",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "Main Source",
+    "Breaking Atoms",
+    "1991",
+    "HIP-HOP",
+    "#a65b99",
+    "「Live at the Barbeque」にNasも参加。90年代初頭のNYヒップホップを象徴する一枚。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/main-source-breaking-atoms.jpg",
+    "https://open.spotify.com/search/Main%20Source%20Breaking%20Atoms",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+  ],
+  [
+    "The Ahmad Jamal Trio",
+    "The Awakening",
+    "1970",
+    "JAZZ",
+    "#d3a54c",
+    "Nas「The World Is Yours」のサンプル元“I Love Music”を収録したジャズ・アルバム。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ahmad-jamal-trio-the-awakening.png",
+    "https://open.spotify.com/search/The%20Ahmad%20Jamal%20Trio%20The%20Awakening",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Ronnie Foster",
+    "Two-Headed Freap",
+    "1972",
+    "JAZZ / FUNK",
+    "#76548a",
+    "“Mystic Brew”のオルガンとグルーヴがA Tribe Called QuestへつながるBlue Note作品。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ronnie-foster-two-headed-freap.jpg",
+    "https://open.spotify.com/search/Ronnie%20Foster%20Two-Headed%20Freap",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Lou Reed",
+    "Transformer",
+    "1972",
+    "ROCK",
+    "#7d837f",
+    "“Walk on the Wild Side”のベースラインがA Tribe Called Quest「Can I Kick It?」へつながる。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lou-reed-transformer.jpg",
+    "https://open.spotify.com/search/Lou%20Reed%20Transformer",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+  ],
+  [
+    "Donald Byrd",
+    "Black Byrd",
+    "1973",
+    "JAZZ / FUNK",
+    "#a33e35",
+    "Larry MizellがプロデュースしたBlue Noteのジャズ・ファンク名盤。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/donald-byrd-black-byrd.jpg",
+    "https://open.spotify.com/search/Donald%20Byrd%20Black%20Byrd",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+  ],
+  [
+    "Raekwon",
+    "Only Built 4 Cuban Linx…",
+    "1995",
+    "HIP-HOP",
+    "#bb6742",
+    "Wu-Tangの物語性をさらに深める、Raekwonのソロ・デビュー作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/raekwon-only-built-4-cuban-linx.jpg",
+    "https://open.spotify.com/search/Raekwon%20Only%20Built%204%20Cuban%20Linx%E2%80%A6",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+  ],
+  [
+    "Method Man",
+    "Tical",
+    "1994",
+    "HIP-HOP",
+    "#454c50",
+    "深く響く声と独特の存在感。Wu-Tangの世界から広がるMethod Manのソロ作。",
+    "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/method-man-tical.jpg",
+    "https://open.spotify.com/search/Method%20Man%20Tical",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
   ]
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -448,6 +558,9 @@ for(let row=0;row<shelfRows;row++){
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
  for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);}
+ const outerLeft=30+row*2,outerRight=31+row*2;
+ addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
+ addRecordCover(outerRight,4.55,y+.56,-3.42,0);
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
