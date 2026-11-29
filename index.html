@@ -1158,18 +1158,30 @@ for(const side of [-1,1]){
  const frameZ=22.25;
  cube(.095,1.42,1.12,x-side*.14,2.55,frameZ,passageTrim);
  cube(.045,1.27,.97,x-side*.205,2.55,frameZ,passageBlack);
- const print=new THREE.Mesh(new THREE.PlaneGeometry(.84,1.12),new THREE.MeshBasicMaterial({color:side<0?0x7c4b35:0x53605a}));
- print.rotation.y=side<0?Math.PI/2:-Math.PI/2;
- print.position.set(x-side*.235,2.55,frameZ);
- room.add(print);
- const recordDisc=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.035,48),material('#111111'));
- recordDisc.rotation.z=Math.PI/2;
- recordDisc.position.set(x-side*.27,2.55,frameZ);
- room.add(recordDisc);
- const recordLabel=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.04,24),passageTrim);
- recordLabel.rotation.z=Math.PI/2;
- recordLabel.position.set(x-side*.295,2.55,frameZ);
- room.add(recordLabel);
+ // Original Japanese City Pop artwork, mounted as real photographs inside the existing brass frames.
+ const cityPopPoster=document.createElement('img');
+ cityPopPoster.src=side<0
+  ?'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-coastal-poster.jpg'
+  :'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-portrait-poster.jpg';
+ cityPopPoster.alt=side<0
+  ?'City Pop coastal skyline at sunset with palm trees'
+  :'City Pop era illustrated portrait against a summer sunset';
+ cityPopPoster.width=420;
+ cityPopPoster.height=560;
+ cityPopPoster.draggable=false;
+ cityPopPoster.decoding='async';
+ cityPopPoster.loading='eager';
+ cityPopPoster.style.width='420px';
+ cityPopPoster.style.height='560px';
+ cityPopPoster.style.objectFit='cover';
+ cityPopPoster.style.display='block';
+ cityPopPoster.style.pointerEvents='none';
+ cityPopPoster.style.border='0';
+ const cityPopArtwork=new CSS3DObject(cityPopPoster);
+ cityPopArtwork.position.set(x-side*.235,2.55,frameZ);
+ cityPopArtwork.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+ cityPopArtwork.scale.set(.002,.002,.002);
+ room.add(cityPopArtwork);
 }
 
 // Brass wall sconces and warm light pools along the five-metre approach.
