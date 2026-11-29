@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+#homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
 .move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
 .move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
@@ -10,7 +11,8 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · HOLD ARROWS TO MOVE · TAP A RECORD TO EXPLORE</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP A RECORD</div>
+<button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
  <div class="move-grid">
@@ -878,13 +880,13 @@ pendant.rotation.x=Math.PI/2;
 const djPhotoElement=document.createElement('img');
 djPhotoElement.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png';
 djPhotoElement.alt='VINYL DIG DJ performer';
-djPhotoElement.width=370;
-djPhotoElement.height=379;
+djPhotoElement.width=250;
+djPhotoElement.height=256;
 djPhotoElement.draggable=false;
 djPhotoElement.decoding='async';
 djPhotoElement.loading='eager';
-djPhotoElement.style.width='370px';
-djPhotoElement.style.height='379px';
+djPhotoElement.style.width='250px';
+djPhotoElement.style.height='256px';
 djPhotoElement.style.objectFit='contain';
 djPhotoElement.style.display='block';
 djPhotoElement.style.pointerEvents='none';
@@ -1092,7 +1094,22 @@ for(const z of [2.2,9.5,16.8]){
 }
 
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
+const HOME_PRESET=Object.freeze({x:0,y:3.35,z:17.8,yaw:0,pitch:-.08});
 const pressed=new Set();
+const homeButton=document.getElementById('homeViewBtn');
+function resetToHome(){
+ pressed.clear();
+ lookActive=false;
+ camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+ yaw=HOME_PRESET.yaw;
+ pitch=HOME_PRESET.pitch;
+ updateCameraLook();
+}
+homeButton.addEventListener('click',e=>{
+ e.preventDefault();
+ e.stopPropagation();
+ resetToHome();
+});
 const moveButtons=[...document.querySelectorAll('[data-move]')];
 const movementAliases={forward:['w','arrowup'],back:['s','arrowdown'],left:['a','arrowleft'],right:['d','arrowright']};
 canvas.addEventListener('pointerdown',e=>{
