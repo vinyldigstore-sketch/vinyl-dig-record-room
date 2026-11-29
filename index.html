@@ -587,6 +587,44 @@ function animateEntrance(){
   leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
  }
 }
+// OUTSIDE VIEW — a photographic City Pop scene with the VINYL DIG limousine.
+const outsideViewImage=document.createElement('img');
+outsideViewImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-limousine-outside-view.png';
+outsideViewImage.alt='Black VINYL DIG limousine parked outside the listening lounge at sunset';
+outsideViewImage.width=1200;
+outsideViewImage.height=1200;
+outsideViewImage.draggable=false;
+outsideViewImage.decoding='async';
+outsideViewImage.loading='eager';
+outsideViewImage.style.width='1200px';
+outsideViewImage.style.height='1200px';
+outsideViewImage.style.objectFit='cover';
+outsideViewImage.style.display='block';
+outsideViewImage.style.pointerEvents='none';
+outsideViewImage.style.backfaceVisibility='visible';
+outsideViewImage.style.border='0';
+outsideViewImage.style.filter='saturate(1.07) contrast(1.03)';
+outsideViewImage.onerror=()=>console.error('VINYL DIG limousine exterior image failed to load.');
+const outsideViewPanel=new CSS3DObject(outsideViewImage);
+outsideViewPanel.position.set(0,2.78,39.65);
+outsideViewPanel.rotation.y=Math.PI; // face into the listening room
+outsideViewPanel.scale.set(.0045,.0045,.0045);
+outsideViewPanel.visible=false;
+room.add(outsideViewPanel);
+
+// A subtle exterior apron visually connects the threshold to the parked-car backdrop.
+const outsideApron=new THREE.Mesh(
+ new THREE.PlaneGeometry(8.4,7.8),
+ new THREE.MeshStandardMaterial({color:0x28282a,roughness:.32,metalness:.12})
+);
+outsideApron.rotation.x=-Math.PI/2;
+outsideApron.position.set(0,-.165,39.45);
+room.add(outsideApron);
+const outsideWarmWash=new THREE.PointLight(0xffb36d,.65,8,2);
+outsideWarmWash.position.set(0,2.0,37.9);
+room.add(outsideWarmWash);
+
+
 cube(7.7,.22,2.25,0,6.10,37.0,entryWalnutDark);
 cube(7.45,.08,2.05,0,6.24,37.0,entryWalnutLight);
 for(const x of [-3.45,3.45]){
@@ -1713,5 +1751,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();outsideViewPanel.visible=entranceOpen;outsideApron.visible=entranceOpen;outsideWarmWash.visible=entranceOpen;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
