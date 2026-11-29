@@ -678,7 +678,7 @@ addMonitor(-2.02);
 addMonitor(2.02);
 
 // Warm pendant-style spotlights over the booth.
-for(const x of [-1.45,0,1.45]){
+for(const x of [-2.05,2.05]){
  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.62,8),black);
  cord.position.set(x,5.93,-2.35);room.add(cord);
  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.18,24),brass);
@@ -688,6 +688,48 @@ for(const x of [-1.45,0,1.45]){
 }
 
 
+
+// VINYL DIG brand sign above the DJ booth.
+const signBoard=cube(4.28,.92,.16,0,5.92,-3.72,walnutDark);
+const signFace=cube(4.12,.76,.025,0,5.92,-3.625,material('#1c1713'));
+const signFrame=material('#a77d48');
+cube(4.3,.035,.035,0,6.39,-3.60,signFrame);
+cube(4.3,.035,.035,0,5.45,-3.60,signFrame);
+cube(.035,.94,.035,-2.13,5.92,-3.60,signFrame);
+cube(.035,.94,.035,2.13,5.92,-3.60,signFrame);
+
+// Draw the exact brand wording onto a local canvas texture so no external font or image is required.
+const signCanvas=document.createElement('canvas');
+signCanvas.width=1440;
+signCanvas.height=300;
+const signCtx=signCanvas.getContext('2d');
+signCtx.fillStyle='#1c1713';
+signCtx.fillRect(0,0,1440,300);
+signCtx.textAlign='center';
+signCtx.textBaseline='middle';
+signCtx.shadowColor='rgba(221,169,92,.42)';
+signCtx.shadowBlur=18;
+signCtx.fillStyle='#e1bd83';
+signCtx.font='600 112px Georgia, serif';
+signCtx.letterSpacing='18px';
+signCtx.fillText('VINYL DIG',720,126);
+signCtx.shadowBlur=5;
+signCtx.fillStyle='#c3a77c';
+signCtx.font='32px Arial, sans-serif';
+signCtx.letterSpacing='8px';
+signCtx.fillText('THE ART OF DISCOVERY.',720,232);
+const signTexture=new THREE.CanvasTexture(signCanvas);
+signTexture.colorSpace=THREE.SRGBColorSpace;
+signTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+const signPanel=new THREE.Mesh(
+ new THREE.PlaneGeometry(4.08,.85),
+ new THREE.MeshBasicMaterial({map:signTexture,side:THREE.DoubleSide,toneMapped:false})
+);
+signPanel.position.set(0,5.92,-3.585);
+room.add(signPanel);
+const signHalo=new THREE.PointLight(0xffc47c,1.6,3.8,2);
+signHalo.position.set(0,5.92,-3.25);
+room.add(signHalo);
 
 // ORIGINAL 3D DJ PERFORMER — headphone cap, tailored jacket, subtle live mixing motion.
 const djSkin=material('#b98768');
