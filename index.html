@@ -1083,6 +1083,29 @@ function addRecordCover(index,x,y,z,rotationY=0,tilt=0){
  room.add(cover);
  domCovers.push(cover);
 }
+// Decorative shelf sleeves: visible album art only, with no links or click actions.
+function addShelfRecord(index,x,y,z,rotationY=0){
+ const r=records[index];
+ const backing=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.08,.09),material(r[4]));
+ backing.position.set(x,y,z);
+ backing.rotation.y=rotationY;
+ room.add(backing);
+ const image=document.createElement('img');
+ image.src=r[6];image.alt=r[0]+' — '+r[1];
+ image.width=100;image.height=105;image.draggable=false;
+ image.decoding='async';image.loading='eager';
+ image.style.width='100px';image.style.height='105px';
+ image.style.objectFit='cover';image.style.display='block';
+ image.style.pointerEvents='none';image.style.userSelect='none';
+ image.onerror=()=>{image.style.display='none'};
+ const cover=new CSS3DObject(image);
+ cover.position.set(x,y,z+.055);cover.rotation.y=rotationY;
+ if(rotationY===Math.PI/2||rotationY===-Math.PI/2){
+  cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;
+ }
+ cover.scale.set(.01,.01,.01);cover.userData.idx=index;
+ room.add(cover);domCovers.push(cover);
+}
 const ledStripMaterial=new THREE.MeshStandardMaterial({
  color:0xffc78a,
  emissive:0xffa94d,
@@ -1112,7 +1135,12 @@ for(let row=0;row<shelfRows;row++){
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- // Empty wall shelving: no clickable/link record sleeves are displayed.
+ for(let col=0;col<2;col++){
+  const i=row*2+col;
+  addShelfRecord(i,col===0?-3.25:3.25,y+.56,-3.42,0);
+ }
+ addShelfRecord(30+row*2,-4.55,y+.56,-3.42,0);
+ addShelfRecord(31+row*2,4.55,y+.56,-3.42,0);
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1120,7 +1148,10 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,-10.25,y,10.5,material('#67472d'));
  addShelfLED('left',y);
  cube(.75,.1,28.6,-10.25,y+1.12,10.5,material('#67472d'));
- // Empty wall shelving: no clickable/link record sleeves are displayed.
+ for(let col=0;col<2;col++){
+  const i=10+row*2+col;
+  addShelfRecord(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);
+ }
 }
 // RIGHT WALL: final 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1128,7 +1159,10 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,10.25,y,10.5,material('#67472d'));
  addShelfLED('right',y);
  cube(.75,.1,28.6,10.25,y+1.12,10.5,material('#67472d'));
- // Empty wall shelving: no clickable/link record sleeves are displayed.
+ for(let col=0;col<2;col++){
+  const i=20+row*2+col;
+  addShelfRecord(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);
+ }
 }
 
 
