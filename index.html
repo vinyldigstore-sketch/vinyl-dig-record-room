@@ -24,7 +24,7 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE TO EXIT · TAP DJ TO WATCH</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
 <div id="movePad" aria-label="移動コントローラー">
@@ -774,6 +774,51 @@ for(const x of [-5.0,5.0]){
  const glow=new THREE.PointLight(0xffbd73,1.2,4,2);
  glow.position.set(x,1.0,39.3);outdoorGroup.add(glow);
 }
+// GRAND CASINO ARRIVAL — 3D red carpet, pale-stone steps, gold rails and warm uplights.
+const casinoStone=extMaterial(0xd8c6a9,.48,.08);
+const casinoStoneLight=extMaterial(0xe6d7c0,.42,.12);
+const casinoGold=extMaterial(0xb18a55,.30,.62);
+const casinoCarpet=extMaterial(0x551925,.88,.02);
+const casinoCarpetEdge=extMaterial(0xd0a45f,.33,.58);
+
+// A broad central red-carpet approach leads from the parked limousine toward the palace.
+extPlane(outdoorGroup,4.8,17.0,0,-.132,55.3,casinoCarpet);
+for(const x of [-2.38,2.38])extBox(outdoorGroup,.055,.025,16.8,x,-.108,55.3,casinoCarpetEdge);
+for(const z of [46.8,63.8])extBox(outdoorGroup,4.78,.025,.065,0,-.108,z,casinoCarpetEdge);
+
+// Low marble steps sit at the far end of the forecourt, beneath the palace entrance.
+for(let n=0;n<5;n++){
+ const z=62.2+n*.72;
+ const y=.09+n*.105;
+ extBox(outdoorGroup,9.4,.18,.82,0,y,z,casinoStone);
+ extBox(outdoorGroup,9.55,.055,.86,0,y+.105,z,casinoStoneLight);
+ extBox(outdoorGroup,.07,.035,.84,-4.72,y+.14,z,casinoGold);
+ extBox(outdoorGroup,.07,.035,.84,4.72,y+.14,z,casinoGold);
+}
+
+// Symmetrical neoclassical columns and gold capitals frame the approach.
+for(const side of [-1,1]){
+ const x=side*6.3;
+ extBox(outdoorGroup,1.45,.38,1.45,x,.19,65.8,casinoStone);
+ extCylinder(outdoorGroup,.48,.58,6.2,28,x,3.45,65.8,casinoStoneLight);
+ extCylinder(outdoorGroup,.62,.62,.22,28,x,6.63,65.8,casinoGold);
+ extBox(outdoorGroup,1.45,.34,1.45,x,6.93,65.8,casinoStone);
+ extBox(outdoorGroup,1.7,.12,1.7,x,7.15,65.8,casinoGold);
+ const uplight=new THREE.PointLight(0xffd18a,2.4,9,2);
+ uplight.position.set(x,1.0,64.7);outdoorGroup.add(uplight);
+}
+
+// Ornate gold arrival lamps flank the carpet.
+for(const side of [-1,1]){
+ const x=side*4.0;
+ extBox(outdoorGroup,.42,.22,.42,x,.11,49.2,casinoStone);
+ extCylinder(outdoorGroup,.11,.16,2.45,20,x,1.42,49.2,casinoGold);
+ extCylinder(outdoorGroup,.30,.30,.30,24,x,2.72,49.2,casinoStoneLight);
+ extCylinder(outdoorGroup,.19,.19,.16,24,x,2.94,49.2,extLightMat);
+ const glow=new THREE.PointLight(0xffc77b,1.8,5.5,2);
+ glow.position.set(x,2.8,49.2);outdoorGroup.add(glow);
+}
+
 const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
 
 
@@ -1828,12 +1873,15 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='url("'+OUTSIDE_BACKGROUND_URL+'")';
-  stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';
+  stage.style.backgroundImage='url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-grand-casino-front.png")';
+  stage.style.backgroundSize='auto 100%';
+  stage.style.backgroundPosition='center center';
+  stage.style.backgroundRepeat='no-repeat';
+  stage.style.backgroundColor='#171421';
   scene.fog.color.set(0x4b365c);scene.fog.near=28;scene.fog.far=96;
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
-  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';
+  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
   scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
