@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+#outsideModeBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#outsideModeBtn:active{background:#735236;color:#fff}
 #homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
 .move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
@@ -23,8 +24,9 @@
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 40 RECORDS</div><div class="sub" id="recordCount">40 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
-<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · TAP DJ TO WATCH · TAP DOORS TO OPEN</div>
+<div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE TO EXIT · TAP DJ TO WATCH</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
+<button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
  <div class="move-grid">
@@ -583,10 +585,7 @@ makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
 function animateEntrance(){
  for(const leaf of entranceDoorLeaves){
-  // The approved photograph already depicts the doors standing open.
-  // Hide the physical leaves while the full entrance composition is displayed,
-  // so two sets of doors do not overlap.
-  leaf.group.visible=!entranceOpen;
+  leaf.group.visible=true;
   const target=entranceOpen?leaf.openAngle:0;
   leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.09;
  }
@@ -629,6 +628,154 @@ room.add(outsideApron);
 const outsideWarmWash=new THREE.PointLight(0xffb36d,.65,8,2);
 outsideWarmWash.position.set(0,2.0,37.9);
 room.add(outsideWarmWash);
+
+// WALKABLE OUTDOOR WORLD — driveway, limousine, palms and waterfront promenade.
+const outdoorGroup=new THREE.Group();
+outdoorGroup.visible=false;
+room.add(outdoorGroup);
+const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
+const extAsphalt=extMaterial(0x202633,.25,.22);
+const extPaving=extMaterial(0x554b46,.72,.03);
+const extGold=extMaterial(0xb18a55,.34,.62);
+const extBlack=extMaterial(0x07090d,.22,.42);
+const extChrome=extMaterial(0xbcc6ce,.2,.82);
+const extRubber=extMaterial(0x07080a,.9,.02);
+const extGlass=new THREE.MeshStandardMaterial({color:0x172a3c,metalness:.72,roughness:.16,transparent:true,opacity:.82});
+const extLeaf=extMaterial(0x294735,.72,.01);
+const extLeafLight=extMaterial(0x496442,.74,.01);
+const extTrunk=extMaterial(0x65472f,.92,.0);
+const extLightMat=new THREE.MeshStandardMaterial({color:0xffd29a,emissive:0xffa84b,emissiveIntensity:2.6,roughness:.3});
+function extBox(parent,w,h,d,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function extCylinder(parent,rt,rb,height,radial,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,height,radial),mat);
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function extPlane(parent,w,h,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+ mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+extPlane(outdoorGroup,21.5,29.5,0,-.205,51.0,extAsphalt);
+extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
+extPlane(outdoorGroup,21.0,4.0,0,-.19,60.0,extPaving);
+for(const x of [-10.25,10.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extGold);
+for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
+for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
+extBox(outdoorGroup,21,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+for(let n=0;n<13;n++){
+ const x=-9.6+n*1.6;
+ extBox(outdoorGroup,.07,1.05,.07,x,.52,59.6,extChrome);
+}
+extBox(outdoorGroup,21,.07,.07,0,1.02,59.6,extChrome);
+extBox(outdoorGroup,21,.07,.07,0,.22,59.6,extChrome);
+
+// A long black luxury limousine faces back toward the entrance.
+const exteriorLimo=new THREE.Group();
+exteriorLimo.position.set(0,0,47.1);
+outdoorGroup.add(exteriorLimo);
+extBox(exteriorLimo,2.48,.82,8.35,0,.92,0,extBlack);
+extBox(exteriorLimo,2.32,.32,8.15,0,.48,0,extBlack);
+extBox(exteriorLimo,2.30,.42,1.65,0,1.30,-3.25,extBlack);
+extBox(exteriorLimo,2.28,.39,1.42,0,1.28,3.35,extBlack);
+extBox(exteriorLimo,2.12,.92,4.95,0,1.70,.15,extBlack);
+extBox(exteriorLimo,2.05,.16,4.92,0,2.23,.15,extBlack);
+for(const side of [-1,1]){
+ const x=side*1.075;
+ for(const z of [-1.55,-.42,.72,1.86]){
+  extBox(exteriorLimo,.035,.58,.96,x,1.78,z,extGlass);
+  extBox(exteriorLimo,.055,.68,.055,x,1.75,z-.51,extChrome);
+ }
+ extBox(exteriorLimo,.045,.07,6.8,side*1.245,.87,0,extChrome);
+ extBox(exteriorLimo,.04,.055,6.5,side*1.25,1.12,0,extGold);
+}
+const extWindshield=extBox(exteriorLimo,1.92,.62,.035,0,1.78,-2.35,extGlass);
+extWindshield.rotation.x=-.14;
+const extRearGlass=extBox(exteriorLimo,1.92,.60,.035,0,1.76,2.62,extGlass);
+extRearGlass.rotation.x=.13;
+for(const side of [-1,1]){
+ for(const z of [-2.72,2.72]){
+  const tire=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.34,36),extRubber);
+  tire.rotation.z=Math.PI/2;tire.position.set(side*1.25,.49,z);exteriorLimo.add(tire);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.30,.045,12,32),extChrome);
+  rim.rotation.y=Math.PI/2;rim.position.set(side*1.43,.49,z);exteriorLimo.add(rim);
+  const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.06,24),extGold);
+  hub.rotation.z=Math.PI/2;hub.position.set(side*1.45,.49,z);exteriorLimo.add(hub);
+ }
+}
+extBox(exteriorLimo,2.42,.16,.20,0,.53,-4.22,extChrome);
+extBox(exteriorLimo,.72,.60,.075,0,1.02,-4.20,extChrome);
+extBox(exteriorLimo,.62,.49,.04,0,1.02,-4.25,extBlack);
+for(let n=0;n<9;n++)extBox(exteriorLimo,.025,.48,.045,-.27+n*.067,1.02,-4.285,extChrome);
+for(const side of [-1,1]){
+ extBox(exteriorLimo,.46,.28,.07,side*.84,1.13,-4.20,extLightMat);
+ extBox(exteriorLimo,.20,.20,.075,side*.84,.80,-4.20,extLightMat);
+ const headlight=new THREE.PointLight(0xffd28a,1.7,7,2);
+ headlight.position.set(side*.82,1.18,-4.35);exteriorLimo.add(headlight);
+ extBox(exteriorLimo,.16,.24,.06,side*.88,1.06,4.19,material('#8c2220'));
+}
+const limoPlateCanvas=document.createElement('canvas');
+limoPlateCanvas.width=512;limoPlateCanvas.height=112;
+const plateCtx=limoPlateCanvas.getContext('2d');
+plateCtx.fillStyle='#11100f';plateCtx.fillRect(0,0,512,112);
+plateCtx.strokeStyle='#c4a06b';plateCtx.lineWidth=7;plateCtx.strokeRect(5,5,502,102);
+plateCtx.fillStyle='#e4c28d';plateCtx.font='bold 54px Georgia';plateCtx.textAlign='center';plateCtx.textBaseline='middle';
+plateCtx.fillText('VINYL DIG',256,58);
+const plateTex=new THREE.CanvasTexture(limoPlateCanvas);
+plateTex.colorSpace=THREE.SRGBColorSpace;
+const plateMesh=new THREE.Mesh(new THREE.PlaneGeometry(.92,.22),new THREE.MeshBasicMaterial({map:plateTex}));
+plateMesh.position.set(0,.79,-4.255);exteriorLimo.add(plateMesh);
+
+function addExteriorPalm(x,z,height=8.2){
+ const trunk=extCylinder(outdoorGroup,.13,.29,height,10,x,height/2-.16,z,extTrunk);
+ trunk.rotation.z=x<0?.045:-.045;
+ const crownY=height-.25;
+ for(let n=0;n<9;n++){
+  const angle=n*Math.PI*2/9;
+  const frond=new THREE.Mesh(new THREE.SphereGeometry(1,9,7),n%2?extLeaf:extLeafLight);
+  frond.scale.set(.18,.085,1.95);
+  frond.position.set(x+Math.sin(angle)*.88,crownY-.36,z+Math.cos(angle)*.88);
+  frond.rotation.y=angle;frond.rotation.x=.22;outdoorGroup.add(frond);
+ }
+ for(let n=0;n<4;n++){
+  const coconut=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),extTrunk);
+  coconut.position.set(x+Math.cos(n*Math.PI/2)*.18,crownY-.05,z+Math.sin(n*Math.PI/2)*.18);
+  outdoorGroup.add(coconut);
+ }
+}
+addExteriorPalm(-7.6,44.8,8.4);
+addExteriorPalm(7.6,44.8,8.4);
+addExteriorPalm(-8.5,54.5,9.2);
+addExteriorPalm(8.5,54.5,9.2);
+
+for(const side of [-1,1]){
+ for(const z of [43.3,54.4]){
+  const x=side*8.45;
+  extCylinder(outdoorGroup,.12,.19,5.5,12,x,2.75,z,extMaterial(0x25232a,.35,.62));
+  extBox(outdoorGroup,.85,.08,.12,x-side*.32,5.42,z,extChrome);
+  extCylinder(outdoorGroup,.22,.28,.34,20,x-side*.66,5.36,z,extLightMat);
+  const glow=new THREE.PointLight(0xffc16d,1.4,8,2);
+  glow.position.set(x-side*.66,5.1,z);outdoorGroup.add(glow);
+ }
+ for(const z of [40.1,53.2]){
+  const x=side*5.5;
+  extCylinder(outdoorGroup,.35,.43,.68,20,x,.13,z,extMaterial(0x48352b,.88,.0));
+  for(let n=0;n<5;n++){
+   const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,8,6),extLeaf);
+   leaf.scale.set(.15,.10,.75);leaf.position.set(x+(n-2)*.16,.80,z+(n%2)*.18);
+   leaf.rotation.y=(n-2)*.28;outdoorGroup.add(leaf);
+  }
+ }
+}
+for(const x of [-5.0,5.0]){
+ extCylinder(outdoorGroup,.10,.15,.85,16,x,.42,39.3,extMaterial(0x2c251f,.4,.4));
+ extCylinder(outdoorGroup,.16,.16,.08,16,x,.86,39.3,extLightMat);
+ const glow=new THREE.PointLight(0xffbd73,1.2,4,2);
+ glow.position.set(x,1.0,39.3);outdoorGroup.add(glow);
+}
+const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
+
 
 
 cube(7.7,.22,2.25,0,6.10,37.0,entryWalnutDark);
@@ -1670,15 +1817,51 @@ djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPl
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
 let pointerStartX=0,pointerStartY=0;
-function toggleEntrance(){entranceOpen=!entranceOpen;}
+function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
 const homeButton=document.getElementById('homeViewBtn');
-function resetToHome(){
- pressed.clear();
- lookActive=false;
- camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
- yaw=HOME_PRESET.yaw;
- pitch=HOME_PRESET.pitch;
+const outsideModeBtn=document.getElementById('outsideModeBtn');
+let outdoorVisible=false;
+function setOutdoorVisible(show){
+ outdoorVisible=!!show;
+ outdoorGroup.visible=outdoorVisible;
+ outsideApron.visible=outdoorVisible;
+ outsideWarmWash.visible=outdoorVisible;
+ outsideViewPanel.visible=false;
+ if(outdoorVisible){
+  stage.style.backgroundImage='url("'+OUTSIDE_BACKGROUND_URL+'")';
+  stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';
+  scene.fog.color.set(0x4b365c);scene.fog.near=28;scene.fog.far=96;
+  outsideModeBtn.textContent='↩ LOUNGE';
+ }else{
+  stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';
+  scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
+  outsideModeBtn.textContent='↗ OUTSIDE';
+ }
+}
+function syncOutdoorVisibility(){
+ const shouldShow=entranceOpen||camera.position.z>36.1;
+ if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
+}
+function toggleOutdoorMode(){
+ pressed.clear();lookActive=false;
+ if(!outdoorVisible){
+  entranceOpen=true;
+  camera.position.set(0,3.35,39.35);yaw=Math.PI;pitch=-.045;
+  setOutdoorVisible(true);
+ }else{
+  entranceOpen=false;
+  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+  setOutdoorVisible(false);
+ }
  updateCameraLook();
+}
+outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+function resetToHome(){
+ pressed.clear();lookActive=false;entranceOpen=false;
+ camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+ yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+ setOutdoorVisible(false);updateCameraLook();
 }
 homeButton.addEventListener('click',e=>{
  e.preventDefault();
@@ -1742,7 +1925,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(35.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(-1.15,Math.min(61.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
@@ -1757,5 +1940,5 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSiz
 
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();outsideViewPanel.visible=entranceOpen;outsideApron.visible=entranceOpen;outsideWarmWash.visible=entranceOpen;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
