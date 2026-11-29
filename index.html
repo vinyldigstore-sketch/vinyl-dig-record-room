@@ -1194,42 +1194,16 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// BACK WALL: first 10 records, two unique jackets per tier.
-for(let row=0;row<shelfRows;row++){
- const y=rowY(row);
- cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
- addShelfLED('back',y);
- cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);}
- const outerLeft=30+row*2,outerRight=31+row*2;
- addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
- addRecordCover(outerRight,4.55,y+.56,-3.42,0);
-}
-// LEFT WALL: next 10 records, facing into the room.
-for(let row=0;row<shelfRows;row++){
- const y=rowY(row);
- cube(.75,.12,28.6,-10.25,y,10.5,material('#67472d'));
- addShelfLED('left',y);
- cube(.75,.1,28.6,-10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
-}
-// RIGHT WALL: final 10 records, facing into the room.
-for(let row=0;row<shelfRows;row++){
- const y=rowY(row);
- cube(.75,.12,28.6,10.25,y,10.5,material('#67472d'));
- addShelfLED('right',y);
- cube(.75,.1,28.6,10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
-}
-
-// Additional article-linked source records from the Wu-Tang sample guide.
-{
- const y=rowY(2)+.56;
- const zPositions=[15.0,16.2,17.4,18.6];
- for(let n=0;n<4;n++){
-  addRecordCover(40+n,-9.8,y,zPositions[n],Math.PI/2);
-  addRecordCover(44+n,9.8,y,zPositions[n],-Math.PI/2);
- }
+// RECORD ORDER — start at the DJ-booth end and continue toward the entrance.
+// All 48 article-linked records are arranged as one continuous browsing line
+// along each side-wall shelf: 24 on the left, then 24 on the right.
+const recordShelfY=rowY(1)+.56;
+const recordShelfStartZ=-2.45;
+const recordShelfStep=1.12;
+for(let n=0;n<24;n++){
+ const z=recordShelfStartZ+n*recordShelfStep;
+ addRecordCover(n,-9.8,recordShelfY,z,Math.PI/2);
+ addRecordCover(24+n,9.8,recordShelfY,z,-Math.PI/2);
 }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
