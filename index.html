@@ -1049,11 +1049,11 @@ for(let n=0;n<21;n++){
  cube(21.7,.018,.035,0,-.205,z,material('#67472d'));
 }
 const clickable=[];
-function addRecordCover(index,x,y,z,rotationY=0,tilt=0){
+function addRecordCover(index,x,y,z,rotationY=0){
  const r=records[index];
  const backing=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.08,.09),material(r[4]));
  backing.position.set(x,y,z);
- backing.rotation.set(tilt,rotationY,0);
+ backing.rotation.y=rotationY;
  room.add(backing);
  backing.userData.idx=index;
  clickable.push(backing);
@@ -1076,35 +1076,12 @@ function addRecordCover(index,x,y,z,rotationY=0,tilt=0){
  image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(index)});
  const cover=new CSS3DObject(image);
  cover.position.set(x,y,z+.055);
- cover.rotation.set(tilt,rotationY,0);
+ cover.rotation.y=rotationY;
  if(rotationY===Math.PI/2||rotationY===-Math.PI/2){cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;}
  cover.scale.set(.01,.01,.01);
  cover.userData.idx=index;
  room.add(cover);
  domCovers.push(cover);
-}
-// Decorative shelf sleeves: visible album art only, with no links or click actions.
-function addShelfRecord(index,x,y,z,rotationY=0){
- const r=records[index];
- const backing=new THREE.Mesh(new THREE.BoxGeometry(1.04,1.08,.09),material(r[4]));
- backing.position.set(x,y,z);
- backing.rotation.y=rotationY;
- room.add(backing);
- const image=document.createElement('img');
- image.src=r[6];image.alt=r[0]+' — '+r[1];
- image.width=100;image.height=105;image.draggable=false;
- image.decoding='async';image.loading='eager';
- image.style.width='100px';image.style.height='105px';
- image.style.objectFit='cover';image.style.display='block';
- image.style.pointerEvents='none';image.style.userSelect='none';
- image.onerror=()=>{image.style.display='none'};
- const cover=new CSS3DObject(image);
- cover.position.set(x,y,z+.055);cover.rotation.y=rotationY;
- if(rotationY===Math.PI/2||rotationY===-Math.PI/2){
-  cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;
- }
- cover.scale.set(.01,.01,.01);cover.userData.idx=index;
- room.add(cover);domCovers.push(cover);
 }
 const ledStripMaterial=new THREE.MeshStandardMaterial({
  color:0xffc78a,
@@ -1135,12 +1112,10 @@ for(let row=0;row<shelfRows;row++){
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){
-  const i=row*2+col;
-  addShelfRecord(i,col===0?-3.25:3.25,y+.56,-3.42,0);
- }
- addShelfRecord(30+row*2,-4.55,y+.56,-3.42,0);
- addShelfRecord(31+row*2,4.55,y+.56,-3.42,0);
+ for(let col=0;col<2;col++){const i=row*2+col;addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);}
+ const outerLeft=30+row*2,outerRight=31+row*2;
+ addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
+ addRecordCover(outerRight,4.55,y+.56,-3.42,0);
 }
 // LEFT WALL: next 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1148,10 +1123,7 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,-10.25,y,10.5,material('#67472d'));
  addShelfLED('left',y);
  cube(.75,.1,28.6,-10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){
-  const i=10+row*2+col;
-  addShelfRecord(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);
- }
+ for(let col=0;col<2;col++){const i=10+row*2+col;addRecordCover(i,-9.8,y+.56,col===0?5.85:7.0,Math.PI/2);}
 }
 // RIGHT WALL: final 10 records, facing into the room.
 for(let row=0;row<shelfRows;row++){
@@ -1159,53 +1131,73 @@ for(let row=0;row<shelfRows;row++){
  cube(.75,.12,28.6,10.25,y,10.5,material('#67472d'));
  addShelfLED('right',y);
  cube(.75,.1,28.6,10.25,y+1.12,10.5,material('#67472d'));
- for(let col=0;col<2;col++){
-  const i=20+row*2+col;
-  addShelfRecord(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);
- }
+ for(let col=0;col<2;col++){const i=20+row*2+col;addRecordCover(i,9.8,y+.56,col===0?5.85:7.0,-Math.PI/2);}
 }
 
-
- // Aisle display boxes removed; keep the central corridor clear.
-
- // VINYL DIG SHOPPERS — separate full-body transparent PNGs, positioned beside the aisle display bins.
- const femaleShopperUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-female-guest-transparent.png';
- const maleShopperUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-male-guest-transparent.png';
- const shopperGroup=new THREE.Group();shopperGroup.name='VINYL DIG — two stylish guests';room.add(shopperGroup);
- const shopperActors=[];
- const shopperShadowMat=new THREE.MeshBasicMaterial({color:0x130d08,transparent:true,opacity:.30,depthWrite:false,side:THREE.DoubleSide});
- function addGuestShadow(x,z){
-  const shadow=new THREE.Mesh(new THREE.CircleGeometry(.58,32),shopperShadowMat);
-  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1.05,.36,1);
-  shadow.position.set(x,-.178,z);shopperGroup.add(shadow);
- }
- function addGuest(texture,name,x,z,yaw,phase){
+// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
+const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
+const shopperGroup=new THREE.Group();
+shopperGroup.name='VINYL DIG — two record browsers';
+room.add(shopperGroup);
+const shopperActors=[];
+const shopperShadowMaterial=new THREE.MeshBasicMaterial({
+ color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
+});
+function addShopperShadow(x,z){
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
+ shadow.rotation.x=-Math.PI/2;
+ shadow.scale.set(1.0,.34,1.0);
+ shadow.position.set(x,-.192,z);
+ shopperGroup.add(shadow);
+ return shadow;
+}
+function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
+ const tex=baseTexture.clone();
+ tex.wrapS=THREE.ClampToEdgeWrapping;
+ tex.wrapT=THREE.ClampToEdgeWrapping;
+ tex.repeat.set(widthFraction,1);
+ tex.offset.set(offset,0);
+ tex.colorSpace=THREE.SRGBColorSpace;
+ tex.needsUpdate=true;
+ const height=2.24;
+ const width=height*1.5*widthFraction;
+ const figureMaterial=new THREE.MeshBasicMaterial({
+  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
+  side:THREE.DoubleSide,toneMapped:false
+ });
+ const figure=new THREE.Group();
+ figure.name=kind;
+ figure.position.set(x,y,z);
+ figure.rotation.y=rotationY;
+ const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
+ body.position.y=height/2;
+ figure.add(body);
+ figure.userData.baseY=y;
+ figure.userData.baseRotation=rotationY;
+ figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
+ shopperGroup.add(figure);
+ shopperActors.push(figure);
+ addShopperShadow(x,z);
+}
+const shopperLoader=new THREE.TextureLoader();
+shopperLoader.load(
+ shopperImageUrl,
+ texture=>{
   texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   texture.needsUpdate=true;
-  const h=2.45,w=h*(texture.image.width/texture.image.height);
-  const mat=new THREE.MeshBasicMaterial({
-   map:texture,transparent:true,alphaTest:.025,depthWrite:false,
-   side:THREE.DoubleSide,toneMapped:false
-  });
-  const actor=new THREE.Group();actor.name=name;actor.position.set(x,-.19,z);actor.rotation.y=yaw;
-  const image=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
-  image.position.y=h/2;
-  actor.add(image);actor.userData.baseY=-.19;actor.userData.baseYaw=yaw;actor.userData.phase=phase;
-  shopperGroup.add(actor);shopperActors.push(actor);addGuestShadow(x,z);
+  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
+  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
+ },
+ undefined,
+ error=>console.warn('VINYL DIG shopper PNG did not load.',error)
+);
+function animateShoppers(time){
+ for(const actor of shopperActors){
+  const phase=actor.userData.phase;
+  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
+  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
  }
- const guestLoader=new THREE.TextureLoader();guestLoader.setCrossOrigin('anonymous');
- guestLoader.load(femaleShopperUrl,tx=>addGuest(tx,'VINYL DIG — female shopper',-5.15,11.7,-1.02,.7),undefined,
-  err=>console.error('Female shopper transparent PNG failed to load.',err));
- guestLoader.load(maleShopperUrl,tx=>addGuest(tx,'VINYL DIG — male shopper',5.15,11.7,1.02,2.4),undefined,
-  err=>console.error('Male shopper transparent PNG failed to load.',err));
- function animateShoppers(time){
-  for(const actor of shopperActors){
-   const p=actor.userData.phase;
-   actor.position.y=actor.userData.baseY+Math.sin(time*1.05+p)*.012;
-   actor.rotation.y=actor.userData.baseYaw+Math.sin(time*.68+p)*.018;
-  }
- }
+}
 
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
 const walnut=material('#56331f');
