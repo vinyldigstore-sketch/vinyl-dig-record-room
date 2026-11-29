@@ -11,14 +11,14 @@ import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0
 
 const MARY_COVER_URL="https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg";
 const records=[
-['Herbie Hancock','Head Hunters','1973','JAZZ / FUNK','#b56a35','ジャズとファンクの境界を押し広げたグルーヴの強い一枚。','https://www.musicmaniarecords.be/media/coverart-big/13138-head-hunters.jpg','https://open.spotify.com/search/Herbie%20Hancock%20Head%20Hunters'],
-['A Tribe Called Quest','The Low End Theory','1991','HIP-HOP','#b5a17a','ジャズの質感とヒップホップのビートが溶け合うクラシック。','https://hiphopgoldenage.com/wp-content/uploads/2015/12/151-1991.jpg','https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20The%20Low%20End%20Theory'],
-['山下達郎','FOR YOU','1982','CITY POP','#4d8b9b','都会的なサウンドと鮮やかなアレンジ。','https://ticro.com/cdn/shop/files/IMG_5475_2048x.jpg?v=1775303146','https://open.spotify.com/search/%E5%B1%B1%E4%B8%8B%E9%81%94%E9%83%8E%20FOR%20YOU'],
-['Roy Ayers Ubiquity','Everybody Loves the Sunshine','1976','SOUL / FUNK','#c28a43','柔らかなヴァイブと心地よいリズム。','https://static.qobuz.com/images/covers/dc/xk/d9t5yyiwexkdc_600.jpg','https://open.spotify.com/search/Roy%20Ayers%20Ubiquity%20Everybody%20Loves%20the%20Sunshine'],
-['Donald Byrd','Places and Spaces','1975','JAZZ / SOUL','#9c744d','洗練されたジャズ・ファンク。','https://djungelochjazz.se/cdn/shop/files/Donald_Byrd_Places_And_Spaces.webp?v=1741640601','https://open.spotify.com/search/Donald%20Byrd%20Places%20and%20Spaces'],
-['Kraftwerk','The Man-Machine','1978','ELECTRONIC','#a8443b','電子音楽の景色を変えた重要作。','https://media.gq.com/photos/68acf0a3818e76cc99b98242/master/w_1600%2Cc_limit/81Oz8L5DNSL._AC_SL1425_.jpg','https://open.spotify.com/search/Kraftwerk%20The%20Man-Machine'],
-['Marvin Gaye','I Want You','1976','SOUL','#8c594b','官能的で滑らかなソウル。','https://soundsoftheuniverse.com/img/b2RVQnpxSS9pdHBEVjJhK2VLbDNqQT09/r-8010161-1453421859-1005-jpeg.jpg','https://open.spotify.com/search/Marvin%20Gaye%20I%20Want%20You'],
-['The Whispers','And the Beat Goes On','1979','DISCO','#7b8b61','軽快なベースラインとディスコ・グルーヴ。','https://modernrecords.ocnk.net/data/modernrecords/product/20240131_655be2.JPG','https://open.spotify.com/search/The%20Whispers%20And%20the%20Beat%20Goes%20On'],
+['Herbie Hancock','Head Hunters','1973','JAZZ / FUNK','#b56a35','ジャズとファンクの境界を押し広げたグルーヴの強い一枚。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/herbie-hancock-head-hunters.jpg','https://open.spotify.com/search/Herbie%20Hancock%20Head%20Hunters'],
+['A Tribe Called Quest','The Low End Theory','1991','HIP-HOP','#b5a17a','ジャズの質感とヒップホップのビートが溶け合うクラシック。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-the-low-end-theory.jpg','https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20The%20Low%20End%20Theory'],
+['山下達郎','FOR YOU','1982','CITY POP','#4d8b9b','都会的なサウンドと鮮やかなアレンジ。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/tatsuro-yamashita-for-you.jpg','https://open.spotify.com/search/%E5%B1%B1%E4%B8%8B%E9%81%94%E9%83%8E%20FOR%20YOU'],
+['Roy Ayers Ubiquity','Everybody Loves the Sunshine','1976','SOUL / FUNK','#c28a43','柔らかなヴァイブと心地よいリズム。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg','https://open.spotify.com/search/Roy%20Ayers%20Ubiquity%20Everybody%20Loves%20the%20Sunshine'],
+['Donald Byrd','Places and Spaces','1975','JAZZ / SOUL','#9c744d','洗練されたジャズ・ファンク。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/donald-byrd-places-and-spaces.jpg','https://open.spotify.com/search/Donald%20Byrd%20Places%20and%20Spaces'],
+['Kraftwerk','The Man-Machine','1978','ELECTRONIC','#a8443b','電子音楽の景色を変えた重要作。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/kraftwerk-the-man-machine.jpg','https://open.spotify.com/search/Kraftwerk%20The%20Man-Machine'],
+['Marvin Gaye','I Want You','1976','SOUL','#8c594b','官能的で滑らかなソウル。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/marvin-gaye-i-want-you.jpg','https://open.spotify.com/search/Marvin%20Gaye%20I%20Want%20You'],
+['The Whispers','And the Beat Goes On','1979','DISCO','#7b8b61','軽快なベースラインとディスコ・グルーヴ。','https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/the-whispers-and-the-beat-goes-on.jpg','https://open.spotify.com/search/The%20Whispers%20And%20the%20Beat%20Goes%20On'],
 ["Mary J. Blige","What's the 411?","1992","R&B / HIP-HOP","#6b5a4f","Mary J. Bligeのデビュー・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg","https://open.spotify.com/search/Mary%20J.%20Blige%20What's%20the%20411%3F"]
 ];
 records.splice(4,0,records.pop());
@@ -45,27 +45,25 @@ for(let row=0;row<3;row++){
   const o=cube(.92,1.25,.09,x,y+.68,-3.42,material(r[4]));
   o.userData.idx=i;
   clickable.push(o);
-  if(row===1&&r[0]==='Mary J. Blige'){
-   const image=document.createElement('img');
-   image.src=MARY_COVER_URL;
-   image.alt='Mary J. Blige — What’s the 411?';
-   image.width=92;image.height=125;
-   image.draggable=false;
-   image.decoding='async';
-   image.loading='eager';
-   image.style.width='92px';
-   image.style.height='125px';
-   image.style.objectFit='cover';
-   image.style.display='block';
-   image.style.pointerEvents='none';
-   image.onerror=()=>{image.style.display='none'};
-   const cover=new CSS3DObject(image);
-   cover.position.set(x,y+.68,-3.365);
-   cover.scale.set(.01,.01,.01);
-   cover.userData.idx=i;
-   room.add(cover);
-   domCovers.push(cover);
-  }
+  const image=document.createElement('img');
+  image.src=r[6];
+  image.alt=r[0]+' — '+r[1];
+  image.width=92;image.height=92;
+  image.draggable=false;
+  image.decoding='async';
+  image.loading='eager';
+  image.style.width='92px';
+  image.style.height='92px';
+  image.style.objectFit='cover';
+  image.style.display='block';
+  image.style.pointerEvents='none';
+  image.onerror=()=>{image.style.display='none'};
+  const cover=new CSS3DObject(image);
+  cover.position.set(x,y+.68,-3.365);
+  cover.scale.set(.01,.01,.01);
+  cover.userData.idx=i;
+  room.add(cover);
+  domCovers.push(cover);
  });
 }
 cube(2.8,.18,1.5,0,.35,1.2,material('#171513'));cube(2.5,.08,1.25,0,.48,1.2,material('#67472d'));const disc=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.08,48),material('#090909'));disc.position.set(-.65,.62,1.15);room.add(disc);
