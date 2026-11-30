@@ -705,6 +705,7 @@ const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const came
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
 // Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
 const musicAccentLights=[];
+const boothPendantLights=[];
 for(const x of [-4.7,4.7]){const light=new THREE.PointLight(0xffb86b,0,8,2);light.position.set(x,3.0,-2.15);room.add(light);musicAccentLights.push(light);}
 const boothAccentLight=new THREE.PointLight(0xffc77d,0,6,2);boothAccentLight.position.set(0,4.7,-2.8);room.add(boothAccentLight);function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
 cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
@@ -1559,7 +1560,7 @@ function addLargeSpeaker(x){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,40),speakerMetal);
   ring.position.set(x,y,-2.205);room.add(ring);
   const cone=new THREE.Mesh(new THREE.CylinderGeometry(radius*.92,radius*.92,.09,48),speakerRubber);
-  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);speakerDrivers.push(cone);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);speakerDrivers.push({mesh:cone,baseZ:cone.position.z});
   const dust=new THREE.Mesh(new THREE.CylinderGeometry(radius*.24,radius*.24,.095,32),speakerCone);
   dust.rotation.x=Math.PI/2;dust.position.set(x,y,-2.275);room.add(dust);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.10,radius*.10,.10,24),speakerMetal);
@@ -1585,7 +1586,7 @@ for(const x of [-2.05,2.05]){
  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.18,24),brass);
  shade.position.set(x,5.58,-2.35);room.add(shade);
  const glow=new THREE.PointLight(0xffc17a,2.2,4.5,2);
- glow.position.set(x,5.42,-2.35);room.add(glow);
+ glow.position.set(x,5.42,-2.35);room.add(glow);boothPendantLights.push(glow);
 }
 
 
@@ -1811,12 +1812,17 @@ function animateMusicAtmosphere(time){
  const testActive=performance.now()<loungeEffectsTestUntil;
  const active=!!loungeMusicPlaying||testActive;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
- musicAccentLights.forEach((light,index)=>{light.intensity=active?1.05+pulse+(index===0?.06:0):0;});
- boothAccentLight.intensity=active?.55+pulse*.55:0;
+ musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
+ boothAccentLight.intensity=active?3.2+pulse*1.8:0;
+ boothPendantLights.forEach((light,index)=>{light.intensity=active?3.8+pulse*2.2+(index===0?.4:0):2.2;});
  stage.classList.toggle('audio-active',active);
- if(active){platterRecords.forEach(record=>{record.rotation.y+=.006;});}
- const speakerPulse=active?1+pulse*.06:1;
- speakerDrivers.forEach(driver=>{driver.scale.z=speakerPulse;});
+ if(active){platterRecords.forEach(record=>{record.rotation.y+=.025;});}
+ speakerDrivers.forEach(({mesh,baseZ},index)=>{
+  const beat=active?Math.sin(time*7.5+index*.7):0;
+  mesh.position.z=baseZ+(active?beat*.035:0);
+  const pulseScale=active?1+Math.max(0,beat)*.045:1;
+  mesh.scale.set(pulseScale,1,pulseScale);
+ });
  updateLoungeSyncStatus(testActive);
 }
 function animateDJ(time){
