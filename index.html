@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}
-.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:50%;top:62px;transform:translateX(-50%);width:min(360px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}#loungeMusicClose{position:absolute;right:-10px;top:-10px;z-index:2;width:30px;height:30px;padding:0;border:1px solid #d6ad70;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:21px;line-height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px #000b;touch-action:manipulation}#loungeMusicClose:hover{background:#3a2b1c;color:#fff}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
+.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:50%;top:62px;transform:translateX(-50%);width:min(360px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}#loungeMusicClose{position:absolute;right:-10px;top:-10px;z-index:2;width:30px;height:30px;padding:0;border:1px solid #d6ad70;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:21px;line-height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px #000b;touch-action:manipulation}#loungeMusicClose:hover{background:#3a2b1c;color:#fff}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}#stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,190,105,.13),transparent 48%),linear-gradient(180deg,rgba(255,174,86,.035),transparent 42%,rgba(255,174,86,.045));mix-blend-mode:screen;transition:opacity 1.2s ease}#stage.audio-active::after{opacity:1}canvas{width:100%;height:100%;display:block;touch-action:none}
 #stageTopControls{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}#stageTopControls>button{position:static;width:100%;min-width:0;height:40px;padding:8px 6px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 11px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}#stageTopControls>button:active{background:#735236;color:#fff}#stageTopControls #loungeMusic .music-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#stageTopControls #loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}
 #presetPositionTags{position:absolute;z-index:5;top:64px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;max-width:calc(100% - 20px);white-space:nowrap}
 #presetPositionTags button{height:30px;min-width:82px;padding:5px 10px;border:1px solid #8d704a;border-radius:18px;background:rgba(23,19,15,.94);color:#e7d5b8;font:600 9px Arial,sans-serif;letter-spacing:.09em;box-shadow:0 3px 12px #0008;touch-action:manipulation}
@@ -701,7 +701,11 @@ stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
-const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
+const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+// Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
+const musicAccentLights=[];
+for(const x of [-4.7,4.7]){const light=new THREE.PointLight(0xffb86b,0,8,2);light.position.set(x,3.0,-2.15);room.add(light);musicAccentLights.push(light);}
+const boothAccentLight=new THREE.PointLight(0xffc77d,0,6,2);boothAccentLight.position.set(0,4.7,-2.8);room.add(boothAccentLight);function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
 cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
 for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
@@ -1489,13 +1493,14 @@ cube(4.12,.055,.06,0,-.015,-1.435,brass);
 for(const x of [-2.08,2.08])cube(.055,.88,.06,x,.34,-1.43,walnutLight);
 
 // Turntable decks, platter and tonearm.
+const platterRecords=[];
 function addTurntable(x){
  cube(1.12,.10,.82,x,1.055,-1.98,black);
  cube(1.02,.035,.73,x,1.115,-1.98,metal);
  const platter=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.035,48),metal);
  platter.position.set(x,1.15,-1.98);room.add(platter);
  const record=new THREE.Mesh(new THREE.CylinderGeometry(.285,.285,.018,64),vinylBlack);
- record.position.set(x,1.177,-1.98);room.add(record);
+ record.position.set(x,1.177,-1.98);room.add(record);platterRecords.push(record);
  const label=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.021,32),brass);
  label.position.set(x,1.19,-1.98);room.add(label);
  const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.035,12),metal);
@@ -1542,6 +1547,7 @@ const speakerFront=material('#302922');
 const speakerCone=material('#111315');
 const speakerRubber=material('#08090a');
 const speakerMetal=material('#a8895a');
+const speakerDrivers=[];
 function addLargeSpeaker(x){
  cube(1.36,3.72,.98,x,1.91,-2.78,speakerCabinet);
  cube(1.22,3.54,.055,x,1.91,-2.265,speakerFront);
@@ -1552,7 +1558,7 @@ function addLargeSpeaker(x){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,40),speakerMetal);
   ring.position.set(x,y,-2.205);room.add(ring);
   const cone=new THREE.Mesh(new THREE.CylinderGeometry(radius*.92,radius*.92,.09,48),speakerRubber);
-  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);speakerDrivers.push(cone);
   const dust=new THREE.Mesh(new THREE.CylinderGeometry(radius*.24,radius*.24,.095,32),speakerCone);
   dust.rotation.x=Math.PI/2;dust.position.set(x,y,-2.275);room.add(dust);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.10,radius*.10,.10,24),speakerMetal);
@@ -1800,6 +1806,16 @@ djPhotoHit.position.set(0,2.73,-1.705);
 djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
+function animateMusicAtmosphere(time){
+ const active=!!loungeMusicPlaying;
+ const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
+ musicAccentLights.forEach((light,index)=>{light.intensity=active?1.05+pulse+(index===0?.06:0):0;});
+ boothAccentLight.intensity=active?.55+pulse*.55:0;
+ stage.classList.toggle('audio-active',active);
+ if(active){platterRecords.forEach(record=>{record.rotation.y+=.006;});}
+ const speakerPulse=active?1+pulse*.012:1;
+ speakerDrivers.forEach(driver=>{driver.scale.z=speakerPulse;});
+}
 function animateDJ(time){
  const beat=time*2.15;
  djPhoto.position.y=2.73+Math.sin(beat)*.012;
@@ -2691,5 +2707,5 @@ document.getElementById('articleLink').addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&articleReaderModal.classList.contains('open'))closeArticleReader()});
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
