@@ -2500,7 +2500,32 @@ function toggleOutdoorMode(){
  updateCameraLook();
 }
 outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+function stopAllRoomMusic(){
+ // Stop lounge YouTube, Spotify, and both DJ sessions, including hidden players.
+ stopLoungeMusic();
+ djSession01.removeAttribute('src');
+ djSession02.removeAttribute('src');
+ closeDJPlayer();
+ const spotifyFrame=document.getElementById('recordSpotifyEmbed');
+ if(spotifyFrame)spotifyFrame.removeAttribute('src');
+ const spotifyMessage=document.getElementById('loungeSpotifyMessage');
+ const spotifyTrack=document.getElementById('loungeSpotifyTabTrack');
+ if(spotifyMessage)spotifyMessage.textContent='再生を停止しました';
+ if(spotifyTrack)spotifyTrack.textContent='Stopped';
+ const spotifyBar=document.getElementById('loungeSpotifyBar');
+ const spotifyTab=document.getElementById('loungeSpotifyTab');
+ if(spotifyBar)spotifyBar.classList.remove('open');
+ if(spotifyTab)spotifyTab.setAttribute('aria-expanded','false');
+ const spotifyChevron=document.getElementById('loungeSpotifyChevron');
+ if(spotifyChevron)spotifyChevron.textContent='▲';
+ loungeMusicMenu.hidden=true;
+ // Also stop any media embedded in an article currently open in the room.
+ const reader=document.getElementById('articleReaderScroll');
+ if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
+ if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
+}
 function resetToHome(){
+ stopAllRoomMusic();
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
