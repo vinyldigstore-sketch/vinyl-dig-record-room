@@ -698,9 +698,9 @@ cube(22,7,.25,0,3,-4.6,material('#29231d'));
 for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
 
 // FRONT ENTRANCE — walnut double doors, glazed transom, brass hardware and a small porch.
-const entryWalnut=new THREE.MeshStandardMaterial({color:0xf0dfbc,roughness:.68,emissive:0x8a7049,emissiveIntensity:.38});
-const entryWalnutDark=new THREE.MeshStandardMaterial({color:0xe1cfaa,roughness:.72,emissive:0x78613e,emissiveIntensity:.30});
-const entryWalnutLight=new THREE.MeshStandardMaterial({color:0xf8ebd0,roughness:.58,emissive:0x92784e,emissiveIntensity:.30});
+const entryWalnut=new THREE.MeshStandardMaterial({color:0x24150f,roughness:.34,metalness:.12});
+const entryWalnutDark=new THREE.MeshStandardMaterial({color:0x120d0a,roughness:.42,metalness:.08});
+const entryWalnutLight=new THREE.MeshStandardMaterial({color:0x65452c,roughness:.38,metalness:.18});
 const entryBrass=material('#b99055');
 const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
 const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
@@ -743,6 +743,24 @@ function makeEntranceLeaf(side){
  const knob=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),entryBrass);
  knob.position.set(side<0?centerX+.94:centerX-.94,2.85,-.29);hinge.add(knob);
  entryPart(hinge,2.45,.10,.06,centerX,.24,-.17,entryBrass);
+ // Exterior-facing finish: smoked glass, fine brass borders and deep walnut raised panels.
+ entryPart(hinge,2.30,1.72,.035,centerX,4.22,.132,entryDarkGlass);
+ for(const dx of [-1.20,1.20])entryPart(hinge,.055,1.90,.055,centerX+dx,4.22,.17,entryBrass);
+ for(const yy of [3.27,5.17])entryPart(hinge,2.42,.055,.055,centerX,yy,.17,entryBrass);
+ entryPart(hinge,2.20,.045,.045,centerX,4.22,.19,entryBrass);
+ for(const yy of [1.20,2.42]){
+  entryPart(hinge,2.20,.88,.045,centerX,yy,.14,entryWalnutDark);
+  for(const xx of [-1.12,1.12])entryPart(hinge,.045,.96,.055,centerX+xx,yy,.18,entryWalnutLight);
+  for(const edgeY of [yy-.48,yy+.48])entryPart(hinge,2.28,.045,.055,centerX,edgeY,.18,entryWalnutLight);
+ }
+ // Subtle vertical fluting and a matching brass pull on the outside face.
+ for(let n=-3;n<=3;n++)entryPart(hinge,.018,4.82,.025,centerX+n*.22,2.82,.145,entryWalnutLight);
+ entryPart(hinge,.12,.66,.05,handleX,2.85,.205,entryBrass);
+ const outerPull=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.46,16),entryBrass);
+ outerPull.position.set(handleX,2.85,.25);hinge.add(outerPull);
+ const outerKnob=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),entryBrass);
+ outerKnob.position.set(side<0?centerX+.94:centerX-.94,2.85,.25);hinge.add(outerKnob);
+ entryPart(hinge,2.45,.10,.06,centerX,.24,.17,entryBrass);
  for(const xx of [-.85,.85])entryPart(hinge,.025,4.85,.025,centerX+xx,2.8,-.14,entryWalnutLight);
  entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.12:-1.12});
 }
