@@ -2315,16 +2315,20 @@ const djPlayerModal=document.getElementById('djPlayerModal');
 const djSession01=document.getElementById('djSession01');
 const djSession02=document.getElementById('djSession02');
 function openDJPlayer(){
- djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
- djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ // Keep the existing YouTube iframe sources when reopening so playback continues.
+ if(!djSession01.getAttribute('src')){
+  djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
+ }
+ if(!djSession02.getAttribute('src')){
+  djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ }
  djPlayerModal.classList.add('open');
  djPlayerModal.setAttribute('aria-hidden','false');
 }
 function closeDJPlayer(){
+ // Hide the player without removing iframe sources; audio keeps playing in the background.
  djPlayerModal.classList.remove('open');
  djPlayerModal.setAttribute('aria-hidden','true');
- djSession01.removeAttribute('src');
- djSession02.removeAttribute('src');
 }
 // Bind the video player directly to the visible DJ photo, not only to an invisible raycast plane.
 djPhotoElement.addEventListener('pointerdown',e=>{e.stopPropagation();});
