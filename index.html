@@ -82,6 +82,7 @@
   <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
  </div>
 </div>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -2402,25 +2403,63 @@ const loungeMusicMenu=document.getElementById('loungeMusicMenu');
 const loungePlayerVisibility=document.getElementById('loungePlayerVisibility');
 let loungeMusicPlaying=false;
 let loungeMusicCurrent='';
+let loungeYouTubePlayer=null;
+let loungeYouTubeReady=false;
+let pendingLoungeVideo=null;
+function setLoungePlaybackActive(active){
+ loungeMusicPlaying=!!active;
+ loungeMusicButton.classList.toggle('playing',loungeMusicPlaying);
+ stage.classList.toggle('audio-active',loungeMusicPlaying);
+}
+function handleLoungePlayerState(event){
+ const state=event.data;
+ if(state===YT.PlayerState.PLAYING){
+  pendingLoungeVideo=null;
+  setLoungePlaybackActive(true);
+ }else if(state===YT.PlayerState.PAUSED||state===YT.PlayerState.ENDED||state===YT.PlayerState.BUFFERING||state===YT.PlayerState.CUED||state===YT.PlayerState.UNSTARTED){
+  setLoungePlaybackActive(false);
+ }
+}
+function ensureLoungeYouTubePlayer(){
+ if(loungeYouTubePlayer||!window.YT||!window.YT.Player)return;
+ loungeYouTubePlayer=new YT.Player('loungeMusicVideo',{
+  host:'https://www.youtube.com',
+  playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1},
+  events:{
+   onReady:()=>{
+    loungeYouTubeReady=true;
+    if(pendingLoungeVideo)loungeYouTubePlayer.loadVideoById(pendingLoungeVideo);
+   },
+   onStateChange:handleLoungePlayerState,
+   onError:()=>{
+    pendingLoungeVideo=null;
+    setLoungePlaybackActive(false);
+   }
+  }
+ });
+}
+window.onYouTubeIframeAPIReady=ensureLoungeYouTubePlayer;
+if(window.YT&&window.YT.Player)ensureLoungeYouTubePlayer();
 function startLoungeMusic(videoId,title){
- loungeMusicVideo.src='https://www.youtube.com/embed/'+videoId+'?autoplay=1&playsinline=1&rel=0';
  loungeMusicFrame.classList.add('open');
- loungeMusicButton.classList.add('playing');
  loungeMusicLabel.textContent='LOUNGE MUSIC';
  loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
- loungeMusicPlaying=true;
  loungeMusicCurrent=title;
  loungeMusicMenu.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';
  loungeMusicMenu.hidden=true;
+ setLoungePlaybackActive(false);
+ pendingLoungeVideo=videoId;
+ ensureLoungeYouTubePlayer();
+ if(loungeYouTubeReady&&loungeYouTubePlayer)loungeYouTubePlayer.loadVideoById(videoId);
 }
 function stopLoungeMusic(){
- loungeMusicVideo.removeAttribute('src');
+ pendingLoungeVideo=null;
+ if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
+ setLoungePlaybackActive(false);
  loungeMusicFrame.classList.remove('open');
- loungeMusicButton.classList.remove('playing');
  loungeMusicLabel.textContent='LOUNGE MUSIC';
  loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
- loungeMusicPlaying=false;
  loungeMusicCurrent='';
  loungeMusicMenu.querySelectorAll('.lounge-genre').forEach(button=>button.classList.remove('active'));
  loungePlayerVisibility.textContent='PLAYER HIDE';
