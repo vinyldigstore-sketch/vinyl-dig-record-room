@@ -45,7 +45,7 @@
  <button type="button" class="lounge-genre" data-video="V35TNsGKGO0" data-title="SOUL & FUNK"><span>03</span><strong>SOUL &amp; FUNK</strong><small>DJ RILL · LIVE VINYL SET</small></button>
  <button type="button" class="lounge-genre" data-video="EAc70qZ02nI" data-title="CITY POP"><span>04</span><strong>CITY POP</strong><small>JAPANESE 70s–90s</small></button>
  <button type="button" class="lounge-genre" data-video="2-i-beFKSrA" data-title="DEEP HOUSE"><span>05</span><strong>DEEP HOUSE</strong><small>MARKUS HOMM · LIVE VINYL SET</small></button>
- <div class="lounge-menu-actions"><button type="button" id="loungePlayerVisibility">PLAYER HIDE</button><button type="button" id="loungeMusicStop">STOP MUSIC</button></div>
+ <div id="loungeSyncStatus" role="status" aria-live="polite" style="margin-top:9px;padding:8px 9px;background:#100e0c;border:1px solid #514535;color:#cbb99f;font-size:10px;line-height:1.6">YouTube：停止中 ／ 照明・演出：待機中</div><div class="lounge-menu-actions"><button type="button" id="loungeEffectsTest">LIGHT TEST 5s</button><button type="button" id="loungePlayerVisibility">PLAYER HIDE</button><button type="button" id="loungeMusicStop">STOP MUSIC</button></div>
 </div>
 <aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内音楽プレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">Spotifyの再生条件はアカウント・地域・プランによって異なります</div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside>
 
@@ -1808,14 +1808,16 @@ djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
- const active=!!loungeMusicPlaying;
+ const testActive=performance.now()<loungeEffectsTestUntil;
+ const active=!!loungeMusicPlaying||testActive;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?1.05+pulse+(index===0?.06:0):0;});
  boothAccentLight.intensity=active?.55+pulse*.55:0;
  stage.classList.toggle('audio-active',active);
  if(active){platterRecords.forEach(record=>{record.rotation.y+=.006;});}
- const speakerPulse=active?1+pulse*.012:1;
+ const speakerPulse=active?1+pulse*.06:1;
  speakerDrivers.forEach(driver=>{driver.scale.z=speakerPulse;});
+ updateLoungeSyncStatus(testActive);
 }
 function animateDJ(time){
  const beat=time*2.15;
@@ -2402,13 +2404,22 @@ const loungeMusicVideo=document.getElementById('loungeMusicVideo');
 const loungeMusicMenu=document.getElementById('loungeMusicMenu');
 const loungePlayerVisibility=document.getElementById('loungePlayerVisibility');
 let loungeMusicPlaying=false;
+let loungeEffectsTestUntil=0;
 let loungeMusicCurrent='';
+const loungeSyncStatus=document.getElementById('loungeSyncStatus');
+function updateLoungeSyncStatus(testActive=performance.now()<loungeEffectsTestUntil){
+ const youtube=loungeMusicPlaying?'再生中':'停止中';
+ const effects=(loungeMusicPlaying||testActive)?(testActive&&!loungeMusicPlaying?'テスト点灯中':'ON'):'待機中';
+ const next=`YouTube：${youtube} ／ 照明・演出：${effects}`;
+ if(loungeSyncStatus&&loungeSyncStatus.textContent!==next)loungeSyncStatus.textContent=next;
+}
 let loungeYouTubePlayer=null;
 let loungeYouTubeReady=false;
 let pendingLoungeVideo=null;
 function setLoungePlaybackActive(active){
  loungeMusicPlaying=!!active;
  loungeMusicButton.classList.toggle('playing',loungeMusicPlaying);
+ updateLoungeSyncStatus();
  stage.classList.toggle('audio-active',loungeMusicPlaying);
 }
 function handleLoungePlayerState(event){
@@ -2468,7 +2479,12 @@ loungeMusicButton.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
  loungeMusicMenu.hidden=!loungeMusicMenu.hidden;
 });
-document.getElementById('loungeMenuClose').addEventListener('click',e=>{
+document.getElementById('loungeEffectsTest').addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  loungeEffectsTestUntil=performance.now()+5000;
+  updateLoungeSyncStatus(true);
+ });
+ document.getElementById('loungeMenuClose').addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();loungeMusicMenu.hidden=true;
 });
 loungeMusicMenu.addEventListener('click',e=>{
