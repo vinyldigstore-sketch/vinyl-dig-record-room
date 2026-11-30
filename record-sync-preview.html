@@ -40,7 +40,7 @@
  </div>
 </div>
 </section></main>
-<div id="detail"><div class="panel"><button class="close" onclick="document.getElementById('recordSpotifyEmbed').removeAttribute('src');document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><section id="recordPlayer" class="record-player" aria-label="選択したレコードのSpotify再生"><div class="record-player-heading">LISTEN IN ROOM · SPOTIFY</div><div id="recordPlayerMessage" class="record-player-message">Spotifyでアルバムを再生できます。</div><iframe id="recordSpotifyEmbed" title="選択したレコードのSpotifyアルバム" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="record-player-footnote">Spotifyの再生条件はアカウント・地域・プランによって異なります。再生できない場合は「Spotifyで聴く」から開いてください。</div></section><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="apple-link" id="appleLink" target="_blank" rel="noopener">Apple Musicで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
+<div id="detail"><div class="panel"><button class="close" onclick="document.getElementById('recordSpotifyEmbed').removeAttribute('src');document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><section id="recordPlayer" class="record-player" aria-label="選択したレコードのSpotify再生"><div class="record-player-heading">LISTEN IN ROOM · SPOTIFY</div><div id="recordPlayerMessage" class="record-player-message">Spotifyでアルバムを再生できます。</div><iframe id="recordSpotifyEmbed" title="選択したレコードのSpotifyプレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="record-player-footnote">Spotifyの再生条件はアカウント・地域・プランによって異なります。再生できない場合は「Spotifyで聴く」から開いてください。</div></section><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="apple-link" id="appleLink" target="_blank" rel="noopener">Apple Musicで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
 <div id="djPlayerModal" aria-hidden="true">
  <div class="dj-player-panel" role="dialog" aria-modal="true" aria-labelledby="djPlayerTitle">
   <button id="djPlayerClose" class="dj-player-close" type="button" aria-label="閉じる">×</button>
@@ -277,6 +277,7 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg",
     "https://open.spotify.com/album/4nqut96tZjF7mRDpyBLIF5",
     "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "4nqut96tZjF7mRDpyBLIF5",
     "4nqut96tZjF7mRDpyBLIF5"
   ],
   [
@@ -524,6 +525,7 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/raekwon-only-built-4-cuban-linx.jpg",
     "https://open.spotify.com/album/7btiyhWzUfzxN3ijSiBpC8",
     "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "7btiyhWzUfzxN3ijSiBpC8",
     "7btiyhWzUfzxN3ijSiBpC8"
   ],
   [
@@ -557,8 +559,10 @@ const records=[
     "#b77a39",
     "「In the Rain」を収録。Wu-Tangのサンプル元をたどるソウル・アルバム。",
     "https://www.joesalbums.com/cdn/shop/files/Dramatics-The-Whatcha-See-Is-Whatcha-Get_1200x1200.jpg?v=1703085969",
-    "https://open.spotify.com/search/The%20Dramatics%20Whatcha%20See%20Is%20Whatcha%20Get",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/2prDwYfY15867uHGXEClx6",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "2prDwYfY15867uHGXEClx6",
+    "track"
   ],
   [
     "Syl Johnson",
@@ -591,8 +595,10 @@ const records=[
     "#8c7859",
     "「C.R.E.A.M.」の印象的なソウル・サンプル。Voltの45回転シングル。",
     "https://i1.sndcdn.com/artworks-000068117844-sx4v0y-t1080x1080.jpg",
-    "https://open.spotify.com/search/The%20Charmels%20As%20Long%20As%20I%27ve%20Got%20You",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/2tzTVxgsdFyPJLKjdoyVst",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "2tzTVxgsdFyPJLKjdoyVst",
+    "track"
   ],
   [
     "Jimmy Spicer",
@@ -613,8 +619,10 @@ const records=[
     "#b5a28a",
     "「Tearz」のサンプル元。Memphis Soulの切なさが刻まれた一曲。",
     "https://cdn1.dustygroove.org/images/products/r/rene_wendy~_afterlaug_101b.jpg",
-    "https://open.spotify.com/search/Wendy%20Rene%20After%20Laughter%20Comes%20Tears",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/79bPWoYkl9xOIfDjFBWDRY",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "79bPWoYkl9xOIfDjFBWDRY",
+    "track"
   ],
   [
     "Gladys Knight & The Pips",
@@ -626,6 +634,7 @@ const records=[
     "https://cdn11.bigcommerce.com/s-4tttfnu09c/products/504637/images/2614305/NC5qcGVn__36933.1696974573.386.513.jpg?c=1",
     "https://open.spotify.com/album/3kexGfag0ZcQbWOhvgpfqo",
     "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "3kexGfag0ZcQbWOhvgpfqo",
     "3kexGfag0ZcQbWOhvgpfqo"
   ]
   ,
@@ -2448,7 +2457,7 @@ function updateCameraLook(){
 }
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
-function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),player=document.getElementById('recordPlayer'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('recordPlayerMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}playerFrame.removeAttribute('src');playerFrame.classList.remove('visible');player.classList.add('visible');if(d[9]){playerMessage.textContent='Spotifyアルバム：'+(d[1]||'選択した作品');playerFrame.src='https://open.spotify.com/embed/album/'+d[9]+'?utm_source=generator&theme=0';playerFrame.classList.add('visible')}else{playerMessage.textContent='このレコードのSpotifyアルバム埋め込みは未設定です。Spotifyリンクから作品を開けます。'}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),player=document.getElementById('recordPlayer'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('recordPlayerMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}playerFrame.removeAttribute('src');playerFrame.classList.remove('visible');player.classList.add('visible');if(d[9]){playerMessage.textContent='Spotify：'+(d[1]||'選択した作品');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0';playerFrame.classList.add('visible')}else{playerMessage.textContent='このレコードのSpotifyアルバム埋め込みは未設定です。Spotifyリンクから作品を開けます。'}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
 (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
