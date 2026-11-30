@@ -2391,7 +2391,9 @@ document.getElementById('loungeMusicStop').addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();stopLoungeMusic();
 });
 document.getElementById('loungeMusicClose').addEventListener('click',e=>{
- e.preventDefault();e.stopPropagation();stopLoungeMusic();
+ e.preventDefault();e.stopPropagation();
+ loungeMusicFrame.classList.remove('open');
+ loungePlayerVisibility.textContent='PLAYER SHOW';
 });
 
 let outdoorVisible=false;
