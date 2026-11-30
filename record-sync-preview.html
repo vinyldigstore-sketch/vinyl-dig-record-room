@@ -2357,7 +2357,10 @@ function stopLoungeMusic(){
 }
 loungeMusicButton.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(loungeMusicPlaying)stopLoungeMusic();else startLoungeMusic();
+ if(!loungeMusicPlaying){startLoungeMusic();return;}
+ const visible=loungeMusicFrame.classList.toggle('open');
+ loungeMusicLabel.textContent=visible?'LOUNGE MUSIC ON · HIDE':'LOUNGE MUSIC ON · SHOW';
+ loungeMusicButton.setAttribute('aria-label',visible?'ラウンジBGM再生中・プレーヤーを隠す':'ラウンジBGM再生中・プレーヤーを表示');
 });
 
 let outdoorVisible=false;
