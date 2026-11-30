@@ -2,7 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
 *{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}
 .tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:50%;top:62px;transform:translateX(-50%);width:min(360px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}#loungeMusicClose{position:absolute;right:-10px;top:-10px;z-index:2;width:30px;height:30px;padding:0;border:1px solid #d6ad70;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:21px;line-height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px #000b;touch-action:manipulation}#loungeMusicClose:hover{background:#3a2b1c;color:#fff}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
-#stageTopControls{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}#stageTopControls>button{position:static;width:100%;min-width:0;height:40px;padding:8px 6px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 11px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}#stageTopControls>button:active{background:#735236;color:#fff}#stageTopControls #loungeMusic .music-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#stageTopControls #loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}@media(max-width:600px){#stageTopControls{left:10px;right:10px;top:12px;gap:7px}#stageTopControls>button{height:38px;font-size:10px;padding:7px 3px;letter-spacing:0}}
+#stageTopControls{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}#stageTopControls>button{position:static;width:100%;min-width:0;height:40px;padding:8px 6px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 11px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}#stageTopControls>button:active{background:#735236;color:#fff}#stageTopControls #loungeMusic .music-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#stageTopControls #loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}
+#presetPositionTags{position:absolute;z-index:5;top:64px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;max-width:calc(100% - 20px);white-space:nowrap}
+#presetPositionTags button{height:30px;min-width:82px;padding:5px 10px;border:1px solid #8d704a;border-radius:18px;background:rgba(23,19,15,.94);color:#e7d5b8;font:600 9px Arial,sans-serif;letter-spacing:.09em;box-shadow:0 3px 12px #0008;touch-action:manipulation}
+#presetPositionTags button.active,#presetPositionTags button:active{background:#735236;border-color:#d6ad70;color:#fff}
+@media(max-width:600px){#stageTopControls{left:10px;right:10px;top:12px;gap:7px}#stageTopControls>button{height:38px;font-size:10px;padding:7px 3px;letter-spacing:0}#presetPositionTags{top:58px;gap:5px;width:calc(100% - 20px)}#presetPositionTags button{flex:1;min-width:0;height:29px;padding:5px 3px;font-size:8px;letter-spacing:.045em}}
 #movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
 .move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
 .move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
@@ -28,6 +32,11 @@
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
+<div id="presetPositionTags" aria-label="プリセット位置">
+ <button type="button" data-preset-position="entrance" aria-pressed="false">ENTRANCE</button>
+ <button type="button" data-preset-position="dj" aria-pressed="false">DJ BOOTH</button>
+ <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
+</div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div></div>
 <div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
  <div class="lounge-menu-heading"><span>SELECT YOUR LOUNGE SOUND</span><button type="button" id="loungeMenuClose" aria-label="選曲メニューを閉じる">×</button></div>
@@ -2524,11 +2533,35 @@ function stopAllRoomMusic(){
  if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
  if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
 }
+const presetPositionButtons=[...document.querySelectorAll('[data-preset-position]')];
+const ROOM_POSITION_PRESETS={
+ entrance:{x:0,y:3.35,z:29.0,yaw:Math.PI,pitch:-.04},
+ dj:{x:0,y:2.85,z:-7.0,yaw:Math.PI,pitch:-.035},
+ lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045}
+};
+function moveToRoomPreset(name){
+ const preset=ROOM_POSITION_PRESETS[name];
+ if(!preset)return;
+ pressed.clear();lookActive=false;entranceOpen=false;
+ camera.position.set(preset.x,preset.y,preset.z);
+ yaw=preset.yaw;pitch=preset.pitch;
+ setOutdoorVisible(false);updateCameraLook();
+ presetPositionButtons.forEach(button=>{
+  const active=button.dataset.presetPosition===name;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ moveToRoomPreset(button.dataset.presetPosition);
+}));
 function resetToHome(){
  stopAllRoomMusic();
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+ presetPositionButtons.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false')});
  setOutdoorVisible(false);updateCameraLook();
 }
 homeButton.addEventListener('click',e=>{
