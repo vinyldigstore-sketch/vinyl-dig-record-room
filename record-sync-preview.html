@@ -29,7 +29,7 @@
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
 <button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
-<aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内Spotifyプレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">Spotifyの再生条件はアカウント・地域・プランによって異なります</div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside>
+<aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内音楽プレーヤー" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">Spotifyの再生条件はアカウント・地域・プランによって異なります</div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside>
 
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-label">MOVE</div>
@@ -78,7 +78,9 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp",
     "https://open.spotify.com/album/4HTVABUq8amDUxBv3zJbX4",
     "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
-    "4HTVABUq8amDUxBv3zJbX4"
+    "4HTVABUq8amDUxBv3zJbX4",
+    "7rt0kEDWRg3pgTZJKuszoE",
+    "track"
   ],
   [
     "Mary J. Blige",
@@ -90,7 +92,9 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg",
     "https://open.spotify.com/album/5Q3xLiKnY4ShDuQda7qfg2",
     "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
-    "5Q3xLiKnY4ShDuQda7qfg2"
+    "5Q3xLiKnY4ShDuQda7qfg2",
+    "0v1p5iQIzXJu4CiNwcvMvl",
+    "track"
   ],
   [
     "Aaliyah",
@@ -102,7 +106,9 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg",
     "https://open.spotify.com/album/29PsTzv5LZyzLis2CrzQbl",
     "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
-    "29PsTzv5LZyzLis2CrzQbl"
+    "29PsTzv5LZyzLis2CrzQbl",
+    "60h6d9KbSEqZy1OKvUMh3Z",
+    "track"
   ],
   [
     "Maxwell",
@@ -114,7 +120,9 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg",
     "https://open.spotify.com/album/2k5YAxjmAD3DmYtmlrY64p",
     "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
-    "2k5YAxjmAD3DmYtmlrY64p"
+    "2k5YAxjmAD3DmYtmlrY64p",
+    "4Z8Jy4yzLJt2F0iJ5zK9Hg",
+    "track"
   ],
   [
     "Erykah Badu",
@@ -126,7 +134,9 @@ const records=[
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png",
     "https://open.spotify.com/album/59TLJxuiv5pGOBLli1eMDB",
     "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
-    "59TLJxuiv5pGOBLli1eMDB"
+    "59TLJxuiv5pGOBLli1eMDB",
+    "0tNuJpBgtE65diL6Q8Q7fI",
+    "track"
   ],
   [
     "Eiichi Ohtaki",
@@ -150,7 +160,10 @@ const records=[
     "鈴木英人のカバー・イラストレーションも印象的な夏の名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-for-you.jpg",
     "https://open.spotify.com/search/Tatsuro%20Yamashita%20FOR%20YOU",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    null,
+    null,
+    "pqobRu9aR3M"
   ],
   [
     "Sonny Clark",
@@ -564,7 +577,10 @@ const records=[
     "Wu-Tang Clan「Bring da Ruckus」のドラムブレイクにつながる、サンプリング史の重要な7インチ。",
     "https://propermusic.com/cdn/shop/files/0840401711828_7B02_7D.jpg?v=1739959002&width=1024",
     "https://open.spotify.com/search/Melvin%20Bliss%20Synthetic%20Substitution",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    null,
+    null,
+    "aPw0ua8U6fc"
   ],
   [
     "The Dramatics",
@@ -626,7 +642,10 @@ const records=[
     "Wu-Tang「C.R.E.A.M.」のサンプル接点として紹介された初期Hip-Hopの一枚。",
     "https://i.scdn.co/image/ab67616d0000b273aa749aa8037c768df4294410",
     "https://open.spotify.com/search/Jimmy%20Spicer%20Money%20Dollar%20Bill%20Yall",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    null,
+    null,
+    "YN6CGTwXUus"
   ],
   [
     "Wendy Rene",
@@ -2475,7 +2494,7 @@ function updateCameraLook(){
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
 const loungeBar=document.getElementById('loungeSpotifyBar'),loungeTab=document.getElementById('loungeSpotifyTab');loungeTab.addEventListener('click',()=>{const opened=loungeBar.classList.toggle('open');loungeTab.setAttribute('aria-expanded',String(opened));document.getElementById('loungeSpotifyChevron').textContent=opened?'▼':'▲'});document.getElementById('loungeSpotifyStop').addEventListener('click',()=>{const f=document.getElementById('recordSpotifyEmbed');f.removeAttribute('src');document.getElementById('loungeSpotifyMessage').textContent='再生を停止しました';document.getElementById('loungeSpotifyTabTrack').textContent='Stopped'});
-function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品');document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（Spotify埋め込み未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Spotify unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
 (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
