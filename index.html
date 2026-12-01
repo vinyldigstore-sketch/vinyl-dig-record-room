@@ -1063,26 +1063,7 @@ const rearFaceZ=69.12;
 const rearFloorY=7.44;
 function rearB(w,h,d,x,y,z,m){return b(w,h,d,x,y+rearFloorY,z,m);}
 function rearBall(r,x,y,z,m,sy=1){return ball(r,x,y+rearFloorY,z,m,sy);}
-for(const x of [-11.0,-7.2,-3.6,3.6,7.2,11.0]){
- for(const [y,w,h] of [[3.25,1.42,2.35],[7.25,1.34,2.18]]){
-  rearB(w+.48,h+.42,.16,x,y,rearFaceZ,stL);
-  rearB(w+.18,h+.14,.12,x,y,rearFaceZ+.10,dark);
-  rearB(w,.10,.08,x,y-h/2-.02,rearFaceZ+.18,gold);
-  rearB(w,.10,.08,x,y+h/2+.02,rearFaceZ+.18,gold);
-  rearB(.09,h,.08,x-w/2-.04,y,rearFaceZ+.18,gold);
-  rearB(.09,h,.08,x+w/2+.04,y,rearFaceZ+.18,gold);
-  rearB(.055,h-.16,.06,x,y,rearFaceZ+.23,glass);
-  rearB(.055,h-.16,.06,x,y,rearFaceZ+.27,goldL);
-  rearB(w+.86,.16,.82,x,y-h/2-.18,rearFaceZ+.38,stD);
-  rearB(w+.94,.09,.86,x,y-h/2-.08,rearFaceZ+.38,gold);
-  rearB(w+.82,.07,.07,x,y-h/2+.42,rearFaceZ+.78,goldL);
-  for(let k=0;k<7;k++){const bx=x-(w+.72)/2+k*(w+.72)/6;rearB(.045,.46,.045,bx,y-h/2+.17,rearFaceZ+.78,stL);}
-  for(const dx of [-1,1]){
-   rearB(.13,.34,.12,x+dx*(w/2+.35),y,rearFaceZ+.19,gold);
-   rearBall(.09,x+dx*(w/2+.35),y,rearFaceZ+.29,goldL,.9);
-  }
- }
-}
+// Rear window bays and balconettes removed only. Front facade remains untouched.
 for(const x of [-13.6,-5.35,5.35,13.6]){
  rearB(.28,8.95,.34,x,5.1,rearFaceZ+.18,stL);
  rearB(.38,.18,.42,x,9.62,rearFaceZ+.18,gold);
