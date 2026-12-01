@@ -2834,8 +2834,11 @@ function toggleOutdoorMode(){
   camera.position.set(0,4.35,64.0);yaw=0;pitch=.10;
   setOutdoorVisible(true);
  }else{
-  // The LOUNGE return button always restores the initial lounge view and default preset state.
-  resetToHome();
+  // Return from OUTSIDE to the lounge and restore the same control-tab layout as HOME,
+  // without resetting the user's current camera position or stopping playback.
+  setOutdoorVisible(false);
+  setRooftopNavigation(false);
+  updateCameraLook();
   return;
  }
  updateCameraLook();
