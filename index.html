@@ -2601,7 +2601,7 @@ function setOutdoorVisible(show){
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  timeOfDayControl.hidden=false;
+  setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
   scene.fog.near=78;scene.fog.far=145;
   camera.fov=82;camera.updateProjectionMatrix();
@@ -2686,7 +2686,7 @@ function moveToRoomPreset(name){
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
  setOutdoorVisible(false);
- if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);timeOfDayControl.hidden=false;}
+ if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
  updateCameraLook();
  presetPositionButtons.forEach(button=>{
   const active=button.dataset.presetPosition===name;
