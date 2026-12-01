@@ -863,7 +863,7 @@ const entryWalnutDark=new THREE.MeshStandardMaterial({color:0x120d0a,roughness:.
 const entryWalnutLight=new THREE.MeshStandardMaterial({color:0x65452c,roughness:.38,metalness:.18});
 const entryBrass=material('#b99055');
 const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
-const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
+const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x080d0c,metalness:.12,roughness:.32,transparent:false,opacity:1});
 const entryWall=material('#211b16');
 // The palace facade now surrounds the original hinged double doors.
 // Retain the brass-framed glazed transom immediately above the doors.
@@ -929,10 +929,10 @@ makeEntranceLeaf(1);
 // Opaque interior screen behind the entrance: prevents record artwork and shelves
 // from showing through the glazed door panels or the center seam in OUTSIDE mode.
 const outsideInteriorScreen=new THREE.Mesh(
- new THREE.PlaneGeometry(5.62,5.48),
- new THREE.MeshBasicMaterial({color:0x100b08,side:THREE.DoubleSide,depthWrite:true})
+ new THREE.PlaneGeometry(6.25,6.35),
+ new THREE.MeshBasicMaterial({color:0x080b0a,side:THREE.DoubleSide,transparent:false,opacity:1,depthWrite:true})
 );
-outsideInteriorScreen.position.set(0,2.82,35.34);
+outsideInteriorScreen.position.set(0,3.12,35.28);
 outsideInteriorScreen.visible=false;
 room.add(outsideInteriorScreen);
 function animateEntrance(){
