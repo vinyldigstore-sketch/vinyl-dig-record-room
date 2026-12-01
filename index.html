@@ -2823,6 +2823,8 @@ function syncOutdoorVisibility(){
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
+ // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
+ setRooftopNavigation(false);
  rooftop.visible=false;
  room.visible=true;
  cssRenderer.domElement.style.display='block';
