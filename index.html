@@ -862,8 +862,8 @@ const entryWalnut=new THREE.MeshStandardMaterial({color:0x24150f,roughness:.34,m
 const entryWalnutDark=new THREE.MeshStandardMaterial({color:0x120d0a,roughness:.42,metalness:.08});
 const entryWalnutLight=new THREE.MeshStandardMaterial({color:0x65452c,roughness:.38,metalness:.18});
 const entryBrass=material('#b99055');
-const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
-const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
+const entryGlass=new THREE.MeshStandardMaterial({color:0x78847c,metalness:.12,roughness:.28,transparent:true,opacity:.30,depthWrite:false});
+const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x54483b,metalness:.10,roughness:.30,transparent:true,opacity:.34,depthWrite:false,emissive:0x24170d,emissiveIntensity:.22});
 const entryWall=material('#211b16');
 // The palace facade now surrounds the original hinged double doors.
 // Retain the brass-framed glazed transom immediately above the doors.
@@ -2785,7 +2785,7 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
- outsideInteriorScreen.visible=outdoorVisible;
+ outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideApron.visible=outdoorVisible;
