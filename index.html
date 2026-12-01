@@ -2725,6 +2725,7 @@ moveButtons.forEach(btn=>{
  btn.addEventListener('lostpointercapture',up);
 });
 function updateMovement(){
+ const onRoof=rooftop.visible;
  let forward=0,strafe=0;
  if(movementAliases.forward.some(k=>pressed.has(k)))forward+=1;
  if(movementAliases.back.some(k=>pressed.has(k)))forward-=1;
