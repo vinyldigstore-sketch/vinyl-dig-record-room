@@ -1058,6 +1058,35 @@ room.add(outdoorGroup);
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,true);}
  // SECOND-FLOOR GRAND DOUBLE DOOR — monumental walnut and brass entrance centered on the rooftop facade.
+ // RIVIERA-STYLE PORTAL — sculpted stone surround, bronze detailing and warm lanterns.
+ b(6.25,.34,.48,0,4.18,72.45,stL);
+ b(6.05,.16,.52,0,4.42,72.42,gold);
+ b(6.25,.26,.48,0,-.03,72.45,stL);
+ b(6.05,.12,.52,0,.17,72.42,gold);
+ for(const x of [-2.72,2.72]){
+  column(x,.18,4.02,72.35,.24);
+  b(.56,.18,.58,x,4.32,72.34,gold);
+  b(.72,.14,.68,x,4.47,72.34,stL);
+  b(.16,2.15,.10,x,2.05,72.06,gold);
+  b(.055,1.78,.07,x,2.05,71.99,goldL);
+  ball(.10,x,3.28,72.00,goldL,.8);
+ }
+ b(6.85,.22,.62,0,4.66,72.32,gold);
+ b(6.55,.20,.56,0,4.83,72.32,stL);
+ const portalPediment=new THREE.Mesh(new THREE.ConeGeometry(3.25,.92,3),stL);
+ portalPediment.rotation.y=Math.PI;portalPediment.scale.set(1,.72,.34);portalPediment.position.set(0,5.28,72.34);palace.add(portalPediment);
+ b(2.2,.12,.18,0,5.05,72.10,gold);
+ const portalCrest=new THREE.Mesh(new THREE.SphereGeometry(.34,24,16),gold);
+ portalCrest.scale.set(1,.72,.18);portalCrest.position.set(0,5.28,71.98);palace.add(portalCrest);
+ const crestCore=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),doorGlow);
+ crestCore.scale.set(1,.78,.22);crestCore.position.set(0,5.28,71.91);palace.add(crestCore);
+ for(const x of [-3.55,3.55]){
+  b(.38,.58,.24,x,2.92,72.05,dark);
+  b(.27,.39,.16,x,2.94,71.89,doorGlow);
+  b(.48,.10,.30,x,3.27,72.03,gold);
+  b(.48,.10,.30,x,2.59,72.03,gold);
+  const portalLamp=new THREE.PointLight(0xffc77d,2.1,7,2);portalLamp.position.set(x,3.0,70.9);palace.add(portalLamp);
+ }
  const upperDoor=new THREE.Group();upperDoor.position.set(0,7.44,73.0);upperDoor.scale.set(1.55,1.12,1.12);palace.add(upperDoor); // Door bottom is aligned exactly with the rooftop deck top (roofBase y=7.25, height=.38 => 7.44).
  const doorWalnut=new THREE.MeshStandardMaterial({color:0x24130f,roughness:.3,metalness:.16});
  const doorWalnutInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
