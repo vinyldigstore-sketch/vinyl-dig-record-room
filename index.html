@@ -2722,11 +2722,22 @@ const ROOM_POSITION_PRESETS={
  rooftop:{x:0,y:10.35,z:15.5,yaw:Math.PI,pitch:-.08},
  ground:{x:0,y:3.35,z:16.5,yaw:Math.PI,pitch:-.04}
 };
+function setRooftopNavigation(show){
+ const outsideButton=document.getElementById('outsideModeBtn');
+ const presetTags=document.getElementById('presetPositionTags');
+ if(outsideButton)outsideButton.hidden=!!show;
+ if(presetTags){
+  presetTags.querySelectorAll('[data-preset-position]').forEach(button=>{
+   button.hidden=!!show&&button.dataset.presetPosition!=='rooftop';
+  });
+ }
+}
 function moveToRoomPreset(name){
  const preset=ROOM_POSITION_PRESETS[name];
  if(!preset)return;
  pressed.clear();lookActive=false;entranceOpen=false;
  const onRoof=name==='rooftop';
+ setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
  // CSS3DRenderer is a separate DOM overlay; hide it completely on the rooftop.
@@ -2748,6 +2759,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  moveToRoomPreset(button.dataset.presetPosition);
 }));
 function resetToHome(){
+ setRooftopNavigation(false);
  stopAllRoomMusic();
  rooftop.visible=false;
  room.visible=true;
