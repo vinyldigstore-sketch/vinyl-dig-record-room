@@ -739,12 +739,7 @@ for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
  roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
 }
-// Six sofa islands face inward from the outer edges without narrowing the center walkway.
-for(const [x,z] of [[-8,2],[8,2],[-8,14],[8,14],[-8,26],[8,26]]){
- roofBox(2.25,.68,1.05,x,7.80,z,roofMat);
- roofBox(2.02,.16,.82,x,8.22,z,roofGold);
- roofBox(.16,.48,.78,x,8.48,z,railMat);
-}
+// Rooftop seating intentionally omitted; keep the terrace open.
 // Central DJ booth at the extended front end, with two full turntables and a central mixer.
 const roofDJ=roofBox(6.8,1.02,1.45,0,7.98,-13.0,railMat);
 roofBox(7.1,.14,1.58,0,8.56,-13.0,roofGold);
