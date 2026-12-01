@@ -883,7 +883,7 @@ room.add(outdoorGroup);
 
  // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
  const palace=new THREE.Group();
- room.add(palace);
+ scene.add(palace); // Keep the exterior facade visible while the first-floor room is hidden on the rooftop.
  palace.scale.z=-1;
  palace.position.z=102.3; // aligns the exterior facade with the existing lounge doors at z≈35.8
  const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
@@ -2597,6 +2597,7 @@ let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
  outdoorGroup.visible=outdoorVisible;
+ palace.visible=outdoorVisible||rooftop.visible;
  outsideApron.visible=outdoorVisible;
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
