@@ -720,9 +720,9 @@ const roofGold=new THREE.MeshStandardMaterial({color:0xc59a58,metalness:.72,roug
 const roofNeon=new THREE.MeshStandardMaterial({color:0xff4b9a,emissive:0xff1680,emissiveIntensity:2.2});
 function roofBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
 function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
-const roofBase=roofBox(21.5,.38,40.5,0,7.25,15.5,roofMat);
-for(const x of [-10.4,10.4]){roofBox(.16,1.35,40,x,8.05,15.5,railMat);roofBox(.12,.9,39.7,x,8.02,15.5,railGlass);}
-for(const z of [-4.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
+const roofBase=roofBox(21.5,.38,60.5,0,7.25,5.5,roofMat);
+for(const x of [-10.4,10.4]){roofBox(.16,1.35,60,x,8.05,5.5,railMat);roofBox(.12,.9,59.7,x,8.02,5.5,railGlass);}
+for(const z of [-24.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
 roofBox(7.2,.22,1.25,0,8.0,1.6,roofGold);
 roofBox(7.2,.22,1.25,0,8.0,1.6,roofNeon);
 roofBox(7.8,1.25,.28,0,8.9,1.25,railMat);
@@ -738,6 +738,19 @@ for(const [x,z] of [[-5,18],[1,18],[6,18],[-5,27],[1,27],[6,27]]){
  // cocktail glass and candle-like amber table light
  roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
  roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
+}
+// Extended 20m front promenade: subtle warm floor markers and two intimate lounge tables.
+for(const z of [-8,-17]){
+ for(const x of [-6.5,6.5]){
+  roofCylinder(.52,.52,.14,x,7.53,z,roofGold);
+  roofCylinder(.045,.045,.72,x,7.94,z,railMat);
+  roofBox(1.45,.14,.82,x,8.36,z,roofMat);
+  roofCylinder(.045,.045,.22,x+.36,8.56,z,railGlass);
+  roofCylinder(.04,.04,.07,x+.36,8.70,z,roofNeon);
+ }
+}
+for(const z of [-6,-12,-18])for(const x of [-9.65,9.65]){
+ roofCylinder(.07,.07,.035,x,7.47,z,roofNeon);
 }
 for(const [x,z] of [[-8,21],[8,21],[-8,30],[8,30]]){
  roofBox(2.3,.72,1.05,x,7.82,z,roofMat);
@@ -2810,7 +2823,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(onRoof? -2.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
