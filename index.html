@@ -1239,6 +1239,74 @@ function extPlane(parent,w,h,x,y,z,mat){
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
 }
+
+// MONACO-STYLE RIVIERA SKYLINE — visible from the second-floor rooftop only.
+const rooftopSkyline=new THREE.Group();scene.add(rooftopSkyline);rooftopSkyline.visible=false;
+const rivieraStone=extMaterial(0xd1b99b,.78,.04);
+const rivieraIvory=extMaterial(0xe2d1b5,.76,.03);
+const rivieraPeach=extMaterial(0xb9785d,.8,.02);
+const rivieraOchre=extMaterial(0xb28a62,.8,.03);
+const rivieraSlate=extMaterial(0x26313b,.62,.12);
+const rivieraRoof=extMaterial(0x34463f,.66,.12);
+const rivieraTrim=extMaterial(0xf0d7ad,.56,.12);
+const rivieraGlass=new THREE.MeshStandardMaterial({color:0x263d4b,metalness:.42,roughness:.24});
+const rivieraWindow=new THREE.MeshStandardMaterial({color:0xffd99a,emissive:0xffa84a,emissiveIntensity:1.35,roughness:.35});
+const rivieraDarkWindow=extMaterial(0x25323a,.28,.35);
+function buildRivieraPalazzo(x,z,w,h,d,facade,seed){
+ const g=new THREE.Group();g.position.set(x,0,z);rooftopSkyline.add(g);
+ extBox(g,w,h,d,0,h/2,0,facade);
+ // Ground-floor stone plinth and continuous cornices.
+ extBox(g,w+.35,.65,d+.22,0,.34,0,rivieraSlate);
+ for(const y of [1.0,h*.42,h*.76,h+.08]){
+  extBox(g,w+.42,.16,d+.28,0,y,0,rivieraTrim);
+ }
+ // Tall French windows, individual stone surrounds and slim wrought-iron balconies.
+ const floors=Math.max(3,Math.floor((h-1.2)/2.45));
+ const bays=Math.max(3,Math.floor(w/2.45));
+ for(let floor=0;floor<floors;floor++){
+  const y=1.35+floor*2.42;
+  for(let bay=0;bay<bays;bay++){
+   const xx=-w/2+(bay+.5)*w/bays;
+   const ww=Math.min(1.12,w/bays*.52);
+   const lit=((floor*7+bay*3+seed)%5)!==0;
+   extBox(g,ww,.11,.055,xx,y+1.02,-d/2-.035,rivieraTrim);
+   extBox(g,ww,.11,.055,xx,y-.12,-d/2-.035,rivieraTrim);
+   extBox(g,.10,1.16,.055,xx-ww/2-.05,y+.45,-d/2-.035,rivieraTrim);
+   extBox(g,.10,1.16,.055,xx+ww/2+.05,y+.45,-d/2-.035,rivieraTrim);
+   extBox(g,ww*.82,.91,.045,xx,y+.45,-d/2-.065,lit?rivieraWindow:rivieraGlass);
+   extBox(g,.045,.91,.05,xx,y+.45,-d/2-.10,rivieraTrim);
+   // balcony slab and fine brass-black balustrade
+   extBox(g,ww+.38,.10,.58,xx,y-.20,-d/2-.28,rivieraSlate);
+   extBox(g,ww+.38,.055,.045,xx,y+.20,-d/2-.53,rivieraTrim);
+   for(let k=0;k<5;k++)extBox(g,.035,.38,.035,xx-(ww+.30)/2+k*(ww+.30)/4,y+.02,-d/2-.53,rivieraSlate);
+  }
+ }
+ // Mansard roof, dormers and a small rooftop lantern.
+ extBox(g,w+.65,.28,d+.45,0,h+.18,0,rivieraSlate);
+ const roofMesh=new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.72,Math.min(4.2,h*.22),4),rivieraRoof);
+ roofMesh.rotation.y=Math.PI/4;roofMesh.position.set(0,h+1.8,0);g.add(roofMesh);
+ for(let i=0;i<Math.min(4,bays);i++){
+  const xx=-w/2+(i+.5)*w/Math.min(4,bays);
+  extBox(g,.62,.92,.52,xx,h+.48,-d*.22,rivieraIvory);
+  extBox(g,.40,.55,.04,xx,h+.48,-d*.49,rivieraGlass);
+  extBox(g,.76,.10,.62,xx,h+.98,-d*.22,rivieraSlate);
+ }
+ // Corner pilasters and a central pediment detail.
+ for(const xx of [-w/2+.18,w/2-.18])extBox(g,.22,h-.6,.22,xx,h/2,-d/2-.12,rivieraTrim);
+ extBox(g,w*.36,.24,.20,0,h-.42,-d/2-.12,rivieraTrim);
+ return g;
+}
+const rivieraBuildings=[
+ [-24,61,15,22,12,rivieraPeach,1],[-40,73,14,18,11,rivieraIvory,2],
+ [24,62,16,25,13,rivieraOchre,3],[41,76,15,19,12,rivieraStone,4],
+ [-15,88,13,17,11,rivieraOchre,5],[16,91,14,20,12,rivieraPeach,6]
+];
+for(const bld of rivieraBuildings)buildRivieraPalazzo(...bld);
+// A distant line of elegant hotel blocks adds depth between the palaces and the Riviera horizon.
+for(let i=0;i<9;i++){
+ const x=-58+i*14.5,z=104+(i%3)*5,w=10+(i%2)*2,h=14+(i%4)*2.4;
+ buildRivieraPalazzo(x,z,w,h,9,i%2?rivieraIvory:rivieraStone,10+i);
+}
 extPlane(outdoorGroup,21.5,29.5,0,-.205,51.0,extAsphalt);
 extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
 extPlane(outdoorGroup,21.0,4.0,0,-.19,60.0,extPaving);
@@ -2801,6 +2869,7 @@ function moveToRoomPreset(name){
  const onRoof=name==='rooftop';
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
+ rooftopSkyline.visible=onRoof;
  room.visible=!onRoof;
  // CSS3DRenderer is a separate DOM overlay; hide it completely on the rooftop.
  cssRenderer.domElement.style.display=onRoof?'none':'block';
