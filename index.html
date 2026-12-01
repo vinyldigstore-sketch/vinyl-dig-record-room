@@ -1061,8 +1061,8 @@ room.add(outdoorGroup);
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
 const rearFloorY=7.44;
-function rearB(w,h,d,x,y,z,m){return rearB(w,h,d,x,y+rearFloorY,z,m);}
-function rearBall(r,x,y,z,m,sy=1){return rearBall(r,x,y+rearFloorY,z,m,sy);}
+function rearB(w,h,d,x,y,z,m){return b(w,h,d,x,y+rearFloorY,z,m);}
+function rearBall(r,x,y,z,m,sy=1){return ball(r,x,y+rearFloorY,z,m,sy);}
 for(const x of [-11.0,-7.2,-3.6,3.6,7.2,11.0]){
  for(const [y,w,h] of [[3.25,1.42,2.35],[7.25,1.34,2.18]]){
   rearB(w+.48,h+.42,.16,x,y,rearFaceZ,stL);
