@@ -2551,6 +2551,22 @@ const timeOfDayStyles={
  EVENING:{overlay:'linear-gradient(180deg,rgba(74,65,112,.94) 0%,rgba(207,105,105,.88) 34%,rgba(255,153,91,.82) 52%,rgba(116,72,100,.42) 72%,transparent 100%)',bg:'#65475a',fog:0x65475a,sky:0xffbd86,ground:0x302536,hemi:1.65,key:0xffb36b,keyPower:1.25,rim:20,wash:.9,windowLit:0xffa34f,windowDark:0x29323c,roofGlow:.42},
  NIGHT:{overlay:'radial-gradient(1.5px 1.5px at 12% 16%,rgba(255,255,255,.95),transparent 100%),radial-gradient(1px 1px at 28% 29%,rgba(220,232,255,.9),transparent 100%),radial-gradient(1.5px 1.5px at 47% 12%,rgba(255,255,255,.85),transparent 100%),radial-gradient(1px 1px at 69% 23%,rgba(220,232,255,.9),transparent 100%),radial-gradient(1.5px 1.5px at 86% 13%,rgba(255,255,255,.85),transparent 100%),linear-gradient(180deg,rgba(8,17,52,.98) 0%,rgba(23,34,82,.94) 38%,rgba(49,48,91,.76) 58%,rgba(34,30,66,.34) 76%,transparent 100%)',bg:'#171d3b',fog:0x303354,sky:0x788bc7,ground:0x101426,hemi:.82,key:0x6678c6,keyPower:.48,rim:29,wash:1.45,windowLit:0xffb45f,windowDark:0x151f35,roofGlow:.72}
 };
+function applyRooftopTimeOfDay(mode){
+ const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
+ currentTimeOfDay=mode;
+ timeOfDayButtons.forEach(button=>button.classList.toggle('active',button.dataset.time===mode));
+ stage.style.backgroundImage=style.overlay+',url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
+ stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';stage.style.backgroundRepeat='no-repeat';stage.style.backgroundColor=style.bg;
+ scene.fog.color.setHex(style.fog);
+ exteriorHemisphere.color.setHex(style.sky);exteriorHemisphere.groundColor.setHex(style.ground);exteriorHemisphere.intensity=style.hemi;
+ roofLightA.color.setHex(mode==='DAY'?0xffe2b2:mode==='MORNING'?0xffc58c:0xff4b9a);
+ roofLightA.intensity=mode==='DAY'?3:mode==='MORNING'?7:mode==='EVENING'?15:22;
+ roofLightB.color.setHex(mode==='DAY'?0x9fc9e8:mode==='MORNING'?0xffd6b0:0x5577ff);
+ roofLightB.intensity=mode==='DAY'?2:mode==='MORNING'?5:mode==='EVENING'?13:18;
+ roofWarmLight.intensity=mode==='DAY'?5:mode==='MORNING'?10:mode==='EVENING'?20:25;
+ roofNeon.emissiveIntensity=mode==='DAY'?.45:mode==='MORNING'?.8:mode==='EVENING'?1.6:2.2;
+ roofGold.emissiveIntensity=mode==='DAY'?.08:mode==='MORNING'?.18:mode==='EVENING'?.3:.42;
+}
 function applyTimeOfDay(mode){
  const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
  currentTimeOfDay=mode;
@@ -2567,7 +2583,9 @@ function applyTimeOfDay(mode){
  exteriorWindowPanes.forEach(pane=>pane.material.color.setHex(pane.lit?style.windowLit:style.windowDark));
 }
 timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
- e.preventDefault();e.stopPropagation();applyTimeOfDay(button.dataset.time);
+ e.preventDefault();e.stopPropagation();
+ if(rooftop.visible){applyRooftopTimeOfDay(button.dataset.time);timeOfDayControl.hidden=false;}
+ else applyTimeOfDay(button.dataset.time);
 }));
 
 let outdoorVisible=false;
@@ -2662,7 +2680,9 @@ function moveToRoomPreset(name){
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
- setOutdoorVisible(false);updateCameraLook();
+ setOutdoorVisible(false);
+ if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);timeOfDayControl.hidden=false;}
+ updateCameraLook();
  presetPositionButtons.forEach(button=>{
   const active=button.dataset.presetPosition===name;
   button.classList.toggle('active',active);
