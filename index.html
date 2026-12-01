@@ -721,6 +721,23 @@ const roofNeon=new THREE.MeshStandardMaterial({color:0xd8ad6b,emissive:0xb77a32,
 function roofBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
 function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
 const roofBase=roofBox(21.5,.38,60.5,0,7.25,5.5,roofMat);
+// White Calacatta-inspired marble finish for the rooftop terrace floor.
+const marbleCanvas=document.createElement('canvas');marbleCanvas.width=512;marbleCanvas.height=512;
+const marbleCtx=marbleCanvas.getContext('2d');
+marbleCtx.fillStyle='#eeeae2';marbleCtx.fillRect(0,0,512,512);
+marbleCtx.lineCap='round';marbleCtx.lineJoin='round';
+for(let i=0;i<13;i++){
+ const x=-100+i*57;
+ marbleCtx.beginPath();marbleCtx.moveTo(x,0);
+ marbleCtx.bezierCurveTo(x+65,115,x-55,210,x+35,310);
+ marbleCtx.bezierCurveTo(x+75,390,x-5,445,x+60,512);
+ marbleCtx.strokeStyle=i%3===0?'rgba(151,151,148,.28)':'rgba(177,174,167,.22)';
+ marbleCtx.lineWidth=i%4===0?3.2:1.5;marbleCtx.stroke();
+ if(i%3===0){marbleCtx.beginPath();marbleCtx.moveTo(x+8,185);marbleCtx.quadraticCurveTo(x+70,205,x+102,250);marbleCtx.strokeStyle='rgba(166,163,157,.18)';marbleCtx.lineWidth=1.2;marbleCtx.stroke();}
+}
+const marbleTexture=new THREE.CanvasTexture(marbleCanvas);marbleTexture.colorSpace=THREE.SRGBColorSpace;marbleTexture.wrapS=THREE.RepeatWrapping;marbleTexture.wrapT=THREE.RepeatWrapping;marbleTexture.repeat.set(2,5);
+const marbleFloorMat=new THREE.MeshStandardMaterial({map:marbleTexture,color:0xffffff,roughness:.34,metalness:.04});
+const marbleFloor=new THREE.Mesh(new THREE.PlaneGeometry(21.42,60.42),marbleFloorMat);marbleFloor.rotation.x=-Math.PI/2;marbleFloor.position.set(0,7.443,5.5);rooftop.add(marbleFloor);
 for(const x of [-10.4,10.4]){roofBox(.16,1.35,60,x,8.05,5.5,railMat);roofBox(.12,.9,59.7,x,8.02,5.5,railGlass);}
 for(const z of [-24.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
 // A glowing sign is built from simple geometry to stay crisp on mobile WebGL.
