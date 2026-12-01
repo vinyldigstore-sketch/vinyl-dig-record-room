@@ -2718,7 +2718,11 @@ function setRooftopNavigation(show){
  const presetTags=document.getElementById('presetPositionTags');
  const genreFilters=document.getElementById('filters');
  if(outsideButton)outsideButton.hidden=!!show;
- if(genreFilters)genreFilters.hidden=!!show;
+ if(genreFilters){
+  genreFilters.hidden=!!show;
+  genreFilters.style.setProperty('display',show?'none':'flex','important');
+  genreFilters.setAttribute('aria-hidden',String(!!show));
+ }
  if(presetTags){
   presetTags.querySelectorAll('[data-preset-position]').forEach(button=>{
    button.hidden=!!show&&button.dataset.presetPosition!=='rooftop';
