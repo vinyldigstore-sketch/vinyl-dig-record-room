@@ -2716,7 +2716,9 @@ const ROOM_POSITION_PRESETS={
 function setRooftopNavigation(show){
  const outsideButton=document.getElementById('outsideModeBtn');
  const presetTags=document.getElementById('presetPositionTags');
+ const genreFilters=document.getElementById('filters');
  if(outsideButton)outsideButton.hidden=!!show;
+ if(genreFilters)genreFilters.hidden=!!show;
  if(presetTags){
   presetTags.querySelectorAll('[data-preset-position]').forEach(button=>{
    button.hidden=!!show&&button.dataset.presetPosition!=='rooftop';
