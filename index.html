@@ -1158,7 +1158,7 @@ for(const side of [-1,1]){
   dome(.68,.94,x,19.48,68,roofL);
   c(.12,.16,1.0,x,20.50,68,goldL,16);ball(.19,x,21.10,68,goldL,1.5);
   for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,16.0,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
-  // Removed: 左右端の小型ドーム塔.
+  const tx=side*11.35;c(.80,.95,1.08,tx,13.40,68,stL);dome(.88,1.18,tx,13.95,68,roofL);c(.10,.14,.80,tx,15.0,68,goldL,16);
  }
  // Central green dome, lantern and crown.
  c(3.68,3.94,1.62,0,15.02,68,stL,40);
@@ -1173,10 +1173,14 @@ for(const side of [-1,1]){
  for(let j=0;j<12;j++){const a=j*Math.PI/6;b(.055,.18,.04,Math.sin(a)*.65,12+Math.cos(a)*.65,66.51,dark);}
  b(.055,.44,.05,0,12.15,66.48,dark);b(.36,.055,.05,.14,11.94,66.48,dark);
  // Statues, relief medallions and decorative balustrades.
- // Removed: 左右の彫像台座.
+ for(const side of [-1,1]){b(.78,.92,.38,side*3.95,10.35,66.85,stD);statue(side*3.95,10.80,66.48);}
  for(let i=0;i<10;i++){const x=-10.5+i*2.33;const ring=new THREE.Mesh(new THREE.TorusGeometry(.22,.055,8,20),gold);ring.position.set(x,9.58,66.68);palace.add(ring);ball(.105,x,9.58,66.59,goldL);}
- // Removed: 左右バルコニー手すり.
- // Removed: 左右の横長石材帯.
+ rail(-11.2,-6.4,9.02,66.55);rail(6.4,11.2,9.02,66.55);
+ for(const y of [1.0,5.05]){
+  for(const side of [-1,1]){
+   b(11.8,.12,.34,side*9.0,y,66.78,gold);
+   b(11.6,.18,.30,side*9.0,y+.15,66.78,stL);
+  }
  }
  for(const y of [9.40,9.92,14.45]){
   b(24,.12,.34,0,y,66.78,gold);
