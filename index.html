@@ -723,8 +723,6 @@ function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.Cylind
 const roofBase=roofBox(21.5,.38,60.5,0,7.25,5.5,roofMat);
 for(const x of [-10.4,10.4]){roofBox(.16,1.35,60,x,8.05,5.5,railMat);roofBox(.12,.9,59.7,x,8.02,5.5,railGlass);}
 for(const z of [-24.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
-roofBox(7.2,.22,1.25,0,8.0,1.6,roofGold);
-roofBox(7.8,1.25,.28,0,8.9,1.25,railMat);
 // A glowing sign is built from simple geometry to stay crisp on mobile WebGL.
 const roofBar=roofBox(7.4,1.05,1.35,-5.5,7.95,9.2,roofGold);
 roofBox(7.7,.13,1.55,-5.5,8.55,9.2,roofMat);
