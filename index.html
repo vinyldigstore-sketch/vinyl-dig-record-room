@@ -2789,11 +2789,11 @@ let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
  // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
- // CSS3D is a separate DOM renderer; remove the entire layer from layout in OUTSIDE mode.
- // This is stronger than visibility:hidden and prevents any record/poster DOM image escaping the facade.
- cssRenderer.domElement.style.display=outdoorVisible?'none':'block';
+ // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
+ // Hide only the corridor wall posters that otherwise float beyond the palace facade.
+ cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
- passagePosterObjects.forEach(poster=>{poster.element.style.display='block';});
+ passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
  outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
