@@ -2788,9 +2788,11 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
- // CSS3D posters in the long entrance corridor do not receive WebGL depth occlusion;
- // hide only those wall artworks from the exterior camera while keeping the lounge visible.
- passagePosterObjects.forEach(poster=>{poster.element.style.display=show?'none':'block';});
+ // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
+ // Hide that image layer in OUTSIDE mode so record sleeves/posters cannot float over the facade.
+ // The WebGL lounge geometry, lighting and room depth remain visible through the glass.
+ cssRenderer.domElement.style.visibility=outdoorVisible?'hidden':'visible';
+ passagePosterObjects.forEach(poster=>{poster.element.style.display='block';});
  outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
