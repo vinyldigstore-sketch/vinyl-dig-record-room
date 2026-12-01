@@ -36,6 +36,8 @@
  <button type="button" data-preset-position="entrance" aria-pressed="false">ENTRANCE</button>
  <button type="button" data-preset-position="dj" aria-pressed="false">DJ BOOTH</button>
  <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
+ <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
+ <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div></div>
 <div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
@@ -708,6 +710,47 @@ const musicAccentLights=[];
 const boothPendantLights=[];
 for(const x of [-4.7,4.7]){const light=new THREE.PointLight(0xffb86b,0,8,2);light.position.set(x,3.0,-2.15);room.add(light);musicAccentLights.push(light);}
 const boothAccentLight=new THREE.PointLight(0xffc77d,0,6,2);boothAccentLight.position.set(0,4.7,-2.8);room.add(boothAccentLight);function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
+
+// SECOND FLOOR — ROOFTOP BAR, an open Monaco-inspired night terrace.
+const rooftop=new THREE.Group();scene.add(rooftop);
+const roofMat=new THREE.MeshStandardMaterial({color:0x29262a,roughness:.72,metalness:.18});
+const railMat=new THREE.MeshStandardMaterial({color:0x252329,roughness:.28,metalness:.72});
+const railGlass=new THREE.MeshStandardMaterial({color:0x9bb8c8,roughness:.16,metalness:.12,transparent:true,opacity:.22});
+const roofGold=new THREE.MeshStandardMaterial({color:0xc59a58,metalness:.72,roughness:.28,emissive:0x4a260b,emissiveIntensity:.35});
+const roofNeon=new THREE.MeshStandardMaterial({color:0xff4b9a,emissive:0xff1680,emissiveIntensity:2.2});
+function roofBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
+function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
+const roofBase=roofBox(21.5,.38,40.5,0,7.25,15.5,roofMat);
+for(const x of [-10.4,10.4]){roofBox(.16,1.35,40,x,8.05,15.5,railMat);roofBox(.12,.9,39.7,x,8.02,15.5,railGlass);}
+for(const z of [-4.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
+roofBox(7.2,.22,1.25,0,8.0,1.6,roofGold);
+roofBox(7.2,.22,1.25,0,8.0,1.6,roofNeon);
+roofBox(7.8,1.25,.28,0,8.9,1.25,railMat);
+// A glowing sign is built from simple geometry to stay crisp on mobile WebGL.
+roofBox(5.8,.12,.12,0,9.15,1.05,roofNeon);
+const roofBar=roofBox(7.4,1.05,1.35,-5.5,7.95,9.2,roofGold);
+roofBox(7.7,.13,1.55,-5.5,8.55,9.2,roofMat);
+for(let i=0;i<4;i++){const x=-8.1+i*1.72;roofCylinder(.2,.22,1.05,x,7.9,7.6,railMat);roofCylinder(.23,.23,.08,x,8.47,7.6,roofGold);}
+for(const [x,z] of [[-5,18],[1,18],[6,18],[-5,27],[1,27],[6,27]]){
+ roofCylinder(.62,.62,.16,x,7.55,z,roofGold);
+ roofCylinder(.055,.055,.82,x,7.98,z,railMat);
+ roofBox(1.65,.16,.9,x,8.43,z,roofMat);
+ // cocktail glass and candle-like amber table light
+ roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
+ roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
+}
+for(const [x,z] of [[-8,21],[8,21],[-8,30],[8,30]]){
+ roofBox(2.3,.72,1.05,x,7.82,z,roofMat);
+ roofBox(2.0,.18,.82,x,8.27,z,roofGold);
+}
+const roofDJ=roofBox(3.6,.95,1.05,4.8,7.95,5.5,railMat);
+roofBox(3.9,.12,1.2,4.8,8.49,5.5,roofGold);
+for(const x of [3.8,5.8])roofCylinder(.42,.42,.08,x,8.58,5.5,roofNeon);
+const roofLightA=new THREE.PointLight(0xff4b9a,22,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
+const roofLightB=new THREE.PointLight(0x55aaff,18,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
+const roofWarmLight=new THREE.PointLight(0xffc477,25,30,2);roofWarmLight.position.set(0,12,31);rooftop.add(roofWarmLight);
+rooftop.visible=false;
+
 cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
 for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
@@ -2556,6 +2599,7 @@ function syncOutdoorVisibility(){
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
+ rooftop.visible=false;
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
   entranceOpen=true;
@@ -2598,12 +2642,16 @@ const presetPositionButtons=[...document.querySelectorAll('[data-preset-position
 const ROOM_POSITION_PRESETS={
  entrance:{x:0,y:3.35,z:29.0,yaw:Math.PI,pitch:-.04},
  dj:{x:0,y:2.85,z:-7.0,yaw:Math.PI,pitch:-.035},
- lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045}
+ lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045},
+ rooftop:{x:0,y:10.35,z:15.5,yaw:Math.PI,pitch:-.08},
+ ground:{x:0,y:3.35,z:16.5,yaw:Math.PI,pitch:-.04}
 };
 function moveToRoomPreset(name){
  const preset=ROOM_POSITION_PRESETS[name];
  if(!preset)return;
  pressed.clear();lookActive=false;entranceOpen=false;
+ const onRoof=name==='rooftop';
+ rooftop.visible=onRoof;
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
  setOutdoorVisible(false);updateCameraLook();
@@ -2619,6 +2667,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
 }));
 function resetToHome(){
  stopAllRoomMusic();
+ rooftop.visible=false;
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
@@ -2687,7 +2736,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(onRoof? -2.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
