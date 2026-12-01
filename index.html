@@ -926,6 +926,15 @@ function makeEntranceLeaf(side){
 }
 makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
+// Opaque interior screen behind the entrance: prevents record artwork and shelves
+// from showing through the glazed door panels or the center seam in OUTSIDE mode.
+const outsideInteriorScreen=new THREE.Mesh(
+ new THREE.PlaneGeometry(5.62,5.48),
+ new THREE.MeshBasicMaterial({color:0x100b08,side:THREE.DoubleSide,depthWrite:true})
+);
+outsideInteriorScreen.position.set(0,2.82,35.34);
+outsideInteriorScreen.visible=false;
+room.add(outsideInteriorScreen);
 function animateEntrance(){
  for(const leaf of entranceDoorLeaves){
   leaf.group.visible=true;
@@ -2776,6 +2785,7 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
+ outsideInteriorScreen.visible=outdoorVisible;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideApron.visible=outdoorVisible;
