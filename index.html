@@ -1078,11 +1078,11 @@ room.add(outdoorGroup);
  b(2.2,.12,.18,0,5.05,72.10,gold);
  const portalCrest=new THREE.Mesh(new THREE.SphereGeometry(.34,24,16),gold);
  portalCrest.scale.set(1,.72,.18);portalCrest.position.set(0,5.28,71.98);palace.add(portalCrest);
- const crestCore=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),doorGlow);
+ const crestCore=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),goldL);
  crestCore.scale.set(1,.78,.22);crestCore.position.set(0,5.28,71.91);palace.add(crestCore);
  for(const x of [-3.55,3.55]){
   b(.38,.58,.24,x,2.92,72.05,dark);
-  b(.27,.39,.16,x,2.94,71.89,doorGlow);
+  b(.27,.39,.16,x,2.94,71.89,goldL);
   b(.48,.10,.30,x,3.27,72.03,gold);
   b(.48,.10,.30,x,2.59,72.03,gold);
   const portalLamp=new THREE.PointLight(0xffc77d,2.1,7,2);portalLamp.position.set(x,3.0,70.9);palace.add(portalLamp);
