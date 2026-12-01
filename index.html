@@ -2898,12 +2898,14 @@ function moveToRoomPreset(name){
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
- // CSS3DRenderer is a separate DOM overlay; hide it completely on the rooftop.
+ // Apply exterior state first; setOutdoorVisible also manages the CSS3D layer.
+ setOutdoorVisible(false);
+ // CSS3DRenderer is a separate DOM overlay and must remain hidden on the rooftop,
+ // otherwise first-floor record artwork floats above the rooftop scene.
  cssRenderer.domElement.style.display=onRoof?'none':'block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
- setOutdoorVisible(false);
  if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
  updateCameraLook();
  presetPositionButtons.forEach(button=>{
