@@ -2810,7 +2810,8 @@ function toggleOutdoorMode(){
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
-  entranceOpen=true;
+  // Keep the grand entrance closed in OUTSIDE mode so the interior record shelves are not visible from the exterior.
+  entranceOpen=false;
   camera.position.set(0,4.35,64.0);yaw=0;pitch=.10;
   setOutdoorVisible(true);
  }else{
