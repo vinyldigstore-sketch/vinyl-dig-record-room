@@ -1018,7 +1018,7 @@ room.add(outdoorGroup);
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
  // SECOND-FLOOR GRAND DOUBLE DOOR — monumental walnut and brass entrance centered on the rooftop facade.
- const upperDoor=new THREE.Group();upperDoor.position.set(0,7.44,73.0);upperDoor.scale.set(1.12,1.12,1.12);palace.add(upperDoor); // Door bottom is aligned exactly with the rooftop deck top (roofBase y=7.25, height=.38 => 7.44).
+ const upperDoor=new THREE.Group();upperDoor.position.set(0,7.44,73.0);upperDoor.scale.set(1.55,1.12,1.12);palace.add(upperDoor); // Door bottom is aligned exactly with the rooftop deck top (roofBase y=7.25, height=.38 => 7.44).
  const doorWalnut=new THREE.MeshStandardMaterial({color:0x24130f,roughness:.3,metalness:.16});
  const doorWalnutInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
  const doorBrass=new THREE.MeshStandardMaterial({color:0xd2ad70,roughness:.24,metalness:.78,emissive:0x4a2b0c,emissiveIntensity:.22});
@@ -1040,6 +1040,9 @@ room.add(outdoorGroup);
   for(const y of [.62,1.68,2.88])doorBox(1.08,.055,.055,x,y,.43,doorBrass);
   for(const dx of [-.59,.59])for(const y of [.88,2.56])doorBox(.045,.72,.055,x+dx,y,.43,doorBrass);
   doorBox(.12,2.98,.06,x-side*.79,1.82,.43,doorBrass);
+   // Elegant brass lattice over smoked walnut panels: a wide, evenly spaced rectangular grid.
+   for(const gx of [-.48,-.16,.16,.48])doorBox(.035,2.52,.065,x+gx,1.82,.49,doorBrass);
+   for(const gy of [.72,1.22,1.72,2.22,2.72])doorBox(1.12,.035,.065,x,gy,.49,doorBrass);
   doorBox(.82,.46,.045,x,3.02,.46,doorGlow);
   const handle=new THREE.Mesh(new THREE.TorusGeometry(.105,.035,10,24),doorBrass);
   handle.position.set(x-side*.25,1.82,.53);upperDoor.add(handle);
