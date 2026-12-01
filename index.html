@@ -2834,10 +2834,17 @@ function toggleOutdoorMode(){
   camera.position.set(0,4.35,64.0);yaw=0;pitch=.10;
   setOutdoorVisible(true);
  }else{
-  // Return from OUTSIDE to the lounge and restore the same control-tab layout as HOME,
-  // without resetting the user's current camera position or stopping playback.
+  // Enter the lounge from OUTSIDE: move the camera back to the initial interior viewpoint.
+  entranceOpen=false;
+  rooftop.visible=false;
+  room.visible=true;
+  cssRenderer.domElement.style.display='block';
+  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
+  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
   setOutdoorVisible(false);
   setRooftopNavigation(false);
+  presetPositionButtons.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false');});
   updateCameraLook();
   return;
  }
