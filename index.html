@@ -1150,6 +1150,34 @@ for(const side of [-1,1]){
  for(const x of [-5.8,-2.8,2.8,5.8]){b(.16,.62,.16,x,5.5,65.72,gold);ball(.17,x,5.92,65.70,goldL,1.2);const L=new THREE.PointLight(0xffc16d,1.2,5.5,2);L.position.set(x,5.5,64.9);palace.add(L);}
  for(const x of [-10.2,-7,0,7,10.2]){const L=new THREE.PointLight(0xffbd6d,1.8,7,2);L.position.set(x,.75,65.2);palace.add(L);}
  for(const x of [-11,-5.4,5.4,11]){c(.09,.13,.8,x,13.35,68,goldL,16);ball(.15,x,13.85,68,goldL,1.4);}
+ // GRAND ARRIVAL COURT — warm stone steps, bronze inlay and landscaped planters.
+ b(10.8,.16,13.5,0,-.08,57.2,stD);
+ b(10.4,.045,12.8,0,.025,57.2,gold);
+ for(let i=0;i<3;i++){
+  const z=61.4+i*1.55,y=.12+i*.16,w=12.8+i*1.2;
+  b(w,.24,1.65,0,y,z,stL);
+  b(w+.12,.07,.12,0,y+.14,z-.72,goldL);
+ }
+ // Paired fluted entrance columns frame the grand doors.
+ for(const x of [-5.0,5.0])column(x,.12,7.25,66.15,.24);
+ // Formal clipped topiary and dark stone planters soften the palace wings.
+ for(const x of [-9.4,9.4]){
+  b(1.75,.72,1.55,x,.42,63.8,dark);
+  b(1.62,.10,1.42,x,.82,63.8,gold);
+  c(.72,.62,1.75,x,1.72,63.8,roof,24);
+  ball(.78,x,2.72,63.8,roofL,1.08);
+  c(.075,.10,.55,x,3.30,63.8,goldL,16);
+  const uplight=new THREE.PointLight(0xffc77d,2.2,7,2);uplight.position.set(x,1.0,62.8);palace.add(uplight);
+ }
+ // Low brass bollards and warm path lights guide visitors toward the entrance.
+ for(const x of [-4.2,4.2]){
+  for(const z of [54.5,58.0,61.5]){
+   c(.16,.20,.62,x,.31,z,dark,20);
+   c(.19,.19,.09,x,.66,z,goldL,20);
+   ball(.11,x,.75,z,goldL,1.15);
+   const pathLight=new THREE.PointLight(0xffbd72,.75,3.8,2);pathLight.position.set(x,.9,z);palace.add(pathLight);
+  }
+ }
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
