@@ -717,7 +717,7 @@ const roofMat=new THREE.MeshStandardMaterial({color:0x29262a,roughness:.72,metal
 const railMat=new THREE.MeshStandardMaterial({color:0x252329,roughness:.28,metalness:.72});
 const railGlass=new THREE.MeshStandardMaterial({color:0x9bb8c8,roughness:.16,metalness:.12,transparent:true,opacity:.22});
 const roofGold=new THREE.MeshStandardMaterial({color:0xc59a58,metalness:.72,roughness:.28,emissive:0x4a260b,emissiveIntensity:.35});
-const roofNeon=new THREE.MeshStandardMaterial({color:0xff4b9a,emissive:0xff1680,emissiveIntensity:2.2});
+const roofNeon=new THREE.MeshStandardMaterial({color:0xd8ad6b,emissive:0xb77a32,emissiveIntensity:.72});
 function roofBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
 function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
 const roofBase=roofBox(21.5,.38,60.5,0,7.25,5.5,roofMat);
@@ -727,6 +727,43 @@ for(const z of [-24.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7
 const roofBar=roofBox(7.4,1.05,1.35,-5.5,7.95,9.2,roofGold);
 roofBox(7.7,.13,1.55,-5.5,8.55,9.2,roofMat);
 for(let i=0;i<4;i++){const x=-8.1+i*1.72;roofCylinder(.2,.22,1.05,x,7.9,7.6,railMat);roofCylinder(.23,.23,.08,x,8.47,7.6,roofGold);}
+// Luxury bar frontage: dark walnut ribs, fine brass inlay and a continuous foot rail.
+roofBox(7.18,.78,.10,-5.5,7.98,9.91,railMat);
+for(let i=0;i<13;i++){
+ const x=-8.82+i*.553;
+ roofBox(.035,.70,.035,x,7.98,9.99,roofGold);
+}
+roofBox(7.42,.055,.12,-5.5,7.52,9.99,roofGold);
+roofBox(7.42,.055,.12,-5.5,8.40,9.99,roofGold);
+roofBox(7.55,.075,.16,-5.5,7.34,10.15,roofGold);
+// Compact back-bar shelving and softly glowing bottle silhouettes.
+for(const y of [8.15,8.72,9.28]){
+ roofBox(3.9,.075,.48,-5.5,y,8.10,roofGold);
+ roofBox(3.9,.045,.40,-5.5,y+.09,8.10,railMat);
+}
+for(let i=0;i<9;i++){
+ const x=-7.2+i*.43,h=.34+(i%3)*.10;
+ roofCylinder(.075,.085,h,x,8.15+h/2,8.12,roofGold);
+ roofCylinder(.045,.055,.10,x,8.15+h+.05,8.12,roofNeon);
+}
+// Warm brass pendant lamps above the bar, kept clear of the central sightline.
+for(const x of [-7.5,-5.5,-3.5]){
+ roofCylinder(.045,.045,1.05,x,9.65,9.05,railMat);
+ roofCylinder(.32,.12,.16,x,9.08,9.05,roofGold);
+ const lamp=new THREE.PointLight(0xffc987,2.1,5,2);lamp.position.set(x,8.98,9.05);rooftop.add(lamp);
+}
+// Architectural planters along the outer edges; no sofas and no obstruction to the central promenade.
+for(const [x,z] of [[-9.0,-3],[9.0,-3],[-9.0,16],[9.0,16],[-9.0,30],[9.0,30]]){
+ roofBox(1.25,.62,1.35,x,7.72,z,railMat);
+ roofBox(1.30,.07,1.40,x,8.05,z,roofGold);
+ const shrub=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),new THREE.MeshStandardMaterial({color:0x31503b,roughness:.82}));
+ shrub.position.set(x,8.58,z);rooftop.add(shrub);
+ const uplight=new THREE.PointLight(0xffc987,.8,3,2);uplight.position.set(x,8.25,z);rooftop.add(uplight);
+}
+// Fine brass floor lines subtly define the lounge zones.
+for(const z of [-4,8,20,32]){
+ roofBox(18,.018,.035,0,7.455,z,roofGold);
+}
 // Balanced lounge layout: paired tables and sofas along both sides, with a wide central promenade.
 for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.62,.62,.16,x,7.55,z,roofGold);
@@ -749,8 +786,8 @@ for(const x of [-2.05,2.05]){
 roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
 for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
 for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
-const roofLightA=new THREE.PointLight(0xff4b9a,22,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
-const roofLightB=new THREE.PointLight(0x55aaff,18,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
+const roofLightA=new THREE.PointLight(0xffc477,15,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
+const roofLightB=new THREE.PointLight(0x8fa8b8,8,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
 const roofWarmLight=new THREE.PointLight(0xffc477,25,30,2);roofWarmLight.position.set(0,12,31);rooftop.add(roofWarmLight);
 rooftop.visible=false;
 
