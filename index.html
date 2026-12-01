@@ -2602,6 +2602,7 @@ function syncOutdoorVisibility(){
 function toggleOutdoorMode(){
  rooftop.visible=false;
  room.visible=true;
+ cssRenderer.domElement.style.display='block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
@@ -2656,6 +2657,8 @@ function moveToRoomPreset(name){
  const onRoof=name==='rooftop';
  rooftop.visible=onRoof;
  room.visible=!onRoof;
+ // CSS3DRenderer is a separate DOM overlay; hide it completely on the rooftop.
+ cssRenderer.domElement.style.display=onRoof?'none':'block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
@@ -2674,6 +2677,7 @@ function resetToHome(){
  stopAllRoomMusic();
  rooftop.visible=false;
  room.visible=true;
+ cssRenderer.domElement.style.display='block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
