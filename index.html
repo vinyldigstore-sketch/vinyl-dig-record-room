@@ -769,8 +769,8 @@ for(const x of [-7.5,-5.5,-3.5]){
  roofCylinder(.32,.12,.16,x,9.08,9.05,roofGold);
  const lamp=new THREE.PointLight(0xffc987,2.1,5,2);lamp.position.set(x,8.98,9.05);rooftop.add(lamp);
 }
-// Architectural planters along the outer edges; no sofas and no obstruction to the central promenade.
-for(const [x,z] of [[-9.0,-3],[9.0,-3],[-9.0,16],[9.0,16],[-9.0,30],[9.0,30]]){
+// Architectural planters along the outer edges, positioned clear of the new lounge seating.
+for(const [x,z] of [[-9.0,-5],[9.0,-5],[-9.0,22],[9.0,22],[-9.0,32],[9.0,32]]){
  roofBox(1.25,.62,1.35,x,7.72,z,railMat);
  roofBox(1.30,.07,1.40,x,8.05,z,roofGold);
  const shrub=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),new THREE.MeshStandardMaterial({color:0x31503b,roughness:.82}));
@@ -789,7 +789,52 @@ for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
  roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
 }
-// Rooftop seating intentionally omitted; keep the terrace open.
+// PAIRED LOUNGE ZONES — low cream sofas face the central promenade; the middle stays open.
+const sofaFabric=new THREE.MeshStandardMaterial({color:0xd9cbb7,roughness:.88});
+const sofaCushion=new THREE.MeshStandardMaterial({color:0xf0e8da,roughness:.94});
+const sofaWalnut=new THREE.MeshStandardMaterial({color:0x493326,roughness:.52,metalness:.08});
+for(const side of [-1,1]){
+ for(const z of [0,14,28]){
+  // Long low seat, backrest and two compact arms; mirrored on both sides.
+  roofBox(1.12,.34,3.25,side*8.35,7.72,z,sofaFabric);
+  roofBox(1.04,.17,3.05,side*8.30,7.96,z,sofaCushion);
+  roofBox(.34,.92,3.25,side*8.88,8.13,z,sofaFabric);
+  for(const dz of [-1.43,1.43])roofBox(1.05,.58,.34,side*8.35,7.92,z+dz,sofaFabric);
+  // Walnut feet and subtle back cushions.
+  for(const dx of [-.38,.38])for(const dz of [-1.28,1.28])roofBox(.09,.18,.09,side*8.35+dx,7.52,z+dz,sofaWalnut);
+  for(const dz of [-.78,.0,.78])roofBox(.16,.40,.62,side*8.58,8.35,z+dz,sofaCushion);
+  // Low brass-and-walnut coffee table with a warm candle centerpiece.
+  roofCylinder(.48,.48,.12,side*6.55,7.58,z,roofGold);
+  roofCylinder(.10,.12,.30,side*6.55,7.39,z,sofaWalnut);
+  roofCylinder(.055,.055,.22,side*6.55,7.77,z,roofNeon);
+  roofCylinder(.10,.10,.04,side*6.55,7.90,z,roofGold);
+  const loungeGlow=new THREE.PointLight(0xffc987,.55,2.6,2);loungeGlow.position.set(side*7.25,8.35,z);rooftop.add(loungeGlow);
+ }
+}
+// BAR PERGOLA — dark timber frame and slim brass slats, confined to the bar-side zone.
+const pergolaWood=new THREE.MeshStandardMaterial({color:0x302019,roughness:.58,metalness:.12});
+for(const x of [-9.45,-1.75]){
+ for(const z of [4.9,13.5]){
+  roofBox(.18,3.05,.18,x,9.05,z,pergolaWood);
+  roofBox(.25,.10,.25,x,10.62,z,roofGold);
+ }
+}
+roofBox(7.9,.20,.22,-5.6,10.55,4.9,pergolaWood);
+roofBox(7.9,.20,.22,-5.6,10.55,13.5,pergolaWood);
+for(let i=0;i<13;i++){
+ const z=5.15+i*.66;
+ roofBox(7.65,.075,.10,-5.6,10.48,z,roofGold);
+}
+for(const z of [6.4,9.2,12.0]){
+ roofBox(.035,.035,2.8,-5.6,10.18,z,roofGold);
+ const stringLamp=new THREE.PointLight(0xffc987,.8,4,2);stringLamp.position.set(-5.6,9.95,z);rooftop.add(stringLamp);
+}
+// Candlelit styling on the six existing cocktail tables.
+for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
+ roofCylinder(.075,.075,.16,x,8.58,z,roofNeon);
+ roofCylinder(.12,.12,.035,x,8.68,z,roofGold);
+ const tableGlow=new THREE.PointLight(0xffc987,.35,2.0,2);tableGlow.position.set(x,8.82,z);rooftop.add(tableGlow);
+}
 // Central DJ booth at the extended front end, with two full turntables and a central mixer.
 const roofDJ=roofBox(6.8,1.02,1.45,0,7.98,-13.0,railMat);
 roofBox(7.1,.14,1.58,0,8.56,-13.0,roofGold);
