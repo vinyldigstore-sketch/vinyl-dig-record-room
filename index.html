@@ -1056,7 +1056,7 @@ room.add(outdoorGroup);
  b(13.15,.32,2.2,0,14.58,68,stL);
  // Symmetrical ground and upper-floor arched windows.
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
- for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,true);}
  // SECOND-FLOOR GRAND DOUBLE DOOR — monumental walnut and brass entrance centered on the rooftop facade.
  const upperDoor=new THREE.Group();upperDoor.position.set(0,7.44,73.0);upperDoor.scale.set(1.55,1.12,1.12);palace.add(upperDoor); // Door bottom is aligned exactly with the rooftop deck top (roofBase y=7.25, height=.38 => 7.44).
  const doorWalnut=new THREE.MeshStandardMaterial({color:0x24130f,roughness:.3,metalness:.16});
