@@ -731,34 +731,33 @@ roofBox(5.8,.12,.12,0,9.15,1.05,roofNeon);
 const roofBar=roofBox(7.4,1.05,1.35,-5.5,7.95,9.2,roofGold);
 roofBox(7.7,.13,1.55,-5.5,8.55,9.2,roofMat);
 for(let i=0;i<4;i++){const x=-8.1+i*1.72;roofCylinder(.2,.22,1.05,x,7.9,7.6,railMat);roofCylinder(.23,.23,.08,x,8.47,7.6,roofGold);}
-for(const [x,z] of [[-5,18],[1,18],[6,18],[-5,27],[1,27],[6,27]]){
+// Balanced lounge layout: paired tables and sofas along both sides, with a wide central promenade.
+for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.62,.62,.16,x,7.55,z,roofGold);
  roofCylinder(.055,.055,.82,x,7.98,z,railMat);
  roofBox(1.65,.16,.9,x,8.43,z,roofMat);
- // cocktail glass and candle-like amber table light
  roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
  roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
 }
-// Extended 20m front promenade: subtle warm floor markers and two intimate lounge tables.
-for(const z of [-8,-17]){
- for(const x of [-6.5,6.5]){
-  roofCylinder(.52,.52,.14,x,7.53,z,roofGold);
-  roofCylinder(.045,.045,.72,x,7.94,z,railMat);
-  roofBox(1.45,.14,.82,x,8.36,z,roofMat);
-  roofCylinder(.045,.045,.22,x+.36,8.56,z,railGlass);
-  roofCylinder(.04,.04,.07,x+.36,8.70,z,roofNeon);
- }
+// Six sofa islands face inward from the outer edges without narrowing the center walkway.
+for(const [x,z] of [[-8,2],[8,2],[-8,14],[8,14],[-8,26],[8,26]]){
+ roofBox(2.25,.68,1.05,x,7.80,z,roofMat);
+ roofBox(2.02,.16,.82,x,8.22,z,roofGold);
+ roofBox(.16,.48,.78,x,8.48,z,railMat);
 }
-for(const z of [-6,-12,-18])for(const x of [-9.65,9.65]){
- roofCylinder(.07,.07,.035,x,7.47,z,roofNeon);
+// Central DJ booth at the extended front end, with two full turntables and a central mixer.
+const roofDJ=roofBox(6.8,1.02,1.45,0,7.98,-13.0,railMat);
+roofBox(7.1,.14,1.58,0,8.56,-13.0,roofGold);
+for(const x of [-2.05,2.05]){
+ roofCylinder(.72,.72,.09,x,8.69,-13.0,railMat);
+ roofCylinder(.61,.61,.035,x,8.75,-13.0,roofGold);
+ roofCylinder(.48,.48,.018,x,8.78,-13.0,roofMat);
+ roofCylinder(.075,.075,.025,x,8.80,-13.0,railGlass);
+ roofCylinder(.045,.045,.03,x,8.82,-13.0,roofNeon);
 }
-for(const [x,z] of [[-8,21],[8,21],[-8,30],[8,30]]){
- roofBox(2.3,.72,1.05,x,7.82,z,roofMat);
- roofBox(2.0,.18,.82,x,8.27,z,roofGold);
-}
-const roofDJ=roofBox(3.6,.95,1.05,4.8,7.95,5.5,railMat);
-roofBox(3.9,.12,1.2,4.8,8.49,5.5,roofGold);
-for(const x of [3.8,5.8])roofCylinder(.42,.42,.08,x,8.58,5.5,roofNeon);
+roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
+for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
+for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
 const roofLightA=new THREE.PointLight(0xff4b9a,22,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
 const roofLightB=new THREE.PointLight(0x55aaff,18,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
 const roofWarmLight=new THREE.PointLight(0xffc477,25,30,2);roofWarmLight.position.set(0,12,31);rooftop.add(roofWarmLight);
