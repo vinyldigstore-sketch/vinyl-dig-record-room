@@ -1165,19 +1165,7 @@ for(const x of [-12,-8,-4,0,4,8,12]){
  signMesh.rotation.y=Math.PI;signMesh.scale.x=-1;
  signMesh.position.set(0,7.84,65.08);palace.add(signMesh);
  // Additional Beaux-Arts articulation: paired pilasters, balconettes, carved friezes and dormer caps.
-for(const side of [-1,1]){
- for(const x of [side*10.0,side*6.3]){
-  b(.42,7.9,.52,x,5.05,66.54,stL);
-  b(.62,.24,.68,x,9.12,66.38,gold);
-  b(.62,.20,.68,x,1.08,66.38,gold);
-  for(let n=0;n<9;n++)b(.035,.06,.48,x+(n-4)*.065,5.05,66.28,goldL);
- }
- for(const x of [side*8.9,side*12.0]){
-  // carved console beneath the upper balcony
-  b(.42,.58,.38,x,8.95,66.44,stD);
-  ball(.18,x,9.20,66.18,goldL,1.4);
- }
-}
+// Heavy vertical pilasters and stone consoles removed.
 for(let n=0;n<24;n++){
  const x=-11.6+n*.99;
  const med=new THREE.Mesh(new THREE.TorusGeometry(.20,.052,8,22),gold);
@@ -1241,8 +1229,7 @@ for(const side of [-1,1]){
   b(w,.24,1.65,0,y,z,stL);
   b(w+.12,.07,.12,0,y+.14,z-.72,goldL);
  }
- // Paired fluted entrance columns frame the grand doors.
- for(const x of [-5.0,5.0])column(x,.12,7.25,66.15,.24);
+ // Entrance arch retained; fluted stone columns removed.
  // Formal clipped topiary and dark stone planters soften the palace wings.
  for(const x of [-9.4,9.4]){
   b(1.75,.72,1.55,x,.42,63.8,dark);
