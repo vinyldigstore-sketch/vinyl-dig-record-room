@@ -1063,7 +1063,9 @@ room.add(outdoorGroup);
  const doorWalnutInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
  const doorBrass=new THREE.MeshStandardMaterial({color:0xd2ad70,roughness:.24,metalness:.78,emissive:0x4a2b0c,emissiveIntensity:.22});
  const doorGlow=new THREE.MeshStandardMaterial({color:0xffd89a,roughness:.2,metalness:.35,emissive:0xffb85c,emissiveIntensity:.65});
- function doorBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);upperDoor.add(m);return m;}
+ const upperDoorLeaves=[];const upperDoorHitMeshes=[];let upperDoorTarget=upperDoor;let upperDoorOpen=false;
+ function doorBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x-upperDoorTarget.position.x,y,z);upperDoorTarget.add(m);return m;}
+ function animateUpperDoor(){for(const leaf of upperDoorLeaves){const target=upperDoorOpen?leaf.openAngle:0;leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.12;}}
  doorBox(4.65,.22,.42,0,.10,.02,stL);
  doorBox(.24,3.72,.42,-2.18,1.94,.02,stL);
  doorBox(.24,3.72,.42,2.18,1.94,.02,stL);
@@ -1074,6 +1076,8 @@ room.add(outdoorGroup);
  upperDoor.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(brassArchPts),64,.045,8,false),doorBrass));
  for(const side of [-1,1]){
   const x=side*.94;
+  const hinge=new THREE.Group();hinge.position.x=x;upperDoor.add(hinge);upperDoorTarget=hinge;
+  upperDoorLeaves.push({group:hinge,openAngle:side<0?-1.12:1.12});
   doorBox(1.82,3.38,.20,x,1.82,.22,doorWalnut);
   doorBox(1.48,2.98,.055,x,1.82,.35,doorWalnutInset);
   doorBox(1.34,2.82,.045,x,1.82,.39,doorWalnut);
@@ -1085,10 +1089,13 @@ room.add(outdoorGroup);
    for(const gy of [.72,1.22,1.72,2.22,2.72])doorBox(1.12,.035,.065,x,gy,.49,doorBrass);
   doorBox(.82,.46,.045,x,3.02,.46,doorGlow);
   const handle=new THREE.Mesh(new THREE.TorusGeometry(.105,.035,10,24),doorBrass);
-  handle.position.set(x-side*.25,1.82,.53);upperDoor.add(handle);
+  handle.position.set(x-side*.25-hinge.position.x,1.82,.53);hinge.add(handle);
   const handleStem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16,12),doorBrass);
-  handleStem.rotation.x=Math.PI/2;handleStem.position.set(x-side*.25,1.82,.49);upperDoor.add(handleStem);
+  handleStem.rotation.x=Math.PI/2;handleStem.position.set(x-side*.25-hinge.position.x,1.82,.49);hinge.add(handleStem);
+  const hit=new THREE.Mesh(new THREE.PlaneGeometry(1.9,3.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  hit.position.set(0,1.82,.58);hinge.add(hit);upperDoorHitMeshes.push(hit);
  }
+ upperDoorTarget=upperDoor;
  doorBox(4.25,.14,.34,0,3.88,.10,gold);
  doorBox(4.05,.10,.28,0,4.02,.10,stL);
  const crest=new THREE.Mesh(new THREE.CircleGeometry(.34,32),doorBrass);crest.position.set(0,4.30,.12);upperDoor.add(crest);
@@ -2859,6 +2866,7 @@ canvas.addEventListener('pointerup',e=>{
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
@@ -2961,5 +2969,5 @@ document.getElementById('articleLink').addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&articleReaderModal.classList.contains('open'))closeArticleReader()});
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
