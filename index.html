@@ -2143,6 +2143,7 @@ for(let n=0;n<11;n++){
 }
 
 // Walnut side walls and lower wainscoting, keeping a generous central walkway.
+const passagePosterObjects=[];
 for(const side of [-1,1]){
  const x=side*3.72;
  cube(.18,3.65,5.45,x,1.79,22.85,passageWallWood);
@@ -2182,6 +2183,7 @@ for(const side of [-1,1]){
  cityPopArtwork.rotation.y=side<0?Math.PI/2:-Math.PI/2;
  cityPopArtwork.scale.set(.002,.002,.002);
  room.add(cityPopArtwork);
+ passagePosterObjects.push(cityPopArtwork);
 }
 
 // Brass wall sconces and warm light pools along the five-metre approach.
@@ -2292,6 +2294,7 @@ for(const side of [-1,1]){
   posterObject.rotation.y=side<0?Math.PI/2:-Math.PI/2;
   posterObject.scale.set(.002,.002,.002);
   room.add(posterObject);
+  passagePosterObjects.push(posterObject);
  }
 }
 
@@ -2785,6 +2788,9 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
+ // CSS3D posters in the long entrance corridor do not receive WebGL depth occlusion;
+ // hide only those wall artworks from the exterior camera while keeping the lounge visible.
+ passagePosterObjects.forEach(poster=>{poster.element.style.display=show?'none':'block';});
  outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
