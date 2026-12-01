@@ -1018,7 +1018,7 @@ room.add(outdoorGroup);
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
  // SECOND-FLOOR GRAND DOUBLE DOOR — monumental walnut and brass entrance centered on the rooftop facade.
- const upperDoor=new THREE.Group();upperDoor.position.set(0,7.34,68.5);palace.add(upperDoor); // Move forward of the facade wall so the door is visible from the rooftop.
+ const upperDoor=new THREE.Group();upperDoor.position.set(0,6.98,70.2);upperDoor.scale.set(.62,.62,.62);palace.add(upperDoor); // Scale to the central wall bay and bring it clearly in front of the facade.
  const doorWalnut=new THREE.MeshStandardMaterial({color:0x24130f,roughness:.3,metalness:.16});
  const doorWalnutInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
  const doorBrass=new THREE.MeshStandardMaterial({color:0xd2ad70,roughness:.24,metalness:.78,emissive:0x4a2b0c,emissiveIntensity:.22});
