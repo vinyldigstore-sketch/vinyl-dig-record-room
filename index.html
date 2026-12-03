@@ -2939,7 +2939,6 @@ function syncOutdoorVisibility(){
 }
 function toggleOutdoorMode(){
  // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
- rooftopDJPhotoElement.style.display='none';
  // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
  setRooftopNavigation(false);
  rooftop.visible=false;
@@ -3050,7 +3049,6 @@ function moveToRoomPreset(name){
  if(!preset)return;
  pressed.clear();lookActive=false;entranceOpen=false;
  const onRoof=name==='rooftop';
- rooftopDJPhotoElement.style.display=onRoof?'block':'none';
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
