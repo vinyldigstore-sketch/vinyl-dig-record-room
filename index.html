@@ -883,27 +883,45 @@ function addRooftopSpeaker(x){
 addRooftopSpeaker(-4.45);
 addRooftopSpeaker(4.45);
 
-// Animated rooftop DJ cutout — 3x3 sprite sheet, positioned behind the mixer.
-const rooftopDJTexture=new THREE.TextureLoader().load(
- 'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/vinyl-dig-rooftop-dj-transparent-clean.png',
- texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;texture.repeat.set(1/3,1/3);texture.offset.set(0,2/3);texture.magFilter=THREE.LinearFilter;texture.minFilter=THREE.LinearMipmapLinearFilter;},
- undefined,
- error=>console.warn('Rooftop DJ sprite failed to load.',error)
-);
-rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
-rooftopDJTexture.wrapS=THREE.ClampToEdgeWrapping;
-rooftopDJTexture.wrapT=THREE.ClampToEdgeWrapping;
-rooftopDJTexture.repeat.set(1/3,1/3);
-rooftopDJTexture.offset.set(0,2/3);
-const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transparent:true,alphaTest:.06,side:THREE.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false});
-const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(4.3,4.05),rooftopDJMaterial);
-rooftopDJFigure.position.set(0,10.18,-13.22);
-rooftopDJFigure.renderOrder=20;
-rooftop.add(rooftopDJFigure);
+// ROOFTOP DJ — use the same CSS3D photo-cutout technique as the 1F lounge DJ.
+const rooftopDJPhotoElement=document.createElement('img');
+rooftopDJPhotoElement.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png';
+rooftopDJPhotoElement.alt='VINYL DIG rooftop DJ performer';
+rooftopDJPhotoElement.width=250;
+rooftopDJPhotoElement.height=256;
+rooftopDJPhotoElement.draggable=false;
+rooftopDJPhotoElement.decoding='async';
+rooftopDJPhotoElement.loading='eager';
+rooftopDJPhotoElement.style.width='250px';
+rooftopDJPhotoElement.style.height='256px';
+rooftopDJPhotoElement.style.objectFit='contain';
+rooftopDJPhotoElement.style.display='block';
+rooftopDJPhotoElement.style.position='relative';
+rooftopDJPhotoElement.style.zIndex='10';
+rooftopDJPhotoElement.style.pointerEvents='auto';
+rooftopDJPhotoElement.style.cursor='pointer';
+rooftopDJPhotoElement.style.background='transparent';
+rooftopDJPhotoElement.title='タップしてDJ SETSを視聴';
+rooftopDJPhotoElement.onerror=()=>console.error('Rooftop DJ cutout photo failed to load.');
+const rooftopDJPhoto=new CSS3DObject(rooftopDJPhotoElement);
+// Match the lounge DJ proportions: 250×256 px at 0.01 scale (2.5×2.56 world units).
+// Place the figure immediately in front of the rooftop booth, with the booth top
+// naturally covering the lower edge of the cutout.
+rooftopDJPhoto.position.set(0,9.98,-11.72);
+rooftopDJPhoto.scale.set(.01,.01,.01);
+rooftop.add(rooftopDJPhoto);
+rooftopDJPhotoElement.addEventListener('pointerdown',e=>e.stopPropagation());
+rooftopDJPhotoElement.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();openDJPlayer();
+});
+rooftopDJPhotoElement.tabIndex=0;
+rooftopDJPhotoElement.setAttribute('role','button');
+rooftopDJPhotoElement.setAttribute('aria-label','ルーフトップDJをタップしてDJセッション動画を開く');
 function animateRooftopDJ(time){
- const frame=Math.floor(time/.18)%9;
- const col=frame%3,row=Math.floor(frame/3);
- rooftopDJTexture.offset.set(col/3,1-(row+1)/3);
+ const beat=time*2.15;
+ rooftopDJPhoto.position.y=9.98+Math.sin(beat)*.012;
+ rooftopDJPhoto.rotation.y=Math.sin(time*.55)*.006;
+ rooftopDJPhoto.rotation.z=Math.sin(beat*.7)*.008;
 }
 const roofLightA=new THREE.PointLight(0xffc477,15,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
 const roofLightB=new THREE.PointLight(0x8fa8b8,8,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
