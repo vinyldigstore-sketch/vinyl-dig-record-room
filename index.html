@@ -890,6 +890,7 @@ const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transp
 const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.56),rooftopDJMaterial);
 rooftopDJFigure.position.set(0,10.23,-11.72);
 rooftopDJFigure.renderOrder=5;
+rooftopDJFigure.visible=false;
 rooftop.add(rooftopDJFigure);
 function animateRooftopDJ(time){
  const beat=time*2.15;
@@ -2938,6 +2939,7 @@ function syncOutdoorVisibility(){
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
+ rooftopDJFigure.visible=false;
  // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
  // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
  setRooftopNavigation(false);
@@ -3049,6 +3051,7 @@ function moveToRoomPreset(name){
  if(!preset)return;
  pressed.clear();lookActive=false;entranceOpen=false;
  const onRoof=name==='rooftop';
+ rooftopDJFigure.visible=onRoof;
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
@@ -3073,6 +3076,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  moveToRoomPreset(button.dataset.presetPosition);
 }));
 function resetToHome(){
+ rooftopDJFigure.visible=false;
  setRooftopNavigation(false);
  stopAllRoomMusic();
  rooftop.visible=false;
