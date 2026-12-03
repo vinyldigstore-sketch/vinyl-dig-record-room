@@ -2949,16 +2949,6 @@ function syncOutdoorVisibility(){
  const shouldShow=entranceOpen||camera.position.z>36.1;
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
-// The lounge's side-wall sleeves should not bleed into the long approach corridor.
-// They remain visible from inside the lounge, but are hidden once the camera enters the passage.
-function syncSideShelfVisibility(){
- const inPassage=camera.position.z>18.0;
- sideShelfObjects.forEach(object=>{
-  const idx=object.userData.idx;
-  const genreVisible=active==='ALL'||records[idx][3].includes(active);
-  object.visible=!outdoorVisible&&!inPassage&&genreVisible;
- });
-}
 function toggleOutdoorMode(){
  rooftopDJFigure.visible=false;
  // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
@@ -3245,5 +3235,5 @@ document.getElementById('articleLink').addEventListener('click',event=>{
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&articleReaderModal.classList.contains('open'))closeArticleReader()});
 function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();syncSideShelfVisibility();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
