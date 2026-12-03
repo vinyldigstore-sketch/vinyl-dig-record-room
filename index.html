@@ -895,7 +895,7 @@ rooftopDJPhotoElement.loading='eager';
 rooftopDJPhotoElement.style.width='250px';
 rooftopDJPhotoElement.style.height='256px';
 rooftopDJPhotoElement.style.objectFit='contain';
-rooftopDJPhotoElement.style.display='block';
+rooftopDJPhotoElement.style.display='none';
 rooftopDJPhotoElement.style.position='relative';
 rooftopDJPhotoElement.style.zIndex='10';
 rooftopDJPhotoElement.style.pointerEvents='auto';
@@ -907,7 +907,7 @@ const rooftopDJPhoto=new CSS3DObject(rooftopDJPhotoElement);
 // Match the lounge DJ proportions: 250×256 px at 0.01 scale (2.5×2.56 world units).
 // Place the figure immediately in front of the rooftop booth, with the booth top
 // naturally covering the lower edge of the cutout.
-rooftopDJPhoto.position.set(0,9.98,-11.72);
+rooftopDJPhoto.position.set(0,10.23,-11.72);
 rooftopDJPhoto.scale.set(.01,.01,.01);
 rooftop.add(rooftopDJPhoto);
 rooftopDJPhotoElement.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -919,7 +919,7 @@ rooftopDJPhotoElement.setAttribute('role','button');
 rooftopDJPhotoElement.setAttribute('aria-label','ルーフトップDJをタップしてDJセッション動画を開く');
 function animateRooftopDJ(time){
  const beat=time*2.15;
- rooftopDJPhoto.position.y=9.98+Math.sin(beat)*.012;
+ rooftopDJPhoto.position.y=10.23+Math.sin(beat)*.012;
  rooftopDJPhoto.rotation.y=Math.sin(time*.55)*.006;
  rooftopDJPhoto.rotation.z=Math.sin(beat*.7)*.008;
 }
@@ -2964,6 +2964,8 @@ function syncOutdoorVisibility(){
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
+ // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
+ rooftopDJPhotoElement.style.display='none';
  // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
  setRooftopNavigation(false);
  rooftop.visible=false;
@@ -3074,6 +3076,7 @@ function moveToRoomPreset(name){
  if(!preset)return;
  pressed.clear();lookActive=false;entranceOpen=false;
  const onRoof=name==='rooftop';
+ rooftopDJPhotoElement.style.display=onRoof?'block':'none';
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
@@ -3098,6 +3101,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  moveToRoomPreset(button.dataset.presetPosition);
 }));
 function resetToHome(){
+ rooftopDJPhotoElement.style.display='none';
  setRooftopNavigation(false);
  stopAllRoomMusic();
  rooftop.visible=false;
