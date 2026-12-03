@@ -884,17 +884,21 @@ addRooftopSpeaker(-4.45);
 addRooftopSpeaker(4.45);
 
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
-const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png');
+const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-2',texture=>{
+ texture.colorSpace=THREE.SRGBColorSpace;
+ texture.needsUpdate=true;
+ rooftopDJFigure.visible=rooftop.visible;
+},undefined,error=>console.warn('VINYL DIG rooftop DJ image failed to load.',error));
 rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
-const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
-const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.56),rooftopDJMaterial);
-rooftopDJFigure.position.set(0,9.84,-13.92);
-rooftopDJFigure.renderOrder=5;
+const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transparent:true,alphaTest:.015,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
+const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(3.15,3.23),rooftopDJMaterial);
+rooftopDJFigure.position.set(0,10.22,-14.15);
+rooftopDJFigure.renderOrder=20;
 rooftopDJFigure.visible=false;
 rooftop.add(rooftopDJFigure);
 function animateRooftopDJ(time){
  const beat=time*2.15;
- rooftopDJFigure.position.y=9.84+Math.sin(beat)*.012;
+ rooftopDJFigure.position.y=10.22+Math.sin(beat)*.012;
  rooftopDJFigure.rotation.y=Math.sin(time*.55)*.006;
  rooftopDJFigure.rotation.z=Math.sin(beat*.7)*.008;
 }
