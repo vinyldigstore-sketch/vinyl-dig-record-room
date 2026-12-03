@@ -2806,7 +2806,9 @@ let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
  const loungeMusicBar=document.getElementById('loungeSpotifyBar');
+ const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
+ if(loungeMusicTab)loungeMusicTab.hidden=outdoorVisible||rooftop.visible;
  // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
  // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
  // Hide only the corridor wall posters that otherwise float beyond the palace facade.
