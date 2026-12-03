@@ -888,13 +888,13 @@ const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wor
 rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
 const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transparent:true,alphaTest:.04,side:THREE.DoubleSide,depthWrite:false,toneMapped:false});
 const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.56),rooftopDJMaterial);
-rooftopDJFigure.position.set(0,10.23,-11.72);
+rooftopDJFigure.position.set(0,9.84,-13.92);
 rooftopDJFigure.renderOrder=5;
 rooftopDJFigure.visible=false;
 rooftop.add(rooftopDJFigure);
 function animateRooftopDJ(time){
  const beat=time*2.15;
- rooftopDJFigure.position.y=10.23+Math.sin(beat)*.012;
+ rooftopDJFigure.position.y=9.84+Math.sin(beat)*.012;
  rooftopDJFigure.rotation.y=Math.sin(time*.55)*.006;
  rooftopDJFigure.rotation.z=Math.sin(beat*.7)*.008;
 }
