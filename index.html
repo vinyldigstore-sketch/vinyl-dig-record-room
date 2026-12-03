@@ -1645,12 +1645,17 @@ for(const side of ['left','right']){
  }
 }
 const sideRecordOrder=[...Array.from({length:20},(_,n)=>10+n),...Array.from({length:8},(_,n)=>40+n)];
-const sideRecordStartZ=-2.45;
-const sideRecordStep=1.12;
+// Distribute the 28 side-wall sleeves across all five shelf levels.
+// Three sleeves per level (two on the bottom level), spaced along the wall for clear viewing.
+// Keep the center-right feature bays free for NEW ARRIVALS and the 2PAC / BIGGIE display.
+const sideRecordZ=[-1.8,7.2,23.0];
 for(let n=0;n<14;n++){
- const z=sideRecordStartZ+n*sideRecordStep;
- addRecordCover(sideRecordOrder[n],-9.8,rowY(1)+.56,z,Math.PI/2);
- addRecordCover(sideRecordOrder[14+n],9.8,rowY(1)+.56,z,-Math.PI/2);
+ const row=Math.floor(n/3);
+ const slot=n%3;
+ const z=sideRecordZ[slot];
+ const y=rowY(row)+.56;
+ addRecordCover(sideRecordOrder[n],-9.8,y,z,Math.PI/2);
+ addRecordCover(sideRecordOrder[14+n],9.8,y,z,-Math.PI/2);
 }
 
 
