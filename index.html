@@ -851,6 +851,37 @@ for(const x of [-2.05,2.05]){
 roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
 for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
 for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
+
+// Pair of elegant walnut-and-brass vintage speakers beside the rooftop DJ booth.
+const rooftopSpeakerWood=new THREE.MeshStandardMaterial({color:0x38251b,roughness:.42,metalness:.12});
+const rooftopSpeakerFace=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.62,metalness:.08});
+const rooftopSpeakerBlack=new THREE.MeshStandardMaterial({color:0x090b0d,roughness:.72,metalness:.05});
+const rooftopSpeakerBrass=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72});
+function addRooftopSpeaker(x){
+ const group=new THREE.Group();
+ group.position.set(x,7.48,-13.05);
+ rooftop.add(group);
+ const box=(w,h,d,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);group.add(m);return m;};
+ const cylinder=(radius,depth,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,40),mat);m.rotation.x=Math.PI/2;m.position.set(px,py,pz);group.add(m);return m;};
+ // Slim floor-standing cabinet with a warm walnut shell and inset dark baffle.
+ box(.92,2.35,.78,0,1.18,0,rooftopSpeakerWood);
+ box(.82,2.23,.055,0,1.18,.405,rooftopSpeakerFace);
+ box(.035,2.24,.035,-.43,1.18,.45,rooftopSpeakerBrass);
+ box(.035,2.24,.035,.43,1.18,.45,rooftopSpeakerBrass);
+ for(const [y,r] of [[.62,.25],[1.36,.17]]){
+  cylinder(r,.035,0,y,.45,rooftopSpeakerBrass);
+  cylinder(r*.86,.055,0,y,.48,rooftopSpeakerBlack);
+  cylinder(r*.25,.06,0,y,.515,rooftopSpeakerWood);
+ }
+ // Small horn tweeter and discreet brass maker's plate.
+ cylinder(.075,.045,0,1.83,.45,rooftopSpeakerBrass);
+ cylinder(.045,.05,0,1.83,.48,rooftopSpeakerBlack);
+ box(.28,.055,.018,0,2.02,.45,rooftopSpeakerBrass);
+ // Low brass feet lift the cabinet subtly off the rooftop floor.
+ for(const dx of [-.31,.31])cylinder(.045,.12,dx,.08,-.12,rooftopSpeakerBrass);
+}
+addRooftopSpeaker(-4.45);
+addRooftopSpeaker(4.45);
 const roofLightA=new THREE.PointLight(0xffc477,15,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
 const roofLightB=new THREE.PointLight(0x8fa8b8,8,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
 const roofWarmLight=new THREE.PointLight(0xffc477,25,30,2);roofWarmLight.position.set(0,12,31);rooftop.add(roofWarmLight);
