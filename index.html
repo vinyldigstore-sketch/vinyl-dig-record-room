@@ -910,6 +910,7 @@ function palaceArchWindow(x,width,baseY,height,z){
  shape.moveTo(-r,0);shape.lineTo(-r,spring);
  shape.absarc(0,spring,r,Math.PI,0,true);shape.lineTo(r,0);shape.closePath();
  const glass=new THREE.Mesh(new THREE.ShapeGeometry(shape,24),palaceGlass);
+ glass.rotation.y=Math.PI; // Face the glass toward the rooftop camera at negative Z.
  glass.position.set(x,baseY,z);rooftop.add(glass);
  // Stone jambs, curved arch trim, and a projecting sill.
  palaceBox(.16,height-r,.22,x-r-.10,baseY+(height-r)/2,z+.05,palaceStoneLight);
@@ -921,44 +922,45 @@ function palaceArchWindow(x,width,baseY,height,z){
  palaceBox(width*.72,.07,.10,x,baseY+height*.43,z+.11,palaceGold);
 }
 // Main symmetrical palace elevation at the far end of the terrace.
-palaceBox(19.2,7.1,.72,0,11.05,34.45,palaceStone);
-palaceBox(19.6,.42,.95,0,14.72,34.35,palaceStoneLight);
-palaceBox(20,.22,1.08,0,14.43,34.28,palaceGold);
-palaceBox(19.4,.32,.88,0,7.72,34.28,palaceStoneLight);
-palaceBox(19.8,.16,1.0,0,7.53,34.22,palaceGold);
+palaceBox(19.2,7.1,.72,0,11.05,24.45,palaceStone);
+palaceBox(19.6,.42,.95,0,14.72,24.35,palaceStoneLight);
+palaceBox(20,.22,1.08,0,14.43,24.28,palaceGold);
+palaceBox(19.4,.32,.88,0,7.72,24.28,palaceStoneLight);
+palaceBox(19.8,.16,1.0,0,7.53,24.22,palaceGold);
 // Three tall arched French windows with decorative balconies.
 for(const x of [-5.2,0,5.2]){
- palaceArchWindow(x,2.35,8.55,4.9,34.02);
- palaceBox(2.65,.13,.55,x,10.05,33.70,palaceStoneLight);
- palaceBox(2.72,.09,.12,x,10.62,33.60,palaceGold);
- palaceBox(.08,.52,.10,x-1.24,10.34,33.57,palaceGold);
- palaceBox(.08,.52,.10,x+1.24,10.34,33.57,palaceGold);
- palaceBox(2.45,.055,.08,x,10.55,33.56,palaceGold);
+ palaceArchWindow(x,2.35,8.55,4.9,24.02);
+ palaceBox(2.65,.13,.55,x,10.05,23.70,palaceStoneLight);
+ palaceBox(2.72,.09,.12,x,10.62,23.60,palaceGold);
+ palaceBox(.08,.52,.10,x-1.24,10.34,23.57,palaceGold);
+ palaceBox(.08,.52,.10,x+1.24,10.34,23.57,palaceGold);
+ palaceBox(2.45,.055,.08,x,10.55,23.56,palaceGold);
  for(let j=0;j<9;j++)palaceBox(.035,.38,.035,x-1.08+j*.27,10.34,33.52,palaceGold);
 }
 // Tall pilasters and Corinthian-inspired capitals articulate the facade.
 for(const x of [-8.25,-6.65,-3.72,-1.55,1.55,3.72,6.65,8.25]){
- palaceColumn(x,7.72,33.88,6.9,.19);
+ palaceColumn(x,7.72,23.88,6.9,.19);
 }
 // Raised central pediment, with a gold inset and a simple crest.
 const pedimentShape=new THREE.Shape();pedimentShape.moveTo(-4.2,0);pedimentShape.lineTo(0,2.45);pedimentShape.lineTo(4.2,0);pedimentShape.closePath();
 const pediment=new THREE.Mesh(new THREE.ShapeGeometry(pedimentShape),palaceStoneLight);
-pediment.position.set(0,14.82,34.0);rooftop.add(pediment);
-palaceBox(8.55,.18,.62,0,14.80,34.05,palaceGold);
-const crestRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.075,10,40),palaceGold);crestRing.position.set(0,16.08,34.12);rooftop.add(crestRing);
-const crestCore=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),palaceGold);crestCore.position.set(0,16.08,34.08);rooftop.add(crestCore);
+pediment.rotation.y=Math.PI; // Face the pediment toward the rooftop camera.
+pediment.position.set(0,14.82,24.0);rooftop.add(pediment);
+palaceBox(8.55,.18,.62,0,14.80,24.05,palaceGold);
+const crestRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.075,10,40),palaceGold);crestRing.position.set(0,16.08,24.12);rooftop.add(crestRing);
+const crestCore=new THREE.Mesh(new THREE.SphereGeometry(.22,20,16),palaceGold);crestCore.position.set(0,16.08,24.08);rooftop.add(crestCore);
 // End pavilions and roofline balustrade give the terrace its Monaco palace silhouette.
 for(const x of [-8.9,8.9]){
- palaceBox(2.15,8.5,1.05,x,12.05,34.48,palaceStoneLight);
- palaceBox(2.45,.28,1.28,x,16.42,34.42,palaceGold);
- palaceBox(2.22,.22,1.12,x,16.66,34.42,palaceStoneLight);
- roofCylinder(.48,.58,.20,x,16.82,34.42,palaceGold);
+ palaceBox(2.15,8.5,1.05,x,12.05,24.48,palaceStoneLight);
+ palaceBox(2.45,.28,1.28,x,16.42,24.42,palaceGold);
+ palaceBox(2.22,.22,1.12,x,16.66,24.42,palaceStoneLight);
+ roofCylinder(.48,.58,.20,x,16.82,24.42,palaceGold);
 }
-palaceBox(18,.32,.72,0,15.08,34.32,palaceStoneLight);
+palaceBox(18,.32,.72,0,15.08,24.32,palaceStoneLight);
 for(let x=-8.4;x<=8.41;x+=.42){
- palaceBox(.075,.48,.075,x,15.45,34.02,palaceGold);
+ palaceBox(.075,.48,.075,x,15.45,24.02,palaceGold);
 }
-palaceBox(18.1,.10,.14,0,15.70,34.02,palaceGold);
+palaceBox(18.1,.10,.14,0,15.70,24.02,palaceGold);
 // Warm architectural uplights wash the limestone facade without overpowering the night sky.
 for(const x of [-7.5,-3.8,0,3.8,7.5]){
  const up=new THREE.PointLight(0xffd5a2,2.4,8,2);up.position.set(x,8.25,31.8);rooftop.add(up);
