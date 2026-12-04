@@ -815,6 +815,34 @@ for(const side of [-1,1]){
   const loungeGlow=new THREE.PointLight(0xffc987,.55,2.6,2);loungeGlow.position.set(side*7.25,8.35,z);rooftop.add(loungeGlow);
  }
 }
+// WHITE PARASOLS — six elegant resort-style umbrellas shade the existing cream sofa lounges.
+const parasolFabric=new THREE.MeshStandardMaterial({color:0xf7f4ec,roughness:.92,side:THREE.DoubleSide});
+const parasolUnder=new THREE.MeshStandardMaterial({color:0xe7e0d4,roughness:.95,side:THREE.DoubleSide});
+const parasolPole=new THREE.MeshStandardMaterial({color:0xeee7d9,roughness:.38,metalness:.28});
+const parasolBrass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.3,metalness:.72});
+function addWhiteParasol(x,z){
+ const group=new THREE.Group();group.position.set(x,7.46,z);rooftop.add(group);
+ // Slim champagne-metal pole and weighted circular base, placed in the gap between sofa and table.
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.10,32),parasolBrass);base.position.y=.05;group.add(base);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,3.28,16),parasolPole);pole.position.y=1.72;group.add(pole);
+ // Eight gently sloped fabric panels form a broad, pale parasol canopy.
+ const canopy=new THREE.Mesh(new THREE.ConeGeometry(2.18,.78,8,1,false),parasolFabric);
+ canopy.position.y=3.55;canopy.rotation.y=Math.PI/8;group.add(canopy);
+ const underside=new THREE.Mesh(new THREE.ConeGeometry(2.12,.70,8,1,true),parasolUnder);
+ underside.position.y=3.53;underside.rotation.y=Math.PI/8;group.add(underside);
+ // Fine spokes run from the crown to the canopy edge, with a small brass finial.
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+Math.PI/8;
+  const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,2.05,8),parasolBrass);
+  spoke.position.set(Math.cos(a)*1.02,3.58,Math.sin(a)*1.02);
+  spoke.rotation.z=Math.cos(a)*.35;
+  spoke.rotation.x=-Math.sin(a)*.35;
+  group.add(spoke);
+ }
+ const finial=new THREE.Mesh(new THREE.SphereGeometry(.085,12,8),parasolBrass);finial.position.y=3.98;group.add(finial);
+}
+for(const side of [-1,1])for(const z of [0,14,28])addWhiteParasol(side*7.05,z);
+
 // BAR PERGOLA — dark timber frame and slim brass slats, confined to the bar-side zone.
 const pergolaWood=new THREE.MeshStandardMaterial({color:0x302019,roughness:.58,metalness:.12});
 for(const x of [-9.45,-1.75]){
