@@ -928,22 +928,18 @@ joeSampleCover.rotation.x=Math.PI/2;
  joeSampleCover.renderOrder=50;
  joeSampleCover.visible=false;
  joeSampleCover.userData.room='rooftop';
+ joeSampleCover.userData.roomManaged=true;
+ joeSampleCover.userData.roomBaseVisible=true;
  scene.add(joeSampleCover);
 
-// CSS3DRenderer does not inherit THREE.Group visibility reliably.
-// Manage every CSS3D DOM element independently by its owning room.
+// CSS3DRenderer checks each CSS3DObject's own visible flag, not its
+// ancestors' visibility. Assign room ownership to managed artwork and switch
+// object.visible itself so the renderer cannot re-show hidden first-floor covers.
 function applyCSS3DRoomVisibility(activeRoom){
  scene.traverse(object=>{
-  if(!object.element)return;
-  let owner=object.userData?.room||null;
-  let parent=object.parent;
-  while(!owner&&parent){
-   if(parent===rooftop)owner='rooftop';
-   else if(parent===room)owner='lounge';
-   parent=parent.parent;
-  }
-  if(!owner)return; // Keep exterior and other unassigned CSS3D elements under their own controls.
-  object.element.style.display=(owner===activeRoom&&object.visible)?'block':'none';
+  if(!object.element||!object.userData?.roomManaged)return;
+  const owner=object.userData.room;
+  object.visible=(owner===activeRoom)&&(object.userData.roomBaseVisible!==false);
  });
 }
 
@@ -1641,6 +1637,9 @@ function addRecordCover(index,x,y,z,rotationY=0){
  cover.scale.set(.01,.01,.01);
  cover.userData.idx=index;
  cover.userData.sideShelf=Math.abs(x)>9;
+ cover.userData.room='lounge';
+ cover.userData.roomManaged=true;
+ cover.userData.roomBaseVisible=true;
  room.add(cover);
  domCovers.push(cover);
  if(cover.userData.sideShelf)sideShelfObjects.push(cover);
