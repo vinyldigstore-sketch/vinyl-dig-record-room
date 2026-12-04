@@ -767,6 +767,59 @@ for(let i=0;i<9;i++){
  roofCylinder(.075,.085,h,x,8.15+h/2,8.12,roofGold);
  roofCylinder(.045,.055,.10,x,8.15+h+.05,8.12,roofNeon);
 }
+// REAL BARWARE — detailed bottles, glassware and service tools on the marble counter.
+const barBottleGlass=new THREE.MeshPhysicalMaterial({color:0x5b9b78,roughness:.22,metalness:.04,transparent:true,opacity:.92,clearcoat:.85});
+const barBottleAmber=new THREE.MeshPhysicalMaterial({color:0x9a5725,roughness:.24,metalness:.03,transparent:true,opacity:.94,clearcoat:.8});
+const barBottleClear=new THREE.MeshPhysicalMaterial({color:0xc8d8d1,roughness:.12,metalness:.02,transparent:true,opacity:.58,clearcoat:1});
+const barLabelMat=new THREE.MeshStandardMaterial({color:0xe8dfc8,roughness:.72});
+const barGlassMat=new THREE.MeshPhysicalMaterial({color:0xd9edf0,roughness:.08,metalness:0,transparent:true,opacity:.34,side:THREE.DoubleSide,clearcoat:1});
+const barDrinkMat=new THREE.MeshStandardMaterial({color:0xc68a45,roughness:.22,metalness:.02});
+const barMetal=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.26,metalness:.78});
+function addBarBottle(x,z,mat,scale=1){
+ const g=new THREE.Group();g.position.set(x,8.62,z);g.scale.setScalar(scale);rooftop.add(g);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.48,20),mat);body.position.y=.25;g.add(body);
+ const shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.045,.105,.12,20),mat);shoulder.position.y=.55;g.add(shoulder);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.16,16),mat);neck.position.y=.68;g.add(neck);
+ const lip=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.035,16),mat);lip.position.y=.78;g.add(lip);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.039,.039,.075,16),barMetal);cap.position.y=.835;g.add(cap);
+ const label=new THREE.Mesh(new THREE.CylinderGeometry(.106,.106,.17,20),barLabelMat);label.position.y=.27;g.add(label);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.109,.109,.018,20),barMetal);band.position.y=.37;g.add(band);
+ return g;
+}
+function addBarHighball(x,z){
+ const g=new THREE.Group();g.position.set(x,8.62,z);rooftop.add(g);
+ const pts=[new THREE.Vector2(.075,0),new THREE.Vector2(.09,.015),new THREE.Vector2(.105,.28),new THREE.Vector2(.10,.30)];
+ const cup=new THREE.Mesh(new THREE.LatheGeometry(pts,24),barGlassMat);g.add(cup);
+ const drink=new THREE.Mesh(new THREE.CylinderGeometry(.088,.082,.12,24),barDrinkMat);drink.position.y=.105;g.add(drink);
+ for(let i=0;i<3;i++){const ice=new THREE.Mesh(new THREE.BoxGeometry(.045,.045,.045),barGlassMat);ice.position.set(-.025+i*.035,.18,.015);ice.rotation.set(.2*i,.4*i,.25);g.add(ice);}
+ return g;
+}
+function addBarCoupe(x,z){
+ const g=new THREE.Group();g.position.set(x,8.62,z);rooftop.add(g);
+ const bowlPts=[new THREE.Vector2(0,.12),new THREE.Vector2(.04,.13),new THREE.Vector2(.17,.25),new THREE.Vector2(.19,.29),new THREE.Vector2(.18,.30)];
+ const bowl=new THREE.Mesh(new THREE.LatheGeometry(bowlPts,28),barGlassMat);g.add(bowl);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.20,12),barGlassMat);stem.position.y=.02;g.add(stem);
+ const foot=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.012,24),barGlassMat);foot.position.y=-.085;g.add(foot);
+ const drink=new THREE.Mesh(new THREE.CylinderGeometry(.145,.10,.035,28),barDrinkMat);drink.position.y=.225;g.add(drink);
+ return g;
+}
+// Premium spirits arranged in a compact service cluster, clear of the bartender's silhouette.
+addBarBottle(-8.15,9.18,barBottleAmber,.92);
+addBarBottle(-7.55,9.18,barBottleGlass,.96);
+addBarBottle(-6.95,9.18,barBottleClear,.90);
+addBarBottle(-4.05,9.18,barBottleAmber,.94);
+addBarHighball(-5.95,9.45);
+addBarHighball(-5.48,9.45);
+addBarCoupe(-4.95,9.43);
+// Brass bar spoon and cocktail strainer laid neatly beside the glasses.
+const barSpoon=roofBox(.025,.018,.48,-4.38,8.64,9.42,barMetal);barSpoon.rotation.y=.22;
+roofCylinder(.12,.12,.025,-4.35,8.65,9.12,barMetal);
+// Small garnish tray with citrus accents adds a lived-in service detail.
+roofBox(.68,.035,.34,-7.05,8.65,9.62,barMetal);
+for(const [x,z,color] of [[-7.25,9.60,0xd9a83e],[-7.02,9.60,0xd9a83e],[-6.79,9.60,0x6d9b48]]){
+ const fruit=new THREE.Mesh(new THREE.SphereGeometry(.085,14,10),new THREE.MeshStandardMaterial({color,roughness:.62}));fruit.position.set(x,8.73,z);rooftop.add(fruit);
+}
+
 // Warm brass pendant lamps above the bar, kept clear of the central sightline.
 for(const x of [-7.5,-5.5,-3.5]){
  roofCylinder(.045,.045,1.05,x,9.65,9.05,railMat);
