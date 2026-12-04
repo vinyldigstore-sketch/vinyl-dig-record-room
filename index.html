@@ -815,6 +815,45 @@ for(const side of [-1,1]){
   const loungeGlow=new THREE.PointLight(0xffc987,.55,2.6,2);loungeGlow.position.set(side*7.25,8.35,z);rooftop.add(loungeGlow);
  }
 }
+// ROOFTOP BARTENDER — refined full-body 3D figure working behind the walnut-and-brass bar.
+const bartenderSkin=new THREE.MeshStandardMaterial({color:0xc58d68,roughness:.82});
+const bartenderShirt=new THREE.MeshStandardMaterial({color:0xf2eee5,roughness:.88});
+const bartenderVest=new THREE.MeshStandardMaterial({color:0x17191b,roughness:.72});
+const bartenderTrousers=new THREE.MeshStandardMaterial({color:0x202124,roughness:.8});
+const bartenderHair=new THREE.MeshStandardMaterial({color:0x30231e,roughness:.9});
+const bartenderBrass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.3,metalness:.72});
+const bartenderGlass=new THREE.MeshStandardMaterial({color:0x9bbdc1,roughness:.12,metalness:.12,transparent:true,opacity:.48});
+const bartenderGroup=new THREE.Group();
+bartenderGroup.position.set(-5.55,7.46,8.48);
+rooftop.add(bartenderGroup);
+function bartenderBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);bartenderGroup.add(m);return m;}
+function bartenderSphere(rx,ry,rz,x,y,z,mat){const m=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),mat);m.scale.set(rx,ry,rz);m.position.set(x,y,z);bartenderGroup.add(m);return m;}
+function bartenderLimb(a,b,r1,r2,mat){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),dir=end.clone().sub(start);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,dir.length(),12),mat);m.position.copy(start.add(end).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());bartenderGroup.add(m);return m;}
+// Legs and tailored waistcoat, with the lower body naturally hidden by the bar front.
+bartenderBox(.22,.78,.25,-.16,.40,0,bartenderTrousers);
+bartenderBox(.22,.78,.25,.16,.40,0,bartenderTrousers);
+bartenderBox(.62,.82,.34,0,1.12,0,bartenderShirt);
+bartenderBox(.56,.82,.37,0,1.13,.035,bartenderVest);
+// Neck, head, neatly styled hair and bow tie.
+bartenderBox(.16,.22,.16,0,1.66,0,bartenderSkin);
+bartenderSphere(.22,.27,.22,0,1.98,0,bartenderSkin);
+bartenderSphere(.225,.13,.23,0,2.14,-.015,bartenderHair);
+bartenderSphere(.12,.13,.08,-.15,2.02,.025,bartenderHair);
+bartenderSphere(.12,.13,.08,.15,2.02,.025,bartenderHair);
+bartenderBox(.25,.07,.045,0,1.72,.205,bartenderVest);
+bartenderBox(.10,.09,.035,0,1.72,.245,bartenderBrass);
+// Rolled white sleeves and bent arms reaching forward to prepare a drink.
+bartenderLimb([-.28,1.42,0],[-.43,1.12,.43],.105,.085,bartenderShirt);
+bartenderLimb([-.43,1.12,.43],[-.25,.98,.58],.085,.065,bartenderSkin);
+bartenderLimb([.28,1.42,0],[.43,1.18,.42],.105,.085,bartenderShirt);
+bartenderLimb([.43,1.18,.42],[.25,1.02,.61],.085,.065,bartenderSkin);
+// Cocktail shaker held between both hands, plus a small brass bar tool.
+const shakerBody=new THREE.Mesh(new THREE.CylinderGeometry(.105,.14,.38,20),bartenderGlass);shakerBody.position.set(0,1.06,.66);shakerBody.rotation.z=-.12;bartenderGroup.add(shakerBody);
+const shakerCap=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.07,20),bartenderBrass);shakerCap.position.set(0,1.29,.66);bartenderGroup.add(shakerCap);
+const bartenderBarTool=bartenderBox(.035,.30,.035,.43,1.03,.68,bartenderBrass);bartenderBarTool.rotation.z=-.35;
+// Warm key light makes the bartender readable against the bottle shelves.
+const bartenderLight=new THREE.PointLight(0xffd09a,.65,3.8,2);bartenderLight.position.set(-5.55,9.35,9.15);rooftop.add(bartenderLight);
+
 // WHITE PARASOLS — six elegant resort-style umbrellas shade the existing cream sofa lounges.
 const parasolFabric=new THREE.MeshStandardMaterial({color:0xf7f4ec,roughness:.92,side:THREE.DoubleSide});
 const parasolUnder=new THREE.MeshStandardMaterial({color:0xe7e0d4,roughness:.95,side:THREE.DoubleSide});
