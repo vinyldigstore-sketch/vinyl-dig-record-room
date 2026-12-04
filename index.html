@@ -2341,7 +2341,8 @@ djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
- const active=!!loungeMusicPlaying;
+ // DJ Session playback also drives first-floor speaker and lighting visuals.
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
  boothAccentLight.intensity=active?3.2+pulse*1.8:0;
@@ -2900,16 +2901,49 @@ const pressed=new Set();
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djSession01=document.getElementById('djSession01');
 const djSession02=document.getElementById('djSession02');
+let djSessionPlayers=[null,null];
+let djSessionStates=[-1,-1];
+let djSessionVisualPlaying=false;
+function refreshDJSessionVisualState(){
+ djSessionVisualPlaying=djSessionStates.some(state=>state===1);
+}
+function handleDJSessionState(index,event){
+ djSessionStates[index]=event.data;
+ refreshDJSessionVisualState();
+}
+function ensureDJSessionPlayers(){
+ if(!window.YT||!window.YT.Player)return;
+ const frames=[djSession01,djSession02];
+ frames.forEach((frame,index)=>{
+  if(djSessionPlayers[index]||!frame.getAttribute('src'))return;
+  djSessionPlayers[index]=new window.YT.Player(frame,{
+   host:'https://www.youtube.com',
+   playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
+   events:{onStateChange:event=>handleDJSessionState(index,event)}
+  });
+ });
+}
+function stopDJSessionVisuals(){
+ djSessionStates=[-1,-1];
+ djSessionVisualPlaying=false;
+ djSessionPlayers.forEach(player=>{
+  if(player&&window.YT&&window.YT.PlayerState){
+   try{player.stopVideo();}catch(_){}
+  }
+ });
+}
 function openDJPlayer(){
  // Keep the existing YouTube iframe sources when reopening so playback continues.
+ const apiParams='?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);
  if(!djSession01.getAttribute('src')){
-  djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
+  djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk'+apiParams;
  }
  if(!djSession02.getAttribute('src')){
-  djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+  djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q'+apiParams;
  }
  djPlayerModal.classList.add('open');
  djPlayerModal.setAttribute('aria-hidden','false');
+ ensureDJSessionPlayers();
 }
 function closeDJPlayer(){
  // Hide the player without removing iframe sources; audio keeps playing in the background.
@@ -3025,7 +3059,15 @@ function ensureLoungeYouTubePlayer(){
  });
 }
 window.onYouTubeIframeAPIReady=ensureLoungeYouTubePlayer;
-if(window.YT&&window.YT.Player)ensureLoungeYouTubePlayer();
+const loungeYouTubeApiReadyCallback=window.onYouTubeIframeAPIReady;
+window.onYouTubeIframeAPIReady=function(){
+ if(typeof loungeYouTubeApiReadyCallback==='function')loungeYouTubeApiReadyCallback();
+ ensureDJSessionPlayers();
+};
+if(window.YT&&window.YT.Player){
+ ensureLoungeYouTubePlayer();
+ ensureDJSessionPlayers();
+}
 function startLoungeMusic(videoId,title){
  loungeMusicFrame.classList.add('open');
  loungeMusicLabel.textContent='LOUNGE MUSIC';
@@ -3235,6 +3277,7 @@ function stopAllRoomMusic(){
  if(rooftopChevron)rooftopChevron.textContent='▲';
  // Stop lounge YouTube, Spotify, and both DJ sessions, including hidden players.
  stopLoungeMusic();
+ stopDJSessionVisuals();
  djSession01.removeAttribute('src');
  djSession02.removeAttribute('src');
  closeDJPlayer();
