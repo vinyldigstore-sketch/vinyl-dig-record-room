@@ -17,7 +17,7 @@
 .dj-player-panel h2{font-weight:400;letter-spacing:.08em;margin:8px 0 4px}
 .dj-player-intro{margin:6px 0 16px;color:#c7baa7;font-size:13px;line-height:1.7}
 .dj-player-close{position:sticky;float:right;top:0;background:#2b241c;border:1px solid #866740;color:#f1dfc5;border-radius:50%;width:38px;height:38px;padding:0;font-size:24px;line-height:1;z-index:2}
-.dj-video-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dj-video-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.dj-video-item{min-width:0}
 .dj-video-item h3{font-size:12px;letter-spacing:.16em;color:#d6ad70;font-weight:600;margin:8px 0}
 .dj-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090807;border:1px solid #473725}
 .dj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -67,16 +67,7 @@
   <div class="artist">VINYL DIG · DJ SETS &amp; CULTURE</div>
   <h2 id="djPlayerTitle">DJ SESSION</h2>
   <p class="dj-player-intro">人物をタップして、VINYL DIGの記事で紹介しているDJセッションを視聴できます。</p>
-  <div class="dj-video-list">
-   <section class="dj-video-item">
-    <h3>SESSION 01</h3>
-    <div class="dj-video-frame"><iframe id="djSession01" title="VINYL DIG DJ Session 01" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-   </section>
-   <section class="dj-video-item">
-    <h3>SESSION 02</h3>
-    <div class="dj-video-frame"><iframe id="djSession02" title="VINYL DIG DJ Session 02" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-   </section>
-  </div>
+  <div class="dj-video-list" id="djVideoList"><p class="dj-player-intro">記事の最新動画を読み込んでいます…</p></div>
   <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
  </div>
 </div>
@@ -2899,54 +2890,95 @@ let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:16.5,yaw:0,pitch:-.08});
 const pressed=new Set();
 const djPlayerModal=document.getElementById('djPlayerModal');
-const djSession01=document.getElementById('djSession01');
-const djSession02=document.getElementById('djSession02');
-let djSessionPlayers=[null,null];
-let djSessionStates=[-1,-1];
+const djVideoList=document.getElementById('djVideoList');
+const DJ_ARTICLE_URL='https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/';
+let djVideoPlayers=[];
 let djSessionVisualPlaying=false;
+let djArticleRequest=0;
 function refreshDJSessionVisualState(){
- djSessionVisualPlaying=djSessionStates.some(state=>state===1);
-}
-function handleDJSessionState(index,event){
- djSessionStates[index]=event.data;
- refreshDJSessionVisualState();
-}
-function ensureDJSessionPlayers(){
- if(!window.YT||!window.YT.Player)return;
- const frames=[djSession01,djSession02];
- frames.forEach((frame,index)=>{
-  if(djSessionPlayers[index]||!frame.getAttribute('src'))return;
-  djSessionPlayers[index]=new window.YT.Player(frame,{
-   host:'https://www.youtube.com',
-   playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
-   events:{onStateChange:event=>handleDJSessionState(index,event)}
-  });
+ djSessionVisualPlaying=djVideoPlayers.some(player=>{
+  try{return player&&player.getPlayerState&&player.getPlayerState()===1}catch(_){return false}
  });
 }
 function stopDJSessionVisuals(){
- djSessionStates=[-1,-1];
- djSessionVisualPlaying=false;
- djSessionPlayers.forEach(player=>{
-  if(player&&window.YT&&window.YT.PlayerState){
-   try{player.stopVideo();}catch(_){}
-  }
+ djVideoPlayers.forEach(player=>{
+  try{if(player&&player.stopVideo)player.stopVideo()}catch(_){}
  });
+ djVideoPlayers=[];
+ djSessionVisualPlaying=false;
+ djVideoList.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
 }
 function openDJPlayer(){
- // Keep the existing YouTube iframe sources when reopening so playback continues.
- const apiParams='?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);
- if(!djSession01.getAttribute('src')){
-  djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk'+apiParams;
- }
- if(!djSession02.getAttribute('src')){
-  djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q'+apiParams;
- }
+ const requestId=++djArticleRequest;
  djPlayerModal.classList.add('open');
  djPlayerModal.setAttribute('aria-hidden','false');
- ensureDJSessionPlayers();
+ djVideoList.innerHTML='<p class="dj-player-intro">記事の最新動画を読み込んでいます…</p>';
+ stopDJSessionVisuals();
+ (async()=>{
+  try{
+   const slug=new URL(DJ_ARTICLE_URL).pathname.split('/').filter(Boolean).pop();
+   const api='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,URL';
+   const response=await fetch(api,{headers:{Accept:'application/json'}});
+   if(!response.ok)throw new Error('記事データを取得できませんでした');
+   const post=await response.json();
+   if(requestId!==djArticleRequest)return;
+   if(!post||!post.content)throw new Error('記事本文が見つかりませんでした');
+   const parsed=new DOMParser().parseFromString(post.content,'text/html');
+   const stream=[...parsed.body.querySelectorAll('h2,h3,p strong,iframe')];
+   const cards=[];
+   let currentLabel='DJ SESSION';
+   stream.forEach(node=>{
+    if(node.matches('h2,h3,p strong')){
+     currentLabel=node.textContent.trim()||currentLabel;
+     return;
+    }
+    const source=node.getAttribute('src')||'';
+    if(!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\//i.test(source))return;
+    const card=document.createElement('section');
+    card.className='dj-video-item';
+    const heading=document.createElement('h3');
+    heading.textContent=currentLabel;
+    const frame=document.createElement('div');
+    frame.className='dj-video-frame';
+    const iframe=document.createElement('iframe');
+    iframe.title='VINYL DIG '+currentLabel;
+    iframe.loading='lazy';
+    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy='strict-origin-when-cross-origin';
+    iframe.allowFullscreen=true;
+    const videoUrl=new URL(source);
+    videoUrl.searchParams.set('playsinline','1');
+    videoUrl.searchParams.set('rel','0');
+    videoUrl.searchParams.set('enablejsapi','1');
+    videoUrl.searchParams.set('origin',window.location.origin);
+    iframe.src=videoUrl.toString();
+    frame.appendChild(iframe);
+    card.append(heading,frame);
+    cards.push({card,iframe});
+   });
+   if(!cards.length)throw new Error('記事内にYouTube動画が見つかりませんでした');
+   djVideoList.replaceChildren(...cards.map(item=>item.card));
+   if(window.YT&&window.YT.Player){
+    cards.forEach(({iframe})=>{
+     const player=new window.YT.Player(iframe,{
+      host:'https://www.youtube.com',
+      playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
+      events:{onStateChange:()=>refreshDJSessionVisualState()}
+     });
+     djVideoPlayers.push(player);
+    });
+   }
+  }catch(error){
+   if(requestId!==djArticleRequest)return;
+   const message=document.createElement('p');
+   message.className='dj-player-intro';
+   message.textContent='記事の動画を読み込めませんでした。下のリンクから記事を開いてください。';
+   djVideoList.replaceChildren(message);
+   console.warn('VINYL DIG DJ article sync:',error);
+  }
+ })();
 }
 function closeDJPlayer(){
- // Hide the player without removing iframe sources; audio keeps playing in the background.
  djPlayerModal.classList.remove('open');
  djPlayerModal.setAttribute('aria-hidden','true');
 }
@@ -3275,11 +3307,9 @@ function stopAllRoomMusic(){
  if(rooftopTab)rooftopTab.setAttribute('aria-expanded','false');
  const rooftopChevron=document.getElementById('rooftopMusicChevron');
  if(rooftopChevron)rooftopChevron.textContent='▲';
- // Stop lounge YouTube, Spotify, and both DJ sessions, including hidden players.
+ // Stop lounge YouTube, Spotify, and all article-linked DJ session players.
  stopLoungeMusic();
  stopDJSessionVisuals();
- djSession01.removeAttribute('src');
- djSession02.removeAttribute('src');
  closeDJPlayer();
  const spotifyFrame=document.getElementById('recordSpotifyEmbed');
  if(spotifyFrame)spotifyFrame.removeAttribute('src');
