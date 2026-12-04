@@ -839,9 +839,27 @@ for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.12,.12,.035,x,8.68,z,roofGold);
  const tableGlow=new THREE.PointLight(0xffc987,.35,2.0,2);tableGlow.position.set(x,8.82,z);rooftop.add(tableGlow);
 }
-// Central DJ booth at the extended front end, with two full turntables and a central mixer.
-const roofDJ=roofBox(6.2,.86,1.38,0,7.98,-13.0,railMat);
-roofBox(6.5,.14,1.50,0,8.48,-13.0,roofGold);
+// Central DJ booth: luxury hotel rooftop finish in dark walnut and brushed brass.
+const boothWalnut=new THREE.MeshStandardMaterial({color:0x39251b,roughness:.48,metalness:.10});
+const boothWalnutDark=new THREE.MeshStandardMaterial({color:0x211711,roughness:.56,metalness:.08});
+const boothBrass=new THREE.MeshStandardMaterial({color:0xc49a5c,roughness:.28,metalness:.78});
+const boothGlow=new THREE.MeshStandardMaterial({color:0xf0c27c,emissive:0xb87532,emissiveIntensity:.8,roughness:.3,metalness:.35});
+const roofDJ=roofBox(6.2,.86,1.38,0,7.98,-13.0,boothWalnut);
+roofBox(6.5,.14,1.50,0,8.48,-13.0,boothWalnutDark);
+// Front walnut fascia with fine vertical fluting and restrained brass inlay.
+roofBox(6.12,.58,.055,0,7.99,-12.295,boothWalnut);
+for(let i=0;i<25;i++){
+ const x=-2.88+i*.24;
+ roofBox(.025,.48,.018,x,7.99,-12.258,boothBrass);
+}
+roofBox(6.18,.035,.075,0,8.31,-12.27,boothBrass);
+roofBox(6.18,.035,.075,0,7.67,-12.27,boothBrass);
+// Slim warm LED reveal below the counter, kept subtle rather than neon.
+roofBox(5.85,.025,.045,0,7.61,-12.31,boothGlow);
+const boothUnderglow=new THREE.PointLight(0xffbd78,1.15,5.5,2);
+boothUnderglow.position.set(0,7.58,-12.15);rooftop.add(boothUnderglow);
+// Brushed-brass corner caps finish the counter ends.
+for(const x of [-3.08,3.08])roofBox(.055,.78,1.42,x,8.02,-13.0,boothBrass);
 for(const x of [-1.42,1.42]){
  roofCylinder(.62,.62,.09,x,8.61,-13.0,railMat);
  roofCylinder(.53,.53,.035,x,8.67,-13.0,roofGold);
