@@ -919,10 +919,15 @@ joeSampleCoverImage.style.boxShadow='0 0 0 5px #b58a50';
 joeSampleCoverImage.onerror=()=>console.error('Joe Sample rooftop ceiling image failed to load.');
 const joeSampleCover=new CSS3DObject(joeSampleCoverImage);
 joeSampleCover.rotation.x=Math.PI/2;
-joeSampleCover.position.set(0,-.105,0);
-joeSampleCover.scale.set(.00168,.00168,.00168);
-joeSampleCover.renderOrder=50;
-joeSampleCeiling.add(joeSampleCover);
+// CSS3D artwork is attached to the scene root, not the rooftop THREE.Group.
+ // CSS3DRenderer is a separate DOM renderer; room visibility is therefore controlled explicitly.
+ // Convert the panel-local underside position through the ceiling group's -0.48 rad X tilt.
+ joeSampleCover.position.set(0,11.7573,-12.9516);
+ joeSampleCover.rotation.x=1.090796;
+ joeSampleCover.scale.set(.00168,.00168,.00168);
+ joeSampleCover.renderOrder=50;
+ joeSampleCover.visible=false;
+ scene.add(joeSampleCover);
 
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
 const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
@@ -2986,6 +2991,7 @@ function syncOutdoorVisibility(){
 }
 function toggleOutdoorMode(){
  rooftopDJFigure.visible=false;
+ joeSampleCover.visible=false;
  // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
  // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
  setRooftopNavigation(false);
@@ -3098,6 +3104,8 @@ function moveToRoomPreset(name){
  pressed.clear();lookActive=false;entranceOpen=false;
  const onRoof=name==='rooftop';
  rooftopDJFigure.visible=onRoof;
+ // Explicitly show the rooftop cover only in the rooftop preset.
+ joeSampleCover.visible=onRoof;
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
@@ -3125,6 +3133,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
 }));
 function resetToHome(){
  rooftopDJFigure.visible=false;
+ joeSampleCover.visible=false;
  setRooftopNavigation(false);
  stopAllRoomMusic();
  rooftop.visible=false;
