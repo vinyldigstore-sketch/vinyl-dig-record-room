@@ -936,6 +936,17 @@ joeSampleCover.rotation.x=Math.PI/2;
 // ancestors' visibility. Assign room ownership to managed artwork and switch
 // object.visible itself so the renderer cannot re-show hidden first-floor covers.
 function applyCSS3DRoomVisibility(activeRoom){
+ // Every CSS3D artwork attached to the 1F room belongs to the lounge by default.
+ // Exclude the dedicated outside-facing panel, whose own visibility is controlled
+ // by the OUTSIDE navigation state.
+ room.traverse(object=>{
+  if(!object.element||object===outsideViewPanel)return;
+  if(!object.userData.roomManaged){
+   object.userData.room='lounge';
+   object.userData.roomManaged=true;
+   object.userData.roomBaseVisible=object.visible!==false;
+  }
+ });
  scene.traverse(object=>{
   if(!object.element||!object.userData?.roomManaged)return;
   const owner=object.userData.room;
