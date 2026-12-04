@@ -1,14 +1,17 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VINYL DIG — Virtual Record Room</title><style>
-*{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}
-#outsideModeBtn{position:absolute;top:14px;left:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#outsideModeBtn:active{background:#735236;color:#fff}
-#homeViewBtn{position:absolute;top:14px;right:14px;z-index:5;padding:10px 15px;border-radius:22px;background:#17130fe0;color:#f0d5ad;border:1px solid #b08a55;font:600 12px Arial,sans-serif;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#homeViewBtn:active{background:#735236;color:#fff}
-#movePad{position:absolute;right:14px;bottom:46px;z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}
-.move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin-bottom:4px}
+*{box-sizing:border-box}body{margin:0;background:#11100e;color:#eee5d5;font-family:Arial,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{padding:18px 5vw;border-bottom:1px solid #55432c;display:flex;justify-content:space-between;align-items:center}.logo{letter-spacing:.22em;font-weight:bold}.tag{font-size:10px;color:#c69b5b;letter-spacing:.25em;margin-top:5px}
+.tag-music-slot{display:inline-flex;vertical-align:middle;margin-left:8px;letter-spacing:0}.tag-music-slot #loungeMusic{position:static;display:inline-flex;padding:3px 7px;font-size:9px;gap:5px;border-radius:16px;box-shadow:none}.tag-music-slot #loungeMusic .music-dot{width:6px;height:6px}#loungeMusicFrame{position:fixed;left:50%;top:62px;transform:translateX(-50%);width:min(360px,calc(100% - 28px));aspect-ratio:16/9;z-index:20;display:none;border:1px solid #b08a55;background:#080706;box-shadow:0 8px 28px #000b}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}#loungeMusicVideo{display:block;width:100%;height:100%;min-height:100%}#loungeMusicClose{position:absolute;right:-10px;top:-10px;z-index:2;width:30px;height:30px;padding:0;border:1px solid #d6ad70;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:21px;line-height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px #000b;touch-action:manipulation}#loungeMusicClose:hover{background:#3a2b1c;color:#fff}main{max-width:1400px;margin:auto;padding:28px 4vw}h1{font-weight:400;letter-spacing:.1em;font-size:clamp(23px,4vw,40px);margin:0 0 6px}.sub{color:#ad9f8d;font-size:12px;letter-spacing:.1em}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}button{background:#27221c;border:1px solid #655039;color:#eee5d5;padding:9px 13px;cursor:pointer;font-size:11px}button.active,button:hover{color:#d6ad70;border-color:#d6ad70}#stage{height:min(78vh,900px);min-height:520px;border:1px solid #514535;position:relative;background:radial-gradient(ellipse,#453626,#15130f 72%);overflow:hidden}#stage::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 48%,rgba(255,190,105,.13),transparent 48%),linear-gradient(180deg,rgba(255,174,86,.035),transparent 42%,rgba(255,174,86,.045));mix-blend-mode:screen;transition:opacity 1.2s ease}#stage.audio-active::after{opacity:1}canvas{width:100%;height:100%;display:block;touch-action:none}
+#stageTopControls{position:absolute;top:14px;left:14px;right:14px;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}#stageTopControls>button{position:static;width:100%;min-width:0;height:40px;padding:8px 6px;border-radius:22px;background:#17130fe8;color:#f0d5ad;border:1px solid #b08a55;font:600 11px Arial,sans-serif;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}#stageTopControls>button:active{background:#735236;color:#fff}#stageTopControls>button[hidden]{display:none!important}#stageTopControls #rooftopMusicTab{grid-column:2}#stageTopControls #roofLoungeNavBtn{grid-column:3;background:#17130fe8;color:#f0d5ad;border-color:#b08a55}#stageTopControls.rooftop-mode{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row}#stageTopControls.rooftop-mode #outsideModeBtn{grid-column:1;grid-row:1;display:flex!important}#stageTopControls.rooftop-mode #rooftopMusicTab{grid-column:2;grid-row:1;display:flex!important}#stageTopControls.rooftop-mode #roofLoungeNavBtn{grid-column:3;grid-row:1;display:flex!important}#stageTopControls.rooftop-mode #loungeMusic,#stageTopControls.rooftop-mode #homeViewBtn{display:none!important}#stageTopControls #loungeMusic .music-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#stageTopControls #loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}
+#presetPositionTags{position:absolute;z-index:5;top:64px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;max-width:calc(100% - 20px);white-space:nowrap}
+#presetPositionTags button{height:30px;min-width:82px;padding:5px 10px;border:1px solid #8d704a;border-radius:18px;background:rgba(23,19,15,.94);color:#e7d5b8;font:600 9px Arial,sans-serif;letter-spacing:.09em;box-shadow:0 3px 12px #0008;touch-action:manipulation}
+#presetPositionTags button.active,#presetPositionTags button:active{background:#735236;border-color:#d6ad70;color:#fff}
+@media(max-width:600px){#stageTopControls{left:10px;right:10px;top:12px;gap:7px}#stageTopControls>button{height:38px;font-size:10px;padding:7px 3px;letter-spacing:0}#presetPositionTags{top:58px;gap:5px;width:calc(100% - 20px)}#presetPositionTags button{flex:1;min-width:0;height:29px;padding:5px 3px;font-size:8px;letter-spacing:.045em}}
+#movePad{position:absolute;left:50%;right:auto;bottom:110px;transform:translateX(-50%);z-index:4;padding:7px 8px 8px;background:#17130fc9;border:1px solid #765b3b;border-radius:13px;backdrop-filter:blur(5px);touch-action:none;user-select:none}#movePad[hidden],#movePadShow[hidden]{display:none!important}.move-pad-heading{display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:4px}.move-label{text-align:center;font-size:9px;letter-spacing:.2em;color:#d4ad76;margin:0}.move-pad-heading #movePadHide{position:absolute;right:0;top:50%;transform:translateY(-50%);width:22px;height:22px;padding:0;border:1px solid #806541;border-radius:50%;background:#211d1a;color:#e8ddcb;font-size:16px;line-height:18px;touch-action:manipulation}#movePadShow{position:absolute;right:14px;bottom:110px;z-index:4;padding:9px 13px;border:1px solid #92724d;border-radius:20px;background:#17130fe8;color:#f0d5ad;font-size:10px;letter-spacing:.12em;box-shadow:0 3px 12px #0008;touch-action:manipulation}
 .move-grid{display:grid;grid-template-columns:38px 38px 38px;grid-template-rows:38px 38px;gap:3px}
 .move-btn{width:38px;height:38px;padding:0;border-radius:8px;background:#30271e;color:#f0d5ad;border:1px solid #92724d;font-size:15px;touch-action:none;user-select:none;-webkit-user-select:none}
 .move-btn:active{background:#735236;color:#fff}
-.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
+.hint{position:absolute;bottom:14px;left:16px;font-size:10px;color:#c6b79e;pointer-events:none;letter-spacing:.1em;z-index:3}#detail{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:18px}.panel{background:#1c1915;border:1px solid #886b43;padding:26px;max-width:440px;width:100%;position:relative;max-height:90vh;overflow:auto}.artwork{display:none;width:min(100%,230px);aspect-ratio:1;object-fit:contain;margin:0 auto 18px;background:#111;box-shadow:0 10px 28px #0008}.spotify-link,.apple-link,.article-link{display:none;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin:4px 14px 12px 0}.panel h2{font-weight:400;margin:10px 0}.panel p{font-size:13px;line-height:1.8;color:#c7baa7}.artist{color:#c69b5b;font-size:12px;letter-spacing:.12em}.close{position:absolute;right:9px;top:8px;background:none;border:0;font-size:22px}#djPlayerModal{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:14px}
 #djPlayerModal.open{display:flex}
 .dj-player-panel{position:relative;background:#1c1915;border:1px solid #9b7849;width:min(900px,100%);max-height:92vh;overflow:auto;padding:24px;border-radius:3px;box-shadow:0 18px 65px #000b}
 .dj-player-panel h2{font-weight:400;letter-spacing:.08em;margin:8px 0 4px}
@@ -19,16 +22,32 @@
 .dj-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#090807;border:1px solid #473725}
 .dj-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .dj-article-link{display:inline-block;color:#d6ad70;font-size:12px;text-decoration:none;border-bottom:1px solid #806943;padding-bottom:4px;margin-top:18px}
-@media(max-width:650px){.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
-@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}</style></head>
-<body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header>
-<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE · 48 RECORDS</div><div class="sub" id="recordCount">48 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
+#loungeSpotifyBar,#rooftopMusicBar{position:absolute;z-index:20;top:auto;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:auto;padding:0;background:none;border:0;box-shadow:none}#rooftopMusicBar[hidden],#loungeSpotifyBar[hidden]{display:none!important}#rooftopMusicBar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 185px)!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(310px,calc(100vw - 28px));}#rooftopMusicBar iframe{display:none;width:100%;height:auto;aspect-ratio:16/9;border:1px solid #806541;background:#080706;box-shadow:0 8px 28px #000b;margin:0}#rooftopMusicBar.open iframe{display:block}#rooftopPlayerClose{display:none;position:absolute;z-index:25;right:8px;top:8px;width:30px;height:30px;padding:0;border:1px solid #d6ad70;border-radius:50%;background:rgba(20,17,13,.96);color:#f4dfc0;font-family:Arial,sans-serif;font-size:20px;font-weight:400;line-height:28px;text-align:center;box-shadow:0 3px 12px #000b;touch-action:manipulation}#rooftopMusicBar.open #rooftopPlayerClose{display:block}@media(max-width:600px){#rooftopMusicBar{top:calc(env(safe-area-inset-top,0px) + 185px)!important;width:min(290px,calc(100vw - 30px));}}#stageTopControls #rooftopMusicTab{background:#17130fe8;color:#f0d5ad;border-color:#b08a55}#stageTopControls #rooftopMusicTab:before{content:none}#rooftopMusicStop{display:none;margin:0 auto 8px;padding:7px 12px;font-size:10px}#rooftopMusicBar.open #rooftopMusicStop{display:block}.lounge-spotify-tab{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #806541;border-radius:24px;background:rgba(20,17,13,.97);color:#e8d9c2;box-shadow:0 5px 18px #0009;font-size:10px;letter-spacing:.08em;white-space:nowrap}.lounge-spotify-tab:before{content:'♫';font-size:15px;color:#d6ad70}.lounge-spotify-tab .tab-track{max-width:145px;overflow:hidden;text-overflow:ellipsis}.lounge-spotify-panel{display:none;width:min(330px,calc(100vw - 28px));margin-bottom:8px;padding:10px 11px;background:rgba(20,17,13,.98);border:1px solid #806541;box-shadow:0 8px 28px #000b;backdrop-filter:blur(8px)}#loungeSpotifyBar.open .lounge-spotify-panel{display:block}.lounge-spotify-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.lounge-spotify-title{font-size:9px;letter-spacing:.18em;color:#d6ad70}.lounge-spotify-top #loungeSpotifyMessage{font-size:11px;color:#d8cbb8;margin-top:3px;line-height:1.4}.lounge-spotify-top button{flex:none;padding:6px 9px;font-size:10px}#loungeSpotifyBar iframe{display:block;width:100%;height:152px;border:0;border-radius:8px;background:#080706}.lounge-spotify-note{font-size:9px;color:#9f9281;margin-top:5px}@media(max-width:600px){#loungeSpotifyBar,#rooftopMusicBar{top:auto;left:50%;right:auto;bottom:10px}#rooftopMusicBar iframe{width:min(320px,calc(100vw - 20px));height:180px}.lounge-spotify-panel{width:min(320px,calc(100vw - 16px))}#loungeSpotifyBar iframe{height:152px}.lounge-spotify-tab{padding:8px 10px;font-size:9px}.lounge-spotify-tab .tab-track{max-width:85px}}.record-player{display:none;margin:18px 0 14px;padding:14px;background:#11100e;border:1px solid #6e5638}.record-player.visible{display:block}.record-player-heading{font-size:10px;letter-spacing:.2em;color:#d6ad70;margin-bottom:9px}.record-player-message{font-size:12px;line-height:1.7;color:#c7baa7;margin-bottom:8px}.record-player iframe{display:none;width:100%;height:352px;border:0;border-radius:10px;background:#080706}.record-player iframe.visible{display:block}.record-player-footnote{font-size:10px;color:#9f9281;line-height:1.6;margin-top:8px}@media(max-width:650px){.record-player{padding:10px}.record-player iframe{height:352px}.dj-player-panel{padding:18px 14px}.dj-video-list{grid-template-columns:1fr;gap:8px}.dj-player-intro{font-size:12px}}
+@media(max-width:600px){header{padding:14px 5vw}.logo{font-size:16px}#stage{height:76vh;min-height:520px}.panel{padding:22px}}@media(max-width:600px){#movePad{bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;right:auto}.move-grid{grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px}.move-btn{width:36px;height:36px}#movePadShow{right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));}}
+#loungeMusic{position:static;z-index:5;align-items:center;gap:5px;padding:8px 6px;background:#17130fe8;border:1px solid #b08a55;border-radius:22px;color:#f0d5ad;font-size:11px;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#loungeMusic .music-dot{width:7px;height:7px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){#loungeMusicFrame{left:50%;top:72px;transform:translateX(-50%);width:min(330px,calc(100% - 20px))}}#loungeMusicMenu{position:absolute;top:62px;left:50%;transform:translateX(-50%);z-index:30;width:min(330px,calc(100% - 28px));padding:12px;background:rgba(20,17,13,.98);border:1px solid #b08a55;box-shadow:0 10px 30px #000c;backdrop-filter:blur(10px);color:#eee5d5}#loungeMusicMenu[hidden]{display:none}.lounge-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;letter-spacing:.2em;color:#d6ad70;padding:2px 4px 9px}.lounge-menu-heading #loungeMenuClose{flex:0 0 26px;width:26px;height:26px;padding:0;border:1px solid #8e7049;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:19px;line-height:22px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.lounge-menu-heading #loungeMenuClose:hover{background:#3a2b1c;color:#fff}.lounge-genre{width:100%;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;text-align:left;padding:10px 7px;background:transparent;border:0;border-top:1px solid #514535;color:#eee5d5}.lounge-genre>span{font-size:10px;color:#b08a55}.lounge-genre strong{font-size:11px;letter-spacing:.08em;font-weight:600}.lounge-genre small{font-size:8px;color:#9f9281;letter-spacing:.05em}.lounge-genre.active{background:#3a2d20;color:#e5bd80}.lounge-menu-actions{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #514535}.lounge-menu-actions button{flex:1;padding:8px 5px;font-size:9px;letter-spacing:.06em}@media(max-width:600px){#loungeMusicMenu{top:58px;width:min(320px,calc(100% - 20px));padding:10px}.lounge-genre{padding:9px 6px}.lounge-genre small{font-size:7px}}#timeOfDayControl{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(18,16,24,.88);border:1px solid #9b7952;border-radius:24px;box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);white-space:nowrap}#timeOfDayControl[hidden],#timeOfDayReopen[hidden]{display:none}#timeOfDayClose{width:22px;height:22px;flex:none;padding:0;border:1px solid #806541;border-radius:50%;background:#211d1a;color:#e8ddcb;font-size:16px;line-height:18px;touch-action:manipulation}#timeOfDayReopen{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:6;padding:7px 12px;border:1px solid #9b7952;border-radius:20px;background:rgba(18,16,24,.9);color:#e8ddcb;font-size:10px;letter-spacing:.08em;box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);touch-action:manipulation}.time-control-label{font-size:8px;letter-spacing:.14em;color:#d6ad70}.time-control-buttons{display:flex;gap:4px}.time-control-buttons button{min-width:42px;padding:6px 8px;border:1px solid #66543e;border-radius:16px;background:#211d1a;color:#e8ddcb;font-size:10px;line-height:1.2;touch-action:manipulation}.time-control-buttons button.active{background:#9a7044;border-color:#e1bb83;color:#fff}@media(max-width:600px){#timeOfDayControl{top:58px;gap:5px;padding:6px 7px}#timeOfDayReopen{top:58px}.time-control-label{font-size:7px}.time-control-buttons{gap:3px}.time-control-buttons button{min-width:36px;padding:6px 5px;font-size:9px}}
+#articleReaderModal{display:none;position:fixed;inset:0;z-index:70;background:rgba(5,5,5,.94);align-items:center;justify-content:center;padding:clamp(8px,2vw,22px)}#articleReaderModal.open{display:flex}.article-reader-panel{position:relative;width:min(920px,100%);height:min(92vh,980px);display:flex;flex-direction:column;background:#171411;border:1px solid #98764c;box-shadow:0 18px 70px #000d;color:#eee5d5}.article-reader-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-bottom:1px solid #5b4934;background:#1d1914}.article-reader-brand{font-size:9px;letter-spacing:.2em;color:#d6ad70}.article-reader-close{width:34px;height:34px;flex:none;padding:0;border:1px solid #92724d;border-radius:50%;background:#2a231b;color:#f5dfbd;font-size:22px;line-height:1}.article-reader-scroll{overflow:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,42px);line-height:1.9}.article-reader-scroll h1,.article-reader-scroll h2,.article-reader-scroll h3{color:#f2e5d2;font-weight:500;line-height:1.45;letter-spacing:.03em}.article-reader-scroll h1{font-size:clamp(22px,4vw,34px);margin:0 0 22px}.article-reader-scroll h2{font-size:clamp(18px,3vw,25px);margin:34px 0 14px;border-bottom:1px solid #665039;padding-bottom:8px}.article-reader-scroll h3{font-size:17px;margin:26px 0 10px}.article-reader-scroll p,.article-reader-scroll li{font-size:14px;color:#d4c8b8}.article-reader-scroll a{color:#d6ad70}.article-reader-scroll img{max-width:100%;height:auto;display:block;margin:20px auto;border:1px solid #54432f}.article-reader-scroll figure{max-width:100%;margin:22px auto}.article-reader-scroll figcaption{font-size:11px;color:#aa9a84;text-align:center}.article-reader-scroll iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;min-height:190px;margin:22px auto;border:0;background:#080706}.article-reader-scroll blockquote{margin:22px 0;padding:8px 18px;border-left:2px solid #b08a55;color:#c7baa7}.article-reader-scroll .wp-block-columns{display:block}.article-reader-status{padding:30px 10px;text-align:center;color:#c6b79e;font-size:13px}.article-reader-fallback{display:inline-block;margin-top:14px;padding:9px 14px;border:1px solid #b08a55;color:#f0d5ad;text-decoration:none;font-size:12px}@media(max-width:600px){#articleReaderModal{padding:0}.article-reader-panel{width:100%;height:100%;max-height:100%;border-left:0;border-right:0}.article-reader-head{padding:10px 13px}.article-reader-scroll{padding:20px 17px}.article-reader-scroll p,.article-reader-scroll li{font-size:13px}.article-reader-scroll iframe{min-height:180px}}</style></head>
+<body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><div class="sub">VIRTUAL RECORD ROOM</div></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><button id="loungeMusicClose" type="button" aria-label="動画を閉じて停止">×</button><div id="loungeMusicVideo" title="VINYL DIG Lounge Music" aria-label="YouTubeラウンジミュージックプレーヤー"></div></div>
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">60 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
-<button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button>
-<button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button>
+<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーの音楽を再生" aria-expanded="false" hidden>♫ ROOFTOP MUSIC <span id="rooftopMusicChevron">▲</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
+<div id="presetPositionTags" aria-label="プリセット位置">
+ <button type="button" data-preset-position="entrance" aria-pressed="false">ENTRANCE</button>
+ <button type="button" data-preset-position="dj" aria-pressed="false">DJ BOOTH</button>
+ <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
+ <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
+ <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
+</div>
+<div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
+<div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
+ <div class="lounge-menu-heading"><span id="musicMenuHeading">SELECT YOUR LOUNGE SOUND</span><button type="button" id="loungeMenuClose" aria-label="選曲メニューを閉じる">×</button></div>
+ <div id="musicGenreList"></div>
+ <div class="lounge-menu-actions"><button type="button" id="loungePlayerVisibility">PLAYER HIDE</button><button type="button" id="loungeMusicStop">STOP MUSIC</button></div>
+</div>
+<aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内Spotifyプレーヤー" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">再生・停止はこのプレーヤー内で各自操作してください。自動再生やサイト全体への音声配信は行いません。<a id="loungeSpotifyOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Spotifyで開く ↗</a></div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside><aside id="rooftopMusicBar" aria-label="ルーフトップバー専用ミュージック" hidden><button type="button" id="rooftopPlayerClose" aria-label="動画プレーヤーを非表示">×</button><iframe id="rooftopMusicPlayer" title="ROOFTOP BAR MUSIC" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></aside></aside>
+
 <div id="movePad" aria-label="移動コントローラー">
- <div class="move-label">MOVE</div>
+ <div class="move-pad-heading"><div class="move-label">MOVE</div><button type="button" id="movePadHide" aria-label="移動コントローラーを非表示">×</button></div>
  <div class="move-grid">
   <span></span><button class="move-btn" data-move="forward" aria-label="前へ">▲</button><span></span>
   <button class="move-btn" data-move="left" aria-label="左へ">◀</button>
@@ -36,9 +55,13 @@
   <button class="move-btn" data-move="right" aria-label="右へ">▶</button>
  </div>
 </div>
+<button type="button" id="movePadShow" aria-label="移動コントローラーを表示" hidden>MOVE</button>
 </section></main>
-<div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
-<div id="djPlayerModal" aria-hidden="true">
+<div id="detail"><div class="panel"><button class="close" onclick="document.querySelector('#detail').style.display='none'">×</button><img class="artwork" id="artwork" alt="レコードジャケット"><div class="artist" id="artist"></div><h2 id="album"></h2><div class="sub" id="year"></div><p id="desc"></p><a class="spotify-link" id="spotifyLink" target="_blank" rel="noopener">Spotifyで聴く ↗</a><a class="apple-link" id="appleLink" target="_blank" rel="noopener">Apple Musicで聴く ↗</a><a class="article-link" id="articleLink" target="_blank" rel="noopener">この記事を読む ↗</a></div></div>
+
+ <div id="articleReaderModal" aria-hidden="true"><section class="article-reader-panel" role="dialog" aria-modal="true" aria-label="VINYL DIG 記事閲覧"><div class="article-reader-head"><div class="article-reader-brand">VINYL DIG · THE ART OF DISCOVERY.</div><button type="button" class="article-reader-close" id="articleReaderClose" aria-label="記事を閉じる">×</button></div><div class="article-reader-scroll" id="articleReaderScroll"><div class="article-reader-status">記事を読み込んでいます…</div></div></section></div>
+
+ <div id="djPlayerModal" aria-hidden="true">
  <div class="dj-player-panel" role="dialog" aria-modal="true" aria-labelledby="djPlayerTitle">
   <button id="djPlayerClose" class="dj-player-close" type="button" aria-label="閉じる">×</button>
   <div class="artist">VINYL DIG · DJ SETS &amp; CULTURE</div>
@@ -57,6 +80,7 @@
   <a class="dj-article-link" href="https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/" target="_blank" rel="noopener">DJ SETS &amp; CULTURE — 記事を読む ↗</a>
  </div>
 </div>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -71,8 +95,9 @@ const records=[
     "#9c745d",
     "生演奏の温度とHip-Hopの感覚が交差するデビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp",
-    "https://open.spotify.com/search/D%E2%80%99Angelo%20Brown%20Sugar",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+    "https://open.spotify.com/album/4HTVABUq8amDUxBv3zJbX4",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "4HTVABUq8amDUxBv3zJbX4"
   ],
   [
     "Mary J. Blige",
@@ -82,8 +107,9 @@ const records=[
     "#65584f",
     "Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg",
-    "https://open.spotify.com/search/Mary%20J.%20Blige%20What%E2%80%99s%20the%20411%3F",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+    "https://open.spotify.com/album/5Q3xLiKnY4ShDuQda7qfg2",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "5Q3xLiKnY4ShDuQda7qfg2"
   ],
   [
     "Aaliyah",
@@ -93,8 +119,9 @@ const records=[
     "#a58b65",
     "余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg",
-    "https://open.spotify.com/search/Aaliyah%20One%20in%20a%20Million",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+    "https://open.spotify.com/album/29PsTzv5LZyzLis2CrzQbl",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "29PsTzv5LZyzLis2CrzQbl"
   ],
   [
     "Maxwell",
@@ -104,8 +131,9 @@ const records=[
     "#8b7665",
     "クラシックSoulの気品を90年代の都会的な感覚で描いた作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg",
-    "https://open.spotify.com/search/Maxwell%20Maxwell%E2%80%99s%20Urban%20Hang%20Suite",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+    "https://open.spotify.com/album/2k5YAxjmAD3DmYtmlrY64p",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "2k5YAxjmAD3DmYtmlrY64p"
   ],
   [
     "Erykah Badu",
@@ -115,8 +143,9 @@ const records=[
     "#887b58",
     "Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png",
-    "https://open.spotify.com/search/Erykah%20Badu%20Baduizm",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/"
+    "https://open.spotify.com/album/59TLJxuiv5pGOBLli1eMDB",
+    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "59TLJxuiv5pGOBLli1eMDB"
   ],
   [
     "Eiichi Ohtaki",
@@ -127,7 +156,9 @@ const records=[
     "永井博のジャケットが音楽の世界へ誘う、シティポップの名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-long-vacation.jpg",
     "https://open.spotify.com/search/Eiichi%20Ohtaki%20A%20LONG%20VACATION",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "05cPxtumQhtpLhPBnnCf3x",
+    "track"
   ],
   [
     "Tatsuro Yamashita",
@@ -138,7 +169,10 @@ const records=[
     "鈴木英人のカバー・イラストレーションも印象的な夏の名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-for-you.jpg",
     "https://open.spotify.com/search/Tatsuro%20Yamashita%20FOR%20YOU",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    null,
+    null,
+    "pqobRu9aR3M"
   ],
   [
     "Sonny Clark",
@@ -148,8 +182,9 @@ const records=[
     "#9b7654",
     "Reid MilesとFrancis WolffによるBlue Note黄金期の象徴的なジャケット。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-cool-struttin.jpg",
-    "https://open.spotify.com/search/Sonny%20Clark%20Cool%20Struttin%E2%80%99",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://open.spotify.com/album/5QVR4qWuQdnyl9j77yMz65",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "5QVR4qWuQdnyl9j77yMz65"
   ],
   [
     "Marvin Gaye",
@@ -159,8 +194,9 @@ const records=[
     "#8b755f",
     "音楽と社会へのまなざしを一枚に刻んだSoulの傑作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-whats-going-on.jpg",
-    "https://open.spotify.com/search/Marvin%20Gaye%20What%E2%80%99s%20Going%20On",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://open.spotify.com/album/1GUfd3GzQ3QMOJwVphnwg0",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "1GUfd3GzQ3QMOJwVphnwg0"
   ],
   [
     "De La Soul",
@@ -170,8 +206,9 @@ const records=[
     "#8a9b69",
     "色彩と遊び心に満ちた、Hip-Hopのジャケット・アートを代表する一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-three-feet.jpg",
-    "https://open.spotify.com/search/De%20La%20Soul%203%20Feet%20High%20and%20Rising",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/"
+    "https://open.spotify.com/album/34LxHI9x14qXUOS8AWRrYD",
+    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "34LxHI9x14qXUOS8AWRrYD"
   ],
   [
     "Mobb Deep",
@@ -181,8 +218,9 @@ const records=[
     "#58544f",
     "Queensbridgeの夜の空気を刻んだ90年代NYヒップホップの金字塔。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-the-infamous-original-cover.jpeg",
-    "https://open.spotify.com/search/Mobb%20Deep%20The%20Infamous",
-    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/"
+    "https://open.spotify.com/album/1cCAb1vN8uUsdfEylVmTLs",
+    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
+    "1cCAb1vN8uUsdfEylVmTLs"
   ],
   [
     "Mobb Deep",
@@ -192,8 +230,9 @@ const records=[
     "#9b6339",
     "Prodigyの未発表ヴォーカルを受け継ぎ、HavocとThe Alchemistが制作した作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-infinite-album-artwork.jpeg",
-    "https://open.spotify.com/search/Mobb%20Deep%20INFINITE",
-    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/"
+    "https://open.spotify.com/album/6vmyn1RL0oHkJhXM9hG7m3",
+    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
+    "6vmyn1RL0oHkJhXM9hG7m3"
   ],
   [
     "Curtis Mayfield",
@@ -203,8 +242,9 @@ const records=[
     "#bd7d8c",
     "映画の枠を超え、後のHip-Hopにも影響を与えたソウルの傑作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/curtis-mayfield-super-fly-original-artwork.jpeg",
-    "https://open.spotify.com/search/Curtis%20Mayfield%20Super%20Fly",
-    "https://vinyldigstore.wordpress.com/2026/11/26/curtis-mayfield-super-fly-1972-vinyl-dig/"
+    "https://open.spotify.com/album/5ljIGCRRvS48V4ADzPGav2",
+    "https://vinyldigstore.wordpress.com/2026/11/26/curtis-mayfield-super-fly-1972-vinyl-dig/",
+    "5ljIGCRRvS48V4ADzPGav2"
   ],
   [
     "Mariya Takeuchi",
@@ -214,8 +254,9 @@ const records=[
     "#557e9c",
     "山下達郎のプロデュースで生まれた1984年のシティポップ作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mariya-takeuchi-variety-vinyl.jpg",
-    "https://open.spotify.com/search/Mariya%20Takeuchi%20VARIETY",
-    "https://vinyldigstore.wordpress.com/2026/11/24/mariya-takeuchi-variety-city-pop-vinyl-dig/"
+    "https://open.spotify.com/album/3CBcuIFKPBBTHy7wLfGudH",
+    "https://vinyldigstore.wordpress.com/2026/11/24/mariya-takeuchi-variety-city-pop-vinyl-dig/",
+    "3CBcuIFKPBBTHy7wLfGudH"
   ],
   [
     "Bob James",
@@ -225,8 +266,9 @@ const records=[
     "#b18b51",
     "「Nautilus」がヒップホップのサンプリング史へ渡した音。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/bob-james-one-original-vinyl-cover.jpg",
-    "https://open.spotify.com/search/Bob%20James%20One",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://open.spotify.com/album/0Q1K5QNSkYQgnBOOwImTDp",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "0Q1K5QNSkYQgnBOOwImTDp"
   ],
   [
     "Herbie Hancock",
@@ -236,8 +278,9 @@ const records=[
     "#b56a35",
     "ジャズとファンクが出会い、グルーヴを手にした歴史的アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/03ec0cc4-866e-480c-821e-72967a15b2ba.jpeg",
-    "https://open.spotify.com/search/Herbie%20Hancock%20Head%20Hunters",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+    "https://open.spotify.com/album/5fmIolILp5NAtNYiRPjhzA",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "5fmIolILp5NAtNYiRPjhzA"
   ],
   [
     "A Tribe Called Quest",
@@ -247,8 +290,9 @@ const records=[
     "#b5a17a",
     "ジャズの質感とヒップホップのビートが溶け合うクラシック。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-the-low-end-theory.jpg",
-    "https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20The%20Low%20End%20Theory",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/1p12OAWwudgMqfMzjMvl2a",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "1p12OAWwudgMqfMzjMvl2a"
   ],
   [
     "Roy Ayers Ubiquity",
@@ -258,8 +302,10 @@ const records=[
     "#c28a43",
     "柔らかなヴァイブと心地よいリズム。Herbie Hancock特集の次に掘りたい一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg",
-    "https://open.spotify.com/search/Roy%20Ayers%20Ubiquity%20Everybody%20Loves%20the%20Sunshine",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+    "https://open.spotify.com/album/4nqut96tZjF7mRDpyBLIF5",
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "4nqut96tZjF7mRDpyBLIF5",
+    "4nqut96tZjF7mRDpyBLIF5"
   ],
   [
     "Herbie Hancock",
@@ -270,7 +316,9 @@ const records=[
     "『Head Hunters』の次に聴きたい、Mike Clarkを迎えたジャズ・ファンクの推進力。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/herbie-hancock-thrust.jpg",
     "https://open.spotify.com/search/Herbie%20Hancock%20Thrust",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "1Aix42Q7mxGLMDglHhIOg3",
+    "track"
   ],
   [
     "The Headhunters",
@@ -281,7 +329,9 @@ const records=[
     "Herbie Hancockのバンドから発展したThe Headhuntersのグルーヴ。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/the-headhunters-survival-of-the-fittest.jpg",
     "https://open.spotify.com/search/The%20Headhunters%20Survival%20of%20the%20Fittest",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "1Hd1LiHrVX7lWEXiZZQZgY",
+    "track"
   ],
   [
     "Lonnie Liston Smith & The Cosmic Echoes",
@@ -291,8 +341,9 @@ const records=[
     "#7d8b9a",
     "スピリチュアル・ジャズからフロアへ広がるコズミックな一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lonnie-liston-smith-expansions.jpg.png",
-    "https://open.spotify.com/search/Lonnie%20Liston%20Smith%20%26%20The%20Cosmic%20Echoes%20Expansions",
-    "https://vinyldigstore.wordpress.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/"
+    "https://open.spotify.com/album/7p96a8I3q2MRN5Ely3WiVm",
+    "https://vinyldigstore.wordpress.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/",
+    "7p96a8I3q2MRN5Ely3WiVm"
   ],
   [
     "Gang Starr",
@@ -302,8 +353,9 @@ const records=[
     "#4c4e52",
     "DJ Premierのサンプル選びとGuruの言葉が生む、硬質なNYサウンド。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gang-starr-daily-operation.jpg",
-    "https://open.spotify.com/search/Gang%20Starr%20Daily%20Operation",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/74DwNAuirHLDLVLrBQAnVg",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "74DwNAuirHLDLVLrBQAnVg"
   ],
   [
     "Black Sheep",
@@ -314,7 +366,9 @@ const records=[
     "遊び心と独特のキャラクターが光るNative Tonguesのクラシック。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/black-sheep-a-wolf-in-sheeps-clothing.jpg",
     "https://open.spotify.com/search/Black%20Sheep%20A%20Wolf%20in%20Sheep%E2%80%99s%20Clothing",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "0kpSlAvewI5lkdk1Mpqazp",
+    "track"
   ],
   [
     "Eric B. & Rakim",
@@ -324,8 +378,9 @@ const records=[
     "#688b65",
     "Rakimの革新的なフロウとEric B.のサンプル感覚を刻んだデビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-paid-in-full.jpg",
-    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Paid%20in%20Full",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/3miZDfDnP7SmOXAJXWdFmz",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "3miZDfDnP7SmOXAJXWdFmz"
   ],
   [
     "Nas",
@@ -335,8 +390,9 @@ const records=[
     "#a16a58",
     "Queensbridgeの日常を鮮烈に描いた、90年代NYヒップホップの金字塔。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/nas-illmatic-front-cover.jpg",
-    "https://open.spotify.com/search/Nas%20Illmatic",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/3kEtdS2pH6hKcMU9Wioob1",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "3kEtdS2pH6hKcMU9Wioob1"
   ],
   [
     "Wu-Tang Clan",
@@ -346,8 +402,9 @@ const records=[
     "#9a8044",
     "荒々しいビートと9人のMCの個性が交差するWu-Tangの原点。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/wu-tang-clan-enter-the-wu-tang-36-chambers.jpg",
-    "https://open.spotify.com/search/Wu-Tang%20Clan%20Enter%20the%20Wu-Tang%20(36%20Chambers)",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/7otEvlhYLzpqiaxq3dT4Lg",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "7otEvlhYLzpqiaxq3dT4Lg"
   ],
   [
     "GZA",
@@ -357,8 +414,9 @@ const records=[
     "#557a89",
     "冷たい空気感と緻密な言葉。Wu-Tang世界の奥へ潜るソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gza-liquid-swords.webp",
-    "https://open.spotify.com/search/GZA%20Liquid%20Swords",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/3k8xoyOXkGgZxUKgpmxz4P",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "3k8xoyOXkGgZxUKgpmxz4P"
   ],
   [
     "Ghostface Killah",
@@ -368,8 +426,9 @@ const records=[
     "#7e6b4f",
     "ソウルの色とドラマのような語り口が広がるWu-Tangソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ghostface-killah-ironman.jpg",
-    "https://open.spotify.com/search/Ghostface%20Killah%20Ironman",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://open.spotify.com/album/4hSiiHafBJ6UxO7XDvylSG",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "4hSiiHafBJ6UxO7XDvylSG"
   ],
   [
     "A Tribe Called Quest",
@@ -379,8 +438,9 @@ const records=[
     "#8b785b",
     "ジャズの断片と低音のグルーヴを磨き上げた3作目。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-midnight-marauders.webp",
-    "https://open.spotify.com/search/A%20Tribe%20Called%20Quest%20Midnight%20Marauders",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://open.spotify.com/album/4v5x3Oo3UjQ9YmF3hRAip5",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "4v5x3Oo3UjQ9YmF3hRAip5"
   ],
   [
     "Pete Rock & CL Smooth",
@@ -390,8 +450,9 @@ const records=[
     "#9f8251",
     "ジャズやソウルの断片が温かく厚みのあるビートへ変わる一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/pete-rock-cl-smooth-mecca-and-the-soul-brother.jpg",
-    "https://open.spotify.com/search/Pete%20Rock%20%26%20CL%20Smooth%20Mecca%20and%20the%20Soul%20Brother",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/2AgTKAULjbHpqqtyI53hdp",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "2AgTKAULjbHpqqtyI53hdp"
   ],
   [
     "EPMD",
@@ -401,8 +462,9 @@ const records=[
     "#5e554b",
     "EPMDの3作目。余白を生かしたファンクのビートと、Erick Sermon、Parrish Smithのタイトなラップが光る。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/epmd-business-as-usual.jpg",
-    "https://open.spotify.com/search/EPMD%20Business%20As%20Usual",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/"
+    "https://open.spotify.com/album/4InIe7DN4J5mIXYVlxDD7r",
+    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "4InIe7DN4J5mIXYVlxDD7r"
   ],
   [
     "Run-D.M.C.",
@@ -413,7 +475,9 @@ const records=[
     "『Nautilus』のドラム・ブレイクがヒップホップへ姿を変えた「Beats to the Rhyme」を収録。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/run-dmc-tougher-than-leather.jpg",
     "https://open.spotify.com/search/Run-D.M.C.%20Tougher%20Than%20Leather",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "283Ehf551EhLxWZuiUnbCw",
+    "track"
   ],
   [
     "Eric B. & Rakim",
@@ -423,8 +487,9 @@ const records=[
     "#d6cbb5",
     "サンプルを重ねてリズムを組み上げる、Eric B. & Rakimのセカンド・アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-follow-the-leader.jpg",
-    "https://open.spotify.com/search/Eric%20B.%20%26%20Rakim%20Follow%20the%20Leader",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://open.spotify.com/album/42p4dRDB24b9mvBmMb0QR9",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "42p4dRDB24b9mvBmMb0QR9"
   ],
   [
     "Main Source",
@@ -434,8 +499,9 @@ const records=[
     "#a65b99",
     "「Live at the Barbeque」にNasも参加。90年代初頭のNYヒップホップを象徴する一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/main-source-breaking-atoms.jpg",
-    "https://open.spotify.com/search/Main%20Source%20Breaking%20Atoms",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/"
+    "https://open.spotify.com/album/2N3iLgnskfrIgGeSc13Ofl",
+    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "2N3iLgnskfrIgGeSc13Ofl"
   ],
   [
     "The Ahmad Jamal Trio",
@@ -445,8 +511,9 @@ const records=[
     "#d3a54c",
     "Nas「The World Is Yours」のサンプル元“I Love Music”を収録したジャズ・アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ahmad-jamal-trio-the-awakening.png",
-    "https://open.spotify.com/search/The%20Ahmad%20Jamal%20Trio%20The%20Awakening",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+    "https://open.spotify.com/album/2lM0Tamy6fq04pPCcPOZ8B",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "2lM0Tamy6fq04pPCcPOZ8B"
   ],
   [
     "Ronnie Foster",
@@ -456,8 +523,9 @@ const records=[
     "#76548a",
     "“Mystic Brew”のオルガンとグルーヴがA Tribe Called QuestへつながるBlue Note作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ronnie-foster-two-headed-freap.jpg",
-    "https://open.spotify.com/search/Ronnie%20Foster%20Two-Headed%20Freap",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+    "https://open.spotify.com/album/7exYh8fB8vrQ9FM0zAuOLk",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "7exYh8fB8vrQ9FM0zAuOLk"
   ],
   [
     "Lou Reed",
@@ -467,8 +535,9 @@ const records=[
     "#7d837f",
     "“Walk on the Wild Side”のベースラインがA Tribe Called Quest「Can I Kick It?」へつながる。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lou-reed-transformer.jpg",
-    "https://open.spotify.com/search/Lou%20Reed%20Transformer",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/"
+    "https://open.spotify.com/album/3JKDzf9F11y9kjWnehKna1",
+    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "3JKDzf9F11y9kjWnehKna1"
   ],
   [
     "Donald Byrd",
@@ -479,7 +548,9 @@ const records=[
     "Larry MizellがプロデュースしたBlue Noteのジャズ・ファンク名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/donald-byrd-black-byrd.jpg",
     "https://open.spotify.com/search/Donald%20Byrd%20Black%20Byrd",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "0uSQuzxjrBRLLKx1Zzb9xD",
+    "album"
   ],
   [
     "Raekwon",
@@ -489,8 +560,10 @@ const records=[
     "#bb6742",
     "Wu-Tangの物語性をさらに深める、Raekwonのソロ・デビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/raekwon-only-built-4-cuban-linx.jpg",
-    "https://open.spotify.com/search/Raekwon%20Only%20Built%204%20Cuban%20Linx%E2%80%A6",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/7btiyhWzUfzxN3ijSiBpC8",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "7btiyhWzUfzxN3ijSiBpC8",
+    "7btiyhWzUfzxN3ijSiBpC8"
   ],
   [
     "Method Man",
@@ -500,8 +573,9 @@ const records=[
     "#454c50",
     "深く響く声と独特の存在感。Wu-Tangの世界から広がるMethod Manのソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/method-man-tical.jpg",
-    "https://open.spotify.com/search/Method%20Man%20Tical",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/46aDAIGFo18w04DFCaDCVi",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "46aDAIGFo18w04DFCaDCVi"
   ],
   [
     "Melvin Bliss",
@@ -512,7 +586,10 @@ const records=[
     "Wu-Tang Clan「Bring da Ruckus」のドラムブレイクにつながる、サンプリング史の重要な7インチ。",
     "https://propermusic.com/cdn/shop/files/0840401711828_7B02_7D.jpg?v=1739959002&width=1024",
     "https://open.spotify.com/search/Melvin%20Bliss%20Synthetic%20Substitution",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    null,
+    null,
+    "aPw0ua8U6fc"
   ],
   [
     "The Dramatics",
@@ -522,8 +599,10 @@ const records=[
     "#b77a39",
     "「In the Rain」を収録。Wu-Tangのサンプル元をたどるソウル・アルバム。",
     "https://www.joesalbums.com/cdn/shop/files/Dramatics-The-Whatcha-See-Is-Whatcha-Get_1200x1200.jpg?v=1703085969",
-    "https://open.spotify.com/search/The%20Dramatics%20Whatcha%20See%20Is%20Whatcha%20Get",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/2prDwYfY15867uHGXEClx6",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "2prDwYfY15867uHGXEClx6",
+    "track"
   ],
   [
     "Syl Johnson",
@@ -533,8 +612,9 @@ const records=[
     "#8d9a62",
     "「Different Strokes」を収録。Wu-Tangの「Shame on a Nigga」へつながるファンク・ソウル。",
     "https://i.scdn.co/image/ab67616d0000b2730508aac1219522aeb05d1582",
-    "https://open.spotify.com/search/Syl%20Johnson%20Dresses%20Too%20Short",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/4CqGfJ9fUZKbLTHVsPjYmN",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "4CqGfJ9fUZKbLTHVsPjYmN"
   ],
   [
     "Thelonious Monk",
@@ -544,8 +624,10 @@ const records=[
     "#d9c78e",
     "「Black and Tan Fantasy」の原曲をたどる一枚。Monkのピアノで聴くEllington作品集。",
     "https://londonjazzcollector.wordpress.com/wp-content/uploads/2012/08/thelonious-monk-plays-duke-ellington-rlp12-201-front-1920pc-ljc.jpg?w=640",
-    "https://open.spotify.com/search/Thelonious%20Monk%20Plays%20Duke%20Ellington",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/02k3dZzFwBzcUk2ybEnDVb",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "02k3dZzFwBzcUk2ybEnDVb",
+    "track"
   ],
   [
     "The Charmels",
@@ -555,8 +637,10 @@ const records=[
     "#8c7859",
     "「C.R.E.A.M.」の印象的なソウル・サンプル。Voltの45回転シングル。",
     "https://i1.sndcdn.com/artworks-000068117844-sx4v0y-t1080x1080.jpg",
-    "https://open.spotify.com/search/The%20Charmels%20As%20Long%20As%20I%27ve%20Got%20You",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/2tzTVxgsdFyPJLKjdoyVst",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "2tzTVxgsdFyPJLKjdoyVst",
+    "track"
   ],
   [
     "Jimmy Spicer",
@@ -567,7 +651,10 @@ const records=[
     "Wu-Tang「C.R.E.A.M.」のサンプル接点として紹介された初期Hip-Hopの一枚。",
     "https://i.scdn.co/image/ab67616d0000b273aa749aa8037c768df4294410",
     "https://open.spotify.com/search/Jimmy%20Spicer%20Money%20Dollar%20Bill%20Yall",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    null,
+    null,
+    "YN6CGTwXUus"
   ],
   [
     "Wendy Rene",
@@ -577,8 +664,10 @@ const records=[
     "#b5a28a",
     "「Tearz」のサンプル元。Memphis Soulの切なさが刻まれた一曲。",
     "https://cdn1.dustygroove.org/images/products/r/rene_wendy~_afterlaug_101b.jpg",
-    "https://open.spotify.com/search/Wendy%20Rene%20After%20Laughter%20Comes%20Tears",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/track/79bPWoYkl9xOIfDjFBWDRY",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "79bPWoYkl9xOIfDjFBWDRY",
+    "track"
   ],
   [
     "Gladys Knight & The Pips",
@@ -588,9 +677,24 @@ const records=[
     "#9a6b7d",
     "「Can It Be All So Simple」のサンプル元として紹介されたBuddahの7インチ。",
     "https://cdn11.bigcommerce.com/s-4tttfnu09c/products/504637/images/2614305/NC5qcGVn__36933.1696974573.386.513.jpg?c=1",
-    "https://open.spotify.com/search/Gladys%20Knight%20The%20Pips%20The%20Way%20We%20Were%20Try%20to%20Remember",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/"
+    "https://open.spotify.com/album/3kexGfag0ZcQbWOhvgpfqo",
+    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "3kexGfag0ZcQbWOhvgpfqo",
+    "3kexGfag0ZcQbWOhvgpfqo"
   ]
+  ,
+  ["D’Angelo","Brown Sugar","1995","R&B","#9c745d","生演奏の温度とHip-Hopの感覚が交差するデビュー作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp?w=1000","https://open.spotify.com/track/7rt0kEDWRg3pgTZJKuszoE","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "7rt0kEDWRg3pgTZJKuszoE", "track"],
+  ["Mary J. Blige","What’s the 411?","1992","R&B / HIP-HOP","#65584f","Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411-album-cover.jpg?w=768","https://open.spotify.com/track/0v1p5iQIzXJu4CiNwcvMvl","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0v1p5iQIzXJu4CiNwcvMvl", "track"],
+  ["Aaliyah","One in a Million","1996","R&B","#a58b65","余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg?w=1024","https://open.spotify.com/track/60h6d9KbSEqZy1OKvUMh3Z","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "60h6d9KbSEqZy1OKvUMh3Z", "track"],
+  ["Maxwell","Maxwell’s Urban Hang Suite","1996","NEO SOUL","#8b7665","クラシックSoulの気品を90年代の都会的な感覚で描いた作品。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg?w=1024","https://open.spotify.com/track/4Z8Jy4yzLJt2F0iJ5zK9Hg","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "4Z8Jy4yzLJt2F0iJ5zK9Hg", "track"],
+  ["Erykah Badu","Baduizm","1997","NEO SOUL","#887b58","Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png?w=1000","https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0tNuJpBgtE65diL6Q8Q7fI", "track"],
+  ["2Pac","Me Against the World","1995","HIP-HOP","#9b7654","内省的なリリックとソウルフルなサウンドが結実した2Pacの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-me-against-the-world.jpg.webp","https://open.spotify.com/album/3OrucS4sHv6Bl9GS4rafEk","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","3OrucS4sHv6Bl9GS4rafEk"],
+  ["2Pac","All Eyez on Me","1996","HIP-HOP","#8c694e","西海岸ヒップホップのスケールを押し広げたダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-all-eyez-on-me.jpg","https://open.spotify.com/album/4CzT5ueFBRpbILw34HQYxi","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","4CzT5ueFBRpbILw34HQYxi"],
+  ["The Notorious B.I.G.","Ready to Die","1994","HIP-HOP","#5d5148","Brooklynの物語を鮮烈に刻んだデビュー・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-ready-to-die.jpg","https://open.spotify.com/album/2HTbQ0RHwukKVXAlTmCZP2","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","2HTbQ0RHwukKVXAlTmCZP2"],
+  ["The Notorious B.I.G.","Life After Death","1997","HIP-HOP","#78604a","生前最後に完成した壮大なダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-life-after-death.jpg.webp","https://open.spotify.com/album/7dRdaGSxgcBdJnrOviQRuB","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","7dRdaGSxgcBdJnrOviQRuB"],
+  ["Digital Underground","Sex Packets","1990","HIP-HOP","#8b7655","遊び心とファンクが炸裂するDigital Undergroundの代表作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sex-packets.jpg","https://open.spotify.com/album/1qUuOtsaAWlD6D83AebzD0","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","1qUuOtsaAWlD6D83AebzD0"],
+  ["Digital Underground","This Is an E.P. Release","1991","HIP-HOP","#a17c55","短編ながらグループのユーモアとサンプリング感覚が詰まったEP。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-this-is-an-ep-release.jpg","https://open.spotify.com/track/4MxieZEn96fuf3l9hpYED8","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","4MxieZEn96fuf3l9hpYED8","track"],
+  ["Digital Underground","Sons of the P","1991","HIP-HOP","#9a7350","P-Funkの影響を大胆に広げたグルーヴィーな一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sons-of-the-p.jpg.webp","https://open.spotify.com/track/7EILm5QWe9DmGNhUnJ8XPE","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","7EILm5QWe9DmGNhUnJ8XPE","track"]
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
@@ -601,20 +705,453 @@ cssRenderer.domElement.style.pointerEvents='none';
 cssRenderer.domElement.style.zIndex='2';
 stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
+const sideShelfObjects=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);scene.add(new THREE.HemisphereLight(0xffdfb0,0x21170f,2));const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
-const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+// Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
+const musicAccentLights=[];
+const boothPendantLights=[];
+for(const x of [-4.7,4.7]){const light=new THREE.PointLight(0xffb86b,0,8,2);light.position.set(x,3.0,-2.15);room.add(light);musicAccentLights.push(light);}
+const boothAccentLight=new THREE.PointLight(0xffc77d,0,6,2);boothAccentLight.position.set(0,4.7,-2.8);room.add(boothAccentLight);function cube(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);room.add(o);return o}
+
+// SECOND FLOOR — ROOFTOP BAR, an open Monaco-inspired night terrace.
+const rooftop=new THREE.Group();scene.add(rooftop);
+const roofMat=new THREE.MeshStandardMaterial({color:0x29262a,roughness:.72,metalness:.18});
+const railMat=new THREE.MeshStandardMaterial({color:0x252329,roughness:.28,metalness:.72});
+const railGlass=new THREE.MeshStandardMaterial({color:0x9bb8c8,roughness:.16,metalness:.12,transparent:true,opacity:.22});
+const roofGold=new THREE.MeshStandardMaterial({color:0xc59a58,metalness:.72,roughness:.28,emissive:0x4a260b,emissiveIntensity:.35});
+const roofNeon=new THREE.MeshStandardMaterial({color:0xd8ad6b,emissive:0xb77a32,emissiveIntensity:.72});
+function roofBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
+function roofCylinder(rt,rb,h,x,y,z,mat){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,20),mat);m.position.set(x,y,z);rooftop.add(m);return m;}
+const roofBase=roofBox(21.5,.38,60.5,0,7.25,5.5,roofMat);
+// White Calacatta-inspired marble finish for the rooftop terrace floor.
+const marbleCanvas=document.createElement('canvas');marbleCanvas.width=512;marbleCanvas.height=512;
+const marbleCtx=marbleCanvas.getContext('2d');
+marbleCtx.fillStyle='#eeeae2';marbleCtx.fillRect(0,0,512,512);
+marbleCtx.lineCap='round';marbleCtx.lineJoin='round';
+for(let i=0;i<13;i++){
+ const x=-100+i*57;
+ marbleCtx.beginPath();marbleCtx.moveTo(x,0);
+ marbleCtx.bezierCurveTo(x+65,115,x-55,210,x+35,310);
+ marbleCtx.bezierCurveTo(x+75,390,x-5,445,x+60,512);
+ marbleCtx.strokeStyle=i%3===0?'rgba(151,151,148,.28)':'rgba(177,174,167,.22)';
+ marbleCtx.lineWidth=i%4===0?3.2:1.5;marbleCtx.stroke();
+ if(i%3===0){marbleCtx.beginPath();marbleCtx.moveTo(x+8,185);marbleCtx.quadraticCurveTo(x+70,205,x+102,250);marbleCtx.strokeStyle='rgba(166,163,157,.18)';marbleCtx.lineWidth=1.2;marbleCtx.stroke();}
+}
+const marbleTexture=new THREE.CanvasTexture(marbleCanvas);marbleTexture.colorSpace=THREE.SRGBColorSpace;marbleTexture.wrapS=THREE.RepeatWrapping;marbleTexture.wrapT=THREE.RepeatWrapping;marbleTexture.repeat.set(2,5);
+const marbleFloorMat=new THREE.MeshStandardMaterial({map:marbleTexture,color:0xffffff,roughness:.34,metalness:.04});
+const marbleFloor=new THREE.Mesh(new THREE.PlaneGeometry(21.42,60.42),marbleFloorMat);marbleFloor.rotation.x=-Math.PI/2;marbleFloor.position.set(0,7.443,5.5);rooftop.add(marbleFloor);
+for(const x of [-10.4,10.4]){roofBox(.16,1.35,60,x,8.05,5.5,railMat);roofBox(.12,.9,59.7,x,8.02,5.5,railGlass);}
+for(const z of [-24.35,35.35]){roofBox(21,.16,.16,0,8.05,z,railMat);roofBox(20.7,.9,.12,0,8.02,z,railGlass);}
+// A glowing sign is built from simple geometry to stay crisp on mobile WebGL.
+const roofBar=roofBox(7.4,1.05,1.35,-5.5,7.95,9.2,roofGold);
+roofBox(7.7,.13,1.55,-5.5,8.55,9.2,roofMat);
+for(let i=0;i<4;i++){const x=-8.1+i*1.72;roofCylinder(.2,.22,1.05,x,7.9,7.6,railMat);roofCylinder(.23,.23,.08,x,8.47,7.6,roofGold);}
+// Luxury bar frontage: dark walnut ribs, fine brass inlay and a continuous foot rail.
+roofBox(7.18,.78,.10,-5.5,7.98,9.91,railMat);
+for(let i=0;i<13;i++){
+ const x=-8.82+i*.553;
+ roofBox(.035,.70,.035,x,7.98,9.99,roofGold);
+}
+roofBox(7.42,.055,.12,-5.5,7.52,9.99,roofGold);
+roofBox(7.42,.055,.12,-5.5,8.40,9.99,roofGold);
+roofBox(7.55,.075,.16,-5.5,7.34,10.15,roofGold);
+// Compact back-bar shelving and softly glowing bottle silhouettes.
+for(const y of [8.15,8.72,9.28]){
+ roofBox(3.9,.075,.48,-5.5,y,8.10,roofGold);
+ roofBox(3.9,.045,.40,-5.5,y+.09,8.10,railMat);
+}
+for(let i=0;i<9;i++){
+ const x=-7.2+i*.43,h=.34+(i%3)*.10;
+ roofCylinder(.075,.085,h,x,8.15+h/2,8.12,roofGold);
+ roofCylinder(.045,.055,.10,x,8.15+h+.05,8.12,roofNeon);
+}
+// REAL BARWARE — detailed bottles, glassware and service tools on the marble counter.
+const barBottleGlass=new THREE.MeshPhysicalMaterial({color:0x5b9b78,roughness:.22,metalness:.04,transparent:true,opacity:.92,clearcoat:.85});
+const barBottleAmber=new THREE.MeshPhysicalMaterial({color:0x9a5725,roughness:.24,metalness:.03,transparent:true,opacity:.94,clearcoat:.8});
+const barBottleClear=new THREE.MeshPhysicalMaterial({color:0xc8d8d1,roughness:.12,metalness:.02,transparent:true,opacity:.58,clearcoat:1});
+const barLabelMat=new THREE.MeshStandardMaterial({color:0xe8dfc8,roughness:.72});
+const barGlassMat=new THREE.MeshPhysicalMaterial({color:0xd9edf0,roughness:.08,metalness:0,transparent:true,opacity:.34,side:THREE.DoubleSide,clearcoat:1});
+const barDrinkMat=new THREE.MeshStandardMaterial({color:0xc68a45,roughness:.22,metalness:.02});
+const barMetal=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.26,metalness:.78});
+function addBarBottle(x,z,mat,scale=1){
+ const g=new THREE.Group();g.position.set(x,8.62,z);g.scale.setScalar(scale);rooftop.add(g);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.48,20),mat);body.position.y=.25;g.add(body);
+ const shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.045,.105,.12,20),mat);shoulder.position.y=.55;g.add(shoulder);
+ const neck=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.16,16),mat);neck.position.y=.68;g.add(neck);
+ const lip=new THREE.Mesh(new THREE.CylinderGeometry(.052,.052,.035,16),mat);lip.position.y=.78;g.add(lip);
+ const cap=new THREE.Mesh(new THREE.CylinderGeometry(.039,.039,.075,16),barMetal);cap.position.y=.835;g.add(cap);
+ const label=new THREE.Mesh(new THREE.CylinderGeometry(.106,.106,.17,20),barLabelMat);label.position.y=.27;g.add(label);
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.109,.109,.018,20),barMetal);band.position.y=.37;g.add(band);
+ return g;
+}
+function addBarHighball(x,z){
+ const g=new THREE.Group();g.position.set(x,8.62,z);rooftop.add(g);
+ const pts=[new THREE.Vector2(.075,0),new THREE.Vector2(.09,.015),new THREE.Vector2(.105,.28),new THREE.Vector2(.10,.30)];
+ const cup=new THREE.Mesh(new THREE.LatheGeometry(pts,24),barGlassMat);g.add(cup);
+ const drink=new THREE.Mesh(new THREE.CylinderGeometry(.088,.082,.12,24),barDrinkMat);drink.position.y=.105;g.add(drink);
+ for(let i=0;i<3;i++){const ice=new THREE.Mesh(new THREE.BoxGeometry(.045,.045,.045),barGlassMat);ice.position.set(-.025+i*.035,.18,.015);ice.rotation.set(.2*i,.4*i,.25);g.add(ice);}
+ return g;
+}
+function addBarCoupe(x,z){
+ const g=new THREE.Group();g.position.set(x,8.62,z);rooftop.add(g);
+ const bowlPts=[new THREE.Vector2(0,.12),new THREE.Vector2(.04,.13),new THREE.Vector2(.17,.25),new THREE.Vector2(.19,.29),new THREE.Vector2(.18,.30)];
+ const bowl=new THREE.Mesh(new THREE.LatheGeometry(bowlPts,28),barGlassMat);g.add(bowl);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.20,12),barGlassMat);stem.position.y=.02;g.add(stem);
+ const foot=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.012,24),barGlassMat);foot.position.y=-.085;g.add(foot);
+ const drink=new THREE.Mesh(new THREE.CylinderGeometry(.145,.10,.035,28),barDrinkMat);drink.position.y=.225;g.add(drink);
+ return g;
+}
+// Premium spirits arranged in a compact service cluster, clear of the bartender's silhouette.
+addBarBottle(-8.15,9.18,barBottleAmber,.92);
+addBarBottle(-7.55,9.18,barBottleGlass,.96);
+addBarBottle(-6.95,9.18,barBottleClear,.90);
+addBarBottle(-4.05,9.18,barBottleAmber,.94);
+addBarHighball(-5.95,9.45);
+addBarHighball(-5.48,9.45);
+addBarCoupe(-4.95,9.43);
+// Brass bar spoon and cocktail strainer laid neatly beside the glasses.
+const barSpoon=roofBox(.025,.018,.48,-4.38,8.64,9.42,barMetal);barSpoon.rotation.y=.22;
+roofCylinder(.12,.12,.025,-4.35,8.65,9.12,barMetal);
+// Small garnish tray with citrus accents adds a lived-in service detail.
+roofBox(.68,.035,.34,-7.05,8.65,9.62,barMetal);
+for(const [x,z,color] of [[-7.25,9.60,0xd9a83e],[-7.02,9.60,0xd9a83e],[-6.79,9.60,0x6d9b48]]){
+ const fruit=new THREE.Mesh(new THREE.SphereGeometry(.085,14,10),new THREE.MeshStandardMaterial({color,roughness:.62}));fruit.position.set(x,8.73,z);rooftop.add(fruit);
+}
+
+// Warm brass pendant lamps above the bar, kept clear of the central sightline.
+for(const x of [-7.5,-5.5,-3.5]){
+ roofCylinder(.045,.045,1.05,x,9.65,9.05,railMat);
+ roofCylinder(.32,.12,.16,x,9.08,9.05,roofGold);
+ const lamp=new THREE.PointLight(0xffc987,2.1,5,2);lamp.position.set(x,8.98,9.05);rooftop.add(lamp);
+}
+// Architectural planters along the outer edges, positioned clear of the new lounge seating.
+for(const [x,z] of [[-9.0,-5],[9.0,-5],[-9.0,22],[9.0,22],[-9.0,32],[9.0,32]]){
+ roofBox(1.25,.62,1.35,x,7.72,z,railMat);
+ roofBox(1.30,.07,1.40,x,8.05,z,roofGold);
+ const shrub=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),new THREE.MeshStandardMaterial({color:0x31503b,roughness:.82}));
+ shrub.position.set(x,8.58,z);rooftop.add(shrub);
+ const uplight=new THREE.PointLight(0xffc987,.8,3,2);uplight.position.set(x,8.25,z);rooftop.add(uplight);
+}
+// Fine brass floor lines subtly define the lounge zones.
+for(const z of [-4,8,20,32]){
+ roofBox(18,.018,.035,0,7.455,z,roofGold);
+}
+// Balanced lounge layout: paired tables and sofas along both sides, with a wide central promenade.
+for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
+ roofCylinder(.62,.62,.16,x,7.55,z,roofGold);
+ roofCylinder(.055,.055,.82,x,7.98,z,railMat);
+ roofBox(1.65,.16,.9,x,8.43,z,roofMat);
+ roofCylinder(.055,.055,.28,x+.42,8.65,z,railGlass);
+ roofCylinder(.045,.045,.08,x+.42,8.82,z,roofNeon);
+}
+// PAIRED LOUNGE ZONES — low cream sofas face the central promenade; the middle stays open.
+const sofaFabric=new THREE.MeshStandardMaterial({color:0xd9cbb7,roughness:.88});
+const sofaCushion=new THREE.MeshStandardMaterial({color:0xf0e8da,roughness:.94});
+const sofaWalnut=new THREE.MeshStandardMaterial({color:0x493326,roughness:.52,metalness:.08});
+for(const side of [-1,1]){
+ for(const z of [0,14,28]){
+  // Long low seat, backrest and two compact arms; mirrored on both sides.
+  roofBox(1.12,.34,3.25,side*8.35,7.72,z,sofaFabric);
+  roofBox(1.04,.17,3.05,side*8.30,7.96,z,sofaCushion);
+  roofBox(.34,.92,3.25,side*8.88,8.13,z,sofaFabric);
+  for(const dz of [-1.43,1.43])roofBox(1.05,.58,.34,side*8.35,7.92,z+dz,sofaFabric);
+  // Walnut feet and subtle back cushions.
+  for(const dx of [-.38,.38])for(const dz of [-1.28,1.28])roofBox(.09,.18,.09,side*8.35+dx,7.52,z+dz,sofaWalnut);
+  for(const dz of [-.78,.0,.78])roofBox(.16,.40,.62,side*8.58,8.35,z+dz,sofaCushion);
+  // Low brass-and-walnut coffee table with a warm candle centerpiece.
+  roofCylinder(.48,.48,.12,side*6.55,7.58,z,roofGold);
+  roofCylinder(.10,.12,.30,side*6.55,7.39,z,sofaWalnut);
+  roofCylinder(.055,.055,.22,side*6.55,7.77,z,roofNeon);
+  roofCylinder(.10,.10,.04,side*6.55,7.90,z,roofGold);
+  const loungeGlow=new THREE.PointLight(0xffc987,.55,2.6,2);loungeGlow.position.set(side*7.25,8.35,z);rooftop.add(loungeGlow);
+ }
+}
+// PHOTOREALISTIC ROOFTOP BARTENDER — transparent full-body PNG cutout.
+const rooftopBartenderImage=document.createElement('img');
+rooftopBartenderImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/vinyl-dig-realistic-bartender.png';
+rooftopBartenderImage.alt='Photorealistic bartender in a white shirt and black waistcoat shaking a cocktail';
+rooftopBartenderImage.width=320;rooftopBartenderImage.height=480;
+rooftopBartenderImage.draggable=false;rooftopBartenderImage.decoding='async';rooftopBartenderImage.loading='eager';
+rooftopBartenderImage.style.width='320px';rooftopBartenderImage.style.height='480px';
+rooftopBartenderImage.style.display='block';rooftopBartenderImage.style.objectFit='contain';
+rooftopBartenderImage.style.objectPosition='center top';
+// Crop the lower body at the counter line; CSS3D artwork does not depth-occlude behind WebGL geometry.
+rooftopBartenderImage.style.clipPath='inset(0 0 49% 0)';
+rooftopBartenderImage.style.pointerEvents='none';rooftopBartenderImage.style.border='0';
+rooftopBartenderImage.style.background='transparent';
+rooftopBartenderImage.onerror=()=>console.error('Photorealistic rooftop bartender image failed to load.');
+const rooftopBartenderDisplay=new CSS3DObject(rooftopBartenderImage);
+// Place him behind the marble counter, facing guests, with the shaker visible above the counter.
+rooftopBartenderDisplay.position.set(-5.55,8.58,8.48);
+rooftopBartenderDisplay.scale.set(.008,.008,.008);
+rooftopBartenderDisplay.renderOrder=53;
+rooftopBartenderDisplay.visible=false;
+rooftopBartenderDisplay.userData.room='rooftop';
+rooftopBartenderDisplay.userData.roomManaged=true;
+rooftopBartenderDisplay.userData.roomBaseVisible=true;
+scene.add(rooftopBartenderDisplay);
+const bartenderLight=new THREE.PointLight(0xffd09a,.55,3.8,2);
+bartenderLight.position.set(-5.55,9.35,9.15);rooftop.add(bartenderLight);
+
+// WHITE PARASOLS — six elegant resort-style umbrellas shade the existing cream sofa lounges.
+const parasolFabric=new THREE.MeshStandardMaterial({color:0xf7f4ec,roughness:.92,side:THREE.DoubleSide});
+const parasolUnder=new THREE.MeshStandardMaterial({color:0xe7e0d4,roughness:.95,side:THREE.DoubleSide});
+const parasolPole=new THREE.MeshStandardMaterial({color:0xeee7d9,roughness:.38,metalness:.28});
+const parasolBrass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.3,metalness:.72});
+function addWhiteParasol(x,z){
+ const group=new THREE.Group();group.position.set(x,7.46,z);rooftop.add(group);
+ // Slim champagne-metal pole and weighted circular base, placed in the gap between sofa and table.
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(.34,.38,.10,32),parasolBrass);base.position.y=.05;group.add(base);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,3.28,16),parasolPole);pole.position.y=1.72;group.add(pole);
+ // Eight gently sloped fabric panels form a broad, pale parasol canopy.
+ const canopy=new THREE.Mesh(new THREE.ConeGeometry(2.18,.78,8,1,false),parasolFabric);
+ canopy.position.y=3.55;canopy.rotation.y=Math.PI/8;group.add(canopy);
+ const underside=new THREE.Mesh(new THREE.ConeGeometry(2.12,.70,8,1,true),parasolUnder);
+ underside.position.y=3.53;underside.rotation.y=Math.PI/8;group.add(underside);
+ // Fine spokes run from the crown to the canopy edge, with a small brass finial.
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+Math.PI/8;
+  const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.012,.018,2.05,8),parasolBrass);
+  spoke.position.set(Math.cos(a)*1.02,3.58,Math.sin(a)*1.02);
+  spoke.rotation.z=Math.cos(a)*.35;
+  spoke.rotation.x=-Math.sin(a)*.35;
+  group.add(spoke);
+ }
+ const finial=new THREE.Mesh(new THREE.SphereGeometry(.085,12,8),parasolBrass);finial.position.y=3.98;group.add(finial);
+}
+for(const side of [-1,1])for(const z of [0,14,28])addWhiteParasol(side*7.05,z);
+
+// BAR PERGOLA — dark timber frame and slim brass slats, confined to the bar-side zone.
+const pergolaWood=new THREE.MeshStandardMaterial({color:0x302019,roughness:.58,metalness:.12});
+for(const x of [-9.45,-1.75]){
+ for(const z of [4.9,13.5]){
+  roofBox(.18,3.05,.18,x,9.05,z,pergolaWood);
+  roofBox(.25,.10,.25,x,10.62,z,roofGold);
+ }
+}
+roofBox(7.9,.20,.22,-5.6,10.55,4.9,pergolaWood);
+roofBox(7.9,.20,.22,-5.6,10.55,13.5,pergolaWood);
+for(let i=0;i<13;i++){
+ const z=5.15+i*.66;
+ roofBox(7.65,.075,.10,-5.6,10.48,z,roofGold);
+}
+for(const z of [6.4,9.2,12.0]){
+ roofBox(.035,.035,2.8,-5.6,10.18,z,roofGold);
+ const stringLamp=new THREE.PointLight(0xffc987,.8,4,2);stringLamp.position.set(-5.6,9.95,z);rooftop.add(stringLamp);
+}
+// Candlelit styling on the six existing cocktail tables.
+for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
+ roofCylinder(.075,.075,.16,x,8.58,z,roofNeon);
+ roofCylinder(.12,.12,.035,x,8.68,z,roofGold);
+ const tableGlow=new THREE.PointLight(0xffc987,.35,2.0,2);tableGlow.position.set(x,8.82,z);rooftop.add(tableGlow);
+}
+// Central DJ booth: luxury hotel rooftop finish in dark walnut and brushed brass.
+const boothWalnut=new THREE.MeshStandardMaterial({color:0x39251b,roughness:.48,metalness:.10});
+const boothWalnutDark=new THREE.MeshStandardMaterial({color:0x211711,roughness:.56,metalness:.08});
+const boothBrass=new THREE.MeshStandardMaterial({color:0xc49a5c,roughness:.28,metalness:.78});
+const boothGlow=new THREE.MeshStandardMaterial({color:0xf0c27c,emissive:0xb87532,emissiveIntensity:.8,roughness:.3,metalness:.35});
+const roofDJ=roofBox(6.2,.86,1.38,0,7.98,-13.0,boothWalnut);
+roofBox(6.5,.14,1.50,0,8.48,-13.0,boothWalnutDark);
+// Front walnut fascia with fine vertical fluting and restrained brass inlay.
+roofBox(6.12,.58,.055,0,7.99,-12.295,boothWalnut);
+for(let i=0;i<25;i++){
+ const x=-2.88+i*.24;
+ roofBox(.025,.48,.018,x,7.99,-12.258,boothBrass);
+}
+roofBox(6.18,.035,.075,0,8.31,-12.27,boothBrass);
+roofBox(6.18,.035,.075,0,7.67,-12.27,boothBrass);
+// Slim warm LED reveal below the counter, kept subtle rather than neon.
+roofBox(5.85,.025,.045,0,7.61,-12.31,boothGlow);
+const boothUnderglow=new THREE.PointLight(0xffbd78,1.15,5.5,2);
+boothUnderglow.position.set(0,7.58,-12.15);rooftop.add(boothUnderglow);
+// Brushed-brass corner caps finish the counter ends.
+for(const x of [-3.08,3.08])roofBox(.055,.78,1.42,x,8.02,-13.0,boothBrass);
+for(const x of [-1.42,1.42]){
+ roofCylinder(.62,.62,.09,x,8.61,-13.0,railMat);
+ roofCylinder(.53,.53,.035,x,8.67,-13.0,roofGold);
+ roofCylinder(.42,.42,.018,x,8.70,-13.0,roofMat);
+ roofCylinder(.065,.065,.025,x,8.72,-13.0,railGlass);
+ roofCylinder(.04,.04,.03,x,8.74,-13.0,roofNeon);
+}
+roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
+for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
+for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
+// Fine DJ-console details: mixer channels, faders, cue buttons and turntable tonearms.
+const mixerDark=new THREE.MeshStandardMaterial({color:0x111316,roughness:.5,metalness:.32});
+const mixerSilver=new THREE.MeshStandardMaterial({color:0xb5a28a,roughness:.3,metalness:.78});
+const mixerLight=new THREE.MeshStandardMaterial({color:0xd4a65d,emissive:0x8a4e1c,emissiveIntensity:.55});
+for(const x of [-.31,-.10,.11,.32]){
+ roofBox(.035,.018,.36,x,8.79,-13.0,mixerDark);
+ roofBox(.055,.035,.055,x,8.815,-13.10,mixerSilver);
+ roofBox(.045,.025,.045,x,8.81,-12.91,mixerLight);
+}
+for(const x of [-.30,-.10,.10,.30]){
+ for(const z of [-13.29,-13.23,-13.17]){
+  roofCylinder(.025,.025,.018,x,8.79,z,mixerSilver);
+ }
+}
+// Tonearms on both decks, angled toward the record centers.
+for(const side of [-1,1]){
+ roofCylinder(.045,.045,.045,side*1.10,8.745,-13.22,mixerSilver);
+ const arm=roofBox(.035,.025,.39,side*1.08,8.755,-13.05,mixerSilver);
+ arm.rotation.y=side*.28;
+ roofBox(.055,.035,.065,side*.98,8.755,-12.89,mixerSilver);
+}
+
+// Animated rooftop DJ performer, positioned directly behind the decks.
+// The booth counter sits in front of the lower edge so the performer reads as playing the setup.
+const rooftopDJDisplayImage=document.createElement('img');
+rooftopDJDisplayImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/vinyl-dig-rooftop-dj-transparent.gif';
+rooftopDJDisplayImage.alt='Transparent animated cutout of a DJ performing behind the rooftop turntables at VINYL DIG';
+rooftopDJDisplayImage.width=420;
+rooftopDJDisplayImage.height=520;
+rooftopDJDisplayImage.draggable=false;
+rooftopDJDisplayImage.decoding='async';
+rooftopDJDisplayImage.loading='eager';
+rooftopDJDisplayImage.style.width='420px';
+rooftopDJDisplayImage.style.height='520px';
+rooftopDJDisplayImage.style.display='block';
+rooftopDJDisplayImage.style.objectFit='contain';
+rooftopDJDisplayImage.style.objectPosition='center bottom';
+rooftopDJDisplayImage.style.pointerEvents='none';
+rooftopDJDisplayImage.style.border='0';
+rooftopDJDisplayImage.style.background='transparent';
+rooftopDJDisplayImage.onerror=()=>console.error('Transparent rooftop DJ performer image failed to load.');
+const rooftopDJDisplay=new CSS3DObject(rooftopDJDisplayImage);
+// Enlarge the performer and lower her hands to meet the closer-spaced decks.
+// Place the performer behind the console, with her hands aligned to the deck surface.
+rooftopDJDisplay.position.set(0,9.78,-12.18);
+rooftopDJDisplay.scale.set(.0048,.0048,.0048);
+rooftopDJDisplay.renderOrder=52;
+rooftopDJDisplay.visible=false;
+rooftopDJDisplay.userData.room='rooftop';
+rooftopDJDisplay.userData.roomManaged=true;
+rooftopDJDisplay.userData.roomBaseVisible=true;
+scene.add(rooftopDJDisplay);
+
+// Dedicated open-air pergola canopy above the DJ booth only.
+// Dark walnut louvers, slim brass frame, and warm recessed downlights keep the rooftop open.
+const djCanopyWalnut=new THREE.MeshStandardMaterial({color:0x3b281d,roughness:.46,metalness:.12});
+const djCanopyDark=new THREE.MeshStandardMaterial({color:0x211711,roughness:.52,metalness:.12});
+const djCanopyBrass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.27,metalness:.78});
+const djCanopyLight=new THREE.MeshStandardMaterial({color:0xffd49a,emissive:0xffb96b,emissiveIntensity:1.15,roughness:.25});
+// Four slender corner columns sit outside the booth and speakers; all sides remain open.
+for(const x of [-4.75,4.75]){
+ for(const z of [-16.0,-10.0]){
+  roofBox(.16,5.05,.16,x,10.12,z,djCanopyDark);
+  roofBox(.22,.10,.22,x,12.70,z,djCanopyBrass);
+ }
+}
+// Perimeter beams and a walnut fascia create a refined architectural silhouette.
+roofBox(9.65,.20,.22,0,12.72,-16.0,djCanopyBrass);
+roofBox(9.65,.20,.22,0,12.72,-10.0,djCanopyBrass);
+roofBox(.22,.20,6.0,-4.75,12.72,-13.0,djCanopyBrass);
+roofBox(.22,.20,6.0,4.75,12.72,-13.0,djCanopyBrass);
+roofBox(9.35,.16,.16,0,12.82,-16.0,djCanopyWalnut);
+roofBox(9.35,.16,.16,0,12.82,-10.0,djCanopyWalnut);
+// Evenly spaced walnut louvers leave generous gaps for sky and airflow.
+for(let i=0;i<13;i++){
+ const z=-15.78+i*.46;
+ roofBox(9.18,.12,.19,0,12.84,z,djCanopyWalnut);
+}
+// Fine brass inlay and four warm recessed lights above the performer.
+roofBox(9.15,.025,.035,0,12.91,-16.10,djCanopyBrass);
+roofBox(9.15,.025,.035,0,12.91,-9.90,djCanopyBrass);
+for(const x of [-2.65,2.65]){
+ for(const z of [-14.65,-11.35]){
+  roofCylinder(.13,.13,.045,x,12.72,z,djCanopyBrass);
+  roofCylinder(.085,.085,.025,x,12.69,z,djCanopyLight);
+  const downlight=new THREE.PointLight(0xffc987,.72,4.2,2);
+  downlight.position.set(x,12.35,z);rooftop.add(downlight);
+ }
+}
+
+// Pair of elegant walnut-and-brass vintage speakers beside the rooftop DJ booth.
+const rooftopSpeakerWood=new THREE.MeshStandardMaterial({color:0x38251b,roughness:.42,metalness:.12});
+const rooftopSpeakerFace=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.62,metalness:.08});
+const rooftopSpeakerBlack=new THREE.MeshStandardMaterial({color:0x090b0d,roughness:.72,metalness:.05});
+const rooftopSpeakerBrass=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72});
+function addRooftopSpeaker(x){
+ const group=new THREE.Group();
+ group.position.set(x,7.48,-13.05);
+ rooftop.add(group);
+ const box=(w,h,d,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(px,py,pz);group.add(m);return m;};
+ const cylinder=(radius,depth,px,py,pz,mat)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,40),mat);m.rotation.x=Math.PI/2;m.position.set(px,py,pz);group.add(m);return m;};
+ // Slim floor-standing cabinet with a warm walnut shell and inset dark baffle.
+ box(.92,2.35,.78,0,1.18,0,rooftopSpeakerWood);
+ box(.82,2.23,.055,0,1.18,.405,rooftopSpeakerFace);
+ box(.035,2.24,.035,-.43,1.18,.45,rooftopSpeakerBrass);
+ box(.035,2.24,.035,.43,1.18,.45,rooftopSpeakerBrass);
+ for(const [y,r] of [[.62,.25],[1.36,.17]]){
+  cylinder(r,.035,0,y,.45,rooftopSpeakerBrass);
+  cylinder(r*.86,.055,0,y,.48,rooftopSpeakerBlack);
+  cylinder(r*.25,.06,0,y,.515,rooftopSpeakerWood);
+ }
+ // Small horn tweeter and discreet brass maker's plate.
+ cylinder(.075,.045,0,1.83,.45,rooftopSpeakerBrass);
+ cylinder(.045,.05,0,1.83,.48,rooftopSpeakerBlack);
+ box(.28,.055,.018,0,2.02,.45,rooftopSpeakerBrass);
+ // Low brass feet lift the cabinet subtly off the rooftop floor.
+ for(const dx of [-.31,.31])cylinder(.045,.12,dx,.08,-.12,rooftopSpeakerBrass);
+}
+addRooftopSpeaker(-4.45);
+addRooftopSpeaker(4.45);
+
+// CSS3DRenderer checks each CSS3DObject's own visible flag, not its
+// ancestors' visibility. Assign room ownership to managed artwork and switch
+// object.visible itself so the renderer cannot re-show hidden first-floor covers.
+function applyCSS3DRoomVisibility(activeRoom){
+ // Every CSS3D artwork attached to the 1F room belongs to the lounge by default.
+ // Exclude the dedicated outside-facing panel, whose own visibility is controlled
+ // by the OUTSIDE navigation state.
+ room.traverse(object=>{
+  if(!object.element||object===outsideViewPanel)return;
+  if(!object.userData.roomManaged){
+   object.userData.room='lounge';
+   object.userData.roomManaged=true;
+   object.userData.roomBaseVisible=object.visible!==false;
+  }
+ });
+ scene.traverse(object=>{
+  if(!object.element||!object.userData?.roomManaged)return;
+  const owner=object.userData.room;
+  object.visible=(owner===activeRoom)&&(object.userData.roomBaseVisible!==false);
+ });
+}
+
+// ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
+const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
+rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
+const rooftopDJMaterial=new THREE.MeshBasicMaterial({map:rooftopDJTexture,transparent:true,alphaTest:.005,side:THREE.DoubleSide,depthTest:false,depthWrite:false,toneMapped:false});
+const rooftopDJFigure=new THREE.Mesh(new THREE.PlaneGeometry(2.8,2.9),rooftopDJMaterial);
+rooftopDJFigure.position.set(-5.5,9.95,7.75);
+rooftopDJFigure.renderOrder=1000;
+rooftopDJFigure.visible=true;
+rooftop.add(rooftopDJFigure);
+function animateRooftopDJ(time){
+ const beat=time*2.15;
+ rooftopDJFigure.position.y=9.95+Math.sin(beat)*.012;
+ rooftopDJFigure.quaternion.copy(camera.quaternion);
+ rooftopDJFigure.rotation.z=Math.sin(beat*.7)*.008;
+}
+const roofLightA=new THREE.PointLight(0xffc477,15,25,2);roofLightA.position.set(-5,11,9);rooftop.add(roofLightA);
+const roofLightB=new THREE.PointLight(0x8fa8b8,8,24,2);roofLightB.position.set(6,11,20);rooftop.add(roofLightB);
+const roofWarmLight=new THREE.PointLight(0xffc477,25,30,2);roofWarmLight.position.set(0,12,31);rooftop.add(roofWarmLight);
+rooftop.visible=false;
+
 cube(22,.25,41,0,-.35,15.5,material('#3c2c20'));
 cube(22,7,.25,0,3,-4.6,material('#29231d'));
 for(const x of [-11,11])cube(.25,7,41,x,3,15.5,material('#211d18'));
 
 // FRONT ENTRANCE — walnut double doors, glazed transom, brass hardware and a small porch.
-const entryWalnut=new THREE.MeshStandardMaterial({color:0xf0dfbc,roughness:.68,emissive:0x8a7049,emissiveIntensity:.38});
-const entryWalnutDark=new THREE.MeshStandardMaterial({color:0xe1cfaa,roughness:.72,emissive:0x78613e,emissiveIntensity:.30});
-const entryWalnutLight=new THREE.MeshStandardMaterial({color:0xf8ebd0,roughness:.58,emissive:0x92784e,emissiveIntensity:.30});
+const entryWalnut=new THREE.MeshStandardMaterial({color:0x24150f,roughness:.34,metalness:.12});
+const entryWalnutDark=new THREE.MeshStandardMaterial({color:0x120d0a,roughness:.42,metalness:.08});
+const entryWalnutLight=new THREE.MeshStandardMaterial({color:0x65452c,roughness:.38,metalness:.18});
 const entryBrass=material('#b99055');
-const entryGlass=new THREE.MeshStandardMaterial({color:0x52605c,metalness:.22,roughness:.2,transparent:true,opacity:.72});
-const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x192322,metalness:.25,roughness:.22,transparent:true,opacity:.78});
+const entryGlass=new THREE.MeshStandardMaterial({color:0x78847c,metalness:.12,roughness:.28,transparent:true,opacity:.30,depthWrite:false});
+const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x54483b,metalness:.10,roughness:.30,transparent:true,opacity:.34,depthWrite:false,emissive:0x24170d,emissiveIntensity:.22});
 const entryWall=material('#211b16');
 // The palace facade now surrounds the original hinged double doors.
 // Retain the brass-framed glazed transom immediately above the doors.
@@ -654,11 +1191,38 @@ function makeEntranceLeaf(side){
  const knob=new THREE.Mesh(new THREE.SphereGeometry(.085,16,12),entryBrass);
  knob.position.set(side<0?centerX+.94:centerX-.94,2.85,-.29);hinge.add(knob);
  entryPart(hinge,2.45,.10,.06,centerX,.24,-.17,entryBrass);
+ // Exterior-facing finish: smoked glass, fine brass borders and deep walnut raised panels.
+ entryPart(hinge,2.30,1.72,.035,centerX,4.22,.132,entryDarkGlass);
+ for(const dx of [-1.20,1.20])entryPart(hinge,.055,1.90,.055,centerX+dx,4.22,.17,entryBrass);
+ for(const yy of [3.27,5.17])entryPart(hinge,2.42,.055,.055,centerX,yy,.17,entryBrass);
+ entryPart(hinge,2.20,.045,.045,centerX,4.22,.19,entryBrass);
+ for(const yy of [1.20,2.42]){
+  entryPart(hinge,2.20,.88,.045,centerX,yy,.14,entryWalnutDark);
+  for(const xx of [-1.12,1.12])entryPart(hinge,.045,.96,.055,centerX+xx,yy,.18,entryWalnutLight);
+  for(const edgeY of [yy-.48,yy+.48])entryPart(hinge,2.28,.045,.055,centerX,edgeY,.18,entryWalnutLight);
+ }
+ // Subtle vertical fluting and a matching brass pull on the outside face.
+ for(let n=-3;n<=3;n++)entryPart(hinge,.018,4.82,.025,centerX+n*.22,2.82,.145,entryWalnutLight);
+ entryPart(hinge,.12,.66,.05,handleX,2.85,.205,entryBrass);
+ const outerPull=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.46,16),entryBrass);
+ outerPull.position.set(handleX,2.85,.25);hinge.add(outerPull);
+ const outerKnob=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),entryBrass);
+ outerKnob.position.set(side<0?centerX+.94:centerX-.94,2.85,.25);hinge.add(outerKnob);
+ entryPart(hinge,2.45,.10,.06,centerX,.24,.17,entryBrass);
  for(const xx of [-.85,.85])entryPart(hinge,.025,4.85,.025,centerX+xx,2.8,-.14,entryWalnutLight);
  entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.12:-1.12});
 }
 makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
+// Opaque interior screen behind the entrance: prevents record artwork and shelves
+// from showing through the glazed door panels or the center seam in OUTSIDE mode.
+const outsideInteriorScreen=new THREE.Mesh(
+ new THREE.PlaneGeometry(5.62,5.48),
+ new THREE.MeshBasicMaterial({color:0x100b08,side:THREE.DoubleSide,depthWrite:true})
+);
+outsideInteriorScreen.position.set(0,2.82,35.34);
+outsideInteriorScreen.visible=false;
+room.add(outsideInteriorScreen);
 function animateEntrance(){
  for(const leaf of entranceDoorLeaves){
   leaf.group.visible=true;
@@ -718,7 +1282,7 @@ room.add(outdoorGroup);
 
  // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
  const palace=new THREE.Group();
- room.add(palace);
+ scene.add(palace); // Keep the exterior facade visible while the first-floor room is hidden on the rooftop.
  palace.scale.z=-1;
  palace.position.z=102.3; // aligns the exterior facade with the existing lounge doors at z≈35.8
  const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
@@ -753,6 +1317,7 @@ room.add(outdoorGroup);
   c(r*1.0,r*1.0,.08,x,y+.23,z,goldL);
   return shell;
  }
+ const exteriorWindowPanes=[];
  function archWin(x,y,w,h,z,light=true){
   // Arched window glazing with stone archivolt and divided panes.
   const r=w/2,shape=new THREE.Shape();
@@ -760,6 +1325,7 @@ room.add(outdoorGroup);
   shape.absarc(0,h/2-r,r,Math.PI,0,true);
   shape.lineTo(r,-h/2);shape.closePath();
   const pane=new THREE.Mesh(new THREE.ShapeGeometry(shape,28),new THREE.MeshBasicMaterial({color:light?0xc17b3f:0x25333a,side:THREE.DoubleSide}));
+  exteriorWindowPanes.push({material:pane.material,lit:light});
   pane.position.set(x,y,z-.14);palace.add(pane);
   const backing=new THREE.Shape();
   const rr=r+.18,hh=h+.28;
@@ -849,7 +1415,70 @@ room.add(outdoorGroup);
  b(13.15,.32,2.2,0,14.58,68,stL);
  // Symmetrical ground and upper-floor arched windows.
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
- for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,false);}
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,true);}
+ // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
+const rearFaceZ=69.12;
+// The rear facade is built upward from the rooftop deck surface (7.44m).
+const rearFloorY=7.44;
+function rearB(w,h,d,x,y,z,m){return b(w,h,d,x,y+rearFloorY,z,m);}
+function rearBall(r,x,y,z,m,sy=1){return ball(r,x,y+rearFloorY,z,m,sy);}
+// Rear window bays and balconettes removed only. Front facade remains untouched.
+for(const x of [-13.6,-5.35,5.35,13.6]){
+ rearB(.28,8.95,.34,x,5.1,rearFaceZ+.18,stL);
+ rearB(.38,.18,.42,x,9.62,rearFaceZ+.18,gold);
+ rearB(.38,.18,.42,x,.62,rearFaceZ+.18,gold);
+}
+rearB(28.2,.24,.42,0,9.78,rearFaceZ+.16,stL);
+rearB(28.5,.12,.46,0,9.94,rearFaceZ+.16,gold);
+rearB(28.2,.20,.42,0,10.10,rearFaceZ+.16,stL);
+const rearPediment=new THREE.Mesh(new THREE.ConeGeometry(3.1,.82,3),stL);
+rearPediment.rotation.y=Math.PI;rearPediment.scale.set(1,.72,.30);rearPediment.position.set(0,10.62,rearFaceZ+.17);palace.add(rearPediment);
+for(const x of [-12,-8,-4,0,4,8,12]){
+ const rearWash=new THREE.PointLight(0xffc77d,1.25,5.5,2);rearWash.position.set(x,rearFloorY+2.0,rearFaceZ+1.15);palace.add(rearWash);
+}
+// SECOND-FLOOR GRAND DOUBLE DOOR — monumental walnut and brass entrance centered on the rooftop facade.
+ const upperDoor=new THREE.Group();upperDoor.position.set(0,7.44,73.0);upperDoor.scale.set(1.55,1.12,1.12);palace.add(upperDoor); // Door bottom is aligned exactly with the rooftop deck top (roofBase y=7.25, height=.38 => 7.44).
+ const doorWalnut=new THREE.MeshStandardMaterial({color:0x24130f,roughness:.3,metalness:.16});
+ const doorWalnutInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
+ const doorBrass=new THREE.MeshStandardMaterial({color:0xd2ad70,roughness:.24,metalness:.78,emissive:0x4a2b0c,emissiveIntensity:.22});
+ const doorGlow=new THREE.MeshStandardMaterial({color:0xffd89a,roughness:.2,metalness:.35,emissive:0xffb85c,emissiveIntensity:.65});
+ const upperDoorLeaves=[];const upperDoorHitMeshes=[];let upperDoorTarget=upperDoor;let upperDoorOpen=false;
+ function doorBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x-upperDoorTarget.position.x,y,z);upperDoorTarget.add(m);return m;}
+ function animateUpperDoor(){for(const leaf of upperDoorLeaves){const target=upperDoorOpen?leaf.openAngle:0;leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.12;}}
+ doorBox(4.65,.22,.42,0,.10,.02,stL);
+ doorBox(.24,3.72,.42,-2.18,1.94,.02,stL);
+ doorBox(.24,3.72,.42,2.18,1.94,.02,stL);
+ const archPts=[];
+ for(let i=0;i<=48;i++){const a=Math.PI-i*Math.PI/48;archPts.push(new THREE.Vector3(Math.cos(a)*2.18,3.72+Math.sin(a)*2.18,.02));}
+ upperDoor.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(archPts),64,.13,10,false),stL));
+ const brassArchPts=archPts.map(p=>new THREE.Vector3(p.x,p.y,.16));
+ upperDoor.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(brassArchPts),64,.045,8,false),doorBrass));
+ for(const side of [-1,1]){
+  const x=side*.94;
+  const hinge=new THREE.Group();hinge.position.x=x;upperDoor.add(hinge);upperDoorTarget=hinge;
+  upperDoorLeaves.push({group:hinge,openAngle:side<0?-1.12:1.12});
+  doorBox(1.82,3.38,.20,x,1.82,.22,doorWalnut);
+  doorBox(1.48,2.98,.055,x,1.82,.35,doorWalnutInset);
+  doorBox(1.34,2.82,.045,x,1.82,.39,doorWalnut);
+  for(const y of [.62,1.68,2.88])doorBox(1.08,.055,.055,x,y,.43,doorBrass);
+  for(const dx of [-.59,.59])for(const y of [.88,2.56])doorBox(.045,.72,.055,x+dx,y,.43,doorBrass);
+  doorBox(.12,2.98,.06,x-side*.79,1.82,.43,doorBrass);
+   // Elegant brass lattice over smoked walnut panels: a wide, evenly spaced rectangular grid.
+   for(const gx of [-.48,-.16,.16,.48])doorBox(.035,2.52,.065,x+gx,1.82,.49,doorBrass);
+   for(const gy of [.72,1.22,1.72,2.22,2.72])doorBox(1.12,.035,.065,x,gy,.49,doorBrass);
+  doorBox(.82,.46,.045,x,3.02,.46,doorGlow);
+  const handle=new THREE.Mesh(new THREE.TorusGeometry(.105,.035,10,24),doorBrass);
+  handle.position.set(x-side*.25-hinge.position.x,1.82,.53);hinge.add(handle);
+  const handleStem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.16,12),doorBrass);
+  handleStem.rotation.x=Math.PI/2;handleStem.position.set(x-side*.25-hinge.position.x,1.82,.49);hinge.add(handleStem);
+  const hit=new THREE.Mesh(new THREE.PlaneGeometry(1.9,3.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+  hit.position.set(0,1.82,.58);hinge.add(hit);upperDoorHitMeshes.push(hit);
+ }
+ upperDoorTarget=upperDoor;
+ doorBox(4.25,.14,.34,0,3.88,.10,gold);
+ doorBox(4.05,.10,.28,0,4.02,.10,stL);
+ const crest=new THREE.Mesh(new THREE.CircleGeometry(.34,32),doorBrass);crest.position.set(0,4.30,.12);upperDoor.add(crest);
+ const crestInner=new THREE.Mesh(new THREE.CircleGeometry(.22,32),doorGlow);crestInner.position.set(0,4.30,.16);upperDoor.add(crestInner);
  // Grand portico frames the existing working double doors and transom.
  const portalCurve=new THREE.CatmullRomCurve3([
   new THREE.Vector3(-3.12,5.48,66.10),
@@ -876,19 +1505,7 @@ room.add(outdoorGroup);
  signMesh.rotation.y=Math.PI;signMesh.scale.x=-1;
  signMesh.position.set(0,7.84,65.08);palace.add(signMesh);
  // Additional Beaux-Arts articulation: paired pilasters, balconettes, carved friezes and dormer caps.
-for(const side of [-1,1]){
- for(const x of [side*10.0,side*6.3]){
-  b(.42,7.9,.52,x,5.05,66.54,stL);
-  b(.62,.24,.68,x,9.12,66.38,gold);
-  b(.62,.20,.68,x,1.08,66.38,gold);
-  for(let n=0;n<9;n++)b(.035,.06,.48,x+(n-4)*.065,5.05,66.28,goldL);
- }
- for(const x of [side*8.9,side*12.0]){
-  // carved console beneath the upper balcony
-  b(.42,.58,.38,x,8.95,66.44,stD);
-  ball(.18,x,9.20,66.18,goldL,1.4);
- }
-}
+// Heavy vertical pilasters and stone consoles removed.
 for(let n=0;n<24;n++){
  const x=-11.6+n*.99;
  const med=new THREE.Mesh(new THREE.TorusGeometry(.20,.052,8,22),gold);
@@ -944,6 +1561,33 @@ for(const side of [-1,1]){
  for(const x of [-5.8,-2.8,2.8,5.8]){b(.16,.62,.16,x,5.5,65.72,gold);ball(.17,x,5.92,65.70,goldL,1.2);const L=new THREE.PointLight(0xffc16d,1.2,5.5,2);L.position.set(x,5.5,64.9);palace.add(L);}
  for(const x of [-10.2,-7,0,7,10.2]){const L=new THREE.PointLight(0xffbd6d,1.8,7,2);L.position.set(x,.75,65.2);palace.add(L);}
  for(const x of [-11,-5.4,5.4,11]){c(.09,.13,.8,x,13.35,68,goldL,16);ball(.15,x,13.85,68,goldL,1.4);}
+ // GRAND ARRIVAL COURT — warm stone steps, bronze inlay and landscaped planters.
+ b(10.8,.16,13.5,0,-.08,57.2,stD);
+ b(10.4,.045,12.8,0,.025,57.2,gold);
+ for(let i=0;i<3;i++){
+  const z=61.4+i*1.55,y=.12+i*.16,w=12.8+i*1.2;
+  b(w,.24,1.65,0,y,z,stL);
+  b(w+.12,.07,.12,0,y+.14,z-.72,goldL);
+ }
+ // Entrance arch retained; fluted stone columns removed.
+ // Formal clipped topiary and dark stone planters soften the palace wings.
+ for(const x of [-9.4,9.4]){
+  b(1.75,.72,1.55,x,.42,63.8,dark);
+  b(1.62,.10,1.42,x,.82,63.8,gold);
+  c(.72,.62,1.75,x,1.72,63.8,roof,24);
+  ball(.78,x,2.72,63.8,roofL,1.08);
+  c(.075,.10,.55,x,3.30,63.8,goldL,16);
+  const uplight=new THREE.PointLight(0xffc77d,2.2,7,2);uplight.position.set(x,1.0,62.8);palace.add(uplight);
+ }
+ // Low brass bollards and warm path lights guide visitors toward the entrance.
+ for(const x of [-4.2,4.2]){
+  for(const z of [54.5,58.0,61.5]){
+   c(.16,.20,.62,x,.31,z,dark,20);
+   c(.19,.19,.09,x,.66,z,goldL,20);
+   ball(.11,x,.75,z,goldL,1.15);
+   const pathLight=new THREE.PointLight(0xffbd72,.75,3.8,2);pathLight.position.set(x,.9,z);palace.add(pathLight);
+  }
+ }
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
@@ -1144,7 +1788,9 @@ function addRecordCover(index,x,y,z,rotationY=0){
  backing.rotation.y=rotationY;
  room.add(backing);
  backing.userData.idx=index;
+ backing.userData.sideShelf=Math.abs(x)>9;
  clickable.push(backing);
+ if(backing.userData.sideShelf)sideShelfObjects.push(backing);
  const image=document.createElement('img');
  image.src=r[6];
  image.alt=r[0]+' — '+r[1];
@@ -1168,8 +1814,13 @@ function addRecordCover(index,x,y,z,rotationY=0){
  if(rotationY===Math.PI/2||rotationY===-Math.PI/2){cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;}
  cover.scale.set(.01,.01,.01);
  cover.userData.idx=index;
+ cover.userData.sideShelf=Math.abs(x)>9;
+ cover.userData.room='lounge';
+ cover.userData.roomManaged=true;
+ cover.userData.roomBaseVisible=true;
  room.add(cover);
  domCovers.push(cover);
+ if(cover.userData.sideShelf)sideShelfObjects.push(cover);
 }
 const ledStripMaterial=new THREE.MeshStandardMaterial({
  color:0xffc78a,
@@ -1194,17 +1845,71 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// RECORD ORDER — start at the DJ-booth end and continue toward the entrance.
-// All 48 article-linked records are arranged as one continuous browsing line
-// along each side-wall shelf: 24 on the left, then 24 on the right.
-const recordShelfY=rowY(1)+.56;
-const recordShelfStartZ=-2.45;
-const recordShelfStep=1.12;
-for(let n=0;n<24;n++){
- const z=recordShelfStartZ+n*recordShelfStep;
- addRecordCover(n,-9.8,recordShelfY,z,Math.PI/2);
- addRecordCover(24+n,9.8,recordShelfY,z,-Math.PI/2);
+// KEEP THE ORIGINAL REAR DISPLAY — 20 records remain on the back-wall shelves.
+for(let row=0;row<shelfRows;row++){
+ const y=rowY(row);
+ cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
+ addShelfLED('back',y);
+ cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
+ for(let col=0;col<2;col++){
+  const i=row*2+col;
+  addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);
+ }
+ const outerLeft=30+row*2,outerRight=31+row*2;
+ addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
+ addRecordCover(outerRight,4.55,y+.56,-3.42,0);
+ // Native WebGL artwork planes keep the rear display visible on mobile Safari.
+ for(const [idx,x] of [[row*2,-3.25],[row*2+1,3.25],[outerLeft,-4.55],[outerRight,4.55]]){
+  const imageTextureLoader=new THREE.TextureLoader();
+  imageTextureLoader.load(records[idx][6],texture=>{
+   texture.colorSpace=THREE.SRGBColorSpace;
+   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const artwork=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.08),
+    new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false}));
+   artwork.position.set(x,y+.56,-3.305);
+   artwork.renderOrder=5;
+   room.add(artwork);
+  });
+ }
 }
+
+// SIDE WALLS — arrange the remaining 28 records in a continuous sequence,
+// starting near the DJ booth and moving toward the entrance on both sides.
+for(const side of ['left','right']){
+ for(let row=0;row<shelfRows;row++){
+  const y=rowY(row);
+  const x=side==='left'?-10.25:10.25;
+  cube(.75,.12,28.6,x,y,10.5,material('#67472d'));
+  addShelfLED(side,y);
+  cube(.75,.1,28.6,x,y+1.12,10.5,material('#67472d'));
+ }
+}
+const sideRecordOrder=[...Array.from({length:20},(_,n)=>10+n),...Array.from({length:8},(_,n)=>40+n)];
+// Distribute the 28 side-wall sleeves across all five shelf levels.
+// Three sleeves per level (two on the bottom level), spaced along the wall for clear viewing.
+// Keep the center-right feature bays free for NEW ARRIVALS and the 2PAC / BIGGIE display.
+const sideRecordZ=[-1.8,-0.55,0.7];
+for(let n=0;n<14;n++){
+ const row=Math.floor(n/3);
+ const slot=n%3;
+ const z=sideRecordZ[slot];
+ const y=rowY(row)+.56;
+ addRecordCover(sideRecordOrder[n],-9.8,y,z,Math.PI/2);
+ addRecordCover(sideRecordOrder[14+n],9.8,y,z,-Math.PI/2);
+}
+
+
+ 
+// 2PAC / BIGGIE / DIGITAL UNDERGROUND — seven featured sleeves from the latest article.
+const legendsShelfLabel=document.createElement('div');
+legendsShelfLabel.textContent='2PAC · BIGGIE · DIGITAL UNDERGROUND';
+legendsShelfLabel.style.cssText='font:600 10px/1.2 Arial,sans-serif;letter-spacing:2px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 12px;border:1px solid rgba(214,170,111,.55);';
+const legendsShelfSign=new CSS3DObject(legendsShelfLabel);
+legendsShelfSign.position.set(9.62,rowY(2)+1.14,15.34);
+legendsShelfSign.rotation.y=-Math.PI/2;
+legendsShelfSign.scale.set(.01,.01,.01);
+room.add(legendsShelfSign);
+for(let i=0;i<7;i++){ addRecordCover(53+i,9.8,rowY(2)+.56,13.18+i*1.08,-Math.PI/2); }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
 const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
@@ -1322,13 +2027,14 @@ cube(4.12,.055,.06,0,-.015,-1.435,brass);
 for(const x of [-2.08,2.08])cube(.055,.88,.06,x,.34,-1.43,walnutLight);
 
 // Turntable decks, platter and tonearm.
+const platterRecords=[];
 function addTurntable(x){
  cube(1.12,.10,.82,x,1.055,-1.98,black);
  cube(1.02,.035,.73,x,1.115,-1.98,metal);
  const platter=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.035,48),metal);
  platter.position.set(x,1.15,-1.98);room.add(platter);
  const record=new THREE.Mesh(new THREE.CylinderGeometry(.285,.285,.018,64),vinylBlack);
- record.position.set(x,1.177,-1.98);room.add(record);
+ record.position.set(x,1.177,-1.98);room.add(record);platterRecords.push(record);
  const label=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.021,32),brass);
  label.position.set(x,1.19,-1.98);room.add(label);
  const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.035,12),metal);
@@ -1375,6 +2081,7 @@ const speakerFront=material('#302922');
 const speakerCone=material('#111315');
 const speakerRubber=material('#08090a');
 const speakerMetal=material('#a8895a');
+const speakerDrivers=[];
 function addLargeSpeaker(x){
  cube(1.36,3.72,.98,x,1.91,-2.78,speakerCabinet);
  cube(1.22,3.54,.055,x,1.91,-2.265,speakerFront);
@@ -1385,7 +2092,7 @@ function addLargeSpeaker(x){
   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.035,10,40),speakerMetal);
   ring.position.set(x,y,-2.205);room.add(ring);
   const cone=new THREE.Mesh(new THREE.CylinderGeometry(radius*.92,radius*.92,.09,48),speakerRubber);
-  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);
+  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.22);room.add(cone);speakerDrivers.push({mesh:cone,baseZ:cone.position.z});
   const dust=new THREE.Mesh(new THREE.CylinderGeometry(radius*.24,radius*.24,.095,32),speakerCone);
   dust.rotation.x=Math.PI/2;dust.position.set(x,y,-2.275);room.add(dust);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(radius*.10,radius*.10,.10,24),speakerMetal);
@@ -1411,7 +2118,7 @@ for(const x of [-2.05,2.05]){
  const shade=new THREE.Mesh(new THREE.CylinderGeometry(.13,.2,.18,24),brass);
  shade.position.set(x,5.58,-2.35);room.add(shade);
  const glow=new THREE.PointLight(0xffc17a,2.2,4.5,2);
- glow.position.set(x,5.42,-2.35);room.add(glow);
+ glow.position.set(x,5.42,-2.35);room.add(glow);boothPendantLights.push(glow);
 }
 
 
@@ -1633,6 +2340,22 @@ djPhotoHit.position.set(0,2.73,-1.705);
 djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
+function animateMusicAtmosphere(time){
+ // DJ Session playback also drives first-floor speaker and lighting visuals.
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying;
+ const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
+ musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
+ boothAccentLight.intensity=active?3.2+pulse*1.8:0;
+ boothPendantLights.forEach((light,index)=>{light.intensity=active?3.8+pulse*2.2+(index===0?.4:0):2.2;});
+ stage.classList.toggle('audio-active',active);
+ if(active){platterRecords.forEach(record=>{record.rotation.y+=.025;});}
+ speakerDrivers.forEach(({mesh,baseZ},index)=>{
+  const beat=active?Math.sin(time*7.5+index*.7):0;
+  mesh.position.z=baseZ+(active?beat*.035:0);
+  const pulseScale=active?1+Math.max(0,beat)*.045:1;
+  mesh.scale.set(pulseScale,1,pulseScale);
+ });
+}
 function animateDJ(time){
  const beat=time*2.15;
  djPhoto.position.y=2.73+Math.sin(beat)*.012;
@@ -1721,6 +2444,7 @@ for(let n=0;n<11;n++){
 }
 
 // Walnut side walls and lower wainscoting, keeping a generous central walkway.
+const passagePosterObjects=[];
 for(const side of [-1,1]){
  const x=side*3.72;
  cube(.18,3.65,5.45,x,1.79,22.85,passageWallWood);
@@ -1760,6 +2484,7 @@ for(const side of [-1,1]){
  cityPopArtwork.rotation.y=side<0?Math.PI/2:-Math.PI/2;
  cityPopArtwork.scale.set(.002,.002,.002);
  room.add(cityPopArtwork);
+ passagePosterObjects.push(cityPopArtwork);
 }
 
 // Brass wall sconces and warm light pools along the five-metre approach.
@@ -1870,6 +2595,7 @@ for(const side of [-1,1]){
   posterObject.rotation.y=side<0?Math.PI/2:-Math.PI/2;
   posterObject.scale.set(.002,.002,.002);
   room.add(posterObject);
+  passagePosterObjects.push(posterObject);
  }
 }
 
@@ -2073,6 +2799,7 @@ dragonCeilingPhotoLeft.position.set(dragonPanelLeft.x,6.885,dragonPanelLeft.z);
 dragonCeilingPhotoLeft.rotation.x=Math.PI/2;
 dragonCeilingPhotoLeft.scale.set(.01,.01,.01);
 room.add(dragonCeilingPhotoLeft);
+const firstFloorCeilingPhotos=[dragonCeilingPhoto,dragonCeilingPhotoLeft];
 const dragonPanelGlowLeft=new THREE.PointLight(0xffc47c,1.1,4.5,2);
 dragonPanelGlowLeft.position.set(dragonPanelLeft.x,6.45,dragonPanelLeft.z);
 room.add(dragonPanelGlowLeft);
@@ -2174,17 +2901,54 @@ const pressed=new Set();
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djSession01=document.getElementById('djSession01');
 const djSession02=document.getElementById('djSession02');
+let djSessionPlayers=[null,null];
+let djSessionStates=[-1,-1];
+let djSessionVisualPlaying=false;
+function refreshDJSessionVisualState(){
+ djSessionVisualPlaying=djSessionStates.some(state=>state===1);
+}
+function handleDJSessionState(index,event){
+ djSessionStates[index]=event.data;
+ refreshDJSessionVisualState();
+}
+function ensureDJSessionPlayers(){
+ if(!window.YT||!window.YT.Player)return;
+ const frames=[djSession01,djSession02];
+ frames.forEach((frame,index)=>{
+  if(djSessionPlayers[index]||!frame.getAttribute('src'))return;
+  djSessionPlayers[index]=new window.YT.Player(frame,{
+   host:'https://www.youtube.com',
+   playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
+   events:{onStateChange:event=>handleDJSessionState(index,event)}
+  });
+ });
+}
+function stopDJSessionVisuals(){
+ djSessionStates=[-1,-1];
+ djSessionVisualPlaying=false;
+ djSessionPlayers.forEach(player=>{
+  if(player&&window.YT&&window.YT.PlayerState){
+   try{player.stopVideo();}catch(_){}
+  }
+ });
+}
 function openDJPlayer(){
- djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk?rel=0';
- djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q?rel=0';
+ // Keep the existing YouTube iframe sources when reopening so playback continues.
+ const apiParams='?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);
+ if(!djSession01.getAttribute('src')){
+  djSession01.src='https://www.youtube.com/embed/_7bjGzbRYKk'+apiParams;
+ }
+ if(!djSession02.getAttribute('src')){
+  djSession02.src='https://www.youtube.com/embed/cuKlkMfP4_Q'+apiParams;
+ }
  djPlayerModal.classList.add('open');
  djPlayerModal.setAttribute('aria-hidden','false');
+ ensureDJSessionPlayers();
 }
 function closeDJPlayer(){
+ // Hide the player without removing iframe sources; audio keeps playing in the background.
  djPlayerModal.classList.remove('open');
  djPlayerModal.setAttribute('aria-hidden','true');
- djSession01.removeAttribute('src');
- djSession02.removeAttribute('src');
 }
 // Bind the video player directly to the visible DJ photo, not only to an invisible raycast plane.
 djPhotoElement.addEventListener('pointerdown',e=>{e.stopPropagation();});
@@ -2207,25 +2971,253 @@ let pointerStartX=0,pointerStartY=0;
 function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
 const homeButton=document.getElementById('homeViewBtn');
 const outsideModeBtn=document.getElementById('outsideModeBtn');
+const roofLoungeNavBtn=document.getElementById('roofLoungeNavBtn');
+const loungeMusicButton=document.getElementById('loungeMusic');
+const loungeMusicLabel=document.getElementById('loungeMusicLabel');
+const loungeMusicFrame=document.getElementById('loungeMusicFrame');
+const loungeMusicVideo=document.getElementById('loungeMusicVideo');
+const loungeMusicMenu=document.getElementById('loungeMusicMenu');
+const loungePlayerVisibility=document.getElementById('loungePlayerVisibility');
+const musicGenreList=document.getElementById('musicGenreList');
+const musicMenuHeading=document.getElementById('musicMenuHeading');
+const rooftopMusicBar=document.getElementById('rooftopMusicBar');
+const rooftopMusicPlayer=document.getElementById('rooftopMusicPlayer');
+const rooftopMusicTab=document.getElementById('rooftopMusicTab');
+let activeMusicRoom='lounge';
+const musicSets={
+ lounge:{heading:'SELECT YOUR LOUNGE SOUND',genres:[
+  ['JAZZ LOUNGE','JAPANESE JAZZ · VINYL DJ','Mon3lMTllv0'],
+  ["90's HIP-HOP",'DJ MINOYAMA · VINYL ONLY','SohVFe-QHDk'],
+  ['SOUL & FUNK','DJ RILL · LIVE VINYL SET','V35TNsGKGO0'],
+  ['CITY POP','JAPANESE 70s–90s','EAc70qZ02nI'],
+  ['DEEP HOUSE','MARKUS HOMM · LIVE VINYL SET','2-i-beFKSrA']
+ ]},
+ rooftop:{heading:'SELECT YOUR ROOFTOP SOUND',genres:[
+  ['CITY ROOFTOP JAZZ','NIGHT SAX · SKYLINE LOUNGE','2rXEatVi4Z0'],
+  ['SUNSET DEEP HOUSE','ROOFTOP SESSION · MELODIC HOUSE','3sudwvSzxqk'],
+  ['NU DISCO & FUNK','ROOFTOP SUNSET · FUNKY HOUSE','z0-EysdE2M0'],
+  ['TOKYO CITY POP','80s/90s JAPANESE CITY POP · NIGHT DRIVE','T5RFF1bO1co'],
+  ['SMOOTH TOKYO','INSTRUMENTAL JAZZ POP · LATE NIGHT','ejo6vpbFnfc']
+ ]}
+};
+function renderMusicMenu(room){
+ activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;musicGenreList.innerHTML='';
+ set.genres.forEach((genre,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='lounge-genre';button.dataset.video=genre[2];button.dataset.title=genre[0];
+  const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
+  const title=document.createElement('strong');title.textContent=genre[0];
+  const description=document.createElement('small');description.textContent=genre[1];
+  button.append(number,title,description);musicGenreList.appendChild(button);
+ });
+ const visible=room==='rooftop'?rooftopMusicBar.classList.contains('open'):loungeMusicFrame.classList.contains('open');
+ loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
+}
+function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;}
+function startRooftopMusic(videoId,title){
+ rooftopMusicBar.classList.add('open');rooftopMusicPlayer.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&rel=0';
+ musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
+ loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
+}
+function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlayerVisibility.textContent='PLAYER SHOW';}
+function stopRooftopMusic(){rooftopMusicPlayer.removeAttribute('src');rooftopMusicBar.classList.remove('open');}
+
+let loungeMusicPlaying=false;
+let loungeMusicCurrent='';
+let loungeYouTubePlayer=null;
+let loungeYouTubeReady=false;
+let pendingLoungeVideo=null;
+function setLoungePlaybackActive(active){
+ loungeMusicPlaying=!!active;
+ loungeMusicButton.classList.toggle('playing',loungeMusicPlaying);
+ stage.classList.toggle('audio-active',loungeMusicPlaying);
+}
+function handleLoungePlayerState(event){
+ const state=event.data;
+ if(state===YT.PlayerState.PLAYING){
+  pendingLoungeVideo=null;
+  setLoungePlaybackActive(true);
+ }else if(state===YT.PlayerState.PAUSED||state===YT.PlayerState.ENDED||state===YT.PlayerState.BUFFERING||state===YT.PlayerState.CUED||state===YT.PlayerState.UNSTARTED){
+  setLoungePlaybackActive(false);
+ }
+}
+function ensureLoungeYouTubePlayer(){
+ if(loungeYouTubePlayer||!window.YT||!window.YT.Player)return;
+ loungeYouTubePlayer=new YT.Player('loungeMusicVideo',{
+  host:'https://www.youtube.com',
+  playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1},
+  events:{
+   onReady:()=>{
+    loungeYouTubeReady=true;
+    if(pendingLoungeVideo)loungeYouTubePlayer.loadVideoById(pendingLoungeVideo);
+   },
+   onStateChange:handleLoungePlayerState,
+   onError:()=>{
+    pendingLoungeVideo=null;
+    setLoungePlaybackActive(false);
+   }
+  }
+ });
+}
+window.onYouTubeIframeAPIReady=ensureLoungeYouTubePlayer;
+const loungeYouTubeApiReadyCallback=window.onYouTubeIframeAPIReady;
+window.onYouTubeIframeAPIReady=function(){
+ if(typeof loungeYouTubeApiReadyCallback==='function')loungeYouTubeApiReadyCallback();
+ ensureDJSessionPlayers();
+};
+if(window.YT&&window.YT.Player){
+ ensureLoungeYouTubePlayer();
+ ensureDJSessionPlayers();
+}
+function startLoungeMusic(videoId,title){
+ loungeMusicFrame.classList.add('open');
+ loungeMusicLabel.textContent='LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
+ loungeMusicCurrent=title;
+ musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
+ loungePlayerVisibility.textContent='PLAYER HIDE';
+ loungeMusicMenu.hidden=true;
+ setLoungePlaybackActive(false);
+ pendingLoungeVideo=videoId;
+ ensureLoungeYouTubePlayer();
+ if(loungeYouTubeReady&&loungeYouTubePlayer)loungeYouTubePlayer.loadVideoById(videoId);
+}
+function stopLoungeMusic(){
+ pendingLoungeVideo=null;
+ if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
+ setLoungePlaybackActive(false);
+ loungeMusicFrame.classList.remove('open');
+ loungeMusicLabel.textContent='LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
+ loungeMusicCurrent='';
+ musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.remove('active'));
+ loungePlayerVisibility.textContent='PLAYER HIDE';
+}
+loungeMusicButton.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(!loungeMusicMenu.hidden&&activeMusicRoom==='lounge'){loungeMusicMenu.hidden=true;return;}openMusicMenu('lounge');
+});
+rooftopMusicTab.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(!loungeMusicMenu.hidden&&activeMusicRoom==='rooftop'){loungeMusicMenu.hidden=true;return;}openMusicMenu('rooftop');
+});
+document.getElementById('rooftopPlayerClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();hideRooftopPlayer();});
+ document.getElementById('loungeMenuClose').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();loungeMusicMenu.hidden=true;
+});
+loungeMusicMenu.addEventListener('click',e=>{
+ e.stopPropagation();
+ const choice=e.target.closest('.lounge-genre');
+ if(choice){if(activeMusicRoom==='rooftop')startRooftopMusic(choice.dataset.video,choice.dataset.title);else startLoungeMusic(choice.dataset.video,choice.dataset.title);return;}
+});
+loungePlayerVisibility.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(activeMusicRoom==='rooftop'){
+  const visible=rooftopMusicBar.classList.toggle('open');loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';return;
+ }
+ if(!loungeMusicPlaying)return;
+ const visible=loungeMusicFrame.classList.toggle('open');
+ loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
+});
+document.getElementById('loungeMusicStop').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();if(activeMusicRoom==='rooftop')stopRooftopMusic();else stopLoungeMusic();
+});
+document.getElementById('loungeMusicClose').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ loungeMusicFrame.classList.remove('open');
+ loungePlayerVisibility.textContent='PLAYER SHOW';
+});
+
+
+const timeOfDayControl=document.getElementById('timeOfDayControl');
+const timeOfDayButtons=[...timeOfDayControl.querySelectorAll('[data-time]')];
+const timeOfDayClose=document.getElementById('timeOfDayClose');
+const timeOfDayReopen=document.getElementById('timeOfDayReopen');
+function setTimeControlVisible(show){timeOfDayControl.hidden=!show;timeOfDayReopen.hidden=!!show||(!outdoorVisible&&!rooftop.visible);}
+timeOfDayClose.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(false);});
+timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(true);});
+let currentTimeOfDay='EVENING';
+const timeOfDayStyles={
+ MORNING:{overlay:'radial-gradient(1px 1px at 14% 18%,rgba(255,255,255,.45),transparent 100%),linear-gradient(180deg,rgba(190,218,239,.94) 0%,rgba(255,218,184,.84) 36%,rgba(255,190,145,.48) 56%,rgba(255,190,145,.10) 76%,transparent 100%)',bg:'#b9c7c6',fog:0xb9b7ad,sky:0xffe7c8,ground:0x56615b,hemi:2.15,key:0xffe1bd,keyPower:2.0,rim:7,wash:.38,windowLit:0xffd39a,windowDark:0x526a75,roofGlow:.18},
+ DAY:{overlay:'linear-gradient(180deg,rgba(80,166,225,.96) 0%,rgba(139,198,235,.88) 38%,rgba(198,224,239,.48) 58%,rgba(198,224,239,.08) 78%,transparent 100%)',bg:'#9bbdce',fog:0xa9c3cf,sky:0xe4f5ff,ground:0x52605c,hemi:2.55,key:0xffffff,keyPower:2.8,rim:2.5,wash:.12,windowLit:0xffe2b2,windowDark:0x354d5a,roofGlow:.10},
+ EVENING:{overlay:'linear-gradient(180deg,rgba(74,65,112,.94) 0%,rgba(207,105,105,.88) 34%,rgba(255,153,91,.82) 52%,rgba(116,72,100,.42) 72%,transparent 100%)',bg:'#65475a',fog:0x65475a,sky:0xffbd86,ground:0x302536,hemi:1.65,key:0xffb36b,keyPower:1.25,rim:20,wash:.9,windowLit:0xffa34f,windowDark:0x29323c,roofGlow:.42},
+ NIGHT:{overlay:'radial-gradient(1.5px 1.5px at 12% 16%,rgba(255,255,255,.95),transparent 100%),radial-gradient(1px 1px at 28% 29%,rgba(220,232,255,.9),transparent 100%),radial-gradient(1.5px 1.5px at 47% 12%,rgba(255,255,255,.85),transparent 100%),radial-gradient(1px 1px at 69% 23%,rgba(220,232,255,.9),transparent 100%),radial-gradient(1.5px 1.5px at 86% 13%,rgba(255,255,255,.85),transparent 100%),linear-gradient(180deg,rgba(8,17,52,.98) 0%,rgba(23,34,82,.94) 38%,rgba(49,48,91,.76) 58%,rgba(34,30,66,.34) 76%,transparent 100%)',bg:'#171d3b',fog:0x303354,sky:0x788bc7,ground:0x101426,hemi:.82,key:0x6678c6,keyPower:.48,rim:29,wash:1.45,windowLit:0xffb45f,windowDark:0x151f35,roofGlow:.72}
+};
+function applyRooftopTimeOfDay(mode){
+ const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
+ currentTimeOfDay=mode;
+ timeOfDayButtons.forEach(button=>button.classList.toggle('active',button.dataset.time===mode));
+ stage.style.backgroundImage=style.overlay+',url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
+ stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';stage.style.backgroundRepeat='no-repeat';stage.style.backgroundColor=style.bg;
+ scene.fog.color.setHex(style.fog);
+ exteriorHemisphere.color.setHex(style.sky);exteriorHemisphere.groundColor.setHex(style.ground);exteriorHemisphere.intensity=style.hemi;
+ roofLightA.color.setHex(mode==='DAY'?0xffe2b2:mode==='MORNING'?0xffc58c:0xff4b9a);
+ roofLightA.intensity=mode==='DAY'?3:mode==='MORNING'?7:mode==='EVENING'?15:22;
+ roofLightB.color.setHex(mode==='DAY'?0x9fc9e8:mode==='MORNING'?0xffd6b0:0x5577ff);
+ roofLightB.intensity=mode==='DAY'?2:mode==='MORNING'?5:mode==='EVENING'?13:18;
+ roofWarmLight.intensity=mode==='DAY'?5:mode==='MORNING'?10:mode==='EVENING'?20:25;
+ roofNeon.emissiveIntensity=mode==='DAY'?.45:mode==='MORNING'?.8:mode==='EVENING'?1.6:2.2;
+ roofGold.emissiveIntensity=mode==='DAY'?.08:mode==='MORNING'?.18:mode==='EVENING'?.3:.42;
+}
+function applyTimeOfDay(mode){
+ const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
+ currentTimeOfDay=mode;
+ timeOfDayButtons.forEach(button=>button.classList.toggle('active',button.dataset.time===mode));
+ stage.style.backgroundImage=style.overlay+',url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
+ stage.style.backgroundSize='cover';stage.style.backgroundPosition='center center';stage.style.backgroundRepeat='no-repeat';stage.style.backgroundColor=style.bg;
+ scene.fog.color.setHex(style.fog);
+ exteriorHemisphere.color.setHex(style.sky);exteriorHemisphere.groundColor.setHex(style.ground);exteriorHemisphere.intensity=style.hemi;
+ palaceKeyLight.color.setHex(style.key);palaceKeyLight.intensity=style.keyPower;
+ palaceRimLight.intensity=style.rim;outsideWarmWash.intensity=style.wash;
+ roof.emissiveIntensity=style.roofGlow;roofL.emissiveIntensity=style.roofGlow*.9;
+ glass.emissiveIntensity=mode==='NIGHT'?.95:mode==='EVENING'?.78:.28;
+ goldL.emissiveIntensity=mode==='NIGHT'?.55:mode==='EVENING'?.32:.12;
+ exteriorWindowPanes.forEach(pane=>pane.material.color.setHex(pane.lit?style.windowLit:style.windowDark));
+}
+timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(rooftop.visible){applyRooftopTimeOfDay(button.dataset.time);setTimeControlVisible(true);}
+ else applyTimeOfDay(button.dataset.time);
+}));
+
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
+ const loungeMusicBar=document.getElementById('loungeSpotifyBar');
+ const loungeMusicTab=document.getElementById('loungeMusic');
+ if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
+ if(loungeMusicTab)loungeMusicTab.hidden=outdoorVisible||rooftop.visible;
+ // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
+ // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
+ // Hide only the corridor wall posters that otherwise float beyond the palace facade.
+ cssRenderer.domElement.style.display='block';
+ cssRenderer.domElement.style.visibility='visible';
+ passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
+ // Hide both the WebGL backing plates and CSS3D sleeves on the left/right lounge racks while outside.
+ sideShelfObjects.forEach(object=>{
+  const idx=object.userData.idx;
+  const genreVisible=active==='ALL'||records[idx][3].includes(active);
+  object.visible=!outdoorVisible&&genreVisible;
+ });
+ outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
+ palace.visible=outdoorVisible||rooftop.visible;
  outsideApron.visible=outdoorVisible;
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
  if(outdoorVisible){
-  stage.style.backgroundImage='linear-gradient(180deg,rgba(10,12,32,.04),rgba(18,12,26,.12)),url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
-  stage.style.backgroundSize='cover';
-  stage.style.backgroundPosition='center center';
-  stage.style.backgroundRepeat='no-repeat';
-  stage.style.backgroundColor='#34242d';
-  scene.fog.color.set(0x65475a);scene.fog.near=78;scene.fog.far=145;
+  setTimeControlVisible(true);
+  applyTimeOfDay(currentTimeOfDay);
+  scene.fog.near=78;scene.fog.far=145;
   camera.fov=82;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
+  setTimeControlVisible(false);
   stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
   scene.fog.color.set(0x17130f);scene.fog.near=20;scene.fog.far=48;
+  exteriorHemisphere.color.setHex(0xffdfb0);exteriorHemisphere.groundColor.setHex(0x21170f);exteriorHemisphere.intensity=2;
+  palaceKeyLight.color.setHex(0xffd8a3);palaceKeyLight.intensity=2;palaceRimLight.intensity=20;outsideWarmWash.intensity=.65;
+  roof.emissiveIntensity=.48;roofL.emissiveIntensity=.42;glass.emissiveIntensity=.72;goldL.emissiveIntensity=.18;
+  exteriorWindowPanes.forEach(pane=>pane.material.color.setHex(pane.lit?0xc17b3f:0x25333a));
   camera.fov=68;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
@@ -2235,24 +3227,162 @@ function syncOutdoorVisibility(){
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
+ rooftopDJFigure.visible=false;
+ // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
+ // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
+ setRooftopNavigation(false);
+ rooftop.visible=false;
+ room.visible=true;
+ cssRenderer.domElement.style.display='block';
+ firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+ applyCSS3DRoomVisibility('lounge');
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
-  entranceOpen=true;
+  // Keep the grand entrance closed in OUTSIDE mode so the interior record shelves are not visible from the exterior.
+  entranceOpen=false;
   camera.position.set(0,4.35,64.0);yaw=0;pitch=.10;
   setOutdoorVisible(true);
  }else{
+  // Enter the lounge from OUTSIDE: move the camera back to the initial interior viewpoint.
   entranceOpen=false;
+  rooftop.visible=false;
+  room.visible=true;
+  cssRenderer.domElement.style.display='block';
+  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
   camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
   yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
   setOutdoorVisible(false);
+  setRooftopNavigation(false);
+  presetPositionButtons.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false');});
+  updateCameraLook();
+  return;
  }
  updateCameraLook();
 }
 outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+roofLoungeNavBtn.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ stopRooftopMusic();
+ loungeMusicMenu.hidden=true;
+ moveToRoomPreset('ground');
+});
+function stopAllRoomMusic(){
+ // Stop rooftop music together with the existing lounge and DJ players.
+ stopRooftopMusic();
+ const rooftopBar=document.getElementById('rooftopMusicBar');
+ const rooftopTab=document.getElementById('rooftopMusicTab');
+ if(rooftopBar)rooftopBar.classList.remove('open');
+ if(rooftopTab)rooftopTab.setAttribute('aria-expanded','false');
+ const rooftopChevron=document.getElementById('rooftopMusicChevron');
+ if(rooftopChevron)rooftopChevron.textContent='▲';
+ // Stop lounge YouTube, Spotify, and both DJ sessions, including hidden players.
+ stopLoungeMusic();
+ stopDJSessionVisuals();
+ djSession01.removeAttribute('src');
+ djSession02.removeAttribute('src');
+ closeDJPlayer();
+ const spotifyFrame=document.getElementById('recordSpotifyEmbed');
+ if(spotifyFrame)spotifyFrame.removeAttribute('src');
+ const spotifyMessage=document.getElementById('loungeSpotifyMessage');
+ const spotifyTrack=document.getElementById('loungeSpotifyTabTrack');
+ if(spotifyMessage)spotifyMessage.textContent='再生を停止しました';
+ if(spotifyTrack)spotifyTrack.textContent='Stopped';
+ const spotifyBar=document.getElementById('loungeSpotifyBar');
+ const spotifyTab=document.getElementById('loungeSpotifyTab');
+ if(spotifyBar)spotifyBar.classList.remove('open');
+ if(spotifyTab)spotifyTab.setAttribute('aria-expanded','false');
+ const spotifyChevron=document.getElementById('loungeSpotifyChevron');
+ if(spotifyChevron)spotifyChevron.textContent='▲';
+ loungeMusicMenu.hidden=true;
+ // Also stop any media embedded in an article currently open in the room.
+ const reader=document.getElementById('articleReaderScroll');
+ if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
+ if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
+}
+const presetPositionButtons=[...document.querySelectorAll('[data-preset-position]')];
+const ROOM_POSITION_PRESETS={
+ entrance:{x:0,y:3.35,z:25.5,yaw:Math.PI,pitch:-.04},
+ dj:{x:0,y:2.85,z:-7.0,yaw:Math.PI,pitch:-.035},
+ lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045},
+ // Rooftop bar preset: terrace center, facing away from the palace toward the open waterfront/DJ-bar side.
+ rooftop:{x:0,y:10.35,z:25.5,yaw:0,pitch:-.08},
+ ground:{x:0,y:3.35,z:16.5,yaw:0,pitch:-.08}
+};
+function setRooftopNavigation(show){
+ const loungeMusicBar=document.getElementById('loungeSpotifyBar');
+ const loungeMusicTab=document.getElementById('loungeMusic');
+ const rooftopMusicBar=document.getElementById('rooftopMusicBar');
+ const rooftopMusicTab=document.getElementById('rooftopMusicTab');
+ const topControls=document.getElementById('stageTopControls');
+ if(loungeMusicBar)loungeMusicBar.hidden=!!show||outdoorVisible;
+ if(loungeMusicTab)loungeMusicTab.hidden=!!show||outdoorVisible;
+ if(rooftopMusicBar)rooftopMusicBar.hidden=!show;
+ if(rooftopMusicTab)rooftopMusicTab.hidden=!show;
+ if(topControls)topControls.classList.toggle('rooftop-mode',!!show);
+ const outsideButton=document.getElementById('outsideModeBtn');
+ const presetTags=document.getElementById('presetPositionTags');
+ const genreFilters=document.getElementById('filters');
+ if(outsideButton)outsideButton.hidden=false;
+ if(roofLoungeNavBtn)roofLoungeNavBtn.hidden=!show;
+ const homeViewButton=document.getElementById('homeViewBtn');
+ if(homeViewButton)homeViewButton.hidden=!!show;
+ if(genreFilters){
+  genreFilters.hidden=!!show;
+  genreFilters.style.setProperty('display',show?'none':'flex','important');
+  genreFilters.setAttribute('aria-hidden',String(!!show));
+ }
+ if(presetTags){
+  presetTags.querySelectorAll('[data-preset-position]').forEach(button=>{
+   button.hidden=!!show&&button.dataset.presetPosition!=='rooftop';
+  });
+ }
+}
+function moveToRoomPreset(name){
+ const preset=ROOM_POSITION_PRESETS[name];
+ if(!preset)return;
+ pressed.clear();lookActive=false;entranceOpen=false;
+ const onRoof=name==='rooftop';
+ rooftopDJFigure.visible=onRoof;
+ // Explicitly show the rooftop cover only in the rooftop preset.
+ setRooftopNavigation(onRoof);
+ rooftop.visible=onRoof;
+ room.visible=!onRoof;
+ // Apply exterior state first; setOutdoorVisible also manages the CSS3D layer.
+ setOutdoorVisible(false);
+ // Keep CSS3DRenderer active in every room. The 1F artwork is parented to "room"
+ // and is hidden by room.visible=false on the rooftop; the Joe Sample artwork is
+ // parented to "rooftop" and therefore remains visible only on the second floor.
+ cssRenderer.domElement.style.display='block';
+ cssRenderer.domElement.style.visibility='visible';
+ firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
+ applyCSS3DRoomVisibility(onRoof?'rooftop':'lounge');
+ camera.position.set(preset.x,preset.y,preset.z);
+ yaw=preset.yaw;pitch=preset.pitch;
+ if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
+ updateCameraLook();
+ presetPositionButtons.forEach(button=>{
+  const active=button.dataset.presetPosition===name;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+}
+presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ moveToRoomPreset(button.dataset.presetPosition);
+}));
 function resetToHome(){
+ rooftopDJFigure.visible=false;
+ setRooftopNavigation(false);
+ stopAllRoomMusic();
+ rooftop.visible=false;
+ room.visible=true;
+ cssRenderer.domElement.style.display='block';
+ firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+ applyCSS3DRoomVisibility('lounge');
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
+ presetPositionButtons.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false')});
  setOutdoorVisible(false);updateCameraLook();
 }
 homeButton.addEventListener('click',e=>{
@@ -2260,6 +3390,11 @@ homeButton.addEventListener('click',e=>{
  e.stopPropagation();
  resetToHome();
 });
+const movePad=document.getElementById('movePad');
+const movePadHide=document.getElementById('movePadHide');
+const movePadShow=document.getElementById('movePadShow');
+movePadHide.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pressed.clear();movePad.hidden=true;movePadShow.hidden=false;});
+movePadShow.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();movePad.hidden=false;movePadShow.hidden=true;});
 const moveButtons=[...document.querySelectorAll('[data-move]')];
 const movementAliases={forward:['w','arrowup'],back:['s','arrowdown'],left:['a','arrowleft'],right:['d','arrowright']};
 canvas.addEventListener('pointerdown',e=>{
@@ -2281,6 +3416,7 @@ canvas.addEventListener('pointerup',e=>{
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
@@ -2306,6 +3442,7 @@ moveButtons.forEach(btn=>{
  btn.addEventListener('lostpointercapture',up);
 });
 function updateMovement(){
+ const onRoof=rooftop.visible;
  let forward=0,strafe=0;
  if(movementAliases.forward.some(k=>pressed.has(k)))forward+=1;
  if(movementAliases.back.some(k=>pressed.has(k)))forward-=1;
@@ -2317,7 +3454,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(-1.15,Math.min(82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
@@ -2330,7 +3467,58 @@ function updateCameraLook(){
 }
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
 
-function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),article=document.getElementById('articleLink');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block'}else{link.removeAttribute('href');link.style.display='none'}if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
-const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active));domCovers.forEach(o=>o.visible=active==='ALL'||records[o.userData.idx][3].includes(active))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateDJ(t);animateEntrance();animateShoppers(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+const loungeBar=document.getElementById('loungeSpotifyBar'),loungeTab=document.getElementById('loungeSpotifyTab');loungeTab.addEventListener('click',()=>{const opened=loungeBar.classList.toggle('open');loungeTab.setAttribute('aria-expanded',String(opened));document.getElementById('loungeSpotifyChevron').textContent=opened?'▼':'▲'});document.getElementById('loungeSpotifyStop').addEventListener('click',()=>{const f=document.getElementById('recordSpotifyEmbed');f.removeAttribute('src');document.getElementById('loungeSpotifyMessage').textContent='再生を停止しました';document.getElementById('loungeSpotifyTabTrack').textContent='Stopped'});
+
+const articleReaderModal=document.getElementById('articleReaderModal');
+const articleReaderScroll=document.getElementById('articleReaderScroll');
+let articleReaderRequest=0;
+function closeArticleReader(){articleReaderModal.classList.remove('open');articleReaderModal.setAttribute('aria-hidden','true')}
+document.getElementById('articleReaderClose').addEventListener('click',closeArticleReader);
+async function openArticleReader(articleUrl){
+ if(!articleUrl)return;
+ const requestId=++articleReaderRequest;
+ articleReaderModal.classList.add('open');articleReaderModal.setAttribute('aria-hidden','false');
+ articleReaderScroll.innerHTML='<div class="article-reader-status">VINYL DIGの記事を読み込んでいます…</div>';
+ try{
+  const parsed=new URL(articleUrl);
+  const slug=decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop()||'');
+  if(!slug)throw new Error('記事URLを確認できません');
+  const api='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL';
+  const response=await fetch(api,{headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('記事データを取得できませんでした');
+  const post=await response.json();
+  if(requestId!==articleReaderRequest)return;
+  if(!post||!post.content)throw new Error('記事本文が見つかりませんでした');
+  const title=document.createElement('h1');title.textContent=post.title||'VINYL DIG';
+  const date=document.createElement('div');date.className='sub';date.style.marginBottom='22px';date.textContent=post.date?new Date(post.date).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}):'';
+  const article=document.createElement('article');
+  const parsedContent=new DOMParser().parseFromString(post.content,'text/html');
+  parsedContent.querySelectorAll('script,object,embed,form,button,input,textarea').forEach(node=>node.remove());
+  parsedContent.querySelectorAll('iframe').forEach(frame=>{
+   const src=frame.getAttribute('src')||'';
+   if(!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|open\.spotify\.com|w\.soundcloud\.com|player\.vimeo\.com)\//i.test(src)){frame.remove();return}
+   frame.setAttribute('loading','lazy');frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
+  });
+  parsedContent.querySelectorAll('a').forEach(link=>{link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer')});
+  parsedContent.querySelectorAll('img').forEach(img=>{img.setAttribute('loading','lazy');img.removeAttribute('srcset');img.removeAttribute('sizes')});
+  article.innerHTML=parsedContent.body.innerHTML;
+  articleReaderScroll.replaceChildren(title,date,article);
+ }catch(error){
+  if(requestId!==articleReaderRequest)return;
+  const status=document.createElement('div');status.className='article-reader-status';
+  status.textContent='記事をルーム内に読み込めませんでした。WordPressの記事ページから読むことができます。';
+  const fallback=document.createElement('a');fallback.className='article-reader-fallback';fallback.href=articleUrl;fallback.target='_blank';fallback.rel='noopener noreferrer';fallback.textContent='WordPressで記事を開く ↗';
+  articleReaderScroll.replaceChildren(status,fallback);
+  console.warn('VINYL DIG article reader:',error);
+ }
+}
+document.getElementById('articleLink').addEventListener('click',event=>{
+ event.preventDefault();
+ const url=event.currentTarget.href;
+ openArticleReader(url);
+});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&articleReaderModal.classList.contains('open'))closeArticleReader()});
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.href=d[7];openSpotify.hidden=!d[9]}}else{link.removeAttribute('href');link.style.display='none';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.removeAttribute('href');openSpotify.hidden=true}}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');document.getElementById('loungeSpotifyOpenLink').hidden=false;playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1'}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);outsideViewPanel.visible=false;outsideApron.visible=outdoorVisible;outsideWarmWash.visible=outdoorVisible;palaceKeyLight.visible=outdoorVisible;palaceRimLight.visible=outdoorVisible;syncOutdoorVisibility();renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
