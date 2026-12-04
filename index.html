@@ -840,14 +840,14 @@ for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  const tableGlow=new THREE.PointLight(0xffc987,.35,2.0,2);tableGlow.position.set(x,8.82,z);rooftop.add(tableGlow);
 }
 // Central DJ booth at the extended front end, with two full turntables and a central mixer.
-const roofDJ=roofBox(6.8,1.02,1.45,0,7.98,-13.0,railMat);
-roofBox(7.1,.14,1.58,0,8.56,-13.0,roofGold);
-for(const x of [-2.05,2.05]){
- roofCylinder(.72,.72,.09,x,8.69,-13.0,railMat);
- roofCylinder(.61,.61,.035,x,8.75,-13.0,roofGold);
- roofCylinder(.48,.48,.018,x,8.78,-13.0,roofMat);
- roofCylinder(.075,.075,.025,x,8.80,-13.0,railGlass);
- roofCylinder(.045,.045,.03,x,8.82,-13.0,roofNeon);
+const roofDJ=roofBox(6.2,.86,1.38,0,7.98,-13.0,railMat);
+roofBox(6.5,.14,1.50,0,8.48,-13.0,roofGold);
+for(const x of [-1.42,1.42]){
+ roofCylinder(.62,.62,.09,x,8.61,-13.0,railMat);
+ roofCylinder(.53,.53,.035,x,8.67,-13.0,roofGold);
+ roofCylinder(.42,.42,.018,x,8.70,-13.0,roofMat);
+ roofCylinder(.065,.065,.025,x,8.72,-13.0,railGlass);
+ roofCylinder(.04,.04,.03,x,8.74,-13.0,roofNeon);
 }
 roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
 for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
@@ -873,8 +873,9 @@ rooftopDJDisplayImage.style.border='0';
 rooftopDJDisplayImage.style.background='transparent';
 rooftopDJDisplayImage.onerror=()=>console.error('Transparent rooftop DJ performer image failed to load.');
 const rooftopDJDisplay=new CSS3DObject(rooftopDJDisplayImage);
-rooftopDJDisplay.position.set(0,9.27,-14.18);
-rooftopDJDisplay.scale.set(.00275,.00275,.00275);
+// Enlarge the performer and lower her hands to meet the closer-spaced decks.
+rooftopDJDisplay.position.set(0,8.99,-14.18);
+rooftopDJDisplay.scale.set(.0042,.0042,.0042);
 rooftopDJDisplay.renderOrder=52;
 rooftopDJDisplay.visible=false;
 rooftopDJDisplay.userData.room='rooftop';
@@ -3124,6 +3125,7 @@ const ROOM_POSITION_PRESETS={
  entrance:{x:0,y:3.35,z:25.5,yaw:Math.PI,pitch:-.04},
  dj:{x:0,y:2.85,z:-7.0,yaw:Math.PI,pitch:-.035},
  lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045},
+ // Saved rooftop-bar viewpoint matching the user's approved front-on DJ-booth composition.
  rooftop:{x:0,y:10.35,z:-18.0,yaw:Math.PI,pitch:-.08},
  ground:{x:0,y:3.35,z:16.5,yaw:0,pitch:-.08}
 };
