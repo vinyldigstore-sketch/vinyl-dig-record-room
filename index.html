@@ -852,6 +852,27 @@ for(const x of [-1.42,1.42]){
 roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
 for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
 for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
+// Fine DJ-console details: mixer channels, faders, cue buttons and turntable tonearms.
+const mixerDark=new THREE.MeshStandardMaterial({color:0x111316,roughness:.5,metalness:.32});
+const mixerSilver=new THREE.MeshStandardMaterial({color:0xb5a28a,roughness:.3,metalness:.78});
+const mixerLight=new THREE.MeshStandardMaterial({color:0xd4a65d,emissive:0x8a4e1c,emissiveIntensity:.55});
+for(const x of [-.31,-.10,.11,.32]){
+ roofBox(.035,.018,.36,x,8.79,-13.0,mixerDark);
+ roofBox(.055,.035,.055,x,8.815,-13.10,mixerSilver);
+ roofBox(.045,.025,.045,x,8.81,-12.91,mixerLight);
+}
+for(const x of [-.30,-.10,.10,.30]){
+ for(const z of [-13.29,-13.23,-13.17]){
+  roofCylinder(.025,.025,.018,x,8.79,z,mixerSilver);
+ }
+}
+// Tonearms on both decks, angled toward the record centers.
+for(const side of [-1,1]){
+ roofCylinder(.045,.045,.045,side*1.10,8.745,-13.22,mixerSilver);
+ const arm=roofBox(.035,.025,.39,side*1.08,8.755,-13.05,mixerSilver);
+ arm.rotation.y=side*.28;
+ roofBox(.055,.035,.065,side*.98,8.755,-12.89,mixerGold);
+}
 
 // Animated rooftop DJ performer, positioned directly behind the decks.
 // The booth counter sits in front of the lower edge so the performer reads as playing the setup.
