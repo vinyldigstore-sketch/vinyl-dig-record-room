@@ -874,8 +874,9 @@ rooftopDJDisplayImage.style.background='transparent';
 rooftopDJDisplayImage.onerror=()=>console.error('Transparent rooftop DJ performer image failed to load.');
 const rooftopDJDisplay=new CSS3DObject(rooftopDJDisplayImage);
 // Enlarge the performer and lower her hands to meet the closer-spaced decks.
-rooftopDJDisplay.position.set(0,8.99,-14.18);
-rooftopDJDisplay.scale.set(.0042,.0042,.0042);
+// Place the performer behind the console, with her hands aligned to the deck surface.
+rooftopDJDisplay.position.set(0,9.78,-12.18);
+rooftopDJDisplay.scale.set(.0048,.0048,.0048);
 rooftopDJDisplay.renderOrder=52;
 rooftopDJDisplay.visible=false;
 rooftopDJDisplay.userData.room='rooftop';
@@ -913,54 +914,6 @@ function addRooftopSpeaker(x){
 }
 addRooftopSpeaker(-4.45);
 addRooftopSpeaker(4.45);
-
-// TEST DISPLAY — Joe Sample "Rainbow Seeker" artwork mounted horizontally on the second-floor rooftop ceiling.
-// ROOFTOP CEILING TEST — use a DOM-backed CSS3D image to avoid WebGL texture/CORS issues.
-const joeSampleCeilingWood=new THREE.MeshStandardMaterial({color:0x211811,roughness:.48,metalness:.18});
-const joeSampleCeilingGold=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72,emissive:0x241305,emissiveIntensity:.18});
-const joeSampleCeiling=new THREE.Group();
-joeSampleCeiling.position.set(0,11.85,-13.0);
-joeSampleCeiling.rotation.x=-0.48;
-rooftop.add(joeSampleCeiling);
-const joeSampleCeilingBase=new THREE.Mesh(new THREE.BoxGeometry(2.05,.10,2.05),joeSampleCeilingWood);
-joeSampleCeilingBase.position.y=.035;
-joeSampleCeiling.add(joeSampleCeilingBase);
-const ceilingFrameBar=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.045,d),joeSampleCeilingGold);m.position.set(x,.095,z);joeSampleCeiling.add(m);};
-ceilingFrameBar(2.12,.055,0,-1.03);
-ceilingFrameBar(2.12,.055,0,1.03);
-ceilingFrameBar(.055,2.12,-1.03,0);
-ceilingFrameBar(.055,2.12,1.03,0);
-const joeSampleCoverImage=document.createElement('img');
-joeSampleCoverImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/vinyl-dig-rooftop-dj-animation.gif';
-joeSampleCoverImage.alt='VINYL DIG rooftop DJ animation';
-joeSampleCoverImage.width=1024;
-joeSampleCoverImage.height=768;
-joeSampleCoverImage.draggable=false;
-joeSampleCoverImage.decoding='async';
-joeSampleCoverImage.loading='eager';
-joeSampleCoverImage.style.width='1024px';
-joeSampleCoverImage.style.height='768px';
-joeSampleCoverImage.style.display='block';
-joeSampleCoverImage.style.objectFit='cover';
-joeSampleCoverImage.style.pointerEvents='none';
-joeSampleCoverImage.style.backfaceVisibility='visible';
-joeSampleCoverImage.style.border='0';
-joeSampleCoverImage.style.boxShadow='0 0 0 5px #b58a50';
-joeSampleCoverImage.onerror=()=>console.error('Joe Sample rooftop ceiling image failed to load.');
-const joeSampleCover=new CSS3DObject(joeSampleCoverImage);
-joeSampleCover.rotation.x=Math.PI/2;
-// CSS3D artwork is attached to the scene root, not the rooftop THREE.Group.
- // CSS3DRenderer is a separate DOM renderer; room visibility is therefore controlled explicitly.
- // Convert the panel-local underside position through the ceiling group's -0.48 rad X tilt.
- joeSampleCover.position.set(0,11.7573,-12.9516);
- joeSampleCover.rotation.x=1.090796;
- joeSampleCover.scale.set(.00168,.00168,.00168);
- joeSampleCover.renderOrder=50;
- joeSampleCover.visible=false;
- joeSampleCover.userData.room='rooftop';
- joeSampleCover.userData.roomManaged=true;
- joeSampleCover.userData.roomBaseVisible=true;
- scene.add(joeSampleCover);
 
 // CSS3DRenderer checks each CSS3DObject's own visible flag, not its
 // ancestors' visibility. Assign room ownership to managed artwork and switch
@@ -3049,7 +3002,6 @@ function syncOutdoorVisibility(){
 }
 function toggleOutdoorMode(){
  rooftopDJFigure.visible=false;
- joeSampleCover.visible=false;
  // Keep the rooftop-only CSS3D DJ out of the 1F and OUTSIDE views.
  // Leaving or entering OUTSIDE always restores the standard HOME navigation controls.
  setRooftopNavigation(false);
@@ -3165,7 +3117,6 @@ function moveToRoomPreset(name){
  const onRoof=name==='rooftop';
  rooftopDJFigure.visible=onRoof;
  // Explicitly show the rooftop cover only in the rooftop preset.
- joeSampleCover.visible=onRoof;
  setRooftopNavigation(onRoof);
  rooftop.visible=onRoof;
  room.visible=!onRoof;
@@ -3194,7 +3145,6 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
 }));
 function resetToHome(){
  rooftopDJFigure.visible=false;
- joeSampleCover.visible=false;
  setRooftopNavigation(false);
  stopAllRoomMusic();
  rooftop.visible=false;
