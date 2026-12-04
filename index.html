@@ -3103,9 +3103,11 @@ function moveToRoomPreset(name){
  room.visible=!onRoof;
  // Apply exterior state first; setOutdoorVisible also manages the CSS3D layer.
  setOutdoorVisible(false);
- // CSS3DRenderer is a separate DOM overlay and must remain hidden on the rooftop,
- // otherwise first-floor record artwork floats above the rooftop scene.
- cssRenderer.domElement.style.display=onRoof?'none':'block';
+ // Keep CSS3DRenderer active in every room. The 1F artwork is parented to "room"
+ // and is hidden by room.visible=false on the rooftop; the Joe Sample artwork is
+ // parented to "rooftop" and therefore remains visible only on the second floor.
+ cssRenderer.domElement.style.display='block';
+ cssRenderer.domElement.style.visibility='visible';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
