@@ -885,23 +885,11 @@ addRooftopSpeaker(-4.45);
 addRooftopSpeaker(4.45);
 
 // TEST DISPLAY — Joe Sample "Rainbow Seeker" artwork mounted horizontally on the second-floor rooftop ceiling.
-const joeSampleCoverTexture=new THREE.TextureLoader().load(
- 'https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/joe-sample-rainbow-seeker.jpg.png',
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
-  joeSampleCoverMaterial.map=texture;
-  joeSampleCoverMaterial.needsUpdate=true;
- },
- undefined,
- error=>{console.warn('Joe Sample rooftop artwork failed to load',error);}
-);
-const joeSampleCoverMaterial=new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide,toneMapped:false,depthTest:false,depthWrite:false});
+// ROOFTOP CEILING TEST — use a DOM-backed CSS3D image to avoid WebGL texture/CORS issues.
 const joeSampleCeilingWood=new THREE.MeshStandardMaterial({color:0x211811,roughness:.48,metalness:.18});
 const joeSampleCeilingGold=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72,emissive:0x241305,emissiveIntensity:.18});
 const joeSampleCeiling=new THREE.Group();
 joeSampleCeiling.position.set(0,11.85,-13.0);
-// Tilt toward the front viewing position while keeping the panel attached to the rooftop ceiling.
 joeSampleCeiling.rotation.x=-0.48;
 rooftop.add(joeSampleCeiling);
 const joeSampleCeilingBase=new THREE.Mesh(new THREE.BoxGeometry(2.05,.10,2.05),joeSampleCeilingWood);
@@ -912,10 +900,27 @@ ceilingFrameBar(2.12,.055,0,-1.03);
 ceilingFrameBar(2.12,.055,0,1.03);
 ceilingFrameBar(.055,2.12,-1.03,0);
 ceilingFrameBar(.055,2.12,1.03,0);
-const joeSampleCover=new THREE.Mesh(new THREE.PlaneGeometry(1.72,1.72),joeSampleCoverMaterial);
-// Place the artwork clearly below the panel's underside to prevent the backing board from occluding it.
+const joeSampleCoverImage=document.createElement('img');
+joeSampleCoverImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/joe-sample-rainbow-seeker.jpg.png';
+joeSampleCoverImage.alt='Joe Sample — Rainbow Seeker (1978)';
+joeSampleCoverImage.width=1024;
+joeSampleCoverImage.height=1033;
+joeSampleCoverImage.draggable=false;
+joeSampleCoverImage.decoding='async';
+joeSampleCoverImage.loading='eager';
+joeSampleCoverImage.style.width='1024px';
+joeSampleCoverImage.style.height='1033px';
+joeSampleCoverImage.style.display='block';
+joeSampleCoverImage.style.objectFit='cover';
+joeSampleCoverImage.style.pointerEvents='none';
+joeSampleCoverImage.style.backfaceVisibility='visible';
+joeSampleCoverImage.style.border='0';
+joeSampleCoverImage.style.boxShadow='0 0 0 5px #b58a50';
+joeSampleCoverImage.onerror=()=>console.error('Joe Sample rooftop ceiling image failed to load.');
+const joeSampleCover=new CSS3DObject(joeSampleCoverImage);
 joeSampleCover.rotation.x=Math.PI/2;
 joeSampleCover.position.set(0,-.105,0);
+joeSampleCover.scale.set(.00168,.00168,.00168);
 joeSampleCover.renderOrder=50;
 joeSampleCeiling.add(joeSampleCover);
 
