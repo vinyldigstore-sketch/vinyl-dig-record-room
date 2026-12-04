@@ -923,6 +923,43 @@ rooftopDJDisplay.userData.roomManaged=true;
 rooftopDJDisplay.userData.roomBaseVisible=true;
 scene.add(rooftopDJDisplay);
 
+// Dedicated open-air pergola canopy above the DJ booth only.
+// Dark walnut louvers, slim brass frame, and warm recessed downlights keep the rooftop open.
+const djCanopyWalnut=new THREE.MeshStandardMaterial({color:0x3b281d,roughness:.46,metalness:.12});
+const djCanopyDark=new THREE.MeshStandardMaterial({color:0x211711,roughness:.52,metalness:.12});
+const djCanopyBrass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.27,metalness:.78});
+const djCanopyLight=new THREE.MeshStandardMaterial({color:0xffd49a,emissive:0xffb96b,emissiveIntensity:1.15,roughness:.25});
+// Four slender corner columns sit outside the booth and speakers; all sides remain open.
+for(const x of [-4.75,4.75]){
+ for(const z of [-16.0,-10.0]){
+  roofBox(.16,5.05,.16,x,10.12,z,djCanopyDark);
+  roofBox(.22,.10,.22,x,12.70,z,djCanopyBrass);
+ }
+}
+// Perimeter beams and a walnut fascia create a refined architectural silhouette.
+roofBox(9.65,.20,.22,0,12.72,-16.0,djCanopyBrass);
+roofBox(9.65,.20,.22,0,12.72,-10.0,djCanopyBrass);
+roofBox(.22,.20,6.0,-4.75,12.72,-13.0,djCanopyBrass);
+roofBox(.22,.20,6.0,4.75,12.72,-13.0,djCanopyBrass);
+roofBox(9.35,.16,.16,0,12.82,-16.0,djCanopyWalnut);
+roofBox(9.35,.16,.16,0,12.82,-10.0,djCanopyWalnut);
+// Evenly spaced walnut louvers leave generous gaps for sky and airflow.
+for(let i=0;i<13;i++){
+ const z=-15.78+i*.46;
+ roofBox(9.18,.12,.19,0,12.84,z,djCanopyWalnut);
+}
+// Fine brass inlay and four warm recessed lights above the performer.
+roofBox(9.15,.025,.035,0,12.91,-16.10,djCanopyBrass);
+roofBox(9.15,.025,.035,0,12.91,-9.90,djCanopyBrass);
+for(const x of [-2.65,2.65]){
+ for(const z of [-14.65,-11.35]){
+  roofCylinder(.13,.13,.045,x,12.72,z,djCanopyBrass);
+  roofCylinder(.085,.085,.025,x,12.69,z,djCanopyLight);
+  const downlight=new THREE.PointLight(0xffc987,.72,4.2,2);
+  downlight.position.set(x,12.35,z);rooftop.add(downlight);
+ }
+}
+
 // Pair of elegant walnut-and-brass vintage speakers beside the rooftop DJ booth.
 const rooftopSpeakerWood=new THREE.MeshStandardMaterial({color:0x38251b,roughness:.42,metalness:.12});
 const rooftopSpeakerFace=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.62,metalness:.08});
