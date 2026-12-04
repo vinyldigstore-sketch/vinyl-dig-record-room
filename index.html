@@ -853,6 +853,35 @@ roofBox(.92,.055,.78,0,8.72,-13.0,roofMat);
 for(const x of [-.28,0,.28])roofBox(.045,.025,.58,x,8.76,-13.0,roofGold);
 for(const z of [-13.22,-13.0,-12.78])roofBox(.72,.025,.035,0,8.76,z,roofGold);
 
+// Animated DJ portrait display behind the rooftop booth.
+// The existing ceiling artwork remains untouched; this is a separate booth feature.
+roofBox(2.62,2.02,.12,0,9.78,-14.42,railMat);
+roofBox(2.48,1.88,.035,0,9.78,-14.345,roofGold);
+const rooftopDJDisplayImage=document.createElement('img');
+rooftopDJDisplayImage.src='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/vinyl-dig-rooftop-dj-performer.gif';
+rooftopDJDisplayImage.alt='Animated DJ performing in the VINYL DIG rooftop bar';
+rooftopDJDisplayImage.width=720;
+rooftopDJDisplayImage.height=540;
+rooftopDJDisplayImage.draggable=false;
+rooftopDJDisplayImage.decoding='async';
+rooftopDJDisplayImage.loading='eager';
+rooftopDJDisplayImage.style.width='720px';
+rooftopDJDisplayImage.style.height='540px';
+rooftopDJDisplayImage.style.display='block';
+rooftopDJDisplayImage.style.objectFit='cover';
+rooftopDJDisplayImage.style.pointerEvents='none';
+rooftopDJDisplayImage.style.border='0';
+rooftopDJDisplayImage.onerror=()=>console.error('Rooftop DJ display image failed to load.');
+const rooftopDJDisplay=new CSS3DObject(rooftopDJDisplayImage);
+rooftopDJDisplay.position.set(0,9.78,-14.27);
+rooftopDJDisplay.scale.set(.00338,.00338,.00338);
+rooftopDJDisplay.renderOrder=52;
+rooftopDJDisplay.visible=false;
+rooftopDJDisplay.userData.room='rooftop';
+rooftopDJDisplay.userData.roomManaged=true;
+rooftopDJDisplay.userData.roomBaseVisible=true;
+scene.add(rooftopDJDisplay);
+
 // Pair of elegant walnut-and-brass vintage speakers beside the rooftop DJ booth.
 const rooftopSpeakerWood=new THREE.MeshStandardMaterial({color:0x38251b,roughness:.42,metalness:.12});
 const rooftopSpeakerFace=new THREE.MeshStandardMaterial({color:0x211b18,roughness:.62,metalness:.08});
