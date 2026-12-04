@@ -927,7 +927,25 @@ joeSampleCover.rotation.x=Math.PI/2;
  joeSampleCover.scale.set(.00168,.00168,.00168);
  joeSampleCover.renderOrder=50;
  joeSampleCover.visible=false;
+ joeSampleCover.userData.room='rooftop';
  scene.add(joeSampleCover);
+
+// CSS3DRenderer does not inherit THREE.Group visibility reliably.
+// Manage every CSS3D DOM element independently by its owning room.
+function applyCSS3DRoomVisibility(activeRoom){
+ scene.traverse(object=>{
+  if(!object.element)return;
+  let owner=object.userData?.room||null;
+  let parent=object.parent;
+  while(!owner&&parent){
+   if(parent===rooftop)owner='rooftop';
+   else if(parent===room)owner='lounge';
+   parent=parent.parent;
+  }
+  if(!owner)return; // Keep exterior and other unassigned CSS3D elements under their own controls.
+  object.element.style.display=(owner===activeRoom&&object.visible)?'block':'none';
+ });
+}
 
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
 const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
@@ -2999,6 +3017,7 @@ function toggleOutdoorMode(){
  room.visible=true;
  cssRenderer.domElement.style.display='block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+ applyCSS3DRoomVisibility('lounge');
  pressed.clear();lookActive=false;
  if(!outdoorVisible){
   // Keep the grand entrance closed in OUTSIDE mode so the interior record shelves are not visible from the exterior.
@@ -3117,6 +3136,7 @@ function moveToRoomPreset(name){
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=!onRoof);
+ applyCSS3DRoomVisibility(onRoof?'rooftop':'lounge');
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
  if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
@@ -3140,6 +3160,7 @@ function resetToHome(){
  room.visible=true;
  cssRenderer.domElement.style.display='block';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+ applyCSS3DRoomVisibility('lounge');
  pressed.clear();lookActive=false;entranceOpen=false;
  camera.position.set(HOME_PRESET.x,HOME_PRESET.y,HOME_PRESET.z);
  yaw=HOME_PRESET.yaw;pitch=HOME_PRESET.pitch;
