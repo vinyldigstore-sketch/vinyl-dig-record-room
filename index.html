@@ -884,23 +884,29 @@ function addRooftopSpeaker(x){
 addRooftopSpeaker(-4.45);
 addRooftopSpeaker(4.45);
 
-// TEST DISPLAY — Joe Sample "Rainbow Seeker" album artwork mounted in front of the RIGHT rooftop speaker.
+// TEST DISPLAY — Joe Sample "Rainbow Seeker" artwork mounted horizontally on the second-floor rooftop ceiling.
 const joeSampleCoverTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/joe-sample-rainbow-seeker.jpg.png');
 joeSampleCoverTexture.colorSpace=THREE.SRGBColorSpace;
 const joeSampleCoverMaterial=new THREE.MeshBasicMaterial({map:joeSampleCoverTexture,side:THREE.DoubleSide,toneMapped:false});
-const joeSampleCoverFrameMat=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72});
-const joeSampleCoverFrame=new THREE.Group();
-joeSampleCoverFrame.position.set(4.45,8.66,-12.55);
-rooftop.add(joeSampleCoverFrame);
-const coverFrameBar=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.035),joeSampleCoverFrameMat);m.position.set(x,y,0);joeSampleCoverFrame.add(m);};
-coverFrameBar(.82,.035,0,.41);
-coverFrameBar(.82,.035,0,-.41);
-coverFrameBar(.035,.82,-.41,0);
-coverFrameBar(.035,.82,.41,0);
-const joeSampleCover=new THREE.Mesh(new THREE.PlaneGeometry(.76,.76),joeSampleCoverMaterial);
-joeSampleCover.position.set(0,0,.025);
-joeSampleCover.renderOrder=5;
-joeSampleCoverFrame.add(joeSampleCover);
+const joeSampleCeilingWood=new THREE.MeshStandardMaterial({color:0x211811,roughness:.48,metalness:.18});
+const joeSampleCeilingGold=new THREE.MeshStandardMaterial({color:0xb58a50,roughness:.3,metalness:.72,emissive:0x241305,emissiveIntensity:.18});
+const joeSampleCeiling=new THREE.Group();
+joeSampleCeiling.position.set(0,11.85,-13.0);
+rooftop.add(joeSampleCeiling);
+// A compact dark ceiling plaque with a brass border; the album art faces down toward visitors.
+const joeSampleCeilingBase=new THREE.Mesh(new THREE.BoxGeometry(2.05,.10,2.05),joeSampleCeilingWood);
+joeSampleCeilingBase.position.y=.035;
+joeSampleCeiling.add(joeSampleCeilingBase);
+const ceilingFrameBar=(w,d,x,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,.045,d),joeSampleCeilingGold);m.position.set(x,.095,z);joeSampleCeiling.add(m);};
+ceilingFrameBar(2.12,.055,0,-1.03);
+ceilingFrameBar(2.12,.055,0,1.03);
+ceilingFrameBar(.055,2.12,-1.03,0);
+ceilingFrameBar(.055,2.12,1.03,0);
+const joeSampleCover=new THREE.Mesh(new THREE.PlaneGeometry(1.72,1.72),joeSampleCoverMaterial);
+joeSampleCover.rotation.x=Math.PI/2;
+joeSampleCover.position.set(0,-.027,0);
+joeSampleCover.renderOrder=10;
+joeSampleCeiling.add(joeSampleCover);
 
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
 const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
