@@ -823,13 +823,15 @@ rooftopBartenderImage.width=320;rooftopBartenderImage.height=480;
 rooftopBartenderImage.draggable=false;rooftopBartenderImage.decoding='async';rooftopBartenderImage.loading='eager';
 rooftopBartenderImage.style.width='320px';rooftopBartenderImage.style.height='480px';
 rooftopBartenderImage.style.display='block';rooftopBartenderImage.style.objectFit='contain';
-rooftopBartenderImage.style.objectPosition='center bottom';
+rooftopBartenderImage.style.objectPosition='center top';
+// Crop the lower body at the counter line; CSS3D artwork does not depth-occlude behind WebGL geometry.
+rooftopBartenderImage.style.clipPath='inset(0 0 49% 0)';
 rooftopBartenderImage.style.pointerEvents='none';rooftopBartenderImage.style.border='0';
 rooftopBartenderImage.style.background='transparent';
 rooftopBartenderImage.onerror=()=>console.error('Photorealistic rooftop bartender image failed to load.');
 const rooftopBartenderDisplay=new CSS3DObject(rooftopBartenderImage);
 // Place him behind the marble counter, facing guests, with the shaker visible above the counter.
-rooftopBartenderDisplay.position.set(-5.55,9.38,8.48);
+rooftopBartenderDisplay.position.set(-5.55,8.58,8.48);
 rooftopBartenderDisplay.scale.set(.008,.008,.008);
 rooftopBartenderDisplay.renderOrder=53;
 rooftopBartenderDisplay.visible=false;
