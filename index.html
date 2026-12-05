@@ -3622,6 +3622,7 @@ canvas.addEventListener('pointerup',e=>{
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(rooftop.visible&&entranceRaycaster.intersectObject(rooftopDJFigure,false).length){openDJPlayer();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
