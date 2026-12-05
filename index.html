@@ -1389,28 +1389,6 @@ room.add(outdoorGroup);
   const n=Math.max(4,Math.floor((x2-x1)/.34));
   for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;c(.07,.09,.62,x,y+.39,z,stL,12);ball(.075,x,y+.72,z,goldL,.8);}
  }
- // RGB ARCHITECTURAL WASH LIGHTING — blue, pink and red uplights across the front columns.
- const outsideFacadeRGBGroup=new THREE.Group();
- outsideFacadeRGBGroup.visible=false;
- palace.add(outsideFacadeRGBGroup);
- const rgbFacadeFixtures=[
-  {x:-7.0,color:0x287dff,intensity:72},
-  {x:0,color:0xff42bd,intensity:62},
-  {x:7.0,color:0xff263f,intensity:72}
- ];
- for(const fixture of rgbFacadeFixtures){
-  const target=new THREE.Object3D();
-  target.position.set(fixture.x,8.0,68.0);
-  outsideFacadeRGBGroup.add(target);
-  const wash=new THREE.SpotLight(fixture.color,fixture.intensity,24,Math.PI/3,0.82,1.35);
-  wash.position.set(fixture.x,0.35,64.8);
-  wash.target=target;
-  wash.castShadow=false;
-  outsideFacadeRGBGroup.add(wash);
-  const pool=new THREE.PointLight(fixture.color,2.2,8,1.7);
-  pool.position.set(fixture.x,1.2,65.2);
-  outsideFacadeRGBGroup.add(pool);
- }
  function statue(x,y,z){
   const g=new THREE.Group();g.position.set(x,y,z);palace.add(g);
   b(.72,.25,.62,0,.13,0,gold,g);b(.48,.84,.42,0,.67,0,stD,g);
@@ -3318,7 +3296,6 @@ function setOutdoorVisible(show){
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideDoormenGroup.visible=outdoorVisible;
- outsideFacadeRGBGroup.visible=outdoorVisible;
  outsideApron.visible=outdoorVisible;
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
