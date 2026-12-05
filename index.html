@@ -3184,7 +3184,12 @@ djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPl
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
 let pointerStartX=0,pointerStartY=0;
-function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
+function toggleEntrance(){
+ entranceOpen=!entranceOpen;
+ // Reveal the first-floor lounge through the doorway while the entrance is open.
+ outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
+ syncOutdoorVisibility();
+}
 const homeButton=document.getElementById('homeViewBtn');
 const outsideModeBtn=document.getElementById('outsideModeBtn');
 const roofLoungeNavBtn=document.getElementById('roofLoungeNavBtn');
@@ -3414,7 +3419,7 @@ function setOutdoorVisible(show){
   const genreVisible=active==='ALL'||records[idx][3].includes(active);
   object.visible=!outdoorVisible&&genreVisible;
  });
- outsideInteriorScreen.visible=outdoorVisible;
+ outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideDoormenGroup.visible=outdoorVisible;
