@@ -3439,10 +3439,12 @@ function setOutdoorVisible(show){
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
 }
-// Opening the entrance door must reveal the lounge, not switch to OUTSIDE mode.
-// OUTSIDE mode is activated only after the camera physically crosses the threshold.
+// Switch between OUTSIDE and the lounge only after the camera crosses the actual doorway.
+// Use separate enter/exit thresholds to prevent the exterior state flickering at the doorway.
 function syncOutdoorVisibility(){
- const shouldShow=camera.position.z>36.1;
+ const shouldShow=outdoorVisible
+  ? camera.position.z>35.25
+  : camera.position.z>36.2;
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
