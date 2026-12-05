@@ -1735,19 +1735,20 @@ function extPlane(parent,w,h,x,y,z,mat){
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
 }
-extPlane(outdoorGroup,21.5,29.5,0,-.205,51.0,extAsphalt);
+// Extend the outdoor floor 10m to both sides while keeping the existing scene centered.
+extPlane(outdoorGroup,41.5,29.5,0,-.205,51.0,extAsphalt);
 extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
-extPlane(outdoorGroup,21.0,4.0,0,-.19,60.0,extPaving);
-for(const x of [-10.25,10.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extGold);
+extPlane(outdoorGroup,41.0,4.0,0,-.19,60.0,extPaving);
+for(const x of [-20.25,20.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extGold);
 for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
 for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
-extBox(outdoorGroup,21,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
-for(let n=0;n<13;n++){
- const x=-9.6+n*1.6;
+extBox(outdoorGroup,41,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+for(let n=0;n<26;n++){
+ const x=-20+n*(40/25);
  extBox(outdoorGroup,.07,1.05,.07,x,.52,59.6,extChrome);
 }
-extBox(outdoorGroup,21,.07,.07,0,1.02,59.6,extChrome);
-extBox(outdoorGroup,21,.07,.07,0,.22,59.6,extChrome);
+extBox(outdoorGroup,41,.07,.07,0,1.02,59.6,extChrome);
+extBox(outdoorGroup,41,.07,.07,0,.22,59.6,extChrome);
 
 // A long black luxury limousine faces back toward the entrance.
 const exteriorLimo=new THREE.Group();
