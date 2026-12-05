@@ -3292,7 +3292,7 @@ function setOutdoorVisible(show){
   const genreVisible=active==='ALL'||records[idx][3].includes(active);
   object.visible=!outdoorVisible&&genreVisible;
  });
- outsideInteriorScreen.visible=false;
+ outsideInteriorScreen.visible=outdoorVisible;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideDoormenGroup.visible=outdoorVisible;
