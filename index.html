@@ -1119,8 +1119,19 @@ rooftopDJDisplayImage.style.height='520px';
 rooftopDJDisplayImage.style.display='block';
 rooftopDJDisplayImage.style.objectFit='contain';
 rooftopDJDisplayImage.style.objectPosition='center bottom';
-rooftopDJDisplayImage.style.pointerEvents='none';
+rooftopDJDisplayImage.style.pointerEvents='auto';
+rooftopDJDisplayImage.style.cursor='pointer';
 rooftopDJDisplayImage.style.border='0';
+rooftopDJDisplayImage.addEventListener('pointerdown',e=>{e.stopPropagation();});
+rooftopDJDisplayImage.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();openDJPlayer();
+});
+rooftopDJDisplayImage.tabIndex=0;
+rooftopDJDisplayImage.setAttribute('role','button');
+rooftopDJDisplayImage.setAttribute('aria-label','ルーフトップDJの記事とYouTube動画を開く');
+rooftopDJDisplayImage.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();openDJPlayer();}
+});
 rooftopDJDisplayImage.style.background='transparent';
 rooftopDJDisplayImage.onerror=()=>console.error('Transparent rooftop DJ performer image failed to load.');
 const rooftopDJDisplay=new CSS3DObject(rooftopDJDisplayImage);
@@ -3622,7 +3633,6 @@ canvas.addEventListener('pointerup',e=>{
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
-  else if(rooftop.visible&&entranceRaycaster.intersectObject(rooftopDJFigure,false).length){openDJPlayer();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
