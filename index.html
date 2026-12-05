@@ -1000,6 +1000,50 @@ for(const z of [6.4,9.2,12.0]){
  roofBox(.035,.035,2.8,-5.6,10.18,z,roofGold);
  const stringLamp=new THREE.PointLight(0xffc987,.8,4,2);stringLamp.position.set(-5.6,9.95,z);rooftop.add(stringLamp);
 }
+// ROOFTOP AMBIENT LIGHTING LAYERS — warm architectural reveals, rail glow and planted uplights.
+const roofLEDMat=new THREE.MeshStandardMaterial({color:0xffc982,emissive:0xffa84d,emissiveIntensity:1.45,roughness:.28,metalness:.18});
+const roofSoftLEDMat=new THREE.MeshStandardMaterial({color:0xffdfb0,emissive:0xffbd78,emissiveIntensity:.9,roughness:.32});
+function roofLED(w,h,d,x,y,z,mat=roofLEDMat){
+ const led=roofBox(w,h,d,x,y,z,mat);led.renderOrder=2;return led;
+}
+// Concealed warm strips under the bar counter, along its toe-kick and shelving.
+roofLED(7.05,.035,.045,-5.5,7.48,10.23);
+roofLED(3.65,.025,.035,-5.5,8.02,8.34,roofSoftLEDMat);
+roofLED(3.65,.025,.035,-5.5,8.59,8.34,roofSoftLEDMat);
+// Pergola perimeter reveals and fine linear light between the timber slats.
+roofLED(7.55,.035,.045,-5.6,10.39,5.02);
+roofLED(7.55,.035,.045,-5.6,10.39,13.38);
+for(const z of [6.4,9.2,12.0]){
+ roofLED(7.25,.018,.025,-5.6,10.34,z,roofSoftLEDMat);
+}
+// Low-glare perimeter lighting beneath the glass balustrade.
+for(const side of [-1,1]){
+ roofLED(.045,.035,56,side*10.20,7.66,5.5,roofSoftLEDMat);
+ const railGlow=new THREE.PointLight(0xffc98c,2.2,10,2);
+ railGlow.position.set(side*9.65,8.0,5.5);rooftop.add(railGlow);
+}
+// Warm pools of light around the olive trees and their stone planters.
+for(const x of [-7.35,7.35]){
+ const planterGlow=new THREE.PointLight(0xffc78a,3.2,7,1.8);
+ planterGlow.position.set(x,8.15,-13.2);rooftop.add(planterGlow);
+ const canopyGlow=new THREE.PointLight(0xffd7a0,1.8,9,1.6);
+ canopyGlow.position.set(x,11.0,-13.0);rooftop.add(canopyGlow);
+}
+// Discreet floor-level markers along the promenade and lounge seating zones.
+for(const z of [-4,8,20,32]){
+ roofLED(16,.018,.045,0,7.49,z,roofSoftLEDMat);
+ for(const x of [-8.8,8.8]){
+  const marker=new THREE.PointLight(0xffc987,.75,3.4,2);
+  marker.position.set(x,7.8,z);rooftop.add(marker);
+ }
+}
+// Additional soft bounce light over the seating groups, kept warm and restrained.
+for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
+ const seatGlow=new THREE.PointLight(0xffd2a0,1.25,6.5,2);
+ seatGlow.position.set(x,9.1,z);rooftop.add(seatGlow);
+}
+const roofDJHalo=new THREE.PointLight(0xffbd78,3.5,9,1.8);
+roofDJHalo.position.set(0,10.2,-13.0);rooftop.add(roofDJHalo);
 // Candlelit styling on the six existing cocktail tables.
 for(const [x,z] of [[-5.5,2],[5.5,2],[-5.5,14],[5.5,14],[-5.5,26],[5.5,26]]){
  roofCylinder(.075,.075,.16,x,8.58,z,roofNeon);
