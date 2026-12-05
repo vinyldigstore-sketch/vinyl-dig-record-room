@@ -1904,6 +1904,22 @@ for(const side of [-1,1]){
 }
 
 const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
+// Far waterfront skyline: placed beyond the courtyard so the lounge sees a continuous exterior
+// through the open entrance instead of the flat, untextured void behind the 3D arrival scene.
+const outsideBackgroundTexture=new THREE.TextureLoader().load(OUTSIDE_BACKGROUND_URL,texture=>{
+ texture.colorSpace=THREE.SRGBColorSpace;
+ texture.needsUpdate=true;
+},undefined,error=>console.warn('OUTSIDE background image failed to load:',error));
+const outsideBackgroundMaterial=new THREE.MeshBasicMaterial({
+ map:outsideBackgroundTexture,
+ side:THREE.DoubleSide,
+ depthWrite:false,
+ toneMapped:false
+});
+const outsideBackground=new THREE.Mesh(new THREE.PlaneGeometry(96,54),outsideBackgroundMaterial);
+outsideBackground.position.set(0,17,84);
+outsideBackground.renderOrder=-2;
+outdoorGroup.add(outsideBackground);
 
 
 
