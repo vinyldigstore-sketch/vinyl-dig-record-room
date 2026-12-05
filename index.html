@@ -822,7 +822,8 @@ for(const x of [-7.5,-5.5,-3.5]){
 }
 // LARGE OLIVE TREE — a sculptural Mediterranean centerpiece in the rooftop lounge corner.
 const rooftopOliveTree=new THREE.Group();
-rooftopOliveTree.position.set(8.55,7.46,-5.1);
+rooftopOliveTree.position.set(-7.35,7.46,-13.5);
+rooftopOliveTree.scale.setScalar(.9);
 rooftop.add(rooftopOliveTree);
 const oliveStone=new THREE.MeshStandardMaterial({color:0xb7aa96,roughness:.72});
 const oliveStoneTrim=new THREE.MeshStandardMaterial({color:0x8c795f,roughness:.62});
@@ -880,6 +881,10 @@ for(const [x,y,z] of [[-.85,4.0,.25],[.55,4.35,-.42],[1.25,3.9,.22],[-.25,4.7,.3
 }
 const oliveUplight=new THREE.PointLight(0xffd39a,2.8,8,1.8);
 oliveUplight.position.set(0,1.15,.25);rooftopOliveTree.add(oliveUplight);
+// Matching olive tree on the opposite side of the rooftop DJ booth.
+const rooftopOliveTreeRight=rooftopOliveTree.clone(true);
+rooftopOliveTreeRight.position.set(7.35,7.46,-13.5);
+rooftop.add(rooftopOliveTreeRight);
 // Architectural planters along the outer edges, positioned clear of the new lounge seating.
 for(const [x,z] of [[-9.0,-5],[-9.0,22],[9.0,22],[-9.0,32],[9.0,32]]){
  roofBox(1.25,.62,1.35,x,7.72,z,railMat);
