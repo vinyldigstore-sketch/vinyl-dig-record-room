@@ -1339,6 +1339,10 @@ outsideInteriorScreen.position.set(0,2.82,35.34);
 outsideInteriorScreen.visible=false;
 room.add(outsideInteriorScreen);
 function animateEntrance(){
+ // Reconcile the doorway sightline every frame so neither the mask nor the exterior set
+ // can remain stale after camera movement, preset changes, or a door toggle.
+ outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
+ outdoorGroup.visible=outdoorVisible||entranceOpen;
  for(const leaf of entranceDoorLeaves){
   leaf.group.visible=true;
   const target=entranceOpen?leaf.openAngle:0;
