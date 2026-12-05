@@ -820,8 +820,68 @@ for(const x of [-7.5,-5.5,-3.5]){
  roofCylinder(.32,.12,.16,x,9.08,9.05,roofGold);
  const lamp=new THREE.PointLight(0xffc987,2.1,5,2);lamp.position.set(x,8.98,9.05);rooftop.add(lamp);
 }
+// LARGE OLIVE TREE — a sculptural Mediterranean centerpiece in the rooftop lounge corner.
+const rooftopOliveTree=new THREE.Group();
+rooftopOliveTree.position.set(8.55,7.46,-5.1);
+rooftop.add(rooftopOliveTree);
+const oliveStone=new THREE.MeshStandardMaterial({color:0xb7aa96,roughness:.72});
+const oliveStoneTrim=new THREE.MeshStandardMaterial({color:0x8c795f,roughness:.62});
+const oliveTrunkMat=new THREE.MeshStandardMaterial({color:0x59402b,roughness:.94});
+const oliveBranchMat=new THREE.MeshStandardMaterial({color:0x705238,roughness:.92});
+const oliveLeafMats=[
+ new THREE.MeshStandardMaterial({color:0x65754a,roughness:.88}),
+ new THREE.MeshStandardMaterial({color:0x7e8956,roughness:.9}),
+ new THREE.MeshStandardMaterial({color:0x92936a,roughness:.9}),
+ new THREE.MeshStandardMaterial({color:0x536844,roughness:.9})
+];
+const oliveFruitMat=new THREE.MeshStandardMaterial({color:0x45523a,roughness:.75});
+const planter=new THREE.Mesh(new THREE.CylinderGeometry(1.02,.82,.82,12),oliveStone);
+planter.position.y=.42;rooftopOliveTree.add(planter);
+const planterFoot=new THREE.Mesh(new THREE.CylinderGeometry(1.08,1.08,.12,12),oliveStoneTrim);
+planterFoot.position.y=.08;rooftopOliveTree.add(planterFoot);
+const planterRim=new THREE.Mesh(new THREE.CylinderGeometry(1.08,1.02,.16,12),oliveStoneTrim);
+planterRim.position.y=.82;rooftopOliveTree.add(planterRim);
+const soil=new THREE.Mesh(new THREE.CylinderGeometry(.91,.91,.06,20),new THREE.MeshStandardMaterial({color:0x30251b,roughness:1}));
+soil.position.y=.91;rooftopOliveTree.add(soil);
+function oliveBranch(points,radius,material){
+ const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));
+ const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,20,radius,7,false),material);
+ rooftopOliveTree.add(mesh);
+}
+oliveBranch([[0,.92,0],[-.12,1.75,.03],[.08,2.65,-.05],[.22,3.55,0],[.08,4.35,.04]],.22,oliveTrunkMat);
+oliveBranch([[.02,2.1,0],[-.72,2.65,.04],[-1.25,3.3,.1],[-1.72,3.65,.15]],.115,oliveBranchMat);
+oliveBranch([[.05,2.55,0],[.75,2.95,-.12],[1.28,3.55,-.16],[1.75,3.82,-.1]],.12,oliveBranchMat);
+oliveBranch([[.12,3.1,0],[-.48,3.65,-.35],[-.72,4.15,-.48],[-1.12,4.48,-.5]],.095,oliveBranchMat);
+oliveBranch([[.12,3.45,.02],[.72,3.92,.32],[1.12,4.42,.42],[1.52,4.62,.5]],.09,oliveBranchMat);
+oliveBranch([[.08,3.8,0],[-.05,4.42,.08],[-.28,4.92,.12]],.08,oliveBranchMat);
+oliveBranch([[.12,3.55,0],[.15,4.25,-.55],[.38,4.72,-.85]],.07,oliveBranchMat);
+const oliveCanopy=[
+ [-1.65,3.82,.18,1.12,.72,.88],[-1.05,4.18,.05,1.22,.86,1.02],
+ [-.48,4.52,.22,1.18,.84,1.02],[.12,4.72,.0,1.28,.88,1.08],
+ [.82,4.42,.22,1.25,.88,1.0],[1.48,4.15,.15,1.08,.78,.92],
+ [1.88,3.85,-.05,.86,.68,.82],[-.95,3.55,-.55,1.08,.78,.92],
+ [.15,3.88,-.72,1.25,.82,1.0],[1.05,3.78,-.48,1.08,.75,.92],
+ [-.2,5.12,.25,.86,.62,.82],[.72,5.0,-.18,.92,.64,.86]
+];
+for(let i=0;i<oliveCanopy.length;i++){
+ const [x,y,z,sx,sy,sz]=oliveCanopy[i];
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1,14,11),oliveLeafMats[i%oliveLeafMats.length]);
+ crown.position.set(x,y,z);crown.scale.set(sx,sy,sz);rooftopOliveTree.add(crown);
+}
+for(let i=0;i<38;i++){
+ const a=i*2.399963,ring=1.15+(i%5)*.16;
+ const leaf=new THREE.Mesh(new THREE.SphereGeometry(.19+(i%3)*.035,9,7),oliveLeafMats[(i+1)%oliveLeafMats.length]);
+ leaf.position.set(Math.cos(a)*ring,3.65+(i%7)*.22,Math.sin(a)*ring*.72);
+ leaf.scale.set(1.55,.48,.72);leaf.rotation.y=a;rooftopOliveTree.add(leaf);
+}
+for(const [x,y,z] of [[-.85,4.0,.25],[.55,4.35,-.42],[1.25,3.9,.22],[-.25,4.7,.3]]){
+ const fruit=new THREE.Mesh(new THREE.SphereGeometry(.075,9,7),oliveFruitMat);
+ fruit.position.set(x,y,z);fruit.scale.set(.75,1.35,.75);rooftopOliveTree.add(fruit);
+}
+const oliveUplight=new THREE.PointLight(0xffd39a,2.8,8,1.8);
+oliveUplight.position.set(0,1.15,.25);rooftopOliveTree.add(oliveUplight);
 // Architectural planters along the outer edges, positioned clear of the new lounge seating.
-for(const [x,z] of [[-9.0,-5],[9.0,-5],[-9.0,22],[9.0,22],[-9.0,32],[9.0,32]]){
+for(const [x,z] of [[-9.0,-5],[-9.0,22],[9.0,22],[-9.0,32],[9.0,32]]){
  roofBox(1.25,.62,1.35,x,7.72,z,railMat);
  roofBox(1.30,.07,1.40,x,8.05,z,roofGold);
  const shrub=new THREE.Mesh(new THREE.SphereGeometry(.48,16,12),new THREE.MeshStandardMaterial({color:0x31503b,roughness:.82}));
