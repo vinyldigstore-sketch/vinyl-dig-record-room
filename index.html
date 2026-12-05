@@ -3598,7 +3598,7 @@ function showRecord(i){const d=records[i];if(!d)return;['artist','album','year',
 const VINYL_DIG_SUPABASE_URL='https://jogisbfsyjeqxduaebhy.supabase.co';
 const VINYL_DIG_SUPABASE_PUBLISHABLE_KEY='sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE';
 const vinylDigSupabase=createClient(VINYL_DIG_SUPABASE_URL,VINYL_DIG_SUPABASE_PUBLISHABLE_KEY);
-const normalizeCatalogText=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const normalizeCatalogText=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
 async function syncSupabaseArticleLinks(){
  const {data,error}=await vinylDigSupabase.from('records').select('artist,album,article_url,is_published').eq('is_published',true);
  if(error)throw error;
