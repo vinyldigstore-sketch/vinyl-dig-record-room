@@ -1288,6 +1288,25 @@ room.add(outdoorGroup);
  const roofL=new THREE.MeshStandardMaterial({color:0x69a18b,metalness:.38,roughness:.36,emissive:0x245b43,emissiveIntensity:.42});
  const glass=new THREE.MeshStandardMaterial({color:0x202a2c,roughness:.2,metalness:.35,emissive:0xff983e,emissiveIntensity:.72});
  const dark=new THREE.MeshStandardMaterial({color:0x201815,roughness:.42,metalness:.3});
+ // OUTSIDE DOORMEN — transparent paired cutout, visible only in the exterior entrance view.
+ const outsideDoormenGroup=new THREE.Group();
+ outsideDoormenGroup.visible=false;
+ palace.add(outsideDoormenGroup);
+ const outsideDoormenTexture=new THREE.TextureLoader().load(
+  'https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-outside-doormen.png',
+  texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;},
+  undefined,
+  error=>console.warn('OUTSIDE doormen image failed to load:',error)
+ );
+ const outsideDoormenMaterial=new THREE.MeshBasicMaterial({
+  map:outsideDoormenTexture,transparent:true,alphaTest:.015,
+  side:THREE.DoubleSide,depthWrite:false,toneMapped:false
+ });
+ const outsideDoormenPlane=new THREE.Mesh(new THREE.PlaneGeometry(10.6,5.3),outsideDoormenMaterial);
+ outsideDoormenPlane.position.set(0,2.68,66.15);
+ outsideDoormenPlane.renderOrder=4;
+ outsideDoormenGroup.add(outsideDoormenPlane);
+
  function b(w,h,d,x,y,z,m=st,parent=palace){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
  function c(rt,rb,h,x,y,z,m=st,n=28,parent=palace){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);parent.add(o);return o;}
  function ball(r,x,y,z,m=gold,sy=1,parent=palace){const o=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),m);o.position.set(x,y,z);o.scale.y=sy;parent.add(o);return o;}
@@ -3276,6 +3295,7 @@ function setOutdoorVisible(show){
  outsideInteriorScreen.visible=false;
  outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
+ outsideDoormenGroup.visible=outdoorVisible;
  outsideApron.visible=outdoorVisible;
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
