@@ -3188,6 +3188,8 @@ function toggleEntrance(){
  entranceOpen=!entranceOpen;
  // Reveal the first-floor lounge through the doorway while the entrance is open.
  outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
+ // Keep the exterior world visible through the doorway from either side.
+ outdoorGroup.visible=outdoorVisible||entranceOpen;
  syncOutdoorVisibility();
 }
 const homeButton=document.getElementById('homeViewBtn');
@@ -3420,7 +3422,8 @@ function setOutdoorVisible(show){
   object.visible=!outdoorVisible&&genreVisible;
  });
  outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
- outdoorGroup.visible=outdoorVisible;
+ // Show the driveway, limousine and landscaping through the open entrance from inside the lounge too.
+ outdoorGroup.visible=outdoorVisible||entranceOpen;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideDoormenGroup.visible=outdoorVisible;
  outsideApron.visible=outdoorVisible;
