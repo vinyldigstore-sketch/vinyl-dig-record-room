@@ -2824,18 +2824,35 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// Keep the rear wall's five-tier shelf structure, but display the complete record collection
-// only on the two long side walls so every record follows one consistent placement rule.
+// COMPLETE RECORD DISPLAY — rear DJ-booth wall + both side walls.
+// All records (archive and new arrivals) use the same five-tier, top-to-bottom column rule.
+// 1) Behind the DJ booth: four columns across the two rear-side shelf sections.
+//    Start with the two inner columns closest to the DJ booth, then the two outer columns.
+// 2) Continue along BOTH side walls, starting at the DJ-booth end and moving toward the entrance.
+// Each column is filled TOP to BOTTOM before the next column begins.
+const rearShelfColumns=[
+ {x:-3.25,indices:[0,1,2,3,4]},
+ {x: 3.25,indices:[5,6,7,8,9]},
+ {x:-4.55,indices:[10,11,12,13,14]},
+ {x: 4.55,indices:[15,16,17,18,19]}
+];
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
 }
+for(const column of rearShelfColumns){
+ for(let level=0;level<shelfRows;level++){
+  const recordIndex=column.indices[level];
+  if(recordIndex<records.length){
+   const row=shelfRows-1-level;
+   addRecordCover(recordIndex,column.x,rowY(row)+.56,-3.42,0);
+  }
+ }
+}
 
-// BOTH SIDE WALLS — all records, including NEW ARRIVALS and featured records.
-// Start at the DJ-booth end on each wall. Fill each column vertically from TOP to BOTTOM,
-// then move one column toward the entrance. Covers sit close together with a narrow horizontal gap.
+// Both long side walls retain all five shelf tiers.
 for(const side of ['left','right']){
  for(let row=0;row<shelfRows;row++){
   const y=rowY(row);
@@ -2845,16 +2862,20 @@ for(const side of ['left','right']){
   cube(.75,.1,28.6,x,y+1.12,10.5,material('#67472d'));
  }
 }
-const recordsPerColumn=shelfRows;
+// Continue with record 20 onward. Fill a complete vertical column on the left,
+// then the matching column on the right, and advance toward the entrance.
+const sideStartIndex=20;
 const sideColumnPitch=1.08;
-const sideStartZ=-2.65; // closest usable shelf position to the DJ-booth end
-for(let index=0;index<records.length;index++){
- const column=Math.floor(index/(recordsPerColumn*2));
- const withinPair=index%(recordsPerColumn*2);
- const side=withinPair<recordsPerColumn?'left':'right';
- const row=shelfRows-1-(withinPair%recordsPerColumn);
+const sideStartZ=-2.65;
+for(let index=sideStartIndex;index<records.length;index++){
+ const sideOffset=index-sideStartIndex;
+ const column=Math.floor(sideOffset/shelfRows);
+ const level=sideOffset%shelfRows;
+ const side=column%2===0?'left':'right';
+ const sideColumn=Math.floor(column/2);
+ const row=shelfRows-1-level;
  const x=side==='left'?-9.8:9.8;
- const z=sideStartZ+column*sideColumnPitch;
+ const z=sideStartZ+sideColumn*sideColumnPitch;
  addRecordCover(index,x,rowY(row)+.56,z,side==='left'?Math.PI/2:-Math.PI/2);
 }
 
