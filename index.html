@@ -4536,17 +4536,8 @@ function resetToHome(){
  if(outdoorVisible||camera.position.z>36.1)setOutdoorVisible(false);
  setTimeControlVisible(false);
  setRooftopNavigation(false);
- moveToRoomPreset('lounge');
- // HOME returns to the same initial first-floor lounge viewpoint as the 1F LOUNGE preset.
- const loungeHome=ROOM_POSITION_PRESETS.ground;
- camera.position.set(loungeHome.x,loungeHome.y,loungeHome.z);
- yaw=loungeHome.yaw;pitch=loungeHome.pitch;
- updateCameraLook();
- presetPositionButtons.forEach(button=>{
-  const active=button.dataset.presetPosition==='ground';
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
+ // Use the exact same preset navigation path as the 1F LOUNGE button.
+ moveToRoomPreset('ground');
 }
 // Reliable touch activation on mobile Safari; keyboard activation remains supported.
 homeButton.addEventListener('pointerup',e=>{
