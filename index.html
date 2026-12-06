@@ -1914,7 +1914,8 @@ const outsideBackgroundMaterial=new THREE.MeshBasicMaterial({
  map:outsideBackgroundTexture,
  side:THREE.DoubleSide,
  depthWrite:false,
- toneMapped:false
+ toneMapped:false,
+ fog:false
 });
 const outsideBackground=new THREE.Mesh(new THREE.PlaneGeometry(96,54),outsideBackgroundMaterial);
 outsideBackground.position.set(0,17,84);
