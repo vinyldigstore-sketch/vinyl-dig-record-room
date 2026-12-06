@@ -1877,6 +1877,17 @@ for(const side of [-1,1]){
    flower.position.set(side*(3.55+(n%2)*.72),.20,z-1.35+n*.66);
    outdoorGroup.add(flower);
   }
+  // Add layered clipped foliage above the existing planting bed without moving its footprint.
+  for(let n=0;n<3;n++){
+   const foliage=new THREE.Mesh(new THREE.SphereGeometry(.62,14,10),estateShrub);
+   foliage.scale.set(1.0,.62,.78);
+   foliage.position.set(side*(3.72+n*.58),.30,z-.95+n*.95);
+   outdoorGroup.add(foliage);
+  }
+  // Low warm accent light gives the existing planting a gentle evening edge.
+  const bedGlow=new THREE.PointLight(0xffc982,.22,4.8,2);
+  bedGlow.position.set(side*4.35,.72,z);
+  outdoorGroup.add(bedGlow);
  }
 }
 // Tall palms frame the garden from its outer edges, leaving the central sightline open.
@@ -2625,6 +2636,39 @@ extCylinder(outdoorGroup,.38,.52,.34,32,0,1.52,estateRoundaboutZ,estateGold);
 const estateFountainBowl=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.35,.18,48),estateWater);
 estateFountainBowl.position.set(0,1.39,estateRoundaboutZ);
 outdoorGroup.add(estateFountainBowl);
+// A translucent water surface and a restrained central jet finish the existing fountain.
+const estateFountainSurface=new THREE.Mesh(
+ new THREE.CircleGeometry(1.10,48),
+ new THREE.MeshBasicMaterial({color:0x9ac4ca,transparent:true,opacity:.42,depthWrite:false})
+);
+estateFountainSurface.rotation.x=-Math.PI/2;
+estateFountainSurface.position.set(0,1.495,estateRoundaboutZ);
+outdoorGroup.add(estateFountainSurface);
+const estateFountainJet=new THREE.Mesh(
+ new THREE.CylinderGeometry(.045,.085,.72,12),
+ new THREE.MeshBasicMaterial({color:0xa8d5dc,transparent:true,opacity:.66,depthWrite:false})
+);
+estateFountainJet.position.set(0,1.91,estateRoundaboutZ);
+outdoorGroup.add(estateFountainJet);
+const estateFountainDrop=new THREE.Mesh(
+ new THREE.SphereGeometry(.105,12,10),
+ new THREE.MeshBasicMaterial({color:0xd5f1f2,transparent:true,opacity:.78})
+);
+estateFountainDrop.position.set(0,2.30,estateRoundaboutZ);
+outdoorGroup.add(estateFountainDrop);
+const estateFountainRippleMaterial=new THREE.MeshBasicMaterial({color:0xc0e2e4,transparent:true,opacity:.38,side:THREE.DoubleSide,depthWrite:false});
+const estateFountainRipples=[];
+for(let n=0;n<3;n++){
+ const ripple=new THREE.Mesh(new THREE.RingGeometry(.18,.25,40),estateFountainRippleMaterial.clone());
+ ripple.rotation.x=-Math.PI/2;
+ ripple.position.set(0,1.505+n*.002,estateRoundaboutZ);
+ ripple.userData.phase=n/3;
+ outdoorGroup.add(ripple);
+ estateFountainRipples.push(ripple);
+}
+const estateFountainGlow=new THREE.PointLight(0xffd39a,.48,5.5,2);
+estateFountainGlow.position.set(0,2.1,estateRoundaboutZ);
+outdoorGroup.add(estateFountainGlow);
 for(let n=0;n<12;n++){
  const a=n*Math.PI/6;
  const shrub=new THREE.Mesh(new THREE.SphereGeometry(.52,12,9),estateShrub);
@@ -4583,5 +4627,14 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;
+ estateFountainRipples.forEach((ripple,i)=>{
+  const phase=(t*.42+ripple.userData.phase)%1;
+  const scale=.7+phase*2.5;
+  ripple.scale.setScalar(scale);
+  ripple.material.opacity=(1-phase)*.34;
+ });
+ estateFountainJet.scale.y=.88+Math.sin(t*2.1)*.10;
+ estateFountainDrop.position.y=2.26+Math.sin(t*2.1+.7)*.10;
+ updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
