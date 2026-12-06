@@ -2174,6 +2174,38 @@ for(const side of [-1,1]){
  extBox(building,.22,.24,13.9,-3.42,.18,0,extGold);
 }
 
+// MONACO TOWNHOUSE FACADE FINISH — decorative stone mouldings on all six existing buildings.
+// The detailing is added as a separate child group; building footprints and positions remain unchanged.
+function addMonacoFacadeDetails(x,z,mirrored=false){
+ const detailGroup=new THREE.Group();
+ detailGroup.position.set(x,0,z);
+ if(mirrored) detailGroup.scale.x=-1;
+ outdoorGroup.add(detailGroup);
+ const stone=extMaterial(0xf5e9d5,.62,.03);
+ const gold=extMaterial(0xb18a55,.30,.62);
+ // Continuous floor bands and a refined upper cornice.
+ extBox(detailGroup,.09,.16,13.55,-3.53,3.03,0,stone);
+ extBox(detailGroup,.09,.14,13.72,-3.53,6.12,0,stone);
+ extBox(detailGroup,.10,.07,13.82,-3.56,6.28,0,gold);
+ // Slim pilasters between the three window bays, echoed at shopfront level.
+ for(const zOffset of [-2.175,2.175]){
+  extBox(detailGroup,.10,2.55,.16,-3.53,1.52,zOffset,stone);
+  extBox(detailGroup,.10,2.12,.13,-3.53,4.72,zOffset,stone);
+  extBox(detailGroup,.13,.12,.23,-3.57,5.92,zOffset,gold);
+ }
+ // Subtle keystones above the upper windows and framed shopfronts.
+ for(const zOffset of [-4.35,0,4.35]){
+  extBox(detailGroup,.12,.16,.22,-3.56,5.88,zOffset,gold);
+  extBox(detailGroup,.10,.10,2.48,-3.55,2.91,zOffset,stone);
+ }
+}
+addMonacoFacadeDetails(23.7,124.75,false);
+addMonacoFacadeDetails(-23.7,124.75,true);
+addMonacoFacadeDetails(23.7,105.75,false);
+addMonacoFacadeDetails(-23.7,105.75,true);
+addMonacoFacadeDetails(23.7,86.75,false);
+addMonacoFacadeDetails(-23.7,86.75,true);
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
