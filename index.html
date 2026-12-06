@@ -2353,6 +2353,47 @@ addMonacoClassicCar(11.6,99,0x263b43,0);
 addMonacoClassicCar(-11.6,126,0x5a2926,Math.PI);
 addMonacoClassicCar(11.6,153,0xb8a783,0);
 
+// MONACO CAFE TERRACE FINISH — six compact bistro settings along the existing promenades.
+function addMonacoCafeTerrace(x,z,mirrored=false){
+ const terrace=new THREE.Group();
+ terrace.position.set(x,0,z);
+ if(mirrored) terrace.scale.x=-1;
+ outdoorGroup.add(terrace);
+ const darkMetal=extMaterial(0x292827,.48,.58);
+ const brass=extMaterial(0xb18a55,.30,.62);
+ const marble=extMaterial(0xe8dfd0,.28,.12);
+ const fabric=extMaterial(0x873e35,.72,.02);
+ const ivory=extMaterial(0xf1e5d2,.72,.02);
+ // Round marble bistro table and slender pedestal.
+ const top=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.10,32),marble);
+ top.position.set(0,.92,0);terrace.add(top);
+ extCylinder(terrace,.10,.14,.78,16,0,.49,0,darkMetal);
+ extCylinder(terrace,.42,.46,.10,24,0,.10,0,darkMetal);
+ // Two elegant metal chairs, arranged along the promenade rather than across it.
+ for(const seatZ of [-1.05,1.05]){
+  extBox(terrace,.72,.10,.68,0,.52,seatZ,darkMetal);
+  extBox(terrace,.72,.72,.09,0,.91,seatZ+(seatZ<0?-.29:.29),darkMetal);
+  for(const legX of [-.27,.27]){
+   extBox(terrace,.07,.48,.07,legX,.27,seatZ,darkMetal);
+  }
+ }
+ // Compact burgundy-and-ivory parasol with brass mast, kept clear of the shop signs.
+ extCylinder(terrace,.035,.045,2.35,12,-.78,1.18,0,brass);
+ const canopy=new THREE.Mesh(new THREE.ConeGeometry(1.02,.34,12),fabric);
+ canopy.position.set(-.78,2.43,0);canopy.rotation.x=Math.PI;
+ terrace.add(canopy);
+ const canopyRim=new THREE.Mesh(new THREE.CylinderGeometry(.98,.98,.045,12),ivory);
+ canopyRim.position.set(-.78,2.28,0);terrace.add(canopyRim);
+ // Small brass finial.
+ const finial=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),brass);
+ finial.position.set(-.78,2.64,0);terrace.add(finial);
+}
+for(const side of [-1,1]){
+ addMonacoCafeTerrace(side*18.0,124.75,side<0);
+ addMonacoCafeTerrace(side*18.0,105.75,side<0);
+ addMonacoCafeTerrace(side*18.0,86.75,side<0);
+}
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
