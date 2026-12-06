@@ -3432,15 +3432,16 @@ function setOutdoorVisible(show){
  if(loungeMusicTab)loungeMusicTab.hidden=outdoorVisible||rooftop.visible;
  // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
  // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
- // Hide only the corridor wall posters that otherwise float beyond the palace facade.
+ // Preserve lounge-side walls, posters, and record racks whenever the entrance is open.
+ // Only suppress interior details in the dedicated OUTSIDE mode with the entrance closed.
+ const hideInteriorDetails=outdoorVisible&&!entranceOpen;
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
- passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
- // Hide both the WebGL backing plates and CSS3D sleeves on the left/right lounge racks while outside.
+ passagePosterObjects.forEach(poster=>{poster.element.style.display=hideInteriorDetails?'none':'block';});
  sideShelfObjects.forEach(object=>{
   const idx=object.userData.idx;
   const genreVisible=active==='ALL'||records[idx][3].includes(active);
-  object.visible=!outdoorVisible&&genreVisible;
+  object.visible=!hideInteriorDetails&&genreVisible;
  });
  outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
  // Show the driveway, limousine and landscaping through the open entrance from inside the lounge too.
@@ -3471,6 +3472,9 @@ function setOutdoorVisible(show){
 // Switch between OUTSIDE and the lounge only after the camera crosses the actual doorway.
 // Use separate enter/exit thresholds to prevent the exterior state flickering at the doorway.
 function syncOutdoorVisibility(){
+ // Opening the entrance is a view-through action, not an OUTSIDE-mode transition.
+ // Keep the lounge state and its side walls/racks intact until the entrance is closed.
+ if(entranceOpen)return;
  const shouldShow=outdoorVisible
   ? camera.position.z>35.25
   : camera.position.z>36.2;
