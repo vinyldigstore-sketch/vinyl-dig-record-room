@@ -701,7 +701,7 @@ stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 const sideShelfObjects=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,420);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
 // Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
 const musicAccentLights=[];
@@ -1830,6 +1830,110 @@ addExteriorPalm(-7.6,44.8,8.4);
 addExteriorPalm(7.6,44.8,8.4);
 addExteriorPalm(-8.5,54.5,9.2);
 addExteriorPalm(8.5,54.5,9.2);
+ 
+// OUTSIDE ESTATE DRIVE — 200m twin carriageways, central garden and palace roundabout.
+// The original palace forecourt, limousine and entrance remain in place.
+const estateDepthStart=65.75;
+const estateDepthLength=200;
+const estateDepthEnd=estateDepthStart+estateDepthLength;
+const estateRoadSurface=extMaterial(0x20242a,.34,.14);
+const estatePaving=extMaterial(0x766b5d,.78,.02);
+const estateCurb=extMaterial(0xb69a70,.42,.35);
+const estateGarden=extMaterial(0x294331,.92,.0);
+const estateShrub=extMaterial(0x3d6544,.82,.0);
+const estateWater= new THREE.MeshStandardMaterial({color:0x63818a,metalness:.42,roughness:.16,transparent:true,opacity:.82});
+const estateStone=extMaterial(0xd8c7ad,.48,.08);
+const estateGold=extMaterial(0xb18a55,.30,.62);
+
+// Short paved arrival apron fans out from the existing forecourt toward the roundabout.
+extPlane(outdoorGroup,32,20,0,-.207,75.5,estateRoadSurface);
+// Twin 200m carriageways, each with pale shoulders and restrained brass curb lines.
+for(const side of [-1,1]){
+ const roadX=side*9.5;
+ extPlane(outdoorGroup,7.2,181,roadX,-.208,174.5,estateRoadSurface);
+ extPlane(outdoorGroup,.85,181,side*5.45,-.193,174.5,estatePaving);
+ extPlane(outdoorGroup,.85,181,side*13.55,-.193,174.5,estatePaving);
+ extBox(outdoorGroup,.085,.035,181,side*5.92,-.166,174.5,estateGold);
+ extBox(outdoorGroup,.085,.035,181,side*13.08,-.166,174.5,estateGold);
+ for(let z=91;z<estateDepthEnd;z+=22){
+  extBox(outdoorGroup,.10,.018,2.8,roadX,-.178,z,estateGold);
+ }
+}
+// The median becomes a long landscaped courtyard with a straight pedestrian promenade.
+extPlane(outdoorGroup,9.0,181,0,-.205,174.5,estateGarden);
+extPlane(outdoorGroup,1.55,181,0,-.188,174.5,estatePaving);
+for(const side of [-1,1]){
+ extBox(outdoorGroup,.07,.025,181,side*4.42,-.174,174.5,estateGold);
+}
+for(let z=94;z<estateDepthEnd-5;z+=18){
+ for(const side of [-1,1]){
+  const x=side*2.75;
+  extCylinder(outdoorGroup,.11,.18,3.1,10,x,1.38,z,extTrunk);
+  const canopy=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),estateShrub);
+  canopy.scale.set(1.18,1.48,1.18);
+  canopy.position.set(x,3.28,z);
+  outdoorGroup.add(canopy);
+  const bed=new THREE.Mesh(new THREE.BoxGeometry(1.25,.16,4.8),estateGarden);
+  bed.position.set(side*3.55,-.08,z);
+  outdoorGroup.add(bed);
+ }
+}
+// Low garden lights illuminate the central walkway without blocking the palace view.
+for(let z=103;z<estateDepthEnd-5;z+=28){
+ const glow=new THREE.PointLight(0xffc982,.55,7,2);
+ glow.position.set(0,2.25,z);
+ outdoorGroup.add(glow);
+ for(const side of [-1,1]){
+  extCylinder(outdoorGroup,.055,.085,1.05,10,side*1.12,.52,z,estateGold);
+  extCylinder(outdoorGroup,.13,.13,.12,16,side*1.12,1.08,z,extLightMat);
+ }
+}
+// Circular roundabout at the palace end; the two carriageways meet its east/west sides.
+const estateRoundaboutZ=72.0;
+const estateRoundaboutRoad=new THREE.Mesh(new THREE.RingGeometry(7.35,12.15,96),estateRoadSurface);
+estateRoundaboutRoad.rotation.x=-Math.PI/2;
+estateRoundaboutRoad.position.set(0,-.185,estateRoundaboutZ);
+outdoorGroup.add(estateRoundaboutRoad);
+const estateRoundaboutInnerCurb=new THREE.Mesh(new THREE.RingGeometry(7.08,7.42,96),estateCurb);
+estateRoundaboutInnerCurb.rotation.x=-Math.PI/2;
+estateRoundaboutInnerCurb.position.set(0,-.15,estateRoundaboutZ);
+outdoorGroup.add(estateRoundaboutInnerCurb);
+const estateRoundaboutOuterCurb=new THREE.Mesh(new THREE.RingGeometry(12.08,12.42,96),estateCurb);
+estateRoundaboutOuterCurb.rotation.x=-Math.PI/2;
+estateRoundaboutOuterCurb.position.set(0,-.15,estateRoundaboutZ);
+outdoorGroup.add(estateRoundaboutOuterCurb);
+// Planted central island with a tiered stone fountain and low ornamental shrubs.
+const estateIsland=new THREE.Mesh(new THREE.CircleGeometry(7.05,80),estateGarden);
+estateIsland.rotation.x=-Math.PI/2;
+estateIsland.position.set(0,-.145,estateRoundaboutZ);
+outdoorGroup.add(estateIsland);
+extCylinder(outdoorGroup,2.35,2.55,.38,48,0,.05,estateRoundaboutZ,estateStone);
+extCylinder(outdoorGroup,1.75,1.95,.20,48,0,.34,estateRoundaboutZ,estateGold);
+extCylinder(outdoorGroup,.82,1.02,.92,40,0,.90,estateRoundaboutZ,estateStone);
+extCylinder(outdoorGroup,.38,.52,.34,32,0,1.52,estateRoundaboutZ,estateGold);
+const estateFountainBowl=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.35,.18,48),estateWater);
+estateFountainBowl.position.set(0,1.39,estateRoundaboutZ);
+outdoorGroup.add(estateFountainBowl);
+for(let n=0;n<12;n++){
+ const a=n*Math.PI/6;
+ const shrub=new THREE.Mesh(new THREE.SphereGeometry(.52,12,9),estateShrub);
+ shrub.scale.y=.72;
+ shrub.position.set(Math.cos(a)*5.45,.36,estateRoundaboutZ+Math.sin(a)*5.45);
+ outdoorGroup.add(shrub);
+}
+// Eight warm bollard lamps mark the circular route.
+for(let n=0;n<8;n++){
+ const a=n*Math.PI/4;
+ const x=Math.cos(a)*9.8,z=estateRoundaboutZ+Math.sin(a)*9.8;
+ extCylinder(outdoorGroup,.065,.10,2.25,12,x,1.12,z,estateGold);
+ extCylinder(outdoorGroup,.17,.17,.18,20,x,2.30,z,extLightMat);
+ const lampGlow=new THREE.PointLight(0xffc982,.65,4.5,2);
+ lampGlow.position.set(x,2.15,z);
+ outdoorGroup.add(lampGlow);
+}
+// The distant end remains open, with a low boundary line at the 200m mark.
+extBox(outdoorGroup,32,.16,.28,0,-.06,estateDepthEnd,extMaterial(0x393b3d,.82,.04));
+
 
 for(const side of [-1,1]){
  for(const z of [43.3,54.4]){
@@ -3415,7 +3519,7 @@ function setOutdoorVisible(show){
  if(outdoorVisible){
   setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
-  scene.fog.near=78;scene.fog.far=145;
+  scene.fog.near=78;scene.fog.far=360;
   camera.fov=82;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
@@ -3664,7 +3768,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 282.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
@@ -3751,5 +3855,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=145;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
