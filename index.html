@@ -3586,12 +3586,15 @@ document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
  const button=document.getElementById('outsideHighViewBtn');
  button.classList.add('active');button.setAttribute('aria-pressed','true');
 });
-document.getElementById('outsideRoofViewBtn').addEventListener('click',e=>{
+outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+roofLoungeNavBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- // Overhead rooftop overview: show the complete terrace from above without changing its layout.
- pressed.clear();lookActive=false;entranceOpen=false;
- setOutdoorVisible(false);
- room.visible=false;rooftop.visible=true;rooftopD the existing lounge and DJ players.
+ stopRooftopMusic();
+ loungeMusicMenu.hidden=true;
+ moveToRoomPreset('ground');
+});
+function stopAllRoomMusic(){
+ // Stop rooftop music together with the existing lounge and DJ players.
  stopRooftopMusic();
  const rooftopBar=document.getElementById('rooftopMusicBar');
  const rooftopTab=document.getElementById('rooftopMusicTab');
