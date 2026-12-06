@@ -2251,6 +2251,48 @@ addMonacoShopfrontFinish(-23.7,105.75,true,['ATELIER','PARFUM','JOAILLERIE']);
 addMonacoShopfrontFinish(23.7,86.75,false,['VINYL','MODE','PATISSERIE']);
 addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
 
+// MONACO STREETSCAPE FINISH — sidewalks, classic lanterns and planters beside the six townhouses.
+// New elements stay outside the carriageways and central garden; existing buildings and landmarks are untouched.
+{
+ const sidewalk=extMaterial(0xc8b99f,.82,.02);
+ const sidewalkEdge=extMaterial(0xe8dcc7,.68,.02);
+ const planterStone=extMaterial(0xd4c2a5,.72,.03);
+ const planterGreen=extMaterial(0x426344,.9,.0);
+ const lanternMetal=extMaterial(0x242326,.48,.55);
+ const lanternGlass=new THREE.MeshStandardMaterial({color:0xffd99a,emissive:0xffb85c,emissiveIntensity:1.15,roughness:.28});
+ for(const side of [-1,1]){
+  // Continuous pale-stone pedestrian promenade along the outer side of each carriageway.
+  extPlane(outdoorGroup,2.35,82,side*18.55,-.184,124.75,sidewalk);
+  extBox(outdoorGroup,.10,.045,82,side*17.38,-.145,124.75,sidewalkEdge);
+  extBox(outdoorGroup,.10,.045,82,side*19.72,-.145,124.75,sidewalkEdge);
+  // Traditional black-and-brass lanterns, kept between the existing palm positions.
+  for(const z of [96,116,136,155]){
+   const x=side*18.55;
+   extCylinder(outdoorGroup,.13,.16,.30,12,x,.15,z,lanternMetal);
+   extCylinder(outdoorGroup,.055,.075,3.15,12,x,1.82,z,lanternMetal);
+   extBox(outdoorGroup,.48,.10,.48,x,3.42,z,lanternMetal);
+   const lantern=new THREE.Mesh(new THREE.BoxGeometry(.34,.62,.34),lanternGlass);
+   lantern.position.set(x,3.05,z);outdoorGroup.add(lantern);
+   const cap=new THREE.Mesh(new THREE.ConeGeometry(.34,.32,4),lanternMetal);
+   cap.position.set(x,3.86,z);cap.rotation.y=Math.PI/4;outdoorGroup.add(cap);
+   const glow=new THREE.PointLight(0xffc982,.48,7,2);
+   glow.position.set(x,3.05,z);outdoorGroup.add(glow);
+  }
+  // Low stone planters with clipped shrubs and restrained seasonal flowers.
+  for(const z of [82,111,141,164]){
+   const x=side*19.05;
+   extBox(outdoorGroup,1.15,.42,1.65,x,.06,z,planterStone);
+   extBox(outdoorGroup,.98,.18,1.45,x,.34,z,sidewalkEdge);
+   const shrub=new THREE.Mesh(new THREE.SphereGeometry(.58,14,10),planterGreen);
+   shrub.scale.set(1,.72,1.12);shrub.position.set(x,.78,z);outdoorGroup.add(shrub);
+   for(let n=0;n<4;n++){
+    const flower=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),n%2?extLeafLight:estateGold);
+    flower.position.set(x+(n%2?.28:-.28),.91,z+(n<2?.38:-.38));outdoorGroup.add(flower);
+   }
+  }
+ }
+}
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
