@@ -1885,64 +1885,8 @@ for(const side of [-1,1]){
   addExteriorPalm(side*19.0,z,7.6);
  }
 }
-// Belle Époque Monaco-style townhouses line both sides of the approach, beyond the carriageways.
-const estateFacade=extMaterial(0xd9c7aa,.78,.02);
-const estateFacadeLight=extMaterial(0xe9dcc5,.72,.02);
-const estateMansard=extMaterial(0x252630,.48,.12);
-const estateWindow= new THREE.MeshStandardMaterial({color:0x26394a,metalness:.28,roughness:.22,emissive:0xffb95f,emissiveIntensity:.42});
-const estateAwning=extMaterial(0x8b493c,.68,.04);
-function addMonacoTownhouse(side,z,variant=0){
- const x=side*26.2;
- const w=variant===1?10.8:9.6;
- const d=variant===2?19:16.5;
- const h=variant===1?13.2:variant===2?10.8:12.0;
- const frontX=x-side*(w/2+.045);
- // Main limestone volume and a dark mansard roof with a warm cornice.
- extBox(outdoorGroup,w,h,d,x,h/2-.08,z,variant===2?estateFacadeLight:estateFacade);
- extBox(outdoorGroup,w+.34,.34,d+.34,x,h+.08,z,estateGold);
- extBox(outdoorGroup,w+.18,1.05,d+.18,x,h+.72,z,estateMansard);
- extBox(outdoorGroup,w+.28,.18,d+.28,x,h+1.28,z,estateFacadeLight);
- // Repeated tall windows, subtle gold surrounds and small Juliet balconies face the road.
- for(const level of [2.25,5.15,8.05]){
-  if(level>h-1.5)continue;
-  for(const dz of [-d*.31,0,d*.31]){
-   extBox(outdoorGroup,.14,1.72,1.12,frontX,level,z+dz,estateGold);
-   extBox(outdoorGroup,.10,1.48,.88,frontX-side*.075,level,z+dz,estateWindow);
-   extBox(outdoorGroup,.42,.12,1.38,frontX-side*.24,level-.88,z+dz,estateGold);
-   extBox(outdoorGroup,.09,.82,1.18,frontX-side*.30,level-.38,z+dz,estateChrome);
-   extBox(outdoorGroup,.11,.10,1.35,frontX-side*.30,level+.12,z+dz,estateGold);
-  }
- }
- // Grand glazed ground-floor shopfronts and striped café awnings.
- for(const dz of [-d*.27,d*.27]){
-  extBox(outdoorGroup,.13,2.45,2.45,frontX,1.42,z+dz,estateGold);
-  extBox(outdoorGroup,.08,2.15,2.12,frontX-side*.08,1.42,z+dz,estateWindow);
-  extBox(outdoorGroup,.78,.18,2.85,frontX-side*.48,2.72,z+dz,estateAwning);
-  for(let k=-2;k<=2;k++){
-   extBox(outdoorGroup,.08,.12,.11,frontX-side*.51,2.61,z+dz+k*.43,estateFacadeLight);
-  }
- }
- // Decorative pilasters and a central roof lantern give each block a distinct Monaco silhouette.
- for(const dz of [-d*.43,d*.43]){
-  extBox(outdoorGroup,.32,h-.3,.34,x-side*(w/2-.3),h/2-.02,z+dz,estateFacadeLight);
- }
- extBox(outdoorGroup,1.35,.55,1.35,x,h+1.78,z,estateMansard);
- extCylinder(outdoorGroup,.34,.42,.72,12,x,h+2.35,z,estateGold);
- extCylinder(outdoorGroup,.12,.18,.5,12,x,h+2.94,z,estateMansard);
- // Warm façade lanterns mark the entrance corners.
- for(const dz of [-d*.43,d*.43]){
-  extBox(outdoorGroup,.22,.55,.22,frontX-side*.22,3.15,z+dz,estateGold);
-  const lamp=new THREE.PointLight(0xffc879,.32,5,2);
-  lamp.position.set(frontX-side*.42,3.25,z+dz);outdoorGroup.add(lamp);
- }
-}
-for(const side of [-1,1]){
- addMonacoTownhouse(side,101,0);
- addMonacoTownhouse(side,132,1);
- addMonacoTownhouse(side,160,2);
-}
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
-const estateCarouselZ=145.0;
+const estateCarouselZ=112.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
 estateCarouselBase.position.set(0,.02,estateCarouselZ);outdoorGroup.add(estateCarouselBase);
 const estateCarouselTrim=new THREE.Mesh(new THREE.CylinderGeometry(3.52,3.52,.12,48),estateGold);
