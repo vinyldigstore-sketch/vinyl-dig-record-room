@@ -1885,6 +1885,53 @@ for(const side of [-1,1]){
   addExteriorPalm(side*19.0,z,7.6);
  }
 }
+// SINGLE MONACO TOWNHOUSE — first test building on the right side only.
+{
+ const facade=extMaterial(0xe8d8bd,.78,.02);
+ const trim=extMaterial(0xf5e9d5,.62,.03);
+ const roof=extMaterial(0x34333a,.72,.08);
+ const glass=extMaterial(0x263b49,.24,.42);
+ const awning=extMaterial(0x8a4936,.68,.02);
+ const building=new THREE.Group();
+ building.position.set(23.7,0,124.75);
+ outdoorGroup.add(building);
+ // Main cream-stone volume, with a stepped mansard silhouette.
+ extBox(building,6.6,6.7,13.8,0,3.35,0,facade);
+ extBox(building,6.95,.22,14.1,0,6.55,0,trim);
+ extBox(building,6.9,.55,14.0,0,6.95,0,roof);
+ extBox(building,5.9,.62,12.8,0,7.48,0,roof);
+ extBox(building,5.1,.18,11.9,0,7.86,0,trim);
+ // Inward-facing facade: three tall upper windows with slim balconies.
+ for(const z of [-4.35,0,4.35]){
+  extBox(building,.12,1.75,1.55,-3.34,4.75,z,glass);
+  extBox(building,.18,.14,1.82,-3.43,3.82,z,trim);
+  extBox(building,.18,.14,1.82,-3.43,5.68,z,trim);
+  extBox(building,.20,.10,1.95,-3.48,3.78,z,extGold);
+  extBox(building,.62,.10,1.95,-3.62,3.98,z,extGold);
+  extBox(building,.08,.78,.08,-3.92,4.30,z-.86,extGold);
+  extBox(building,.08,.78,.08,-3.92,4.30,z+.86,extGold);
+  extBox(building,.08,.08,1.8,-3.92,4.68,z,extGold);
+  extBox(building,.12,2.05,.16,-3.38,4.72,z-1.12,trim);
+  extBox(building,.12,2.05,.16,-3.38,4.72,z+1.12,trim);
+ }
+ // Ground-floor cafe frontage with warm-lit glazing and striped canopy.
+ for(const z of [-4.35,0,4.35]){
+  extBox(building,.14,2.35,2.35,-3.36,1.55,z,glass);
+  extBox(building,.22,.18,2.55,-3.43,2.78,z,trim);
+  extBox(building,.72,.16,2.72,-3.70,2.62,z,awning);
+  extBox(building,.10,.62,2.42,-3.82,2.25,z,trim);
+  const lamp=new THREE.PointLight(0xffbd78,1.1,5,2);
+  lamp.position.set(-4.0,2.1,z);building.add(lamp);
+ }
+ // Corner pilasters and warm facade sconces.
+ for(const z of [-6.55,6.55]){
+  extBox(building,.22,6.25,.24,-3.42,3.35,z,trim);
+  extBox(building,.28,.20,.30,-3.48,6.15,z,extGold);
+  const sconce=new THREE.PointLight(0xffc77d,.8,3.5,2);
+  sconce.position.set(-3.9,5.8,z);building.add(sconce);
+ }
+ extBox(building,.22,.24,13.9,-3.42,.18,0,extGold);
+}
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
