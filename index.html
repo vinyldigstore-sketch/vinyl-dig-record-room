@@ -3440,7 +3440,9 @@ function setOutdoorVisible(show){
  }
 }
 function syncOutdoorVisibility(){
- const shouldShow=entranceOpen||camera.position.z>36.1;
+ // Opening the entrance must not switch the lounge into OUTSIDE mode.
+ // Switch only after the camera itself crosses the exterior threshold.
+ const shouldShow=camera.position.z>36.1;
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
