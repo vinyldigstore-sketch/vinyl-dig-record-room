@@ -4521,7 +4521,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  moveToRoomPreset(button.dataset.presetPosition);
 }));
 function resetToHome(){
- // HOME stops all media, then reuses the exact same navigation path as the LOUNGE preset button.
+ // HOME is the universal stop-and-return action, including when the camera is OUTSIDE.
  stopAllRoomMusic();
  closeArticleReader();
  pressed.clear();lookActive=false;entranceOpen=false;
@@ -4531,9 +4531,17 @@ function resetToHome(){
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
+ // Force the exterior state off before applying the interior preset so fog, FOV,
+ // exterior lighting, CSS3D visibility, and navigation controls are all restored.
+ if(outdoorVisible||camera.position.z>36.1)setOutdoorVisible(false);
  setTimeControlVisible(false);
- // Do not duplicate camera/scene setup here: use the known LOUNGE preset handler.
+ setRooftopNavigation(false);
  moveToRoomPreset('lounge');
+ // Reassert the exact lounge preset camera after all outside/room state transitions.
+ const loungeHome=ROOM_POSITION_PRESETS.lounge;
+ camera.position.set(loungeHome.x,loungeHome.y,loungeHome.z);
+ yaw=loungeHome.yaw;pitch=loungeHome.pitch;
+ updateCameraLook();
 }
 // Reliable touch activation on mobile Safari; keyboard activation remains supported.
 homeButton.addEventListener('pointerup',e=>{
