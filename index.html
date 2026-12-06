@@ -37,7 +37,7 @@
  <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
- <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">100M HIGH VIEW</button>
+ <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">150M HIGH VIEW</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
 <div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
@@ -3609,7 +3609,7 @@ document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
  rooftop.visible=false;room.visible=true;
  setRooftopNavigation(false);
  setOutdoorVisible(true);
- camera.position.set(0,32,115.75);
+ camera.position.set(0,32,215.75);
  yaw=0;pitch=-.19;
  updateCameraLook();
  const button=document.getElementById('outsideHighViewBtn');
