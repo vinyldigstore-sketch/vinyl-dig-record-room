@@ -2293,6 +2293,32 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
  }
 }
 
+// MONACO WINDOW LIGHTING FINISH — soft warm interior glow on all six existing townhouses.
+function addMonacoWindowLighting(x,z,mirrored=false){
+ const lightGroup=new THREE.Group();
+ lightGroup.position.set(x,0,z);
+ if(mirrored) lightGroup.scale.x=-1;
+ outdoorGroup.add(lightGroup);
+ const upperGlow=new THREE.MeshBasicMaterial({color:0xffc77d,transparent:true,opacity:.24,depthWrite:false});
+ const shopGlow=new THREE.MeshBasicMaterial({color:0xffb967,transparent:true,opacity:.20,depthWrite:false});
+ // Three softly illuminated upper-storey windows.
+ for(const bay of [-4.35,0,4.35]){
+  extBox(lightGroup,.018,1.52,1.34,-3.415,4.75,bay,upperGlow);
+  // A narrow warm transom accent gives the facade a lived-in evening appearance.
+  extBox(lightGroup,.02,.055,1.30,-3.428,5.57,bay,shopGlow);
+  // Warm light spilling from the shop interior, kept low and subtle.
+  extBox(lightGroup,.018,2.12,2.12,-3.445,1.55,bay,shopGlow);
+ }
+ const upperLamp=new THREE.PointLight(0xffc982,.42,8,2);
+ upperLamp.position.set(-4.05,4.65,0);lightGroup.add(upperLamp);
+}
+addMonacoWindowLighting(23.7,124.75,false);
+addMonacoWindowLighting(-23.7,124.75,true);
+addMonacoWindowLighting(23.7,105.75,false);
+addMonacoWindowLighting(-23.7,105.75,true);
+addMonacoWindowLighting(23.7,86.75,false);
+addMonacoWindowLighting(-23.7,86.75,true);
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
