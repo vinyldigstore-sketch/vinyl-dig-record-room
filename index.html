@@ -2824,36 +2824,18 @@ function addShelfLED(side,y){
 }
 const shelfRows=5;
 const rowY=row=>.25+row*1.2;
-// KEEP THE ORIGINAL REAR DISPLAY — 20 records remain on the back-wall shelves.
+// Keep the rear wall's five-tier shelf structure, but display the complete record collection
+// only on the two long side walls so every record follows one consistent placement rule.
 for(let row=0;row<shelfRows;row++){
  const y=rowY(row);
  cube(10.5,.12,.75,0,y,-3.35,material('#67472d'));
  addShelfLED('back',y);
  cube(10.5,.1,.75,0,y+1.12,-3.35,material('#67472d'));
- for(let col=0;col<2;col++){
-  const i=row*2+col;
-  addRecordCover(i,col===0?-3.25:3.25,y+.56,-3.42,0);
- }
- const outerLeft=30+row*2,outerRight=31+row*2;
- addRecordCover(outerLeft,-4.55,y+.56,-3.42,0);
- addRecordCover(outerRight,4.55,y+.56,-3.42,0);
- // Native WebGL artwork planes keep the rear display visible on mobile Safari.
- for(const [idx,x] of [[row*2,-3.25],[row*2+1,3.25],[outerLeft,-4.55],[outerRight,4.55]]){
-  const imageTextureLoader=new THREE.TextureLoader();
-  imageTextureLoader.load(records[idx][6],texture=>{
-   texture.colorSpace=THREE.SRGBColorSpace;
-   texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-   const artwork=new THREE.Mesh(new THREE.PlaneGeometry(1.04,1.08),
-    new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false}));
-   artwork.position.set(x,y+.56,-3.305);
-   artwork.renderOrder=5;
-   room.add(artwork);
-  });
- }
 }
 
-// SIDE WALLS — arrange the remaining 28 records in a continuous sequence,
-// starting near the DJ booth and moving toward the entrance on both sides.
+// BOTH SIDE WALLS — all records, including NEW ARRIVALS and featured records.
+// Start at the DJ-booth end on each wall. Fill each column vertically from TOP to BOTTOM,
+// then move one column toward the entrance. Covers sit close together with a narrow horizontal gap.
 for(const side of ['left','right']){
  for(let row=0;row<shelfRows;row++){
   const y=rowY(row);
@@ -2863,58 +2845,17 @@ for(const side of ['left','right']){
   cube(.75,.1,28.6,x,y+1.12,10.5,material('#67472d'));
  }
 }
-const sideRecordOrder=[...Array.from({length:20},(_,n)=>10+n),...Array.from({length:8},(_,n)=>40+n)];
-// Distribute the 28 side-wall sleeves across all five shelf levels.
-// Three sleeves per level (two on the bottom level), spaced along the wall for clear viewing.
-// Keep the center-right feature bays free for NEW ARRIVALS and the 2PAC / BIGGIE display.
-const sideRecordZ=[-1.8,-0.55,0.7];
-for(let n=0;n<14;n++){
- const row=Math.floor(n/3);
- const slot=n%3;
- const z=sideRecordZ[slot];
- const y=rowY(row)+.56;
- addRecordCover(sideRecordOrder[n],-9.8,y,z,Math.PI/2);
- addRecordCover(sideRecordOrder[14+n],9.8,y,z,-Math.PI/2);
-}
-
-
- 
-// NEW ARRIVALS — three recent articles, displayed in the reserved right-side feature bay.
-const newArrivalsLabel=document.createElement('div');
-newArrivalsLabel.textContent='NEW ARRIVALS';
-newArrivalsLabel.style.cssText='font:600 10px/1.2 Arial,sans-serif;letter-spacing:2px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 12px;border:1px solid rgba(214,170,111,.55);';
-const newArrivalsSign=new CSS3DObject(newArrivalsLabel);
-newArrivalsSign.position.set(9.62,rowY(2)+1.14,5.1);
-newArrivalsSign.rotation.y=-Math.PI/2;
-newArrivalsSign.scale.set(.01,.01,.01);
-room.add(newArrivalsSign);
-addRecordCover(60,9.8,rowY(2)+.56,4.0,-Math.PI/2);
-addRecordCover(61,9.8,rowY(2)+.56,5.1,-Math.PI/2);
-addRecordCover(62,9.8,rowY(2)+.56,6.2,-Math.PI/2);
-
-// 2PAC / BIGGIE / DIGITAL UNDERGROUND — seven sleeves arranged on the standard five-tier side shelf.
-// Fill one vertical column from the upper tier to the lower tier, starting nearest the DJ-booth side,
-// then continue into the next column toward the entrance. Do not place all arrivals on one tier.
-const legendsShelfLabel=document.createElement('div');
-legendsShelfLabel.textContent='2PAC · BIGGIE · DIGITAL UNDERGROUND';
-legendsShelfLabel.style.cssText='font:600 10px/1.2 Arial,sans-serif;letter-spacing:2px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 12px;border:1px solid rgba(214,170,111,.55);';
-const legendsShelfSign=new CSS3DObject(legendsShelfLabel);
-legendsShelfSign.position.set(9.62,rowY(4)+1.34,8.55);
-legendsShelfSign.rotation.y=-Math.PI/2;
-legendsShelfSign.scale.set(.01,.01,.01);
-room.add(legendsShelfSign);
-// Column 1 (DJ-booth side): top to bottom, then column 2 toward the entrance.
-const legendsShelfSlots=[
-  {index:53,row:4,z:8.0},
-  {index:54,row:3,z:8.0},
-  {index:55,row:2,z:8.0},
-  {index:56,row:1,z:8.0},
-  {index:57,row:0,z:8.0},
-  {index:58,row:4,z:9.1},
-  {index:59,row:3,z:9.1}
-];
-for(const slot of legendsShelfSlots){
- addRecordCover(slot.index,9.8,rowY(slot.row)+.56,slot.z,-Math.PI/2);
+const recordsPerColumn=shelfRows;
+const sideColumnPitch=1.08;
+const sideStartZ=-2.65; // closest usable shelf position to the DJ-booth end
+for(let index=0;index<records.length;index++){
+ const column=Math.floor(index/(recordsPerColumn*2));
+ const withinPair=index%(recordsPerColumn*2);
+ const side=withinPair<recordsPerColumn?'left':'right';
+ const row=shelfRows-1-(withinPair%recordsPerColumn);
+ const x=side==='left'?-9.8:9.8;
+ const z=sideStartZ+column*sideColumnPitch;
+ addRecordCover(index,x,rowY(row)+.56,z,side==='left'?Math.PI/2:-Math.PI/2);
 }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
