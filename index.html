@@ -2892,16 +2892,30 @@ addRecordCover(60,9.8,rowY(2)+.56,4.0,-Math.PI/2);
 addRecordCover(61,9.8,rowY(2)+.56,5.1,-Math.PI/2);
 addRecordCover(62,9.8,rowY(2)+.56,6.2,-Math.PI/2);
 
-// 2PAC / BIGGIE / DIGITAL UNDERGROUND — seven featured sleeves from the latest article.
+// 2PAC / BIGGIE / DIGITAL UNDERGROUND — seven sleeves arranged on the standard five-tier side shelf.
+// Fill one vertical column from the upper tier to the lower tier, starting nearest the DJ-booth side,
+// then continue into the next column toward the entrance. Do not place all arrivals on one tier.
 const legendsShelfLabel=document.createElement('div');
 legendsShelfLabel.textContent='2PAC · BIGGIE · DIGITAL UNDERGROUND';
 legendsShelfLabel.style.cssText='font:600 10px/1.2 Arial,sans-serif;letter-spacing:2px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 12px;border:1px solid rgba(214,170,111,.55);';
 const legendsShelfSign=new CSS3DObject(legendsShelfLabel);
-legendsShelfSign.position.set(9.62,rowY(2)+1.14,15.34);
+legendsShelfSign.position.set(9.62,rowY(2)+1.14,8.55);
 legendsShelfSign.rotation.y=-Math.PI/2;
 legendsShelfSign.scale.set(.01,.01,.01);
 room.add(legendsShelfSign);
-for(let i=0;i<7;i++){ addRecordCover(53+i,9.8,rowY(2)+.56,13.18+i*1.08,-Math.PI/2); }
+// Column 1 (DJ-booth side): top to bottom, then column 2 toward the entrance.
+const legendsShelfSlots=[
+  {index:53,row:4,z:8.0},
+  {index:54,row:3,z:8.0},
+  {index:55,row:2,z:8.0},
+  {index:56,row:1,z:8.0},
+  {index:57,row:0,z:8.0},
+  {index:58,row:4,z:9.1},
+  {index:59,row:3,z:9.1}
+];
+for(const slot of legendsShelfSlots){
+ addRecordCover(slot.index,9.8,rowY(slot.row)+.56,slot.z,-Math.PI/2);
+}
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
 const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
