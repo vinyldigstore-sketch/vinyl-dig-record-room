@@ -701,7 +701,7 @@ stage.appendChild(cssRenderer.domElement);
 const domCovers=[];
 const sideShelfObjects=[];
 
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,420);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,140);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
 // Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
 const musicAccentLights=[];
@@ -1830,39 +1830,6 @@ addExteriorPalm(-7.6,44.8,8.4);
 addExteriorPalm(7.6,44.8,8.4);
 addExteriorPalm(-8.5,54.5,9.2);
 addExteriorPalm(8.5,54.5,9.2);
-
-// OUTSIDE DEPTH EXTENSION — add 200m beyond the existing arrival forecourt.
-// Keep the palace, limousine, entrance and original forecourt untouched.
-const outsideExtensionStartZ=65.75;
-const outsideExtensionLength=200;
-const outsideExtensionCenterZ=outsideExtensionStartZ+outsideExtensionLength/2;
-extPlane(outdoorGroup,41.5,outsideExtensionLength,0,-.207,outsideExtensionCenterZ,extAsphalt);
-// Continuous pale-stone pedestrian shoulders and fine brass edge lines.
-for(const side of [-1,1]){
- extPlane(outdoorGroup,3.4,outsideExtensionLength,side*18.95,-.194,outsideExtensionCenterZ,extPaving);
- extBox(outdoorGroup,.10,.035,outsideExtensionLength,side*17.2,-.166,outsideExtensionCenterZ,extGold);
-}
-// A restrained central guide line and regularly spaced road studs provide scale and depth.
-extBox(outdoorGroup,.055,.012,outsideExtensionLength,0,-.184,outsideExtensionCenterZ,extGold);
-for(let z=outsideExtensionStartZ+10;z<outsideExtensionStartZ+outsideExtensionLength;z+=20){
- extBox(outdoorGroup,.12,.018,2.4,0,-.178,z,extGold);
-}
-// Palm-lined promenade and warm low-glare street lighting, repeated at measured intervals.
-for(let z=outsideExtensionStartZ+14;z<outsideExtensionStartZ+outsideExtensionLength;z+=28){
- addExteriorPalm(-14.2,z,8.6);
- addExteriorPalm(14.2,z,8.6);
- for(const side of [-1,1]){
-  const x=side*8.1;
-  extCylinder(outdoorGroup,.085,.13,5.8,12,x,2.9,z,extMaterial(0x29262a,.32,.58));
-  extBox(outdoorGroup,.82,.075,.12,x-side*.30,5.72,z,extChrome);
-  extCylinder(outdoorGroup,.20,.25,.28,18,x-side*.62,5.65,z,extLightMat);
-  const promenadeGlow=new THREE.PointLight(0xffc982,.72,9,2);
-  promenadeGlow.position.set(x-side*.62,5.35,z);
-  outdoorGroup.add(promenadeGlow);
- }
-}
-// A distant, low horizon marker gives the extended avenue a visible destination.
-extBox(outdoorGroup,41,.18,.32,0,-.06,outsideExtensionStartZ+outsideExtensionLength,extMaterial(0x393b3d,.82,.04));
 
 for(const side of [-1,1]){
  for(const z of [43.3,54.4]){
@@ -3448,7 +3415,7 @@ function setOutdoorVisible(show){
  if(outdoorVisible){
   setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
-  scene.fog.near=78;scene.fog.far=360;
+  scene.fog.near=78;scene.fog.far=145;
   camera.fov=82;camera.updateProjectionMatrix();
   outsideModeBtn.textContent='↩ LOUNGE';
  }else{
@@ -3697,7 +3664,7 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 282.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 82.0,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
@@ -3784,5 +3751,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=145;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
