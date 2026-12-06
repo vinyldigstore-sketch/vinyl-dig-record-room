@@ -2319,6 +2319,40 @@ addMonacoWindowLighting(-23.7,105.75,true);
 addMonacoWindowLighting(23.7,86.75,false);
 addMonacoWindowLighting(-23.7,86.75,true);
 
+// MONACO CLASSIC CAR ARRIVAL FINISH — three discreet vintage grand-tourers on the drive.
+function addMonacoClassicCar(x,z,paintColor,heading=0){
+ const car=new THREE.Group();
+ car.position.set(x,.02,z);car.rotation.y=heading;outdoorGroup.add(car);
+ const paint=new THREE.MeshStandardMaterial({color:paintColor,metalness:.68,roughness:.27});
+ const chrome=new THREE.MeshStandardMaterial({color:0xc5c3bc,metalness:.86,roughness:.2});
+ const glass=new THREE.MeshStandardMaterial({color:0x26333a,metalness:.38,roughness:.19});
+ const rubber=new THREE.MeshStandardMaterial({color:0x171819,roughness:.82});
+ const lamp=new THREE.MeshBasicMaterial({color:0xffe2a8});
+ function part(geo,mat,xp,yp,zp){const m=new THREE.Mesh(geo,mat);m.position.set(xp,yp,zp);car.add(m);return m;}
+ // Long bonnet, rounded cabin and rear deck create a restrained 1960s grand-tourer silhouette.
+ part(new THREE.BoxGeometry(1.82,.48,4.25),paint,0,.72,0);
+ part(new THREE.BoxGeometry(1.66,.56,1.78),paint,0,1.16,-.10);
+ part(new THREE.BoxGeometry(1.48,.42,1.52),glass,0,1.47,-.12);
+ part(new THREE.BoxGeometry(1.88,.10,.12),chrome,0,.91,2.12);
+ part(new THREE.BoxGeometry(1.88,.10,.12),chrome,0,.91,-2.12);
+ part(new THREE.BoxGeometry(1.55,.12,.08),chrome,0,.68,2.16);
+ for(const side of [-1,1]){
+  for(const axle of [-1.38,1.38]){
+   const wheel=part(new THREE.CylinderGeometry(.39,.39,.22,20),rubber,side*.91,.43,axle);
+   wheel.rotation.z=Math.PI/2;
+   const hub=part(new THREE.CylinderGeometry(.19,.19,.235,16),chrome,side*1.025,.43,axle);
+   hub.rotation.z=Math.PI/2;
+  }
+  part(new THREE.BoxGeometry(.10,.15,.34),chrome,side*.89,.67,-.05);
+  part(new THREE.BoxGeometry(.12,.17,.22),lamp,side*.72,.76,2.16);
+ }
+ // Slim roof pillars and chrome waistline.
+ part(new THREE.BoxGeometry(1.72,.045,3.55),chrome,0,.97,0);
+}
+addMonacoClassicCar(11.6,99,0x263b43,0);
+addMonacoClassicCar(-11.6,126,0x5a2926,Math.PI);
+addMonacoClassicCar(11.6,153,0xb8a783,0);
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
