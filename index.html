@@ -2206,6 +2206,51 @@ addMonacoFacadeDetails(-23.7,105.75,true);
 addMonacoFacadeDetails(23.7,86.75,false);
 addMonacoFacadeDetails(-23.7,86.75,true);
 
+// MONACO BOUTIQUE & CAFE SHOPFRONTS — signs, brass glazing frames and striped awnings.
+function addMonacoShopfrontFinish(x,z,mirrored,labels){
+ const shopGroup=new THREE.Group();
+ shopGroup.position.set(x,0,z);
+ if(mirrored) shopGroup.scale.x=-1;
+ outdoorGroup.add(shopGroup);
+ const brass=extMaterial(0xb18a55,.30,.62);
+ const ivory=extMaterial(0xf5e9d5,.62,.03);
+ const signTexts=labels;
+ const bayOffsets=[-4.35,0,4.35];
+ for(let i=0;i<3;i++){
+  const bay=bayOffsets[i];
+  // Dark enamel signboard with a fine brass frame, facing the central road.
+  extBox(shopGroup,.10,.42,1.92,-3.57,3.13,bay,brass);
+  const signCanvas=document.createElement('canvas');
+  signCanvas.width=640;signCanvas.height=144;
+  const ctx=signCanvas.getContext('2d');
+  ctx.fillStyle='#211b17';ctx.fillRect(0,0,640,144);
+  ctx.strokeStyle='#c4a06b';ctx.lineWidth=7;ctx.strokeRect(8,8,624,128);
+  ctx.fillStyle='#f0dfc2';ctx.font='600 46px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(signTexts[i],320,74,580);
+  const signTexture=new THREE.CanvasTexture(signCanvas);
+  signTexture.colorSpace=THREE.SRGBColorSpace;
+  const signMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.72,.27),new THREE.MeshBasicMaterial({map:signTexture}));
+  signMesh.rotation.y=-Math.PI/2;
+  signMesh.position.set(-3.63,3.13,bay);
+  shopGroup.add(signMesh);
+  // Fine brass mullions frame the existing warm-lit shop glazing.
+  extBox(shopGroup,.055,2.02,.055,-3.47,1.55,bay-.98,brass);
+  extBox(shopGroup,.055,2.02,.055,-3.47,1.55,bay+.98,brass);
+  extBox(shopGroup,.055,.055,1.98,-3.47,.55,bay,brass);
+  extBox(shopGroup,.055,.055,1.98,-3.47,2.55,bay,brass);
+  // Cream pinstripes across the existing burgundy awning.
+  for(let stripe=0;stripe<7;stripe++){
+   extBox(shopGroup,.74,.018,.13,-3.70,2.708,bay-1.08+stripe*.36,ivory);
+  }
+ }
+}
+addMonacoShopfrontFinish(23.7,124.75,false,['CAFÉ ROYAL','MAISON','GALERIE']);
+addMonacoShopfrontFinish(-23.7,124.75,true,['CAFÉ ROYAL','MAISON','GALERIE']);
+addMonacoShopfrontFinish(23.7,105.75,false,['ATELIER','PARFUM','JOAILLERIE']);
+addMonacoShopfrontFinish(-23.7,105.75,true,['ATELIER','PARFUM','JOAILLERIE']);
+addMonacoShopfrontFinish(23.7,86.75,false,['VINYL','MODE','PATISSERIE']);
+addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
