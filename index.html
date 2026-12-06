@@ -1339,10 +1339,6 @@ outsideInteriorScreen.position.set(0,2.82,35.34);
 outsideInteriorScreen.visible=false;
 room.add(outsideInteriorScreen);
 function animateEntrance(){
- // Reconcile the doorway sightline every frame so neither the mask nor the exterior set
- // can remain stale after camera movement, preset changes, or a door toggle.
- outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
- outdoorGroup.visible=outdoorVisible||entranceOpen;
  for(const leaf of entranceDoorLeaves){
   leaf.group.visible=true;
   const target=entranceOpen?leaf.openAngle:0;
@@ -1903,24 +1899,7 @@ for(const side of [-1,1]){
  glow.position.set(x,2.8,49.2);outdoorGroup.add(glow);
 }
 
-const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png';
-// Far waterfront skyline: placed beyond the courtyard so the lounge sees a continuous exterior
-// through the open entrance instead of the flat, untextured void behind the 3D arrival scene.
-const outsideBackgroundTexture=new THREE.TextureLoader().load(OUTSIDE_BACKGROUND_URL,texture=>{
- texture.colorSpace=THREE.SRGBColorSpace;
- texture.needsUpdate=true;
-},undefined,error=>console.warn('OUTSIDE background image failed to load:',error));
-const outsideBackgroundMaterial=new THREE.MeshBasicMaterial({
- map:outsideBackgroundTexture,
- side:THREE.DoubleSide,
- depthWrite:false,
- toneMapped:false,
- fog:false
-});
-const outsideBackground=new THREE.Mesh(new THREE.PlaneGeometry(96,54),outsideBackgroundMaterial);
-outsideBackground.position.set(0,17,84);
-outsideBackground.renderOrder=-2;
-outdoorGroup.add(outsideBackground);
+const OUTSIDE_BACKGROUND_URL='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-outdoor-waterfront-cityscape.png';
 
 
 
@@ -3205,14 +3184,7 @@ djPlayerModal.addEventListener('click',e=>{if(e.target===djPlayerModal)closeDJPl
 const entranceRaycaster=new THREE.Raycaster();
 const entrancePointer=new THREE.Vector2();
 let pointerStartX=0,pointerStartY=0;
-function toggleEntrance(){
- entranceOpen=!entranceOpen;
- // Reveal the first-floor lounge through the doorway while the entrance is open.
- outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
- // Keep the exterior world visible through the doorway from either side.
- outdoorGroup.visible=outdoorVisible||entranceOpen;
- syncOutdoorVisibility();
-}
+function toggleEntrance(){entranceOpen=!entranceOpen;syncOutdoorVisibility();}
 const homeButton=document.getElementById('homeViewBtn');
 const outsideModeBtn=document.getElementById('outsideModeBtn');
 const roofLoungeNavBtn=document.getElementById('roofLoungeNavBtn');
@@ -3432,20 +3404,18 @@ function setOutdoorVisible(show){
  if(loungeMusicTab)loungeMusicTab.hidden=outdoorVisible||rooftop.visible;
  // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
  // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
- // Preserve lounge-side walls, posters, and record racks whenever the entrance is open.
- // Only suppress interior details in the dedicated OUTSIDE mode with the entrance closed.
- const hideInteriorDetails=outdoorVisible&&!entranceOpen;
+ // Hide only the corridor wall posters that otherwise float beyond the palace facade.
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
- passagePosterObjects.forEach(poster=>{poster.element.style.display=hideInteriorDetails?'none':'block';});
+ passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
+ // Hide both the WebGL backing plates and CSS3D sleeves on the left/right lounge racks while outside.
  sideShelfObjects.forEach(object=>{
   const idx=object.userData.idx;
   const genreVisible=active==='ALL'||records[idx][3].includes(active);
-  object.visible=!hideInteriorDetails&&genreVisible;
+  object.visible=!outdoorVisible&&genreVisible;
  });
- outsideInteriorScreen.visible=outdoorVisible&&!entranceOpen;
- // Show the driveway, limousine and landscaping through the open entrance from inside the lounge too.
- outdoorGroup.visible=outdoorVisible||entranceOpen;
+ outsideInteriorScreen.visible=outdoorVisible;
+ outdoorGroup.visible=outdoorVisible;
  palace.visible=outdoorVisible||rooftop.visible;
  outsideDoormenGroup.visible=outdoorVisible;
  outsideApron.visible=outdoorVisible;
@@ -3469,15 +3439,8 @@ function setOutdoorVisible(show){
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
 }
-// Switch between OUTSIDE and the lounge only after the camera crosses the actual doorway.
-// Use separate enter/exit thresholds to prevent the exterior state flickering at the doorway.
 function syncOutdoorVisibility(){
- // Opening the entrance is a view-through action, not an OUTSIDE-mode transition.
- // Keep the lounge state and its side walls/racks intact until the entrance is closed.
- if(entranceOpen)return;
- const shouldShow=outdoorVisible
-  ? camera.position.z>35.25
-  : camera.position.z>36.2;
+ const shouldShow=entranceOpen||camera.position.z>36.1;
  if(shouldShow!==outdoorVisible)setOutdoorVisible(shouldShow);
 }
 function toggleOutdoorMode(){
