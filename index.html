@@ -1836,7 +1836,7 @@ addExteriorPalm(8.5,54.5,9.2);
 const estateDepthStart=65.75;
 const estateDepthLength=200;
 const estateDepthEnd=estateDepthStart+estateDepthLength;
-const estateRoadSurface=extMaterial(0x20242a,.34,.14);
+const estateRoadSurface=new THREE.MeshBasicMaterial({color:0x20242a}); // Uniform charcoal asphalt on both carriageways, unaffected by directional lighting.
 const estatePaving=extMaterial(0x766b5d,.78,.02);
 const estateCurb=extMaterial(0xb69a70,.42,.35);
 const estateGarden=extMaterial(0x294331,.92,.0);
