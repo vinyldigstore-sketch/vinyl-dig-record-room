@@ -1325,7 +1325,8 @@ function makeEntranceLeaf(side){
  outerKnob.position.set(side<0?centerX+.94:centerX-.94,2.85,.25);hinge.add(outerKnob);
  entryPart(hinge,2.45,.10,.06,centerX,.24,.17,entryBrass);
  for(const xx of [-.85,.85])entryPart(hinge,.025,4.85,.025,centerX+xx,2.8,-.14,entryWalnutLight);
- entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.12:-1.12});
+ // Swing each leaf farther back toward its own side so the doorway stays clear from the lounge.
+ entranceDoorLeaves.push({group:hinge,openAngle:side<0?1.48:-1.48});
 }
 makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
