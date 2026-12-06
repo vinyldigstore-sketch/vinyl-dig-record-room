@@ -27,7 +27,7 @@
 #loungeMusic{position:static;z-index:5;align-items:center;gap:5px;padding:8px 6px;background:#17130fe8;border:1px solid #b08a55;border-radius:22px;color:#f0d5ad;font-size:11px;letter-spacing:.06em;box-shadow:0 3px 12px #0008;touch-action:manipulation}#loungeMusic .music-dot{width:7px;height:7px;border-radius:50%;background:#9a7655;box-shadow:0 0 8px #d6ad70}#loungeMusic.playing .music-dot{background:#d6ad70;box-shadow:0 0 10px #f5c77d}#loungeMusicFrame.open{display:block}#loungeMusicFrame iframe{width:100%;height:100%;border:0}@media(max-width:600px){#loungeMusicFrame{left:50%;top:72px;transform:translateX(-50%);width:min(330px,calc(100% - 20px))}}#loungeMusicMenu{position:absolute;top:62px;left:50%;transform:translateX(-50%);z-index:30;width:min(330px,calc(100% - 28px));padding:12px;background:rgba(20,17,13,.98);border:1px solid #b08a55;box-shadow:0 10px 30px #000c;backdrop-filter:blur(10px);color:#eee5d5}#loungeMusicMenu[hidden]{display:none}.lounge-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;letter-spacing:.2em;color:#d6ad70;padding:2px 4px 9px}.lounge-menu-heading #loungeMenuClose{flex:0 0 26px;width:26px;height:26px;padding:0;border:1px solid #8e7049;border-radius:50%;background:#17130f;color:#f5dfbd;font-size:19px;line-height:22px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.lounge-menu-heading #loungeMenuClose:hover{background:#3a2b1c;color:#fff}.lounge-genre{width:100%;display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;text-align:left;padding:10px 7px;background:transparent;border:0;border-top:1px solid #514535;color:#eee5d5}.lounge-genre>span{font-size:10px;color:#b08a55}.lounge-genre strong{font-size:11px;letter-spacing:.08em;font-weight:600}.lounge-genre small{font-size:8px;color:#9f9281;letter-spacing:.05em}.lounge-genre.active{background:#3a2d20;color:#e5bd80}.lounge-menu-actions{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #514535}.lounge-menu-actions button{flex:1;padding:8px 5px;font-size:9px;letter-spacing:.06em}@media(max-width:600px){#loungeMusicMenu{top:58px;width:min(320px,calc(100% - 20px));padding:10px}.lounge-genre{padding:9px 6px}.lounge-genre small{font-size:7px}}#timeOfDayControl{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:9px;padding:7px 9px;background:rgba(18,16,24,.88);border:1px solid #9b7952;border-radius:24px;box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);white-space:nowrap}#timeOfDayControl[hidden],#timeOfDayReopen[hidden]{display:none}#timeOfDayClose{width:22px;height:22px;flex:none;padding:0;border:1px solid #806541;border-radius:50%;background:#211d1a;color:#e8ddcb;font-size:16px;line-height:18px;touch-action:manipulation}#timeOfDayReopen{position:absolute;top:64px;left:50%;transform:translateX(-50%);z-index:6;padding:7px 12px;border:1px solid #9b7952;border-radius:20px;background:rgba(18,16,24,.9);color:#e8ddcb;font-size:10px;letter-spacing:.08em;box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);touch-action:manipulation}.time-control-label{font-size:8px;letter-spacing:.14em;color:#d6ad70}.time-control-buttons{display:flex;gap:4px}.time-control-buttons button{min-width:42px;padding:6px 8px;border:1px solid #66543e;border-radius:16px;background:#211d1a;color:#e8ddcb;font-size:10px;line-height:1.2;touch-action:manipulation}.time-control-buttons button.active{background:#9a7044;border-color:#e1bb83;color:#fff}@media(max-width:600px){#timeOfDayControl{top:58px;gap:5px;padding:6px 7px}#timeOfDayReopen{top:58px}.time-control-label{font-size:7px}.time-control-buttons{gap:3px}.time-control-buttons button{min-width:36px;padding:6px 5px;font-size:9px}}
 #articleReaderModal{display:none;position:fixed;inset:0;z-index:70;background:rgba(5,5,5,.94);align-items:center;justify-content:center;padding:clamp(8px,2vw,22px)}#articleReaderModal.open{display:flex}.article-reader-panel{position:relative;width:min(920px,100%);height:min(92vh,980px);display:flex;flex-direction:column;background:#171411;border:1px solid #98764c;box-shadow:0 18px 70px #000d;color:#eee5d5}.article-reader-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-bottom:1px solid #5b4934;background:#1d1914}.article-reader-brand{font-size:9px;letter-spacing:.2em;color:#d6ad70}.article-reader-close{width:34px;height:34px;flex:none;padding:0;border:1px solid #92724d;border-radius:50%;background:#2a231b;color:#f5dfbd;font-size:22px;line-height:1}.article-reader-scroll{overflow:auto;overscroll-behavior:contain;padding:clamp(18px,4vw,42px);line-height:1.9}.article-reader-scroll h1,.article-reader-scroll h2,.article-reader-scroll h3{color:#f2e5d2;font-weight:500;line-height:1.45;letter-spacing:.03em}.article-reader-scroll h1{font-size:clamp(22px,4vw,34px);margin:0 0 22px}.article-reader-scroll h2{font-size:clamp(18px,3vw,25px);margin:34px 0 14px;border-bottom:1px solid #665039;padding-bottom:8px}.article-reader-scroll h3{font-size:17px;margin:26px 0 10px}.article-reader-scroll p,.article-reader-scroll li{font-size:14px;color:#d4c8b8}.article-reader-scroll a{color:#d6ad70}.article-reader-scroll img{max-width:100%;height:auto;display:block;margin:20px auto;border:1px solid #54432f}.article-reader-scroll figure{max-width:100%;margin:22px auto}.article-reader-scroll figcaption{font-size:11px;color:#aa9a84;text-align:center}.article-reader-scroll iframe{display:block;width:100%;max-width:100%;aspect-ratio:16/9;height:auto;min-height:190px;margin:22px auto;border:0;background:#080706}.article-reader-scroll blockquote{margin:22px 0;padding:8px 18px;border-left:2px solid #b08a55;color:#c7baa7}.article-reader-scroll .wp-block-columns{display:block}.article-reader-status{padding:30px 10px;text-align:center;color:#c6b79e;font-size:13px}.article-reader-fallback{display:inline-block;margin-top:14px;padding:9px 14px;border:1px solid #b08a55;color:#f0d5ad;text-decoration:none;font-size:12px}@media(max-width:600px){#articleReaderModal{padding:0}.article-reader-panel{width:100%;height:100%;max-height:100%;border-left:0;border-right:0}.article-reader-head{padding:10px 13px}.article-reader-scroll{padding:20px 17px}.article-reader-scroll p,.article-reader-scroll li{font-size:13px}.article-reader-scroll iframe{min-height:180px}}</style></head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><a class="public-home-link" href="https://vinyldigstore.com/" aria-label="VINYL DIG公開サイトのトップページへ戻る">↖ VINYL DIG HOME</a></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><button id="loungeMusicClose" type="button" aria-label="動画を閉じて停止">×</button><div id="loungeMusicVideo" title="VINYL DIG Lounge Music" aria-label="YouTubeラウンジミュージックプレーヤー"></div></div>
-<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">60 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">63 RECORDS · 5 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーの音楽を再生" aria-expanded="false" hidden>♫ ROOFTOP MUSIC <span id="rooftopMusicChevron">▲</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
@@ -91,7 +91,7 @@ const records=[
     "生演奏の温度とHip-Hopの感覚が交差するデビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp",
     "https://open.spotify.com/album/4HTVABUq8amDUxBv3zJbX4",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
     "4HTVABUq8amDUxBv3zJbX4"
   ],
   [
@@ -103,7 +103,7 @@ const records=[
     "Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411.jpg",
     "https://open.spotify.com/album/5Q3xLiKnY4ShDuQda7qfg2",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
     "5Q3xLiKnY4ShDuQda7qfg2"
   ],
   [
@@ -115,7 +115,7 @@ const records=[
     "余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg",
     "https://open.spotify.com/album/29PsTzv5LZyzLis2CrzQbl",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
     "29PsTzv5LZyzLis2CrzQbl"
   ],
   [
@@ -127,7 +127,7 @@ const records=[
     "クラシックSoulの気品を90年代の都会的な感覚で描いた作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg",
     "https://open.spotify.com/album/2k5YAxjmAD3DmYtmlrY64p",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
     "2k5YAxjmAD3DmYtmlrY64p"
   ],
   [
@@ -139,7 +139,7 @@ const records=[
     "Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png",
     "https://open.spotify.com/album/59TLJxuiv5pGOBLli1eMDB",
-    "https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
+    "https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/",
     "59TLJxuiv5pGOBLli1eMDB"
   ],
   [
@@ -151,7 +151,7 @@ const records=[
     "永井博のジャケットが音楽の世界へ誘う、シティポップの名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-long-vacation.jpg",
     "https://open.spotify.com/search/Eiichi%20Ohtaki%20A%20LONG%20VACATION",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "https://vinyldigstore.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
     "05cPxtumQhtpLhPBnnCf3x",
     "track"
   ],
@@ -164,7 +164,7 @@ const records=[
     "鈴木英人のカバー・イラストレーションも印象的な夏の名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-for-you.jpg",
     "https://open.spotify.com/search/Tatsuro%20Yamashita%20FOR%20YOU",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "https://vinyldigstore.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
     null,
     null,
     "pqobRu9aR3M"
@@ -178,7 +178,7 @@ const records=[
     "Reid MilesとFrancis WolffによるBlue Note黄金期の象徴的なジャケット。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-cool-struttin.jpg",
     "https://open.spotify.com/album/5QVR4qWuQdnyl9j77yMz65",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "https://vinyldigstore.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
     "5QVR4qWuQdnyl9j77yMz65"
   ],
   [
@@ -190,7 +190,7 @@ const records=[
     "音楽と社会へのまなざしを一枚に刻んだSoulの傑作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-whats-going-on.jpg",
     "https://open.spotify.com/album/1GUfd3GzQ3QMOJwVphnwg0",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "https://vinyldigstore.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
     "1GUfd3GzQ3QMOJwVphnwg0"
   ],
   [
@@ -202,7 +202,7 @@ const records=[
     "色彩と遊び心に満ちた、Hip-Hopのジャケット・アートを代表する一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-three-feet.jpg",
     "https://open.spotify.com/album/34LxHI9x14qXUOS8AWRrYD",
-    "https://vinyldigstore.wordpress.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
+    "https://vinyldigstore.com/2026/11/27/the-art-of-the-record-sleeve-vinyl-culture/",
     "34LxHI9x14qXUOS8AWRrYD"
   ],
   [
@@ -214,7 +214,7 @@ const records=[
     "Queensbridgeの夜の空気を刻んだ90年代NYヒップホップの金字塔。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-the-infamous-original-cover.jpeg",
     "https://open.spotify.com/album/1cCAb1vN8uUsdfEylVmTLs",
-    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
+    "https://vinyldigstore.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
     "1cCAb1vN8uUsdfEylVmTLs"
   ],
   [
@@ -226,7 +226,7 @@ const records=[
     "Prodigyの未発表ヴォーカルを受け継ぎ、HavocとThe Alchemistが制作した作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mobb-deep-infinite-album-artwork.jpeg",
     "https://open.spotify.com/album/6vmyn1RL0oHkJhXM9hG7m3",
-    "https://vinyldigstore.wordpress.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
+    "https://vinyldigstore.com/2026/11/28/mobb-deep-the-infamous-queensbridge-hip-hop/",
     "6vmyn1RL0oHkJhXM9hG7m3"
   ],
   [
@@ -238,7 +238,7 @@ const records=[
     "映画の枠を超え、後のHip-Hopにも影響を与えたソウルの傑作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/curtis-mayfield-super-fly-original-artwork.jpeg",
     "https://open.spotify.com/album/5ljIGCRRvS48V4ADzPGav2",
-    "https://vinyldigstore.wordpress.com/2026/11/26/curtis-mayfield-super-fly-1972-vinyl-dig/",
+    "https://vinyldigstore.com/2026/11/26/curtis-mayfield-super-fly-1972-vinyl-dig/",
     "5ljIGCRRvS48V4ADzPGav2"
   ],
   [
@@ -250,7 +250,7 @@ const records=[
     "山下達郎のプロデュースで生まれた1984年のシティポップ作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mariya-takeuchi-variety-vinyl.jpg",
     "https://open.spotify.com/album/3CBcuIFKPBBTHy7wLfGudH",
-    "https://vinyldigstore.wordpress.com/2026/11/24/mariya-takeuchi-variety-city-pop-vinyl-dig/",
+    "https://vinyldigstore.com/2026/11/24/mariya-takeuchi-variety-city-pop-vinyl-dig/",
     "3CBcuIFKPBBTHy7wLfGudH"
   ],
   [
@@ -262,7 +262,7 @@ const records=[
     "「Nautilus」がヒップホップのサンプリング史へ渡した音。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/bob-james-one-original-vinyl-cover.jpg",
     "https://open.spotify.com/album/0Q1K5QNSkYQgnBOOwImTDp",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "0Q1K5QNSkYQgnBOOwImTDp"
   ],
   [
@@ -274,7 +274,7 @@ const records=[
     "ジャズとファンクが出会い、グルーヴを手にした歴史的アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/03ec0cc4-866e-480c-821e-72967a15b2ba.jpeg",
     "https://open.spotify.com/album/5fmIolILp5NAtNYiRPjhzA",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "https://vinyldigstore.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
     "5fmIolILp5NAtNYiRPjhzA"
   ],
   [
@@ -286,7 +286,7 @@ const records=[
     "ジャズの質感とヒップホップのビートが溶け合うクラシック。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-the-low-end-theory.jpg",
     "https://open.spotify.com/album/1p12OAWwudgMqfMzjMvl2a",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "1p12OAWwudgMqfMzjMvl2a"
   ],
   [
@@ -298,7 +298,7 @@ const records=[
     "柔らかなヴァイブと心地よいリズム。Herbie Hancock特集の次に掘りたい一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/roy-ayers-ubiquity-everybody-loves-the-sunshine.jpg",
     "https://open.spotify.com/album/4nqut96tZjF7mRDpyBLIF5",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "https://vinyldigstore.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
     "4nqut96tZjF7mRDpyBLIF5",
     "4nqut96tZjF7mRDpyBLIF5"
   ],
@@ -311,7 +311,7 @@ const records=[
     "『Head Hunters』の次に聴きたい、Mike Clarkを迎えたジャズ・ファンクの推進力。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/herbie-hancock-thrust.jpg",
     "https://open.spotify.com/search/Herbie%20Hancock%20Thrust",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "https://vinyldigstore.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
     "1Aix42Q7mxGLMDglHhIOg3",
     "track"
   ],
@@ -324,7 +324,7 @@ const records=[
     "Herbie Hancockのバンドから発展したThe Headhuntersのグルーヴ。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/the-headhunters-survival-of-the-fittest.jpg",
     "https://open.spotify.com/search/The%20Headhunters%20Survival%20of%20the%20Fittest",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "https://vinyldigstore.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
     "1Hd1LiHrVX7lWEXiZZQZgY",
     "track"
   ],
@@ -337,7 +337,7 @@ const records=[
     "スピリチュアル・ジャズからフロアへ広がるコズミックな一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lonnie-liston-smith-expansions.jpg.png",
     "https://open.spotify.com/album/7p96a8I3q2MRN5Ely3WiVm",
-    "https://vinyldigstore.wordpress.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/",
+    "https://vinyldigstore.com/2026/11/26/lonnie-liston-smith-expansions-1975-vinyl-dig/",
     "7p96a8I3q2MRN5Ely3WiVm"
   ],
   [
@@ -349,7 +349,7 @@ const records=[
     "DJ Premierのサンプル選びとGuruの言葉が生む、硬質なNYサウンド。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gang-starr-daily-operation.jpg",
     "https://open.spotify.com/album/74DwNAuirHLDLVLrBQAnVg",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "74DwNAuirHLDLVLrBQAnVg"
   ],
   [
@@ -361,7 +361,7 @@ const records=[
     "遊び心と独特のキャラクターが光るNative Tonguesのクラシック。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/black-sheep-a-wolf-in-sheeps-clothing.jpg",
     "https://open.spotify.com/search/Black%20Sheep%20A%20Wolf%20in%20Sheep%E2%80%99s%20Clothing",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "0kpSlAvewI5lkdk1Mpqazp",
     "track"
   ],
@@ -374,7 +374,7 @@ const records=[
     "Rakimの革新的なフロウとEric B.のサンプル感覚を刻んだデビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-paid-in-full.jpg",
     "https://open.spotify.com/album/3miZDfDnP7SmOXAJXWdFmz",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "3miZDfDnP7SmOXAJXWdFmz"
   ],
   [
@@ -386,7 +386,7 @@ const records=[
     "Queensbridgeの日常を鮮烈に描いた、90年代NYヒップホップの金字塔。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/nas-illmatic-front-cover.jpg",
     "https://open.spotify.com/album/3kEtdS2pH6hKcMU9Wioob1",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "3kEtdS2pH6hKcMU9Wioob1"
   ],
   [
@@ -398,7 +398,7 @@ const records=[
     "荒々しいビートと9人のMCの個性が交差するWu-Tangの原点。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/wu-tang-clan-enter-the-wu-tang-36-chambers.jpg",
     "https://open.spotify.com/album/7otEvlhYLzpqiaxq3dT4Lg",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "7otEvlhYLzpqiaxq3dT4Lg"
   ],
   [
@@ -410,7 +410,7 @@ const records=[
     "冷たい空気感と緻密な言葉。Wu-Tang世界の奥へ潜るソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/gza-liquid-swords.webp",
     "https://open.spotify.com/album/3k8xoyOXkGgZxUKgpmxz4P",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "3k8xoyOXkGgZxUKgpmxz4P"
   ],
   [
@@ -422,7 +422,7 @@ const records=[
     "ソウルの色とドラマのような語り口が広がるWu-Tangソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ghostface-killah-ironman.jpg",
     "https://open.spotify.com/album/4hSiiHafBJ6UxO7XDvylSG",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "4hSiiHafBJ6UxO7XDvylSG"
   ],
   [
@@ -434,7 +434,7 @@ const records=[
     "ジャズの断片と低音のグルーヴを磨き上げた3作目。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/a-tribe-called-quest-midnight-marauders.webp",
     "https://open.spotify.com/album/4v5x3Oo3UjQ9YmF3hRAip5",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "4v5x3Oo3UjQ9YmF3hRAip5"
   ],
   [
@@ -446,7 +446,7 @@ const records=[
     "ジャズやソウルの断片が温かく厚みのあるビートへ変わる一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/pete-rock-cl-smooth-mecca-and-the-soul-brother.jpg",
     "https://open.spotify.com/album/2AgTKAULjbHpqqtyI53hdp",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "2AgTKAULjbHpqqtyI53hdp"
   ],
   [
@@ -458,7 +458,7 @@ const records=[
     "EPMDの3作目。余白を生かしたファンクのビートと、Erick Sermon、Parrish Smithのタイトなラップが光る。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/epmd-business-as-usual.jpg",
     "https://open.spotify.com/album/4InIe7DN4J5mIXYVlxDD7r",
-    "https://vinyldigstore.wordpress.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
+    "https://vinyldigstore.com/2026/11/22/90%e5%b9%b4%e4%bb%a3%e3%83%92%e3%83%83%e3%83%97%e3%83%9b%e3%83%83%e3%83%97%e5%90%8d%e7%9b%a43%e9%81%b8/",
     "4InIe7DN4J5mIXYVlxDD7r"
   ],
   [
@@ -470,7 +470,7 @@ const records=[
     "『Nautilus』のドラム・ブレイクがヒップホップへ姿を変えた「Beats to the Rhyme」を収録。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/run-dmc-tougher-than-leather.jpg",
     "https://open.spotify.com/search/Run-D.M.C.%20Tougher%20Than%20Leather",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "283Ehf551EhLxWZuiUnbCw",
     "track"
   ],
@@ -483,7 +483,7 @@ const records=[
     "サンプルを重ねてリズムを組み上げる、Eric B. & Rakimのセカンド・アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/eric-b-rakim-follow-the-leader.jpg",
     "https://open.spotify.com/album/42p4dRDB24b9mvBmMb0QR9",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "42p4dRDB24b9mvBmMb0QR9"
   ],
   [
@@ -495,7 +495,7 @@ const records=[
     "「Live at the Barbeque」にNasも参加。90年代初頭のNYヒップホップを象徴する一枚。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/main-source-breaking-atoms.jpg",
     "https://open.spotify.com/album/2N3iLgnskfrIgGeSc13Ofl",
-    "https://vinyldigstore.wordpress.com/2026/11/24/the-source-bob-james-one-nautilus/",
+    "https://vinyldigstore.com/2026/11/24/the-source-bob-james-one-nautilus/",
     "2N3iLgnskfrIgGeSc13Ofl"
   ],
   [
@@ -507,7 +507,7 @@ const records=[
     "Nas「The World Is Yours」のサンプル元“I Love Music”を収録したジャズ・アルバム。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ahmad-jamal-trio-the-awakening.png",
     "https://open.spotify.com/album/2lM0Tamy6fq04pPCcPOZ8B",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "https://vinyldigstore.com/2026/11/23/the-art-of-the-sample/",
     "2lM0Tamy6fq04pPCcPOZ8B"
   ],
   [
@@ -519,7 +519,7 @@ const records=[
     "“Mystic Brew”のオルガンとグルーヴがA Tribe Called QuestへつながるBlue Note作品。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/ronnie-foster-two-headed-freap.jpg",
     "https://open.spotify.com/album/7exYh8fB8vrQ9FM0zAuOLk",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "https://vinyldigstore.com/2026/11/23/the-art-of-the-sample/",
     "7exYh8fB8vrQ9FM0zAuOLk"
   ],
   [
@@ -531,7 +531,7 @@ const records=[
     "“Walk on the Wild Side”のベースラインがA Tribe Called Quest「Can I Kick It?」へつながる。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/lou-reed-transformer.jpg",
     "https://open.spotify.com/album/3JKDzf9F11y9kjWnehKna1",
-    "https://vinyldigstore.wordpress.com/2026/11/23/the-art-of-the-sample/",
+    "https://vinyldigstore.com/2026/11/23/the-art-of-the-sample/",
     "3JKDzf9F11y9kjWnehKna1"
   ],
   [
@@ -543,7 +543,7 @@ const records=[
     "Larry MizellがプロデュースしたBlue Noteのジャズ・ファンク名盤。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/donald-byrd-black-byrd.jpg",
     "https://open.spotify.com/search/Donald%20Byrd%20Black%20Byrd",
-    "https://vinyldigstore.wordpress.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
+    "https://vinyldigstore.com/2026/11/23/herbie-hancock-head-hunters-jazz-found-the-groove/",
     "0uSQuzxjrBRLLKx1Zzb9xD",
     "album"
   ],
@@ -556,7 +556,7 @@ const records=[
     "Wu-Tangの物語性をさらに深める、Raekwonのソロ・デビュー作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/raekwon-only-built-4-cuban-linx.jpg",
     "https://open.spotify.com/album/7btiyhWzUfzxN3ijSiBpC8",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "7btiyhWzUfzxN3ijSiBpC8",
     "7btiyhWzUfzxN3ijSiBpC8"
   ],
@@ -569,7 +569,7 @@ const records=[
     "深く響く声と独特の存在感。Wu-Tangの世界から広がるMethod Manのソロ作。",
     "https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/method-man-tical.jpg",
     "https://open.spotify.com/album/46aDAIGFo18w04DFCaDCVi",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "46aDAIGFo18w04DFCaDCVi"
   ],
   [
@@ -581,7 +581,7 @@ const records=[
     "Wu-Tang Clan「Bring da Ruckus」のドラムブレイクにつながる、サンプリング史の重要な7インチ。",
     "https://propermusic.com/cdn/shop/files/0840401711828_7B02_7D.jpg?v=1739959002&width=1024",
     "https://open.spotify.com/search/Melvin%20Bliss%20Synthetic%20Substitution",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     null,
     null,
     "aPw0ua8U6fc"
@@ -595,7 +595,7 @@ const records=[
     "「In the Rain」を収録。Wu-Tangのサンプル元をたどるソウル・アルバム。",
     "https://www.joesalbums.com/cdn/shop/files/Dramatics-The-Whatcha-See-Is-Whatcha-Get_1200x1200.jpg?v=1703085969",
     "https://open.spotify.com/track/2prDwYfY15867uHGXEClx6",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "2prDwYfY15867uHGXEClx6",
     "track"
   ],
@@ -608,7 +608,7 @@ const records=[
     "「Different Strokes」を収録。Wu-Tangの「Shame on a Nigga」へつながるファンク・ソウル。",
     "https://i.scdn.co/image/ab67616d0000b2730508aac1219522aeb05d1582",
     "https://open.spotify.com/album/4CqGfJ9fUZKbLTHVsPjYmN",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "4CqGfJ9fUZKbLTHVsPjYmN"
   ],
   [
@@ -620,7 +620,7 @@ const records=[
     "「Black and Tan Fantasy」の原曲をたどる一枚。Monkのピアノで聴くEllington作品集。",
     "https://londonjazzcollector.wordpress.com/wp-content/uploads/2012/08/thelonious-monk-plays-duke-ellington-rlp12-201-front-1920pc-ljc.jpg?w=640",
     "https://open.spotify.com/track/02k3dZzFwBzcUk2ybEnDVb",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "02k3dZzFwBzcUk2ybEnDVb",
     "track"
   ],
@@ -633,7 +633,7 @@ const records=[
     "「C.R.E.A.M.」の印象的なソウル・サンプル。Voltの45回転シングル。",
     "https://i1.sndcdn.com/artworks-000068117844-sx4v0y-t1080x1080.jpg",
     "https://open.spotify.com/track/2tzTVxgsdFyPJLKjdoyVst",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "2tzTVxgsdFyPJLKjdoyVst",
     "track"
   ],
@@ -646,7 +646,7 @@ const records=[
     "Wu-Tang「C.R.E.A.M.」のサンプル接点として紹介された初期Hip-Hopの一枚。",
     "https://i.scdn.co/image/ab67616d0000b273aa749aa8037c768df4294410",
     "https://open.spotify.com/search/Jimmy%20Spicer%20Money%20Dollar%20Bill%20Yall",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     null,
     null,
     "YN6CGTwXUus"
@@ -660,7 +660,7 @@ const records=[
     "「Tearz」のサンプル元。Memphis Soulの切なさが刻まれた一曲。",
     "https://cdn1.dustygroove.org/images/products/r/rene_wendy~_afterlaug_101b.jpg",
     "https://open.spotify.com/track/79bPWoYkl9xOIfDjFBWDRY",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "79bPWoYkl9xOIfDjFBWDRY",
     "track"
   ],
@@ -673,23 +673,60 @@ const records=[
     "「Can It Be All So Simple」のサンプル元として紹介されたBuddahの7インチ。",
     "https://cdn11.bigcommerce.com/s-4tttfnu09c/products/504637/images/2614305/NC5qcGVn__36933.1696974573.386.513.jpg?c=1",
     "https://open.spotify.com/album/3kexGfag0ZcQbWOhvgpfqo",
-    "https://vinyldigstore.wordpress.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
+    "https://vinyldigstore.com/2026/11/23/wu-tang-from-shaolin-to-the-empire/",
     "3kexGfag0ZcQbWOhvgpfqo",
     "3kexGfag0ZcQbWOhvgpfqo"
   ]
   ,
-  ["D’Angelo","Brown Sugar","1995","R&B","#9c745d","生演奏の温度とHip-Hopの感覚が交差するデビュー作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp?w=1000","https://open.spotify.com/track/7rt0kEDWRg3pgTZJKuszoE","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "7rt0kEDWRg3pgTZJKuszoE", "track"],
-  ["Mary J. Blige","What’s the 411?","1992","R&B / HIP-HOP","#65584f","Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411-album-cover.jpg?w=768","https://open.spotify.com/track/0v1p5iQIzXJu4CiNwcvMvl","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0v1p5iQIzXJu4CiNwcvMvl", "track"],
-  ["Aaliyah","One in a Million","1996","R&B","#a58b65","余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg?w=1024","https://open.spotify.com/track/60h6d9KbSEqZy1OKvUMh3Z","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "60h6d9KbSEqZy1OKvUMh3Z", "track"],
-  ["Maxwell","Maxwell’s Urban Hang Suite","1996","R&B / NEO SOUL","#8b7665","クラシックSoulの気品を90年代の都会的な感覚で描いた作品。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg?w=1024","https://open.spotify.com/track/4Z8Jy4yzLJt2F0iJ5zK9Hg","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "4Z8Jy4yzLJt2F0iJ5zK9Hg", "track"],
-  ["Erykah Badu","Baduizm","1997","R&B / NEO SOUL","#887b58","Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png?w=1000","https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI","https://vinyldigstore.wordpress.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0tNuJpBgtE65diL6Q8Q7fI", "track"],
-  ["2Pac","Me Against the World","1995","HIP-HOP","#9b7654","内省的なリリックとソウルフルなサウンドが結実した2Pacの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-me-against-the-world.jpg.webp","https://open.spotify.com/album/3OrucS4sHv6Bl9GS4rafEk","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","3OrucS4sHv6Bl9GS4rafEk"],
-  ["2Pac","All Eyez on Me","1996","HIP-HOP","#8c694e","西海岸ヒップホップのスケールを押し広げたダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-all-eyez-on-me.jpg","https://open.spotify.com/album/4CzT5ueFBRpbILw34HQYxi","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","4CzT5ueFBRpbILw34HQYxi"],
-  ["The Notorious B.I.G.","Ready to Die","1994","HIP-HOP","#5d5148","Brooklynの物語を鮮烈に刻んだデビュー・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-ready-to-die.jpg","https://open.spotify.com/album/2HTbQ0RHwukKVXAlTmCZP2","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","2HTbQ0RHwukKVXAlTmCZP2"],
-  ["The Notorious B.I.G.","Life After Death","1997","HIP-HOP","#78604a","生前最後に完成した壮大なダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-life-after-death.jpg.webp","https://open.spotify.com/album/7dRdaGSxgcBdJnrOviQRuB","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","7dRdaGSxgcBdJnrOviQRuB"],
-  ["Digital Underground","Sex Packets","1990","HIP-HOP","#8b7655","遊び心とファンクが炸裂するDigital Undergroundの代表作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sex-packets.jpg","https://open.spotify.com/album/1qUuOtsaAWlD6D83AebzD0","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","1qUuOtsaAWlD6D83AebzD0"],
-  ["Digital Underground","This Is an E.P. Release","1991","HIP-HOP","#a17c55","短編ながらグループのユーモアとサンプリング感覚が詰まったEP。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-this-is-an-ep-release.jpg","https://open.spotify.com/track/4MxieZEn96fuf3l9hpYED8","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","4MxieZEn96fuf3l9hpYED8","track"],
-  ["Digital Underground","Sons of the P","1991","HIP-HOP","#9a7350","P-Funkの影響を大胆に広げたグルーヴィーな一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sons-of-the-p.jpg.webp","https://open.spotify.com/track/7EILm5QWe9DmGNhUnJ8XPE","https://vinyldigstore.wordpress.com/2026/12/03/the-last-legends-2pac-notorious-big/","7EILm5QWe9DmGNhUnJ8XPE","track"]
+  ["D’Angelo","Brown Sugar","1995","R&B","#9c745d","生演奏の温度とHip-Hopの感覚が交差するデビュー作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/dangelo-brown-sugar-album-cover.jpg.webp?w=1000","https://open.spotify.com/track/7rt0kEDWRg3pgTZJKuszoE","https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "7rt0kEDWRg3pgTZJKuszoE", "track"],
+  ["Mary J. Blige","What’s the 411?","1992","R&B / HIP-HOP","#65584f","Hip-HopのビートにSoulの感情を乗せた初期Hip-Hop Soulの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/mary-j-blige-whats-the-411-album-cover.jpg?w=768","https://open.spotify.com/track/0v1p5iQIzXJu4CiNwcvMvl","https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0v1p5iQIzXJu4CiNwcvMvl", "track"],
+  ["Aaliyah","One in a Million","1996","R&B","#a58b65","余白、低音、細やかなリズムでR&Bのサウンドを押し広げた一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/aaliyah-one-in-a-million-album-cover.jpg?w=1024","https://open.spotify.com/track/60h6d9KbSEqZy1OKvUMh3Z","https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "60h6d9KbSEqZy1OKvUMh3Z", "track"],
+  ["Maxwell","Maxwell’s Urban Hang Suite","1996","R&B / NEO SOUL","#8b7665","クラシックSoulの気品を90年代の都会的な感覚で描いた作品。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/maxwell-urban-hang-suite-album-cover.jpg?w=1024","https://open.spotify.com/track/4Z8Jy4yzLJt2F0iJ5zK9Hg","https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "4Z8Jy4yzLJt2F0iJ5zK9Hg", "track"],
+  ["Erykah Badu","Baduizm","1997","R&B / NEO SOUL","#887b58","Jazz、Soul、Hip-Hopの感覚がひとつの声とグルーヴに溶け合う。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/erykah-badu-baduizm-album-cover.jpg.png?w=1000","https://open.spotify.com/track/0tNuJpBgtE65diL6Q8Q7fI","https://vinyldigstore.com/2026/11/29/the-essence-of-90s-rnb-five-essential-albums/", "0tNuJpBgtE65diL6Q8Q7fI", "track"],
+  ["2Pac","Me Against the World","1995","HIP-HOP","#9b7654","内省的なリリックとソウルフルなサウンドが結実した2Pacの重要作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-me-against-the-world.jpg.webp","https://open.spotify.com/album/3OrucS4sHv6Bl9GS4rafEk","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","3OrucS4sHv6Bl9GS4rafEk"],
+  ["2Pac","All Eyez on Me","1996","HIP-HOP","#8c694e","西海岸ヒップホップのスケールを押し広げたダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/2pac-all-eyez-on-me.jpg","https://open.spotify.com/album/4CzT5ueFBRpbILw34HQYxi","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","4CzT5ueFBRpbILw34HQYxi"],
+  ["The Notorious B.I.G.","Ready to Die","1994","HIP-HOP","#5d5148","Brooklynの物語を鮮烈に刻んだデビュー・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-ready-to-die.jpg","https://open.spotify.com/album/2HTbQ0RHwukKVXAlTmCZP2","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","2HTbQ0RHwukKVXAlTmCZP2"],
+  ["The Notorious B.I.G.","Life After Death","1997","HIP-HOP","#78604a","生前最後に完成した壮大なダブル・アルバム。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/notorious-big-life-after-death.jpg.webp","https://open.spotify.com/album/7dRdaGSxgcBdJnrOviQRuB","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","7dRdaGSxgcBdJnrOviQRuB"],
+  ["Digital Underground","Sex Packets","1990","HIP-HOP","#8b7655","遊び心とファンクが炸裂するDigital Undergroundの代表作。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sex-packets.jpg","https://open.spotify.com/album/1qUuOtsaAWlD6D83AebzD0","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","1qUuOtsaAWlD6D83AebzD0"],
+  ["Digital Underground","This Is an E.P. Release","1991","HIP-HOP","#a17c55","短編ながらグループのユーモアとサンプリング感覚が詰まったEP。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-this-is-an-ep-release.jpg","https://open.spotify.com/track/4MxieZEn96fuf3l9hpYED8","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","4MxieZEn96fuf3l9hpYED8","track"],
+  ["Digital Underground","Sons of the P","1991","HIP-HOP","#9a7350","P-Funkの影響を大胆に広げたグルーヴィーな一枚。","https://vinyldigstore.wordpress.com/wp-content/uploads/2026/12/digital-underground-sons-of-the-p.jpg.webp","https://open.spotify.com/track/7EILm5QWe9DmGNhUnJ8XPE","https://vinyldigstore.com/2026/12/03/the-last-legends-2pac-notorious-big/","7EILm5QWe9DmGNhUnJ8XPE","track"]
+,
+  [
+    "Lee Morgan",
+    "The Sidewinder",
+    "1964",
+    "JAZZ",
+    "#657d8d",
+    "ハード・バップにソウルとブーガルーの熱を加えたBlue Noteの代表作。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/lee-morgan-the-sidewinder-square.jpg",
+    "https://open.spotify.com/album/1n1trPeeY9Q5H4eLbbHHRg",
+    "https://vinyldigstore.com/2026/12/05/lee-morgan-the-sidewinder-vinyl-dig/",
+    "1n1trPeeY9Q5H4eLbbHHRg"
+  ],
+  [
+    "Chic",
+    "C'est Chic",
+    "1978",
+    "DISCO / R&B",
+    "#c19a62",
+    "Nile RodgersとBernard Edwardsが築いた、精密で都会的なディスコ・サウンド。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/chic-cest-chic-square.jpg",
+    "https://open.spotify.com/album/4a1EmaXGBiQ61Y4m6SNcYi",
+    "https://vinyldigstore.com/2026/12/05/chic-cest-chic-vinyl-dig/",
+    "4a1EmaXGBiQ61Y4m6SNcYi"
+  ],
+  [
+    "Funkadelic",
+    "Maggot Brain",
+    "1971",
+    "FUNK / ROCK",
+    "#795b7e",
+    "Eddie Hazelのギターが、ファンクとサイケデリアを越えて感情を描く一枚。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/funkadelic-maggot-brain-square.jpg",
+    "https://open.spotify.com/album/3ywVzrwMQ3Kq43N9zBdBQm",
+    "https://vinyldigstore.com/2026/12/05/funkadelic-maggot-brain-vinyl-dig/",
+    "3ywVzrwMQ3Kq43N9zBdBQm"
+  ]
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
@@ -2842,6 +2879,19 @@ for(let n=0;n<14;n++){
 
 
  
+// NEW ARRIVALS — three recent articles, displayed in the reserved right-side feature bay.
+const newArrivalsLabel=document.createElement('div');
+newArrivalsLabel.textContent='NEW ARRIVALS';
+newArrivalsLabel.style.cssText='font:600 10px/1.2 Arial,sans-serif;letter-spacing:2px;color:#e5c18e;background:rgba(24,18,13,.92);padding:7px 12px;border:1px solid rgba(214,170,111,.55);';
+const newArrivalsSign=new CSS3DObject(newArrivalsLabel);
+newArrivalsSign.position.set(9.62,rowY(2)+1.14,5.1);
+newArrivalsSign.rotation.y=-Math.PI/2;
+newArrivalsSign.scale.set(.01,.01,.01);
+room.add(newArrivalsSign);
+addRecordCover(60,9.8,rowY(2)+.56,4.0,-Math.PI/2);
+addRecordCover(61,9.8,rowY(2)+.56,5.1,-Math.PI/2);
+addRecordCover(62,9.8,rowY(2)+.56,6.2,-Math.PI/2);
+
 // 2PAC / BIGGIE / DIGITAL UNDERGROUND — seven featured sleeves from the latest article.
 const legendsShelfLabel=document.createElement('div');
 legendsShelfLabel.textContent='2PAC · BIGGIE · DIGITAL UNDERGROUND';
@@ -4574,7 +4624,13 @@ async function syncSupabaseArticleLinks(){
  for(const record of records){
   const row=catalogByRecord.get(normalizeCatalogText(record[0])+'|'+normalizeCatalogText(record[1]));
   if(row&&row.article_url){
-   record[8]=row.article_url;
+   try{
+    const articleUrl=new URL(row.article_url);
+    if(articleUrl.hostname==='vinyldigstore.wordpress.com')articleUrl.hostname='vinyldigstore.com';
+    record[8]=articleUrl.toString();
+   }catch{
+    record[8]=row.article_url;
+   }
    updated++;
   }
  }
