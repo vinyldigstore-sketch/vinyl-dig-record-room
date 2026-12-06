@@ -4490,7 +4490,10 @@ function setRooftopNavigation(show){
   });
   // Keep TIME with the position presets: beside ROOFTOP BAR on the roof,
   // and centered on a separate row beneath the presets in the main lounge.
-  if(timeToggle&&topControls)presetTags.appendChild(timeToggle);
+  if(timeToggle&&topControls){
+   presetTags.appendChild(timeToggle);
+   timeToggle.hidden=!!outdoorVisible;
+  }
  }
 }
 function moveToRoomPreset(name){
@@ -4505,6 +4508,8 @@ function moveToRoomPreset(name){
  room.visible=!onRoof;
  // Apply exterior state first; setOutdoorVisible also manages the CSS3D layer.
  setOutdoorVisible(false);
+ // Refresh navigation after leaving OUTSIDE so the TIME tab is explicitly revealed in the lounge.
+ setRooftopNavigation(onRoof);
  // Keep CSS3DRenderer active in every room. The 1F artwork is parented to "room"
  // and is hidden by room.visible=false on the rooftop; the Joe Sample artwork is
  // parented to "rooftop" and therefore remains visible only on the second floor.
