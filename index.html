@@ -1864,11 +1864,11 @@ for(const side of [-1,1]){
 // Symmetrical Monaco-inspired garden promenade between the two preserved carriageways.
 extPlane(outdoorGroup,12.4,32,0,-.205,100,estateGarden);
 // A broad pale-stone central walk leads the eye toward the palace.
-extPlane(outdoorGroup,2.6,32,0,-.188,100,estatePaving);
+extPlane(outdoorGroup,2.6,23,0,-.188,96.5,estatePaving);
 for(const side of [-1,1]){
  extBox(outdoorGroup,.075,.035,32,side*6.05,-.166,100,estateGold);
  // Long formal planting beds with clipped green borders and flower-color accents.
- for(const z of [89,98,113]){
+ for(const z of [88,98]){
   extBox(outdoorGroup,3.0,.20,4.6,side*4.35,-.10,z,estateShrub);
   extBox(outdoorGroup,2.35,.22,3.85,side*4.35,-.035,z,estateGarden);
   for(let n=0;n<5;n++){
@@ -1886,7 +1886,7 @@ for(const side of [-1,1]){
  }
 }
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
-const estateCarouselZ=108.0;
+const estateCarouselZ=112.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
 estateCarouselBase.position.set(0,.02,estateCarouselZ);outdoorGroup.add(estateCarouselBase);
 const estateCarouselTrim=new THREE.Mesh(new THREE.CylinderGeometry(3.52,3.52,.12,48),estateGold);
