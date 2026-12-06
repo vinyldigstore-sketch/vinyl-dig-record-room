@@ -2293,6 +2293,71 @@ addMonacoShopfrontFinish(-23.7,105.75,true,['ATELIER','PARFUM','JOAILLERIE']);
 addMonacoShopfrontFinish(23.7,86.75,false,['VINYL','MODE','PATISSERIE']);
 addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
 
+// MONACO PROMENADE LIFE — understated low-poly pedestrians on the existing sidewalks.
+const monacoPedestrianActors=[];
+{
+ const skinTones=[0xc58f6b,0xe0b894,0x9a684e,0xd7a17d];
+ const outfitMats=[
+  extMaterial(0x263746,.72,.02),extMaterial(0x7b3030,.68,.02),
+  extMaterial(0xddd0bb,.76,.02),extMaterial(0x34302c,.7,.02),
+  extMaterial(0x52675d,.72,.02),extMaterial(0x8a755b,.72,.02)
+ ];
+ const skinMats=skinTones.map(c=>extMaterial(c,.82,.01));
+ const shoeMat=extMaterial(0x201e1c,.62,.02);
+ function addPromenadeGuest(side,z,variant){
+  const guest=new THREE.Group();
+  guest.position.set(side*18.45,0,z);
+  guest.rotation.y=side>0?-Math.PI/2:Math.PI/2;
+  guest.scale.setScalar(variant===1?.92:1);
+  outdoorGroup.add(guest);
+  const outfit=outfitMats[(Math.abs(Math.round(z))+variant*2)%outfitMats.length];
+  const skin=skinMats[(Math.abs(Math.round(z/3))+variant)%skinMats.length];
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.22,.29,.82,10),outfit);
+  torso.position.y=1.22;guest.add(torso);
+  const coat=new THREE.Mesh(new THREE.BoxGeometry(.46,.48,.25),outfit);
+  coat.position.set(0,1.18,0);guest.add(coat);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);
+  head.position.y=1.82;guest.add(head);
+  const hair=new THREE.Mesh(new THREE.SphereGeometry(.175,12,8,0,Math.PI*2,0,Math.PI*.52),shoeMat);
+  hair.position.set(0,1.88,0);guest.add(hair);
+  const legPivots=[];
+  for(const legSide of [-1,1]){
+   const leg=new THREE.Group();leg.position.set(legSide*.12,.84,0);guest.add(leg);
+   const thigh=new THREE.Mesh(new THREE.CylinderGeometry(.095,.105,.48,8),outfit);
+   thigh.position.y=-.24;leg.add(thigh);
+   const shoe=new THREE.Mesh(new THREE.BoxGeometry(.16,.10,.28),shoeMat);
+   shoe.position.set(0,-.49,.055);leg.add(shoe);
+   legPivots.push(leg);
+  }
+  const armPivots=[];
+  for(const armSide of [-1,1]){
+   const arm=new THREE.Group();arm.position.set(armSide*.27,1.48,0);guest.add(arm);
+   const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.48,8),outfit);
+   sleeve.position.y=-.23;arm.add(sleeve);
+   const hand=new THREE.Mesh(new THREE.SphereGeometry(.075,8,8),skin);
+   hand.position.y=-.49;arm.add(hand);
+   armPivots.push(arm);
+  }
+  monacoPedestrianActors.push({group:guest,legs:legPivots,arms:armPivots,phase:z*.13+variant});
+ }
+ for(const side of [-1,1]){
+  addPromenadeGuest(side,91,0);
+  addPromenadeGuest(side,110,1);
+  addPromenadeGuest(side,130,0);
+  addPromenadeGuest(side,150,1);
+ }
+}
+function animateMonacoPedestrians(time){
+ for(const actor of monacoPedestrianActors){
+  const step=Math.sin(time*1.35+actor.phase);
+  actor.group.position.y=.018*Math.abs(step);
+  actor.legs[0].rotation.x=step*.10;
+  actor.legs[1].rotation.x=-step*.10;
+  actor.arms[0].rotation.x=-step*.07;
+  actor.arms[1].rotation.x=step*.07;
+ }
+}
+
 // MONACO STREETSCAPE FINISH — sidewalks, classic lanterns and planters beside the six townhouses.
 // New elements stay outside the carriageways and central garden; existing buildings and landmarks are untouched.
 {
@@ -4550,5 +4615,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const genres=['ALL',...new Set(records.map(r=>r[3].split(' / ')[0]))],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateMonacoPedestrians(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
