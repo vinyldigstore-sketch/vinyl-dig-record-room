@@ -4518,29 +4518,19 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  moveToRoomPreset(button.dataset.presetPosition);
 }));
 function resetToHome(){
- // HOME is a full stop/reset action: stop every room player and close active media panels.
+ // HOME stops all media, then reuses the exact same navigation path as the LOUNGE preset button.
  stopAllRoomMusic();
  closeArticleReader();
+ pressed.clear();lookActive=false;entranceOpen=false;
  rooftopDJFigure.visible=false;
- setRooftopNavigation(false);
  rooftop.visible=false;
  room.visible=true;
  cssRenderer.domElement.style.display='block';
+ cssRenderer.domElement.style.visibility='visible';
  firstFloorCeilingPhotos.forEach(photo=>photo.visible=true);
- applyCSS3DRoomVisibility('lounge');
- pressed.clear();lookActive=false;entranceOpen=false;
- setOutdoorVisible(false);
  setTimeControlVisible(false);
- // Return to the lounge sofa preset, not the exterior/home spawn point.
- const loungePreset=ROOM_POSITION_PRESETS.lounge;
- camera.position.set(loungePreset.x,loungePreset.y,loungePreset.z);
- yaw=loungePreset.yaw;pitch=loungePreset.pitch;
- presetPositionButtons.forEach(button=>{
-  const active=button.dataset.presetPosition==='lounge';
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
- updateCameraLook();
+ // Do not duplicate camera/scene setup here: use the known LOUNGE preset handler.
+ moveToRoomPreset('lounge');
 }
 // Reliable touch activation on mobile Safari; keyboard activation remains supported.
 homeButton.addEventListener('pointerup',e=>{
