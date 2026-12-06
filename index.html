@@ -38,6 +38,7 @@
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
  <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">150M HIGH VIEW</button>
+ <button type="button" id="outsideRoofViewBtn" hidden aria-pressed="false">ROOFTOP OVERVIEW</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
 <div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
@@ -3515,6 +3516,8 @@ function setOutdoorVisible(show){
  outsideViewPanel.visible=false;
  const outsideHighViewBtn=document.getElementById('outsideHighViewBtn');
  if(outsideHighViewBtn){outsideHighViewBtn.hidden=!outdoorVisible;outsideHighViewBtn.setAttribute('aria-pressed','false');outsideHighViewBtn.classList.remove('active');}
+ const outsideRoofViewBtn=document.getElementById('outsideRoofViewBtn');
+ if(outsideRoofViewBtn){outsideRoofViewBtn.hidden=!outdoorVisible;outsideRoofViewBtn.setAttribute('aria-pressed','false');outsideRoofViewBtn.classList.remove('active');}
  if(outdoorVisible){
   setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
@@ -3584,6 +3587,23 @@ document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
  yaw=0;pitch=-.19;
  updateCameraLook();
  const button=document.getElementById('outsideHighViewBtn');
+ button.classList.add('active');button.setAttribute('aria-pressed','true');
+});
+document.getElementById('outsideRoofViewBtn').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ // Overhead rooftop overview: show the complete terrace from above without changing its layout.
+ pressed.clear();lookActive=false;entranceOpen=false;
+ setOutdoorVisible(false);
+ room.visible=false;rooftop.visible=true;rooftopDJFigure.visible=true;
+ setRooftopNavigation(true);
+ firstFloorCeilingPhotos.forEach(photo=>photo.visible=false);
+ applyCSS3DRoomVisibility('rooftop');
+ camera.position.set(0,27.5,25.5);
+ yaw=0;pitch=-1.12;
+ applyRooftopTimeOfDay(currentTimeOfDay);
+ setTimeControlVisible(true);
+ updateCameraLook();
+ const button=document.getElementById('outsideRoofViewBtn');
  button.classList.add('active');button.setAttribute('aria-pressed','true');
 });
 outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
