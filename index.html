@@ -37,6 +37,7 @@
  <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
+ <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">150M HIGH VIEW</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
 <div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
@@ -3512,6 +3513,8 @@ function setOutdoorVisible(show){
  outsideApron.visible=outdoorVisible;
  outsideWarmWash.visible=outdoorVisible;
  outsideViewPanel.visible=false;
+ const outsideHighViewBtn=document.getElementById('outsideHighViewBtn');
+ if(outsideHighViewBtn){outsideHighViewBtn.hidden=!outdoorVisible;outsideHighViewBtn.setAttribute('aria-pressed','false');outsideHighViewBtn.classList.remove('active');}
  if(outdoorVisible){
   setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
@@ -3569,6 +3572,20 @@ function toggleOutdoorMode(){
  }
  updateCameraLook();
 }
+
+document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ // Elevated viewpoint at the 150m end of the estate approach, looking back toward the palace.
+ pressed.clear();lookActive=false;entranceOpen=false;
+ rooftop.visible=false;room.visible=true;
+ setRooftopNavigation(false);
+ setOutdoorVisible(true);
+ camera.position.set(0,32,215.75);
+ yaw=0;pitch=-.19;
+ updateCameraLook();
+ const button=document.getElementById('outsideHighViewBtn');
+ button.classList.add('active');button.setAttribute('aria-pressed','true');
+});
 outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
 roofLoungeNavBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
