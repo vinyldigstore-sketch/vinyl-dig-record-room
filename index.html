@@ -2475,6 +2475,26 @@ addMonacoFacadeUplights(-23.7,86.75,true);
  }
 }
 
+// MONACO NIGHTSCAPE BALANCE — restrained facade fill lights, tuned by the time-of-day selector.
+const monacoFacadeFillLights=[];
+{
+ for(const side of [-1,1]){
+  for(const z of [124.75,105.75,86.75]){
+   // Two soft warm pools per existing townhouse; no geometry or placement is changed.
+   for(const level of [{y:2.8,power:.34},{y:5.0,power:.27}]){
+    const fill=new THREE.PointLight(0xffc58a,0,8.5,2);
+    fill.position.set(side*19.65,level.y,z);
+    outdoorGroup.add(fill);
+    monacoFacadeFillLights.push({light:fill,base:level.power});
+   }
+  }
+ }
+}
+function setMonacoFacadeFill(mode){
+ const factor=mode==='NIGHT'?1.0:mode==='EVENING'?.48:mode==='MORNING'?.12:0;
+ monacoFacadeFillLights.forEach(item=>{item.light.intensity=item.base*factor;});
+}
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
@@ -4088,6 +4108,7 @@ function applyRooftopTimeOfDay(mode){
 }
 function applyTimeOfDay(mode){
  const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
+ setMonacoFacadeFill(mode);
  currentTimeOfDay=mode;
  timeOfDayButtons.forEach(button=>button.classList.toggle('active',button.dataset.time===mode));
  stage.style.backgroundImage=style.overlay+',url("https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-citypop-waterfront-outside.png")';
