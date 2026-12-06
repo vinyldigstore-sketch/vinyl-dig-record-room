@@ -2238,6 +2238,48 @@ function addMonacoShopfrontFinish(x,z,mirrored,labels){
   extBox(shopGroup,.055,2.02,.055,-3.47,1.55,bay+.98,brass);
   extBox(shopGroup,.055,.055,1.98,-3.47,.55,bay,brass);
   extBox(shopGroup,.055,.055,1.98,-3.47,2.55,bay,brass);
+   // Refined window-display plinths and product silhouettes, set just behind the existing glazing.
+   const displayStone=extMaterial(0xe8dcc8,.42,.08);
+   const displayBrass=extMaterial(0xb18a55,.28,.68);
+   const displayDark=extMaterial(0x211d1a,.34,.42);
+   const displayCream=extMaterial(0xf4ead9,.56,.04);
+   const displayGlass=new THREE.MeshStandardMaterial({color:0xc8d8d5,metalness:.18,roughness:.12,transparent:true,opacity:.72});
+   const plinth=new THREE.Mesh(new THREE.BoxGeometry(.46,.12,1.28),displayStone);
+   plinth.position.set(-3.18,.68,bay);shopGroup.add(plinth);
+   const foot=new THREE.Mesh(new THREE.BoxGeometry(.38,.48,1.12),displayCream);
+   foot.position.set(-3.18,.38,bay);shopGroup.add(foot);
+   const top=new THREE.Mesh(new THREE.BoxGeometry(.52,.055,1.34),displayBrass);
+   top.position.set(-3.18,.77,bay);shopGroup.add(top);
+   const shopName=signTexts[i];
+   if(shopName==='VINYL'){
+    for(let n=0;n<3;n++){
+     const sleeve=new THREE.Mesh(new THREE.BoxGeometry(.055,.72,.43),n===1?displayDark:displayBrass);
+     sleeve.position.set(-3.03,1.17,bay-.43+n*.43);shopGroup.add(sleeve);
+     const label=new THREE.Mesh(new THREE.CircleGeometry(.16,24),displayCream);
+     label.rotation.y=Math.PI/2;label.position.set(-2.997,1.17,bay-.43+n*.43);shopGroup.add(label);
+    }
+   }else if(shopName==='PARFUM'||shopName==='JOAILLERIE'){
+    for(let n=0;n<3;n++){
+     const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.105,.13,.38,16),displayGlass);
+     bottle.position.set(-3.02,1.02,bay-.42+n*.42);shopGroup.add(bottle);
+     const cap=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,.13),displayBrass);
+     cap.position.set(-3.02,1.255,bay-.42+n*.42);shopGroup.add(cap);
+    }
+   }else if(shopName==='MODE'||shopName==='MAISON'||shopName==='ATELIER'){
+    const torso=new THREE.Mesh(new THREE.CylinderGeometry(.18,.25,.62,16),displayCream);
+    torso.position.set(-3.04,1.18,bay);shopGroup.add(torso);
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.13,14,12),displayStone);
+    head.position.set(-3.04,1.58,bay);shopGroup.add(head);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.13,12),displayBrass);
+    neck.position.set(-3.04,1.55,bay);shopGroup.add(neck);
+   }else{
+    const objectA=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.34,18),displayBrass);
+    objectA.position.set(-3.03,1.0,bay-.30);shopGroup.add(objectA);
+    const objectB=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),displayCream);
+    objectB.scale.y=.72;objectB.position.set(-3.03,1.03,bay+.28);shopGroup.add(objectB);
+    const accent=new THREE.Mesh(new THREE.BoxGeometry(.035,.48,.42),displayDark);
+    accent.position.set(-3.015,1.23,bay+.72);shopGroup.add(accent);
+   }
   // Cream pinstripes across the existing burgundy awning.
   for(let stripe=0;stripe<7;stripe++){
    extBox(shopGroup,.74,.018,.13,-3.70,2.708,bay-1.08+stripe*.36,ivory);
