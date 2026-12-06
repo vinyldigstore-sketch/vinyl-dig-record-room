@@ -2589,6 +2589,26 @@ estateCarouselRoof.position.set(0,3.55,estateCarouselZ);outdoorGroup.add(estateC
 const estateCarouselCap=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),estateGold);
 estateCarouselCap.position.set(0,4.36,estateCarouselZ);outdoorGroup.add(estateCarouselCap);
 extCylinder(outdoorGroup,.12,.16,3.0,16,0,1.75,estateCarouselZ,estateGold);
+// CENTRAL GARDEN LIGHTING FINISH — soft layered illumination for the planting beds and central walk.
+{
+ const gardenWashLights=[];
+ for(const side of [-1,1]){
+  for(const z of [94,112,132,151]){
+   const wash=new THREE.PointLight(0xffd8ad,.95,10.5,2);
+   wash.position.set(side*4.25,2.15,z);
+   outdoorGroup.add(wash);
+   gardenWashLights.push(wash);
+  }
+ }
+ // A restrained warm-white fill keeps the central stone path readable without flattening the scene.
+ for(const z of [96,116,136,154]){
+  const pathFill=new THREE.PointLight(0xffe4c4,.42,8.5,2);
+  pathFill.position.set(0,1.45,z);
+  outdoorGroup.add(pathFill);
+  gardenWashLights.push(pathFill);
+ }
+}
+
 // Warm garden lanterns illuminate the paths and planting beds.
 for(const side of [-1,1]){
  for(const z of [86,95,105,114,126,136,146,156,163]){
