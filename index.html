@@ -2451,6 +2451,30 @@ addMonacoFacadeUplights(-23.7,86.75,true);
  }
 }
 
+// MONACO PALM & GARDEN UPLIGHT FINISH — warm low-level lighting for the existing palms and planting beds.
+{
+ const uplightMetal=extMaterial(0x39332b,.48,.62);
+ const uplightLens=new THREE.MeshStandardMaterial({color:0xffd39a,emissive:0xffb45e,emissiveIntensity:1.35,roughness:.3});
+ // Ten existing promenade palms receive a discreet ground-mounted warm uplight.
+ for(const side of [-1,1]){
+  for(const z of [88,104,126,146,160]){
+   const x=side*19.0;
+   const fixture=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.12,16),uplightMetal);
+   fixture.position.set(x-side*.48,.04,z);outdoorGroup.add(fixture);
+   const lens=new THREE.Mesh(new THREE.CircleGeometry(.13,16),uplightLens);
+   lens.rotation.x=-Math.PI/2;
+   lens.position.set(x-side*.48,.106,z);outdoorGroup.add(lens);
+   const beam=new THREE.PointLight(0xffc982,.82,10,2);
+   beam.position.set(x-side*.48,.28,z);outdoorGroup.add(beam);
+  }
+  // Low garden-bed accents add depth without illuminating the central sightline.
+  for(const z of [88,98,128,146,160]){
+   const gardenGlow=new THREE.PointLight(0xffbd73,.22,3.8,2);
+   gardenGlow.position.set(side*4.35,.38,z);outdoorGroup.add(gardenGlow);
+  }
+ }
+}
+
 // Compact illuminated carousel at the garden's far end, facing the palace approach.
 const estateCarouselZ=145.0;
 const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
