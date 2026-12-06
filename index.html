@@ -1831,39 +1831,99 @@ addExteriorPalm(7.6,44.8,8.4);
 addExteriorPalm(-8.5,54.5,9.2);
 addExteriorPalm(8.5,54.5,9.2);
 
-// OUTSIDE DEPTH EXTENSION — add 200m beyond the existing arrival forecourt.
-// Keep the palace, limousine, entrance and original forecourt untouched.
+// OUTSIDE ESTATE DRIVE — twin carriageways, central garden court and palace roundabout.
+// The existing arrival forecourt and palace entrance remain untouched.
 const outsideExtensionStartZ=65.75;
 const outsideExtensionLength=200;
 const outsideExtensionCenterZ=outsideExtensionStartZ+outsideExtensionLength/2;
-extPlane(outdoorGroup,41.5,outsideExtensionLength,0,-.207,outsideExtensionCenterZ,extAsphalt);
-// Continuous pale-stone pedestrian shoulders and fine brass edge lines.
+const estateRoadMat=extMaterial(0x20242a,.32,.16);
+const estateKerbMat=extMaterial(0xb8a17f,.58,.12);
+const estateGrassMat=extMaterial(0x243d2d,.92,.0);
+const estatePathMat=extMaterial(0x74695b,.82,.02);
+const estateFlowerMat=extMaterial(0x9b6d4f,.72,.02);
+// The road divides into two carriageways around a landscaped central courtyard.
 for(const side of [-1,1]){
- extPlane(outdoorGroup,3.4,outsideExtensionLength,side*18.95,-.194,outsideExtensionCenterZ,extPaving);
- extBox(outdoorGroup,.10,.035,outsideExtensionLength,side*17.2,-.166,outsideExtensionCenterZ,extGold);
+ const roadX=side*9.5;
+ extPlane(outdoorGroup,7.2,outsideExtensionLength,roadX,-.207,outsideExtensionCenterZ,estateRoadMat);
+ extPlane(outdoorGroup,1.0,outsideExtensionLength,side*5.35,-.193,outsideExtensionCenterZ,estateKerbMat);
+ extPlane(outdoorGroup,1.0,outsideExtensionLength,side*13.65,-.193,outsideExtensionCenterZ,estateKerbMat);
+ // Brass-toned curb lines define each private estate carriageway.
+ for(const x of [roadX-side*3.62,roadX+side*3.62]){
+  extBox(outdoorGroup,.10,.045,outsideExtensionLength,x,-.163,outsideExtensionCenterZ,extGold);
+ }
+ // Subtle lane markers, spaced to retain a calm luxury-estate appearance.
+ for(let z=outsideExtensionStartZ+18;z<outsideExtensionStartZ+outsideExtensionLength;z+=24){
+  extBox(outdoorGroup,.10,.018,3.0,roadX,-.177,z,extGold);
+ }
 }
-// A restrained central guide line and regularly spaced road studs provide scale and depth.
-extBox(outdoorGroup,.055,.012,outsideExtensionLength,0,-.184,outsideExtensionCenterZ,extGold);
-for(let z=outsideExtensionStartZ+10;z<outsideExtensionStartZ+outsideExtensionLength;z+=20){
- extBox(outdoorGroup,.12,.018,2.4,0,-.178,z,extGold);
+// Central landscaped court with a formal promenade, planted beds and evenly spaced trees.
+extPlane(outdoorGroup,9.0,outsideExtensionLength,0,-.205,outsideExtensionCenterZ,estateGrassMat);
+extPlane(outdoorGroup,1.7,outsideExtensionLength,0,-.188,outsideExtensionCenterZ,estatePathMat);
+for(const side of [-1,1]){
+ extBox(outdoorGroup,.075,.025,outsideExtensionLength,side*4.45,-.174,outsideExtensionCenterZ,extGold);
+ for(let z=outsideExtensionStartZ+18;z<outsideExtensionStartZ+outsideExtensionLength;z+=24){
+  const treeX=side*2.95;
+  extCylinder(outdoorGroup,.12,.20,3.4,10,treeX,1.50,z,extTrunk);
+  const crown=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),extLeaf);
+  crown.scale.set(1.25,1.55,1.25);crown.position.set(treeX,3.65,z);outdoorGroup.add(crown);
+  const bed=extBox(outdoorGroup,1.55,.16,4.8,side*3.55,-.07,z,estateFlowerMat);
+  bed.material=estateGrassMat;
+ }
 }
-// Palm-lined promenade and warm low-glare street lighting, repeated at measured intervals.
-for(let z=outsideExtensionStartZ+14;z<outsideExtensionStartZ+outsideExtensionLength;z+=28){
- addExteriorPalm(-14.2,z,8.6);
- addExteriorPalm(14.2,z,8.6);
+// Warm estate lighting follows both carriageways without obstructing the central court.
+for(let z=outsideExtensionStartZ+16;z<outsideExtensionStartZ+outsideExtensionLength;z+=28){
  for(const side of [-1,1]){
-  const x=side*8.1;
+  const x=side*15.3;
   extCylinder(outdoorGroup,.085,.13,5.8,12,x,2.9,z,extMaterial(0x29262a,.32,.58));
   extBox(outdoorGroup,.82,.075,.12,x-side*.30,5.72,z,extChrome);
   extCylinder(outdoorGroup,.20,.25,.28,18,x-side*.62,5.65,z,extLightMat);
   const promenadeGlow=new THREE.PointLight(0xffc982,.72,9,2);
-  promenadeGlow.position.set(x-side*.62,5.35,z);
-  outdoorGroup.add(promenadeGlow);
+  promenadeGlow.position.set(x-side*.62,5.35,z);outdoorGroup.add(promenadeGlow);
  }
 }
-// A distant, low horizon marker gives the extended avenue a visible destination.
+// Circular arrival roundabout: both carriageways branch around a planted central island.
+const roundaboutCenterZ=69.0;
+const roundaboutRoad=new THREE.Mesh(
+ new THREE.RingGeometry(7.4,12.2,96),
+ estateRoadMat
+);
+roundaboutRoad.rotation.x=-Math.PI/2;
+roundaboutRoad.position.set(0,-.188,roundaboutCenterZ);
+outdoorGroup.add(roundaboutRoad);
+const roundaboutInnerKerb=new THREE.Mesh(new THREE.RingGeometry(7.15,7.48,96),estateKerbMat);
+roundaboutInnerKerb.rotation.x=-Math.PI/2;
+roundaboutInnerKerb.position.set(0,-.158,roundaboutCenterZ);
+outdoorGroup.add(roundaboutInnerKerb);
+const roundaboutOuterKerb=new THREE.Mesh(new THREE.RingGeometry(12.15,12.48,96),estateKerbMat);
+roundaboutOuterKerb.rotation.x=-Math.PI/2;
+roundaboutOuterKerb.position.set(0,-.158,roundaboutCenterZ);
+outdoorGroup.add(roundaboutOuterKerb);
+// Central courtyard island, formal fountain and low planting.
+const roundaboutGarden=new THREE.Mesh(new THREE.CircleGeometry(7.12,80),estateGrassMat);
+roundaboutGarden.rotation.x=-Math.PI/2;
+roundaboutGarden.position.set(0,-.145,roundaboutCenterZ);
+outdoorGroup.add(roundaboutGarden);
+extCylinder(outdoorGroup,2.25,2.45,.42,48,0,.08,roundaboutCenterZ,casinoStone);
+extCylinder(outdoorGroup,1.72,1.92,.22,48,0,.39,roundaboutCenterZ,casinoGold);
+extCylinder(outdoorGroup,.72,.92,1.05,36,0,.94,roundaboutCenterZ,casinoStoneLight);
+extCylinder(outdoorGroup,.34,.48,.40,32,0,1.64,roundaboutCenterZ,casinoGold);
+const roundaboutBowl=extCylinder(outdoorGroup,1.05,1.34,.20,40,0,1.34,roundaboutCenterZ,extMaterial(0x526b70,.18,.48,{transparent:true,opacity:.72}));
+for(let n=0;n<12;n++){
+ const a=n*Math.PI/6;
+ const shrub=new THREE.Mesh(new THREE.SphereGeometry(.62,12,9),n%2?extLeaf:extLeafLight);
+ shrub.scale.y=.72;
+ shrub.position.set(Math.cos(a)*5.35,.42,roundaboutCenterZ+Math.sin(a)*5.35);
+ outdoorGroup.add(shrub);
+}
+// Roundabout guide lamps.
+for(let n=0;n<8;n++){
+ const a=n*Math.PI/4,x=Math.cos(a)*9.9,z=roundaboutCenterZ+Math.sin(a)*9.9;
+ extCylinder(outdoorGroup,.07,.11,2.8,12,x,1.4,z,casinoGold);
+ extCylinder(outdoorGroup,.20,.20,.22,20,x,2.85,z,extLightMat);
+ const glow=new THREE.PointLight(0xffc982,.85,5,2);glow.position.set(x,2.7,z);outdoorGroup.add(glow);
+}
+// Distant end marker across the full 200m estate approach.
 extBox(outdoorGroup,41,.18,.32,0,-.06,outsideExtensionStartZ+outsideExtensionLength,extMaterial(0x393b3d,.82,.04));
-
 for(const side of [-1,1]){
  for(const z of [43.3,54.4]){
   const x=side*8.45;
