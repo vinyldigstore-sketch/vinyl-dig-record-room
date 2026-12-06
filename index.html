@@ -1849,32 +1849,28 @@ const estateGold=extMaterial(0xb18a55,.30,.62);
 extPlane(outdoorGroup,32,20,0,-.207,75.5,estateRoadSurface);
 // Twin 200m carriageways, each with pale shoulders and restrained brass curb lines.
 for(const side of [-1,1]){
- const roadX=side*10.2;
- extPlane(outdoorGroup,6.0,181,roadX,-.208,174.5,estateRoadSurface);
- extPlane(outdoorGroup,.85,181,side*5.45,-.193,174.5,estatePaving);
- extPlane(outdoorGroup,.85,181,side*13.55,-.193,174.5,estatePaving);
- extBox(outdoorGroup,.085,.035,181,side*5.92,-.166,174.5,estateGold);
- extBox(outdoorGroup,.085,.035,181,side*13.08,-.166,174.5,estateGold);
+ const roadX=side*11.6;
+ // Broader 9.5m carriageways for a generous, estate-scale arrival drive.
+ extPlane(outdoorGroup,9.5,181,roadX,-.208,174.5,estateRoadSurface);
+ extPlane(outdoorGroup,1.0,181,side*6.25,-.193,174.5,estatePaving);
+ extPlane(outdoorGroup,1.0,181,side*17.0,-.193,174.5,estatePaving);
+ extBox(outdoorGroup,.085,.035,181,side*6.78,-.166,174.5,estateGold);
+ extBox(outdoorGroup,.085,.035,181,side*16.47,-.166,174.5,estateGold);
  for(let z=91;z<estateDepthEnd;z+=22){
   extBox(outdoorGroup,.10,.018,2.8,roadX,-.178,z,estateGold);
  }
 }
-// The median becomes a long landscaped courtyard with a straight pedestrian promenade.
-extPlane(outdoorGroup,9.0,181,0,-.205,174.5,estateGarden);
-extPlane(outdoorGroup,1.55,181,0,-.188,174.5,estatePaving);
+// The wider median is a calm, open garden court with an unobstructed central promenade.
+extPlane(outdoorGroup,12.0,181,0,-.205,174.5,estateGarden);
+extPlane(outdoorGroup,2.0,181,0,-.188,174.5,estatePaving);
 for(const side of [-1,1]){
- extBox(outdoorGroup,.07,.025,181,side*4.42,-.174,174.5,estateGold);
+ extBox(outdoorGroup,.07,.025,181,side*5.9,-.174,174.5,estateGold);
 }
+// Low planted beds remain along the promenade; the tall trees have been removed.
 for(let z=94;z<estateDepthEnd-5;z+=18){
  for(const side of [-1,1]){
-  const x=side*2.75;
-  extCylinder(outdoorGroup,.11,.18,3.1,10,x,1.38,z,extTrunk);
-  const canopy=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),estateShrub);
-  canopy.scale.set(1.18,1.48,1.18);
-  canopy.position.set(x,3.28,z);
-  outdoorGroup.add(canopy);
-  const bed=new THREE.Mesh(new THREE.BoxGeometry(1.25,.16,4.8),estateGarden);
-  bed.position.set(side*3.55,-.08,z);
+  const bed=new THREE.Mesh(new THREE.BoxGeometry(1.45,.16,4.8),estateGarden);
+  bed.position.set(side*4.85,-.08,z);
   outdoorGroup.add(bed);
  }
 }
