@@ -1714,6 +1714,28 @@ for(const side of [-1,1]){
  const wash=new THREE.PointLight(0xffc77d,1.25,7,2);
  wash.position.set(cx,4.8,64.9);palaceSideGalleryAdditions.add(wash);
 }
+// ADDITIVE PALACE EXPANSION — step 2: narrow connector bays join the new wings visually.
+// This fills only the small gaps between the original facade and the new side wings.
+const palaceWingConnectorGroup=new THREE.Group();
+palace.add(palaceWingConnectorGroup);
+for(const side of [-1,1]){
+ const cx=side*13.32;
+ const z=68;
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.22,7.55,1.96),sideGalleryStone);
+ body.position.set(cx,4.40,z);palaceWingConnectorGroup.add(body);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(2.28,.30,2.12),sideGalleryTrim);
+ base.position.set(cx,.55,z);palaceWingConnectorGroup.add(base);
+ const cornice=new THREE.Mesh(new THREE.BoxGeometry(2.34,.22,2.18),sideGalleryTrim);
+ cornice.position.set(cx,8.30,z);palaceWingConnectorGroup.add(cornice);
+ const upperBand=new THREE.Mesh(new THREE.BoxGeometry(2.36,.16,2.20),sideGalleryStone);
+ upperBand.position.set(cx,8.52,z);palaceWingConnectorGroup.add(upperBand);
+ sideGalleryArchWindow(cx,2.70);
+ sideGalleryArchWindow(cx,6.20);
+ const pilaster=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,7.30,18),sideGalleryTrim);
+ pilaster.position.set(cx-side*.94,4.40,66.91);palaceWingConnectorGroup.add(pilaster);
+ const wash=new THREE.PointLight(0xffc77d,.8,5.5,2);
+ wash.position.set(cx,4.5,65.1);palaceWingConnectorGroup.add(wash);
+}
 // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
