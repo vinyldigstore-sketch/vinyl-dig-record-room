@@ -2028,7 +2028,8 @@ for(const side of [-1,1]){
  // Broader 9.5m carriageways for a generous, estate-scale arrival drive.
  extPlane(outdoorGroup,9.5,82,roadX,-.208,124.75,estateRoadSurface);
  extPlane(outdoorGroup,1.0,82,side*6.25,-.193,124.75,estatePaving);
- extPlane(outdoorGroup,1.0,82,side*17.0,-.193,124.75,estatePaving);
+ // Widen the pale-stone shoulder inward to meet the carriageway edge without a dark gap.
+ extPlane(outdoorGroup,1.35,82,side*16.975,-.193,124.75,estatePaving);
  extBox(outdoorGroup,.085,.035,82,side*6.78,-.166,124.75,estateGold);
  extBox(outdoorGroup,.085,.035,82,side*16.47,-.166,124.75,estateGold);
  for(let z=91;z<estateDepthEnd;z+=22){
@@ -2522,9 +2523,10 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
   // Continuous pale-stone promenade aligned to the full three-townhouse frontage.
   // The six existing facades run from z=77.25 to z=134.25; extend paving slightly beyond both ends.
   // Full-width continuous paving reaches the shopfront line instead of stopping short.
-  extPlane(outdoorGroup,3.10,61.5,side*18.90,-.184,105.75,sidewalk);
-  extBox(outdoorGroup,.10,.045,61.5,side*17.35,-.145,105.75,sidewalkEdge);
-  extBox(outdoorGroup,.10,.045,61.5,side*20.40,-.145,105.75,sidewalkEdge);
+  // Keep the promenade within the palace estate forecourt only (z 39.2–60.0).
+  extPlane(outdoorGroup,3.10,20.8,side*18.90,-.184,49.6,sidewalk);
+  extBox(outdoorGroup,.10,.045,20.8,side*17.35,-.145,49.6,sidewalkEdge);
+  extBox(outdoorGroup,.10,.045,20.8,side*20.40,-.145,49.6,sidewalkEdge);
   // Traditional black-and-brass lanterns, kept between the existing palm positions.
   for(const z of [96,116,136,155]){
    const x=side*18.55;
