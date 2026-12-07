@@ -2026,24 +2026,24 @@ extPlane(outdoorGroup,32,20,0,-.207,75.5,estateRoadSurface);
 for(const side of [-1,1]){
  const roadX=side*11.6;
  // Broader 9.5m carriageways for a generous, estate-scale arrival drive.
- extPlane(outdoorGroup,9.5,82,roadX,-.208,124.75,estateRoadSurface);
- extPlane(outdoorGroup,1.0,82,side*6.25,-.193,124.75,estatePaving);
+ extPlane(outdoorGroup,9.5,57,roadX,-.208,112.75,estateRoadSurface);
+ extPlane(outdoorGroup,1.0,57,side*6.25,-.193,112.75,estatePaving);
  // Widen the pale-stone shoulder inward to meet the carriageway edge without a dark gap.
- extPlane(outdoorGroup,1.35,82,side*16.975,-.193,124.75,estatePaving);
- extBox(outdoorGroup,.085,.035,82,side*6.78,-.166,124.75,estateGold);
- extBox(outdoorGroup,.085,.035,82,side*16.47,-.166,124.75,estateGold);
+ extPlane(outdoorGroup,1.35,57,side*16.975,-.193,112.75,estatePaving);
+ extBox(outdoorGroup,.085,.035,57,side*6.78,-.166,112.75,estateGold);
+ extBox(outdoorGroup,.085,.035,57,side*16.47,-.166,112.75,estateGold);
  for(let z=91;z<estateDepthEnd;z+=22){
   extBox(outdoorGroup,.10,.018,2.8,roadX,-.178,z,estateGold);
  }
 }
 // Symmetrical Monaco-inspired garden promenade between the two preserved carriageways.
-extPlane(outdoorGroup,12.4,82,0,-.205,124.75,estateGarden);
+extPlane(outdoorGroup,12.4,57,0,-.205,112.75,estateGarden);
 // A broad pale-stone central walk leads the eye toward the palace.
-extPlane(outdoorGroup,2.6,82,0,-.188,124.75,estatePaving);
+extPlane(outdoorGroup,2.6,57,0,-.188,112.75,estatePaving);
 for(const side of [-1,1]){
- extBox(outdoorGroup,.075,.035,82,side*6.05,-.166,124.75,estateGold);
+ extBox(outdoorGroup,.075,.035,57,side*6.05,-.166,112.75,estateGold);
  // Long formal planting beds with clipped green borders and flower-color accents.
- for(const z of [88,98,128,146,160]){
+ for(const z of [88,98,128]){
   extBox(outdoorGroup,3.0,.20,4.6,side*4.35,-.10,z,estateShrub);
   extBox(outdoorGroup,2.35,.22,3.85,side*4.35,-.035,z,estateGarden);
   for(let n=0;n<5;n++){
@@ -2056,7 +2056,7 @@ for(const side of [-1,1]){
 }
 // Tall palms frame the garden from its outer edges, leaving the central sightline open.
 for(const side of [-1,1]){
- for(const z of [88,104,126,146,160]){
+ for(const z of [88,104,126]){
   addExteriorPalm(side*19.0,z,7.6);
  }
 }
@@ -2524,11 +2524,11 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
   // The six existing facades run from z=77.25 to z=134.25; extend paving slightly beyond both ends.
   // Full-width continuous paving reaches the shopfront line instead of stopping short.
   // Continuous sidewalk OUTSIDE the estate fence: begins just beyond fence z=59.6 and follows the carriageway to the outer promenade.
-  extPlane(outdoorGroup,3.10,107.0,side*18.90,-.184,113.5,sidewalk);
-  extBox(outdoorGroup,.10,.045,107.0,side*17.35,-.145,113.5,sidewalkEdge);
-  extBox(outdoorGroup,.10,.045,107.0,side*20.40,-.145,113.5,sidewalkEdge);
+  extPlane(outdoorGroup,3.10,80.75,side*18.90,-.184,100.375,sidewalk);
+  extBox(outdoorGroup,.10,.045,80.75,side*17.35,-.145,100.375,sidewalkEdge);
+  extBox(outdoorGroup,.10,.045,80.75,side*20.40,-.145,100.375,sidewalkEdge);
   // Traditional black-and-brass lanterns, kept between the existing palm positions.
-  for(const z of [96,116,136,155]){
+  for(const z of [96,116,136]){
    const x=side*18.55;
    extCylinder(outdoorGroup,.13,.16,.30,12,x,.15,z,lanternMetal);
    extCylinder(outdoorGroup,.055,.075,3.15,12,x,1.82,z,lanternMetal);
@@ -2541,7 +2541,7 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
    glow.position.set(x,3.05,z);outdoorGroup.add(glow);
   }
   // Low stone planters with clipped shrubs and restrained seasonal flowers.
-  for(const z of [82,111,141,164]){
+  for(const z of [82,111]){
    const x=side*19.05;
    extBox(outdoorGroup,1.15,.42,1.65,x,.06,z,planterStone);
    extBox(outdoorGroup,.98,.18,1.45,x,.34,z,sidewalkEdge);
@@ -2691,7 +2691,7 @@ addMonacoFacadeUplights(-23.7,86.75,true);
  });
  for(const side of [-1,1]){
   // Elongated, low-opacity pools sit just above the existing road surface; no asphalt replacement.
-  for(const z of [98,119,140,157]){
+  for(const z of [98,119]){
    const pool=new THREE.Mesh(new THREE.CircleGeometry(1,32),reflectionMat);
    pool.rotation.x=-Math.PI/2;
    pool.scale.set(2.05,4.4,1);
@@ -2703,7 +2703,7 @@ addMonacoFacadeUplights(-23.7,86.75,true);
    outdoorGroup.add(streak);
   }
   // Small soft glints beside the three parked grand-tourers.
-  for(const z of [99,126,153]){
+  for(const z of [99,126]){
    const glint=new THREE.Mesh(new THREE.CircleGeometry(.72,24),softGoldMat);
    glint.rotation.x=-Math.PI/2;
    glint.scale.set(1.65,2.5,1);
@@ -2719,7 +2719,7 @@ addMonacoFacadeUplights(-23.7,86.75,true);
  const uplightLens=new THREE.MeshStandardMaterial({color:0xffd39a,emissive:0xffb45e,emissiveIntensity:1.35,roughness:.3});
  // Ten existing promenade palms receive a discreet ground-mounted warm uplight.
  for(const side of [-1,1]){
-  for(const z of [88,104,126,146,160]){
+  for(const z of [88,104,126]){
    const x=side*19.0;
    const fixture=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.12,16),uplightMetal);
    fixture.position.set(x-side*.48,.04,z);outdoorGroup.add(fixture);
@@ -2757,35 +2757,7 @@ function setMonacoFacadeFill(mode){
  monacoFacadeFillLights.forEach(item=>{item.light.intensity=item.base*factor;});
 }
 
-// Compact illuminated carousel at the garden's far end, facing the palace approach.
-const estateCarouselZ=145.0;
-const estateCarouselBase=new THREE.Mesh(new THREE.CylinderGeometry(3.45,3.65,.24,48),estateStone);
-estateCarouselBase.position.set(0,.02,estateCarouselZ);outdoorGroup.add(estateCarouselBase);
-const estateCarouselTrim=new THREE.Mesh(new THREE.CylinderGeometry(3.52,3.52,.12,48),estateGold);
-estateCarouselTrim.position.set(0,.19,estateCarouselZ);outdoorGroup.add(estateCarouselTrim);
-for(let n=0;n<12;n++){
- const a=n*Math.PI/6,x=Math.cos(a)*2.75,z=estateCarouselZ+Math.sin(a)*2.75;
- extCylinder(outdoorGroup,.055,.075,3.15,10,x,1.78,z,estateGold);
- const horse=new THREE.Mesh(new THREE.BoxGeometry(.42,.68,.18),estateStone);
- horse.position.set(x,.82,z);horse.rotation.y=-a;outdoorGroup.add(horse);
- const bulb=new THREE.PointLight(0xffc879,.22,2.8,2);
- bulb.position.set(x,3.18,z);outdoorGroup.add(bulb);
-}
-const estateCarouselRoof=new THREE.Mesh(new THREE.ConeGeometry(3.8,1.55,12),extMaterial(0x873e35,.55,.12));
-estateCarouselRoof.position.set(0,3.55,estateCarouselZ);outdoorGroup.add(estateCarouselRoof);
-const estateCarouselCap=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),estateGold);
-estateCarouselCap.position.set(0,4.36,estateCarouselZ);outdoorGroup.add(estateCarouselCap);
-extCylinder(outdoorGroup,.12,.16,3.0,16,0,1.75,estateCarouselZ,estateGold);
-// Warm garden lanterns illuminate the paths and planting beds.
-for(const side of [-1,1]){
- for(const z of [86,95,105,114,126,136,146,156,163]){
-  const x=side*1.95;
-  extCylinder(outdoorGroup,.065,.09,1.65,12,x,.82,z,estateGold);
-  extCylinder(outdoorGroup,.18,.18,.18,16,x,1.7,z,extLightMat);
-  const glow=new THREE.PointLight(0xffc982,.42,5,2);
-  glow.position.set(x,1.65,z);outdoorGroup.add(glow);
- }
-}
+// Removed all carousel installations in the deleted final 25m section.
 // Circular roundabout at the palace end; the two carriageways meet its east/west sides.
 const estateRoundaboutZ=72.0;
 const estateRoundaboutRoad=new THREE.Mesh(new THREE.RingGeometry(7.35,12.15,96),estateRoadSurface);
@@ -2830,7 +2802,7 @@ for(let n=0;n<8;n++){
  outdoorGroup.add(lampGlow);
 }
 // The distant end remains open, with a low boundary line at the 100m mark.
-extBox(outdoorGroup,32,.16,.28,0,-.06,estateDepthEnd,extMaterial(0x393b3d,.82,.04));
+// Removed the former boundary installation at the end of the deleted 25m section.
 
 
 for(const side of [-1,1]){
