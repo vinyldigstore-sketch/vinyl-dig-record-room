@@ -2009,7 +2009,7 @@ addExteriorPalm(8.5,54.5,9.2);
 // OUTSIDE ESTATE DRIVE — 100m twin carriageways, central garden and palace roundabout.
 // The original palace forecourt, limousine and entrance remain in place.
 const estateDepthStart=65.75;
-const estateDepthLength=100;
+const estateDepthLength=75;
 const estateDepthEnd=estateDepthStart+estateDepthLength;
 const estateRoadSurface=new THREE.MeshBasicMaterial({color:0x20242a}); // Uniform charcoal asphalt on both carriageways, unaffected by directional lighting.
 const estatePaving=extMaterial(0x766b5d,.78,.02);
@@ -2613,7 +2613,7 @@ function addMonacoClassicCar(x,z,paintColor,heading=0){
 }
 addMonacoClassicCar(11.6,99,0x263b43,0);
 addMonacoClassicCar(-11.6,126,0x5a2926,Math.PI);
-addMonacoClassicCar(11.6,153,0xb8a783,0);
+
 
 // MONACO CAFE TERRACE FINISH — six compact bistro settings along the existing promenades.
 function addMonacoCafeTerrace(x,z,mirrored=false){
