@@ -1831,19 +1831,6 @@ for(const side of [-1,1]){
    const pathLight=new THREE.PointLight(0xffbd72,.75,3.8,2);pathLight.position.set(x,.9,z);palace.add(pathLight);
   }
  }
-// ADDITIVE LEFT PALACE TEST — clone the existing palace without modifying its source group.
-{
- const leftPalaceAssembly=new THREE.Group();
- leftPalaceAssembly.name='LEFT_PALACE_TEST_ASSEMBLY';
- leftPalaceAssembly.position.set(-20,0,48);
- scene.add(leftPalaceAssembly);
- const leftPalace=palace.clone(true);
- leftPalace.name='LEFT_PALACE_CLONE';
- leftPalace.position.set(0,0,68);
- leftPalace.scale.set(1,1,-1);
- leftPalace.rotation.y=Math.PI/2;
- leftPalaceAssembly.add(leftPalace);
-}
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
