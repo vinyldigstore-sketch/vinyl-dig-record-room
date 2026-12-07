@@ -1851,8 +1851,7 @@ const palacePerpendicularArcades=new THREE.Group();
 palace.add(palacePerpendicularArcades);
 for(const side of [-1,1]){
  const centerX=side*34.25;
- // Begin beside the palace side wing and extend forward toward the asphalt forecourt.
- const centerZ=87.5;
+ const centerZ=43.5;
  const length=39.0;
  const floor=new THREE.Mesh(new THREE.BoxGeometry(3.55,.18,length),sideGalleryStone);
  floor.position.set(centerX,.12,centerZ);palacePerpendicularArcades.add(floor);
@@ -1866,7 +1865,7 @@ for(const side of [-1,1]){
  const roofLine=new THREE.Mesh(new THREE.BoxGeometry(4.16,.12,length+.68),sideGalleryTrim);
  roofLine.position.set(centerX,5.32,centerZ);palacePerpendicularArcades.add(roofLine);
  for(let i=0;i<8;i++){
-  const z=68.0+i*5.55;
+  const z=24.0+i*5.55;
   for(const row of [-1,1]){
    const x=centerX+row*side*1.58;
    const plinth=new THREE.Mesh(new THREE.BoxGeometry(.48,.26,.48),sideGalleryTrim);
