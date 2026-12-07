@@ -1831,6 +1831,64 @@ for(const side of [-1,1]){
    const pathLight=new THREE.PointLight(0xffbd72,.75,3.8,2);pathLight.position.set(x,.9,z);palace.add(pathLight);
   }
  }
+// ADDITIVE PALACE SIDE EXTENSIONS — extend the existing facade toward the forecourt asphalt edges.
+{
+ const palaceSideExtensions=new THREE.Group();
+ palaceSideExtensions.name='PALACE_SIDE_EXTENSIONS';
+ palace.add(palaceSideExtensions);
+ const wingStone=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
+ const wingLight=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
+ const wingGold=new THREE.MeshStandardMaterial({color:0xb48a50,metalness:.68,roughness:.3});
+ const wingRoof=new THREE.MeshStandardMaterial({color:0x357766,metalness:.42,roughness:.38});
+ function wingBox(parent,w,h,d,x,y,z,mat){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+ }
+ function wingArch(parent,x,y,w,h,z){
+  const r=w/2,shape=new THREE.Shape();
+  shape.moveTo(-r,-h/2);shape.lineTo(-r,h/2-r);
+  shape.absarc(0,h/2-r,r,Math.PI,0,true);
+  shape.lineTo(r,-h/2);shape.closePath();
+  const pane=new THREE.Mesh(new THREE.ShapeGeometry(shape,24),new THREE.MeshBasicMaterial({color:0xc17b3f,side:THREE.DoubleSide}));
+  pane.position.set(x,y,z-.10);parent.add(pane);
+  const frame=new THREE.Mesh(new THREE.ShapeGeometry(shape,24),wingLight);
+  frame.scale.set(1.16,1.10,1);frame.position.set(x,y,z-.035);parent.add(frame);
+  pane.position.z=z-.12;
+  wingBox(parent,.13,h+.08,.18,x-w/2-.09,y,z-.08,wingLight);
+  wingBox(parent,.13,h+.08,.18,x+w/2+.09,y,z-.08,wingLight);
+  wingBox(parent,w+.34,.13,.18,x,y-h/2-.08,z-.08,wingGold);
+  wingBox(parent,w+.30,.12,.18,x,y+h/2+.04,z-.08,wingGold);
+ }
+ for(const side of [-1,1]){
+  const cx=side*16.25;
+  // The inner edge slightly overlaps the original side wing to avoid a visible gap.
+  wingBox(palaceSideExtensions,8.25,8.55,1.95,cx,4.95,68,wingStone);
+  wingBox(palaceSideExtensions,8.35,.28,2.22,cx,9.38,68,wingLight);
+  wingBox(palaceSideExtensions,8.45,.16,2.32,cx,9.62,68,wingGold);
+  wingBox(palaceSideExtensions,8.25,.24,2.20,cx,9.82,68,wingLight);
+  // Matching mansard roof cap and restrained green roof accents.
+  const roofCap=new THREE.Mesh(new THREE.BoxGeometry(8.0,.58,2.05),wingRoof);
+  roofCap.position.set(cx,10.20,68);palaceSideExtensions.add(roofCap);
+  for(let j=0;j<3;j++){
+   const wx=cx+(j-1)*2.35;
+   wingArch(palaceSideExtensions,wx,3.20,1.12,2.65,66.88);
+   wingArch(palaceSideExtensions,wx,7.18,1.02,2.20,66.88);
+   wingBox(palaceSideExtensions,.10,3.0,.18,wx-0.68,3.20,66.83,wingGold);
+   wingBox(palaceSideExtensions,.10,3.0,.18,wx+0.68,3.20,66.83,wingGold);
+  }
+  // Pilasters and cornice details continue the original palace rhythm.
+  for(const px of [cx-3.85,cx+3.85]){
+   wingBox(palaceSideExtensions,.22,8.15,.30,px,4.95,66.78,wingLight);
+   wingBox(palaceSideExtensions,.34,.22,.38,px,9.10,66.72,wingGold);
+  }
+  // Small roof lanterns echo the green copper roof vocabulary.
+  for(const lx of [cx-2.35,cx,cx+2.35]){
+   wingBox(palaceSideExtensions,.72,.42,.62,lx,10.56,67.35,wingRoof);
+   const lantern=new THREE.Mesh(new THREE.ConeGeometry(.48,.55,4),wingRoof);
+   lantern.rotation.y=Math.PI/4;lantern.position.set(lx,11.03,67.35);palaceSideExtensions.add(lantern);
+  }
+ }
+}
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
 const extPaving=extMaterial(0x554b46,.72,.03);
