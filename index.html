@@ -1778,6 +1778,21 @@ for(const side of [-1,1]){
  const lantern=new THREE.PointLight(0xffc77d,.95,6,2);
  lantern.position.set(cx,5.0,65.0);palaceOuterPavilionGroup.add(lantern);
 }
+// ADDITIVE PALACE EXPANSION — step 5: refined pilasters on the outer end pavilions.
+// Slim vertical stone-and-gold details frame the arched windows; no earlier geometry is moved or replaced.
+const palaceOuterPilasterDetailGroup=new THREE.Group();
+palace.add(palaceOuterPilasterDetailGroup);
+for(const side of [-1,1]){
+ const cx=side*21.25;
+ for(const dx of [-.94,.94]){
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.105,.135,6.95,18),sideGalleryTrim);
+  shaft.position.set(cx+dx,4.38,66.86);palaceOuterPilasterDetailGroup.add(shaft);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.34,.22,.24),sideGalleryStone);
+  foot.position.set(cx+dx,.92,66.86);palaceOuterPilasterDetailGroup.add(foot);
+  const capital=new THREE.Mesh(new THREE.BoxGeometry(.38,.24,.28),sideGalleryTrim);
+  capital.position.set(cx+dx,7.92,66.86);palaceOuterPilasterDetailGroup.add(capital);
+ }
+}
 // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
