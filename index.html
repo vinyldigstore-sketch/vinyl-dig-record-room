@@ -2523,10 +2523,10 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
   // Continuous pale-stone promenade aligned to the full three-townhouse frontage.
   // The six existing facades run from z=77.25 to z=134.25; extend paving slightly beyond both ends.
   // Full-width continuous paving reaches the shopfront line instead of stopping short.
-  // Continuous sidewalk OUTSIDE the estate fence: begins just beyond fence z=59.6 and follows the carriageway to the outer promenade.
-  extPlane(outdoorGroup,3.10,80.75,side*18.90,-.184,100.375,sidewalk);
-  extBox(outdoorGroup,.10,.045,80.75,side*17.35,-.145,100.375,sidewalkEdge);
-  extBox(outdoorGroup,.10,.045,80.75,side*20.40,-.145,100.375,sidewalkEdge);
+  // Sidewalk begins at the user-marked palace estate fence line (approx. z=80) and continues outward only.
+  extPlane(outdoorGroup,3.10,60.75,side*18.90,-.184,110.375,sidewalk);
+  extBox(outdoorGroup,.10,.045,60.75,side*17.35,-.145,110.375,sidewalkEdge);
+  extBox(outdoorGroup,.10,.045,60.75,side*20.40,-.145,110.375,sidewalkEdge);
   // Traditional black-and-brass lanterns, kept between the existing palm positions.
   for(const z of [96,116,136]){
    const x=side*18.55;
