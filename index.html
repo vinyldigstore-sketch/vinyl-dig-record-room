@@ -1844,6 +1844,43 @@ for(const side of [-1,1]){
  const wash=new THREE.PointLight(0xffc77d,1.35,9,2);
  wash.position.set(cx,4.8,64.9);palaceLongSideWingsGroup.add(wash);
 }
+// ADDITIVE PALACE EXPANSION — step 7: perpendicular covered side arcades.
+// Two open-sided galleries extend forward at right angles from the palace wings,
+// defining the sides of the future U-shaped palace court. Existing structures stay untouched.
+const palacePerpendicularArcades=new THREE.Group();
+palace.add(palacePerpendicularArcades);
+for(const side of [-1,1]){
+ const centerX=side*34.25;
+ const centerZ=43.5;
+ const length=39.0;
+ const floor=new THREE.Mesh(new THREE.BoxGeometry(3.55,.18,length),sideGalleryStone);
+ floor.position.set(centerX,.12,centerZ);palacePerpendicularArcades.add(floor);
+ const innerEdge=new THREE.Mesh(new THREE.BoxGeometry(.10,.08,length),sideGalleryTrim);
+ innerEdge.position.set(centerX-side*1.72,.23,centerZ);palacePerpendicularArcades.add(innerEdge);
+ const outerEdge=new THREE.Mesh(new THREE.BoxGeometry(.10,.08,length),sideGalleryTrim);
+ outerEdge.position.set(centerX+side*1.72,.23,centerZ);palacePerpendicularArcades.add(outerEdge);
+ // Flat restrained roof establishes the covered passage; later stages can refine its profile.
+ const roofSlab=new THREE.Mesh(new THREE.BoxGeometry(4.05,.24,length+.55),sideGalleryStone);
+ roofSlab.position.set(centerX,5.15,centerZ);palacePerpendicularArcades.add(roofSlab);
+ const roofLine=new THREE.Mesh(new THREE.BoxGeometry(4.16,.12,length+.68),sideGalleryTrim);
+ roofLine.position.set(centerX,5.32,centerZ);palacePerpendicularArcades.add(roofLine);
+ for(let i=0;i<8;i++){
+  const z=24.0+i*5.55;
+  for(const row of [-1,1]){
+   const x=centerX+row*side*1.58;
+   const plinth=new THREE.Mesh(new THREE.BoxGeometry(.48,.26,.48),sideGalleryTrim);
+   plinth.position.set(x,.34,z);palacePerpendicularArcades.add(plinth);
+   const column=new THREE.Mesh(new THREE.CylinderGeometry(.16,.21,4.28,20),sideGalleryStone);
+   column.position.set(x,2.60,z);palacePerpendicularArcades.add(column);
+   const capital=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.48),sideGalleryTrim);
+   capital.position.set(x,4.88,z);palacePerpendicularArcades.add(capital);
+  }
+  const beam=new THREE.Mesh(new THREE.BoxGeometry(4.0,.18,.24),sideGalleryTrim);
+  beam.position.set(centerX,4.98,z);palacePerpendicularArcades.add(beam);
+  const glow=new THREE.PointLight(0xffc77d,.72,5.5,2);
+  glow.position.set(centerX,4.15,z);palacePerpendicularArcades.add(glow);
+ }
+}
 // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
