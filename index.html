@@ -1736,6 +1736,23 @@ for(const side of [-1,1]){
  const wash=new THREE.PointLight(0xffc77d,.8,5.5,2);
  wash.position.set(cx,4.5,65.1);palaceWingConnectorGroup.add(wash);
 }
+// ADDITIVE PALACE EXPANSION — step 3: paired roof lanterns on the new side galleries.
+// Decorative rooftop additions only; the palace and both gallery structures remain unchanged.
+const palaceWingRoofDetailGroup=new THREE.Group();
+palace.add(palaceWingRoofDetailGroup);
+for(const side of [-1,1]){
+ const cx=side*16.95;
+ const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.05,.16,.82),sideGalleryTrim);
+ plinth.position.set(cx,9.73,68);palaceWingRoofDetailGroup.add(plinth);
+ const drum=new THREE.Mesh(new THREE.CylinderGeometry(.34,.40,.42,20),sideGalleryStone);
+ drum.position.set(cx,10.02,68);palaceWingRoofDetailGroup.add(drum);
+ const lanternGlass=new THREE.Mesh(new THREE.SphereGeometry(.43,24,14,0,Math.PI*2,0,Math.PI/2),roof);
+ lanternGlass.position.set(cx,10.23,68);palaceWingRoofDetailGroup.add(lanternGlass);
+ const crown=new THREE.Mesh(new THREE.ConeGeometry(.16,.48,12),sideGalleryTrim);
+ crown.position.set(cx,10.78,68);palaceWingRoofDetailGroup.add(crown);
+ const finial=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),goldL);
+ finial.position.set(cx,11.04,68);palaceWingRoofDetailGroup.add(finial);
+}
 // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
