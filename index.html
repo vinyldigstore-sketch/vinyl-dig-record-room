@@ -1659,7 +1659,62 @@ room.add(outdoorGroup);
  // Symmetrical ground and upper-floor arched windows.
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
  for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=2.5)archWin(x,7.25,1.02,2.25,66.86,true);}
- // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
+ // ADDITIVE PALACE EXPANSION — first small step: paired side gallery bays.
+// The original palace geometry above remains untouched. All new meshes live in this child group.
+const palaceSideGalleryAdditions=new THREE.Group();
+palace.add(palaceSideGalleryAdditions);
+const sideGalleryStone=new THREE.MeshStandardMaterial({color:0xe2d2b7,roughness:.58});
+const sideGalleryTrim=new THREE.MeshStandardMaterial({color:0xb48a50,metalness:.62,roughness:.32});
+const sideGalleryGlass=new THREE.MeshStandardMaterial({color:0x4a3325,roughness:.22,metalness:.18,emissive:0xffa64d,emissiveIntensity:.58});
+function sideGalleryBox(w,h,d,x,y,z,mat){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+ mesh.position.set(x,y,z);palaceSideGalleryAdditions.add(mesh);return mesh;
+}
+function sideGalleryArchWindow(x,y){
+ const w=1.12,h=2.55,r=w/2,z=66.82;
+ const shape=new THREE.Shape();
+ shape.moveTo(-r,-h/2);shape.lineTo(-r,h/2-r);
+ shape.absarc(0,h/2-r,r,Math.PI,0,true);
+ shape.lineTo(r,-h/2);shape.closePath();
+ const pane=new THREE.Mesh(new THREE.ShapeGeometry(shape,24),sideGalleryGlass);
+ pane.position.set(x,y,z);palaceSideGalleryAdditions.add(pane);
+ sideGalleryBox(.12,h+.16,.16,x-w/2-.10,y,z+.08,sideGalleryStone);
+ sideGalleryBox(.12,h+.16,.16,x+w/2+.10,y,z+.08,sideGalleryStone);
+ sideGalleryBox(w+.34,.14,.18,x,y-h/2-.06,z+.08,sideGalleryStone);
+ const pts=[];
+ for(let k=0;k<=24;k++){
+  const a=Math.PI-k*Math.PI/24;
+  pts.push(new THREE.Vector3(x+Math.cos(a)*(r+.09),y+h/2-r+Math.sin(a)*(r+.09),z+.04));
+ }
+ palaceSideGalleryAdditions.add(new THREE.Mesh(
+  new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),32,.045,7,false),sideGalleryTrim
+ ));
+}
+for(const side of [-1,1]){
+ const cx=side*16.95;
+ // A short two-storey extension that meets the existing outer facade without moving it.
+ sideGalleryBox(5.1,.52,2.12,cx,.40,68,sideGalleryTrim);
+ sideGalleryBox(5.0,7.65,1.96,cx,4.42,68,sideGalleryStone);
+ sideGalleryBox(5.18,.22,2.18,cx,8.38,68,sideGalleryTrim);
+ sideGalleryBox(5.28,.24,2.24,cx,8.62,68,sideGalleryStone);
+ // Two arched bays per floor on each new wing.
+ for(const dx of [-1.22,1.22]){
+  sideGalleryArchWindow(cx+dx,2.65);
+  sideGalleryArchWindow(cx+dx,6.35);
+ }
+ // Restrained green mansard cap and brass roofline.
+ const cap=new THREE.Mesh(new THREE.ConeGeometry(3.05,1.05,4),roof);
+ cap.rotation.y=Math.PI/4;cap.position.set(cx,9.18,68);
+ palaceSideGalleryAdditions.add(cap);
+ sideGalleryBox(5.32,.10,2.28,cx,8.78,68,sideGalleryTrim);
+ for(const dx of [-1.95,1.95]){
+  const pilaster=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,7.45,20),sideGalleryTrim);
+  pilaster.position.set(cx+dx,4.42,66.91);palaceSideGalleryAdditions.add(pilaster);
+ }
+ const wash=new THREE.PointLight(0xffc77d,1.25,7,2);
+ wash.position.set(cx,4.8,64.9);palaceSideGalleryAdditions.add(wash);
+}
+// MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
 const rearFloorY=7.44;
