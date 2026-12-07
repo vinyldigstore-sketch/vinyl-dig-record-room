@@ -1753,6 +1753,31 @@ for(const side of [-1,1]){
  const finial=new THREE.Mesh(new THREE.SphereGeometry(.09,12,8),goldL);
  finial.position.set(cx,11.04,68);palaceWingRoofDetailGroup.add(finial);
 }
+// ADDITIVE PALACE EXPANSION — step 4: matching outer end pavilions.
+// These two small domed pavilions extend the new side galleries outward; all prior palace geometry stays intact.
+const palaceOuterPavilionGroup=new THREE.Group();
+palace.add(palaceOuterPavilionGroup);
+for(const side of [-1,1]){
+ const cx=side*21.25,z=68;
+ const body=new THREE.Mesh(new THREE.BoxGeometry(3.35,7.30,2.02),sideGalleryStone);
+ body.position.set(cx,4.34,z);palaceOuterPavilionGroup.add(body);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(3.48,.34,2.16),sideGalleryTrim);
+ base.position.set(cx,.62,z);palaceOuterPavilionGroup.add(base);
+ const cornice=new THREE.Mesh(new THREE.BoxGeometry(3.55,.24,2.22),sideGalleryTrim);
+ cornice.position.set(cx,8.08,z);palaceOuterPavilionGroup.add(cornice);
+ const band=new THREE.Mesh(new THREE.BoxGeometry(3.48,.16,2.18),sideGalleryStone);
+ band.position.set(cx,8.28,z);palaceOuterPavilionGroup.add(band);
+ sideGalleryArchWindow(cx,2.70);
+ sideGalleryArchWindow(cx,6.15);
+ const pilaster=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,7.12,18),sideGalleryTrim);
+ pilaster.position.set(cx+side*1.38,4.34,66.91);palaceOuterPavilionGroup.add(pilaster);
+ const drum=new THREE.Mesh(new THREE.CylinderGeometry(.82,.96,.48,24),sideGalleryTrim);
+ drum.position.set(cx,8.57,z);palaceOuterPavilionGroup.add(drum);
+ // Reuse the palace's established ribbed-dome helper for a small matching green roof.
+ dome(.92,1.42,cx,8.78,z,roof);
+ const lantern=new THREE.PointLight(0xffc77d,.95,6,2);
+ lantern.position.set(cx,5.0,65.0);palaceOuterPavilionGroup.add(lantern);
+}
 // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
