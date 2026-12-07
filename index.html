@@ -2499,17 +2499,7 @@ addMonacoShopfrontFinish(-23.7,86.75,true,['VINYL','MODE','PATISSERIE']);
  }
 }
 
-// PALACE-TO-PROMENADE SIDEWALK GAP REPAIR — connect the palace forecourt to the existing long sidewalks.
-{
- const connectorWalk=extMaterial(0xc8b99f,.82,.02);
- const connectorEdge=extMaterial(0xe8dcc7,.68,.02);
- for(const side of [-1,1]){
-  // Fill the missing section between the palace forecourt (z≈35) and the existing promenade (z≈75).
-  extPlane(outdoorGroup,3.10,40.5,side*18.90,-.184,55.25,connectorWalk);
-  extBox(outdoorGroup,.10,.045,40.5,side*17.35,-.145,55.25,connectorEdge);
-  extBox(outdoorGroup,.10,.045,40.5,side*20.40,-.145,55.25,connectorEdge);
- }
-}
+// Removed the inside-estate sidewalk connector. Keep the estate forecourt clear up to its boundary fence.
 // MONACO STREETSCAPE FINISH — sidewalks, classic lanterns and planters beside the six townhouses.
 // New elements stay outside the carriageways and central garden; existing buildings and landmarks are untouched.
 {
