@@ -4259,42 +4259,6 @@ if(stageTopControls&&timeOfDayReopen)stageTopControls.appendChild(timeOfDayReope
 function setTimeControlVisible(show){timeOfDayControl.hidden=!show;timeOfDayReopen.hidden=!!show;timeOfDayControl.classList.toggle('rooftop-mode',!!rooftop.visible);timeOfDayControl.classList.toggle('lounge-mode',!rooftop.visible&&!outdoorVisible);}
 timeOfDayClose.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(false);});
 timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(true);});
-// PALACE EXPANSION — STAGE 1: extend the existing lower side galleries horizontally.
-// Preserve the original central palace, its domes, and its overall maximum height.
-// The new wings overlap the existing outer bays slightly so the facade reads as one building.
-const palaceSideWingLights=[];
-for(const side of [-1,1]){
- const cx=side*21.1;
- // Matching stone plinth, two-storey facade, and restrained roofline.
- b(13.2,.65,2.5,cx,.10,68,stD);
- b(13.05,.25,2.55,cx,.58,68,gold);
- b(13.0,8.55,1.95,cx,4.95,68,st);
- b(13.15,.22,2.0,cx,9.42,68,stL);
- b(13.2,.16,2.12,cx,9.65,68,gold);
- b(12.8,2.3,1.8,cx,10.95,68,st);
- b(13.0,.22,2.0,cx,12.18,68,gold);
- b(12.9,.28,1.95,cx,12.42,68,stL);
- b(12.75,.34,2.08,cx,12.76,68,roof);
- // Five evenly spaced arched bays on each floor, matching the existing facade.
- for(let j=0;j<5;j++){
-  const wx=cx+(j-2)*2.25;
-  archWin(wx,3.18,1.05,2.65,66.88,true);
-  archWin(wx,7.18,.96,2.12,66.86,true);
- }
- // Slim pilasters and warm architectural uplights articulate the new outer gallery.
- for(let j=0;j<6;j++){
-  const px=cx+(j-2.5)*2.25;
-  b(.20,8.15,.28,px,4.78,66.30,stL);
-  b(.34,.18,.38,px,8.92,66.26,gold);
-  const wingLight=new THREE.PointLight(0xffc16d,1.05,5.2,2);
-  wingLight.position.set(px,5.15,65.05);
-  palace.add(wingLight);
-  palaceSideWingLights.push(wingLight);
- }
- // Finished end pavilion; kept below the height of the existing domed towers.
- b(.38,8.85,.38,cx+side*6.35,4.85,66.34,stL);
- b(.52,.24,.48,cx+side*6.35,9.42,66.30,gold);
-}
 let currentTimeOfDay='EVENING';
 const timeOfDayStyles={
  MORNING:{overlay:'radial-gradient(1px 1px at 14% 18%,rgba(255,255,255,.45),transparent 100%),linear-gradient(180deg,rgba(190,218,239,.94) 0%,rgba(255,218,184,.84) 36%,rgba(255,190,145,.48) 56%,rgba(255,190,145,.10) 76%,transparent 100%)',bg:'#b9c7c6',fog:0xb9b7ad,sky:0xffe7c8,ground:0x56615b,hemi:2.15,key:0xffe1bd,keyPower:2.0,rim:7,wash:.38,windowLit:0xffd39a,windowDark:0x526a75,roofGlow:.18},
