@@ -4453,7 +4453,15 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // Join the new pavilion to the existing side gallery with a shallow overlap.
   b(18.8,.62,2.45,cx,.10,68,stD);
   b(18.65,.24,2.50,cx,.54,68,gold);
-  b(18.45,7.85,1.92,cx,4.48,68,st);
+  // Real passage opening behind each side-palace double door.
+  // Split the facade wall into left/right piers and a lintel; leave the doorway clear.
+  const doorOpeningWidth=3.55;
+  const sideWallWidth=(18.45-doorOpeningWidth)/2;
+  for(const wallSide of [-1,1]){
+   b(sideWallWidth,7.85,1.92,cx+wallSide*(doorOpeningWidth/2+sideWallWidth/2),4.48,68,st);
+  }
+  b(doorOpeningWidth,3.18,1.92,cx,6.82,68,st);
+  b(doorOpeningWidth,.52,1.92,cx,.82,68,st);
   b(18.65,.20,2.04,cx,8.48,68,stL);
   b(18.8,.16,2.18,cx,8.70,68,gold);
   b(18.45,.24,2.10,cx,8.94,68,stL);
@@ -4468,7 +4476,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const wx=cx+(j-4)*1.98;
    archWin(wx,3.05,1.02,2.48,66.88,true);
   }
-  b(2.15,3.55,.26,cx,2.78,66.76,dark);
+  // No opaque backing panel here: the open double doors must reveal the walk-in room.
   archWin(cx,3.05,1.62,2.62,66.48,true);
   b(2.55,.24,.34,cx,4.55,66.55,gold);
   // Repeated pilasters and warm facade lighting articulate the long outer wings.
