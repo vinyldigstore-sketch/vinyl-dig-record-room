@@ -30,7 +30,7 @@
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">63 RECORDS · 15 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
-<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーの音楽を再生" aria-expanded="false" hidden>♫ ROOFTOP MUSIC <span id="rooftopMusicChevron">▲</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
+<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーの音楽を再生" aria-expanded="false" hidden>♫ ROOFTOP MUSIC <span id="rooftopMusicChevron">▲</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
 <div id="presetPositionTags" aria-label="プリセット位置">
  <button type="button" data-preset-position="entrance" aria-pressed="false">ENTRANCE</button>
  <button type="button" data-preset-position="dj" aria-pressed="false">DJ BOOTH</button>
@@ -4715,7 +4715,8 @@ function setOutdoorVisible(show){
   applyTimeOfDay(currentTimeOfDay);
   scene.fog.near=78;scene.fog.far=360;
   camera.fov=82;camera.updateProjectionMatrix();
-  outsideModeBtn.textContent='↩ LOUNGE';
+  outsideModeBtn.textContent='⌖ PALACE VIEW';
+  outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
  }else{
   setTimeControlVisible(false);
   stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';
@@ -4781,7 +4782,26 @@ document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
  const button=document.getElementById('outsideHighViewBtn');
  button.classList.add('active');button.setAttribute('aria-pressed','true');
 });
-outsideModeBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleOutdoorMode()});
+function setPalaceFrontView(){
+ // Dedicated exterior preset: centered in front of the expanded left/center/right palace facade.
+ pressed.clear();lookActive=false;entranceOpen=false;
+ rooftopDJFigure.visible=false;
+ rooftop.visible=false;room.visible=true;
+ setRooftopNavigation(false);
+ setOutdoorVisible(true);
+ camera.position.set(0,7.5,82);
+ yaw=0;pitch=-.075;
+ updateCameraLook();
+ outsideModeBtn.textContent='⌖ PALACE VIEW';
+ outsideModeBtn.setAttribute('aria-label','宮殿前の視点を表示中');
+ const high=document.getElementById('outsideHighViewBtn');
+ if(high){high.classList.remove('active');high.setAttribute('aria-pressed','false');}
+}
+outsideModeBtn.addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();
+ if(outdoorVisible){setPalaceFrontView();return;}
+ toggleOutdoorMode();
+});
 roofLoungeNavBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
  stopRooftopMusic();
