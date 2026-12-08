@@ -4333,6 +4333,63 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   b(.52,.24,.48,cx+side*6.35,9.42,66.30,gold);
  }
 
+ // PALACE EXPANSION — STAGE 2: add a second, lower palace pavilion on each outer side.
+ // The original central palace remains the tallest landmark; Stage 1 wings remain untouched.
+ const palaceOuterWingLights=[];
+ for(const side of [-1,1]){
+  const cx=side*36.5;
+  // Join the new pavilion to the existing side gallery with a shallow overlap.
+  b(18.8,.62,2.45,cx,.10,68,stD);
+  b(18.65,.24,2.50,cx,.54,68,gold);
+  b(18.45,7.85,1.92,cx,4.48,68,st);
+  b(18.65,.20,2.04,cx,8.48,68,stL);
+  b(18.8,.16,2.18,cx,8.70,68,gold);
+  b(18.45,.24,2.10,cx,8.94,68,stL);
+  // Nine upper-floor arched windows, matching the central palace's stone surrounds.
+  for(let j=0;j<9;j++){
+   const wx=cx+(j-4)*1.98;
+   archWin(wx,6.65,.92,1.92,66.86,true);
+  }
+  // Eight lower windows flank a larger arched entrance at the center of each new pavilion.
+  for(let j=0;j<9;j++){
+   if(j===4) continue;
+   const wx=cx+(j-4)*1.98;
+   archWin(wx,3.05,1.02,2.48,66.88,true);
+  }
+  b(2.15,3.55,.26,cx,2.78,66.76,dark);
+  archWin(cx,3.05,1.62,2.62,66.48,true);
+  b(2.55,.24,.34,cx,4.55,66.55,gold);
+  // Repeated pilasters and warm facade lighting articulate the long outer wings.
+  for(let j=0;j<8;j++){
+   const px=cx+(j-3.5)*2.35;
+   b(.18,7.62,.26,px,4.46,66.36,stL);
+   b(.30,.16,.34,px,8.38,66.30,gold);
+  }
+  for(let j=0;j<5;j++){
+   const lx=cx+(j-2)*3.35;
+   const wingLight=new THREE.PointLight(0xffc16d,.95,5.8,2);
+   wingLight.position.set(lx,4.25,64.95);
+   palace.add(wingLight);
+   palaceOuterWingLights.push(wingLight);
+  }
+  // A lower central dome and two smaller companion domes make each side read as its own palace.
+  b(4.75,1.35,1.92,cx,9.55,68,st);
+  b(5.05,.18,2.12,cx,10.30,68,gold);
+  dome(1.48,2.18,cx,10.36,68,roof);
+  for(const dx of [-5.85,5.85]){
+   b(2.85,.92,1.72,cx+dx,9.48,68,st);
+   b(3.05,.16,1.88,cx+dx,10.02,68,gold);
+   dome(.88,1.38,cx+dx,10.08,68,roof);
+  }
+  // Finished end caps keep the silhouette balanced at both far ends.
+  for(const end of [-1,1]){
+   const ex=cx+end*9.05;
+   b(.42,7.95,.46,ex,4.48,66.42,stL);
+   b(.66,.22,.62,ex,8.56,66.36,gold);
+   ball(.16,ex,8.82,66.30,goldL,1);
+  }
+ }
+
 let currentTimeOfDay='EVENING';
 const timeOfDayStyles={
  MORNING:{overlay:'radial-gradient(1px 1px at 14% 18%,rgba(255,255,255,.45),transparent 100%),linear-gradient(180deg,rgba(190,218,239,.94) 0%,rgba(255,218,184,.84) 36%,rgba(255,190,145,.48) 56%,rgba(255,190,145,.10) 76%,transparent 100%)',bg:'#b9c7c6',fog:0xb9b7ad,sky:0xffe7c8,ground:0x56615b,hemi:2.15,key:0xffe1bd,keyPower:2.0,rim:7,wash:.38,windowLit:0xffd39a,windowDark:0x526a75,roofGlow:.18},
