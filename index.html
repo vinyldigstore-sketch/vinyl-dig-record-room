@@ -4500,6 +4500,93 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   }
  }
 
+
+ // SIDE PALACE GRAND DOUBLE DOORS — match the central entrance's walnut, brass and arched stone language.
+ const sidePalaceDoorWalnut=new THREE.MeshStandardMaterial({color:0x24150f,roughness:.32,metalness:.14});
+ const sidePalaceDoorInset=new THREE.MeshStandardMaterial({color:0x100a08,roughness:.38,metalness:.12});
+ const sidePalaceDoorBrass=new THREE.MeshStandardMaterial({color:0xc49a5b,roughness:.24,metalness:.76,emissive:0x3a2209,emissiveIntensity:.18});
+ const sidePalaceDoorGlow=new THREE.MeshStandardMaterial({color:0xffd49a,roughness:.22,metalness:.28,emissive:0xffb85c,emissiveIntensity:.48});
+ const sidePalaceDoors=[];
+ const sidePalaceDoorHitMeshes=[];
+ for(const side of [-1,1]){
+  const cx=side*36.5;
+  const doorway=new THREE.Group();
+  doorway.position.set(cx,0,66.43);
+  palace.add(doorway);
+  const leaves=[];
+  for(const leafSide of [-1,1]){
+   const hinge=new THREE.Group();
+   hinge.position.set(leafSide<0?-.78:.78,0,0);
+   doorway.add(hinge);
+   const centerX=leafSide<0?.38:-.38;
+   const panel=(w,h,d,x,y,z,mat)=>{
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+    mesh.position.set(x,y,z);hinge.add(mesh);return mesh;
+   };
+   // Tall walnut leaves with raised panels and fine brass mouldings.
+   panel(.76,3.28,.16,centerX,2.76,0,sidePalaceDoorWalnut);
+   panel(.62,2.92,.035,centerX,2.76,-.095,sidePalaceDoorInset);
+   panel(.54,2.78,.035,centerX,2.76,-.12,sidePalaceDoorWalnut);
+   for(const yy of [1.42,2.18,3.20,4.02]){
+    panel(.60,.045,.045,centerX,yy,-.15,sidePalaceDoorBrass);
+   }
+   for(const dx of [-.27,.27]){
+    panel(.04,2.68,.045,centerX+dx,2.76,-.15,sidePalaceDoorBrass);
+   }
+   // Upper glazed inset and lower carved panels echo the central palace doors.
+   panel(.43,.72,.025,centerX,3.55,-.18,sidePalaceDoorInset);
+   panel(.43,.055,.035,centerX,3.91,-.20,sidePalaceDoorBrass);
+   panel(.43,.055,.035,centerX,3.19,-.20,sidePalaceDoorBrass);
+   for(const yy of [1.82,2.55]){
+    panel(.48,.56,.025,centerX,yy,-.17,sidePalaceDoorInset);
+    for(const dx of [-.23,.23])panel(.025,.62,.035,centerX+dx,yy,-.19,sidePalaceDoorBrass);
+    for(const edgeY of [yy-.30,yy+.30])panel(.50,.025,.035,centerX,edgeY,-.19,sidePalaceDoorBrass);
+   }
+   for(let n=-2;n<=2;n++)panel(.012,2.55,.018,centerX+n*.09,2.76,-.205,sidePalaceDoorBrass);
+   // Paired brass pull handles meet at the centre seam.
+   const handleX=leafSide<0?.17:-.17;
+   panel(.075,.48,.055,handleX,2.75,-.235,sidePalaceDoorBrass);
+   const pull=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.34,14),sidePalaceDoorBrass);
+   pull.position.set(handleX,2.75,-.28);hinge.add(pull);
+   const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,14,10),sidePalaceDoorGlow);
+   knob.position.set(handleX,2.75,-.29);hinge.add(knob);
+   const hit=new THREE.Mesh(new THREE.PlaneGeometry(.78,3.30),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+   hit.position.set(centerX,2.76,-.31);hinge.add(hit);
+   hit.userData.sidePalaceDoor=side;
+   sidePalaceDoorHitMeshes.push(hit);
+   leaves.push({group:hinge,openAngle:leafSide<0?1.18:-1.18});
+  }
+  // Stone jambs, arched brass moulding and a lit keystone frame each entrance.
+  const jambMat=stL;
+  const jambLeft=new THREE.Mesh(new THREE.BoxGeometry(.16,3.35,.22),jambMat);
+  jambLeft.position.set(-.88,2.78,-.015);doorway.add(jambLeft);
+  const jambRight=jambLeft.clone();jambRight.position.x=.88;doorway.add(jambRight);
+  const archPoints=[];
+  for(let n=0;n<=40;n++){
+   const a=Math.PI-n*Math.PI/40;
+   archPoints.push(new THREE.Vector3(Math.cos(a)*.88,3.95+Math.sin(a)*.88,-.02));
+  }
+  doorway.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(archPoints),56,.085,10,false),stL));
+  const brassArchPoints=archPoints.map(p=>new THREE.Vector3(p.x,p.y,-.105));
+  doorway.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(brassArchPoints),56,.035,8,false),sidePalaceDoorBrass));
+  const threshold=new THREE.Mesh(new THREE.BoxGeometry(1.92,.12,.48),sidePalaceDoorBrass);
+  threshold.position.set(0,1.08,-.04);doorway.add(threshold);
+  const crest=new THREE.Mesh(new THREE.CircleGeometry(.14,24),sidePalaceDoorBrass);
+  crest.position.set(0,4.88,-.10);doorway.add(crest);
+  const crestGlow=new THREE.Mesh(new THREE.CircleGeometry(.075,20),sidePalaceDoorGlow);
+  crestGlow.position.set(0,4.88,-.13);doorway.add(crestGlow);
+  const sconce=new THREE.PointLight(0xffc16d,.75,4.8,2);
+  sconce.position.set(0,3.9,-.55);doorway.add(sconce);
+  sidePalaceDoors.push({leaves,open:false});
+ }
+ function animateSidePalaceDoors(){
+  for(const door of sidePalaceDoors){
+   for(const leaf of door.leaves){
+    const target=door.open?leaf.openAngle:0;
+    leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.10;
+   }
+  }
+ }
  // PALACE ARCHITECTURAL POLISH — refine both outer pavilions with depth and ceremonial detail.
  // Keep the central palace tallest and preserve all existing building footprints and camera presets.
  for(const side of [-1,1]){
@@ -4872,6 +4959,11 @@ canvas.addEventListener('pointerup',e=>{
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
+  else if(entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false).length){
+   const hit=entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false)[0].object;
+   const doorIndex=hit.userData.sidePalaceDoor<0?0:1;
+   sidePalaceDoors[doorIndex].open=!sidePalaceDoors[doorIndex].open;
+  }
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
@@ -5002,5 +5094,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
