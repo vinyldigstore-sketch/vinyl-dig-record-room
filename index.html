@@ -1956,10 +1956,45 @@ function extPlane(parent,w,h,x,y,z,mat){
  outerPalaceMarbleTexture.wrapT=THREE.RepeatWrapping;
  outerPalaceMarbleTexture.repeat.set(2.2,1.35);
  outerPalaceMarbleTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const outerPalaceMarbleMaterial=new THREE.MeshStandardMaterial({map:outerPalaceMarbleTexture,color:0xffffff,roughness:.34,metalness:.035,side:THREE.DoubleSide});
+ const outerPalaceMarbleMaterial=new THREE.MeshPhysicalMaterial({map:outerPalaceMarbleTexture,color:0xffffff,roughness:.16,metalness:.07,clearcoat:.88,clearcoatRoughness:.075,reflectivity:.72,side:THREE.DoubleSide});
+ // MARBLE LIGHT REFLECTIONS — PALACE WINDOWS: soft elongated amber reflections across the polished stone.
+ // Layered transparent light pools provide a stable mobile-friendly reflection effect without expensive planar mirror passes.
+ const palaceMarbleReflectionCanvas=document.createElement('canvas');
+ palaceMarbleReflectionCanvas.width=256;palaceMarbleReflectionCanvas.height=512;
+ const palaceMarbleReflectionCtx=palaceMarbleReflectionCanvas.getContext('2d');
+ const palaceMarbleReflectionGlow=palaceMarbleReflectionCtx.createRadialGradient(128,250,8,128,250,210);
+ palaceMarbleReflectionGlow.addColorStop(0,'rgba(255,220,158,.82)');
+ palaceMarbleReflectionGlow.addColorStop(.22,'rgba(255,185,100,.55)');
+ palaceMarbleReflectionGlow.addColorStop(.58,'rgba(255,157,74,.19)');
+ palaceMarbleReflectionGlow.addColorStop(1,'rgba(255,150,70,0)');
+ palaceMarbleReflectionCtx.fillStyle=palaceMarbleReflectionGlow;
+ palaceMarbleReflectionCtx.fillRect(0,0,256,512);
+ const palaceMarbleReflectionTexture=new THREE.CanvasTexture(palaceMarbleReflectionCanvas);
+ palaceMarbleReflectionTexture.colorSpace=THREE.SRGBColorSpace;
+ const palaceMarbleReflectionMaterial=new THREE.MeshBasicMaterial({map:palaceMarbleReflectionTexture,color:0xffd49a,transparent:true,opacity:.62,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,blending:THREE.AdditiveBlending});
+ const palaceMarbleReflectionCoreMaterial=new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:.18,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,blending:THREE.AdditiveBlending});
+
  const outerPalaceMarbleJoint=extMaterial(0xbeb4a4,.78,.04);
  const outerPalaceMarbleGold=extMaterial(0xb18a55,.30,.58);
  const outerPalaceMarbleInset=extMaterial(0xd7c9b5,.52,.12);
+ // Mirror the rhythm of the illuminated palace windows onto the marble in front of both outer pavilions.
+ for(const side of [-1,1]){
+  const cx=side*36.5;
+  for(let j=0;j<7;j++){
+   const x=cx+(j-3)*3.05;
+   const z=54.2+(j%2)*.85;
+   const pool=extPlane(palace,1.55,4.35,x,-.101,z,palaceMarbleReflectionMaterial);
+   pool.renderOrder=3;
+   const core=extPlane(palace,.34,2.65,x,-.099,z-.12,palaceMarbleReflectionCoreMaterial);
+   core.renderOrder=4;
+  }
+  for(const dx of [-7.8,-3.9,0,3.9,7.8]){
+   const wash=extPlane(palace,2.15,5.8,cx+dx,-.102,61.2,palaceMarbleReflectionMaterial);
+   wash.material=palaceMarbleReflectionMaterial.clone();
+   wash.material.opacity=.24;
+   wash.renderOrder=2;
+  }
+ }
  for(const side of [-1,1]){
   const cx=side*36.5;
   // 26.5m x 16m marble forecourt in front of each new pavilion; local z=60.3 maps to world z=42.0.
