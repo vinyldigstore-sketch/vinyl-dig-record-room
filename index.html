@@ -37,6 +37,8 @@
  <button type="button" data-preset-position="lounge" aria-pressed="false">LOUNGE SOFA</button>
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
+ <button type="button" id="outsideLeftDoorViewBtn" hidden aria-pressed="false">LEFT PALACE DOOR</button>
+ <button type="button" id="outsideRightDoorViewBtn" hidden aria-pressed="false">RIGHT PALACE DOOR</button>
  <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">100M HIGH VIEW</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
@@ -4715,6 +4717,10 @@ function setOutdoorVisible(show){
  });
  const outsideHighViewBtn=document.getElementById('outsideHighViewBtn');
  if(outsideHighViewBtn){outsideHighViewBtn.hidden=!outdoorVisible;outsideHighViewBtn.setAttribute('aria-pressed','false');outsideHighViewBtn.classList.remove('active');}
+ ['outsideLeftDoorViewBtn','outsideRightDoorViewBtn'].forEach(id=>{
+  const button=document.getElementById(id);
+  if(button){button.hidden=!outdoorVisible;button.setAttribute('aria-pressed','false');button.classList.remove('active');}
+ });
  if(outdoorVisible){
   setTimeControlVisible(true);
   applyTimeOfDay(currentTimeOfDay);
@@ -4786,6 +4792,26 @@ document.getElementById('outsideHighViewBtn').addEventListener('click',e=>{
  updateCameraLook();
  const button=document.getElementById('outsideHighViewBtn');
  button.classList.add('active');button.setAttribute('aria-pressed','true');
+});
+function setSidePalaceDoorView(side){
+ // Close-up view of one of the two newly added side-palace entrances.
+ pressed.clear();lookActive=false;entranceOpen=false;
+ rooftopDJFigure.visible=false;rooftop.visible=false;room.visible=true;
+ setRooftopNavigation(false);setOutdoorVisible(true);
+ camera.position.set(side<0?-36.5:36.5,4.0,49.5);
+ yaw=0;pitch=-.055;
+ updateCameraLook();
+ const activeId=side<0?'outsideLeftDoorViewBtn':'outsideRightDoorViewBtn';
+ ['outsideLeftDoorViewBtn','outsideRightDoorViewBtn','outsideHighViewBtn'].forEach(id=>{
+  const button=document.getElementById(id);
+  if(button){const active=id===activeId;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
+ });
+}
+document.getElementById('outsideLeftDoorViewBtn').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();setSidePalaceDoorView(-1);
+});
+document.getElementById('outsideRightDoorViewBtn').addEventListener('click',e=>{
+ e.preventDefault();e.stopPropagation();setSidePalaceDoorView(1);
 });
 function setPalaceFrontView(){
  // Dedicated exterior preset: centered in front of the expanded left/center/right palace facade.
