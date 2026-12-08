@@ -4620,16 +4620,18 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     // Restore the dark rectangular architectural frames on the VIP inner wall.
     // These are solid decorative panels, not CSS3D record sleeves.
     const inward=x<0?1:-1;
+    const frameX=x<0?cx-8.18:cx+8.72;
     for(let z=7;z<=32;z+=5){
      const frame=new THREE.Mesh(new THREE.BoxGeometry(.09,5.4,2.7),darkWood);
-     frame.position.set(cx+x*.975+inward*.10,3.7,z);g.add(frame);
+     frame.position.set(frameX,3.7,z);g.add(frame);
+     const trimX=frameX+inward*.07;
      const topTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
-     topTrim.position.set(cx+x*.965+inward*.13,6.45,z);g.add(topTrim);
+     topTrim.position.set(trimX,6.45,z);g.add(topTrim);
      const bottomTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
-     bottomTrim.position.set(cx+x*.965+inward*.13,.95,z);g.add(bottomTrim);
+     bottomTrim.position.set(trimX,.95,z);g.add(bottomTrim);
      for(const dz of [-1.35,1.35]){
       const sideTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,5.55,.09),brass);
-      sideTrim.position.set(cx+x*.965+inward*.13,3.7,z+dz);g.add(sideTrim);
+      sideTrim.position.set(trimX,3.7,z+dz);g.add(sideTrim);
      }
     }
    }
