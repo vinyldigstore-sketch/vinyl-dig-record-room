@@ -4687,6 +4687,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  function enterSideRoom(side){
   activeSideRoom=side;
   sideRoomGroups.forEach(item=>item.group.visible=item.side===side);
+  // Hide only the three interior navigation tabs while inside either side annex.
+  document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=true;});
   setOutdoorVisible(false);
   // CSS3D artwork in the main lounge ignores WebGL wall occlusion.
   // Switch its room ownership off while inside either annex, preventing gallery records from bleeding through VIP walls.
@@ -4700,6 +4702,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   const side=activeSideRoom;activeSideRoom=0;
   sideRoomGroups.forEach(item=>item.group.visible=false);
   sidePalaceDoors[side<0?0:1].open=false;
+  // Restore the three interior tabs when returning to the OUTSIDE palace area / main lounge.
+  document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=false;});
   setOutdoorVisible(true);
   applyCSS3DRoomVisibility('lounge');
   camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
