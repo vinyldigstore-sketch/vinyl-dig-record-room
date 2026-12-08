@@ -4671,6 +4671,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   activeSideRoom=side;
   sideRoomGroups.forEach(item=>item.group.visible=item.side===side);
   setOutdoorVisible(false);
+  // CSS3D artwork in the main lounge ignores WebGL wall occlusion.
+  // Switch its room ownership off while inside either annex, preventing gallery records from bleeding through VIP walls.
+  applyCSS3DRoomVisibility(side<0?'side-gallery':'side-vip');
   camera.position.set(side*36.5,2.8,31.2);yaw=0;pitch=-.035;
   outsideModeBtn.textContent='↩ RETURN OUTSIDE';
   outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
@@ -4681,6 +4684,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   sideRoomGroups.forEach(item=>item.group.visible=false);
   sidePalaceDoors[side<0?0:1].open=false;
   setOutdoorVisible(true);
+  applyCSS3DRoomVisibility('lounge');
   camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
   outsideModeBtn.textContent='⌖ PALACE VIEW';
   outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
