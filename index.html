@@ -4610,10 +4610,19 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // Tall paneled side walls and a softly illuminated end wall.
   for(const x of [-9,9]){
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
-   for(let z=7;z<=32;z+=5){
-    const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.4,2.7),darkWood);panel.position.set(cx+x*.975,3.7,z);g.add(panel);
-    const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.9),brass);trim.position.set(cx+x*.965,6.45,z);g.add(trim);
+   // Decorative wall panels belong only to the gallery. Keep VIP walls visually sealed
+   // so record displays from the neighboring gallery cannot show through.
+   if(side<0){
+    for(let z=7;z<=32;z+=5){
+     const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.4,2.7),darkWood);panel.position.set(cx+x*.975,3.7,z);g.add(panel);
+     const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.9),brass);trim.position.set(cx+x*.965,6.45,z);g.add(trim);
+    }
    }
+  }
+  // VIP inner-left privacy wall: opaque continuous stone surface, no gallery shelving or display panels.
+  if(side>0){
+   const privacyWall=new THREE.Mesh(new THREE.BoxGeometry(.42,8.45,30.2),stone);
+   privacyWall.position.set(cx-8.48,4.08,19.8);g.add(privacyWall);
   }
   const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
   const ceiling=new THREE.Mesh(new THREE.BoxGeometry(18,.3,30),darkWood);ceiling.position.set(cx,8.35,19.8);g.add(ceiling);
