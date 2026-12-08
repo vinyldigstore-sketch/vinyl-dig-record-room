@@ -1914,72 +1914,77 @@ function extPlane(parent,w,h,x,y,z,mat){
  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
 }
 
- // MARBLE FORECOURT — OUTER PALACE: matching ceremonial stone aprons in front of both new pavilions.
- // Two mirrored marble courts sit directly before the new side-palace entrances and join the existing forecourt.
- const marbleCanvas=document.createElement('canvas');
- marbleCanvas.width=marbleCanvas.height=512;
- const marbleCtx=marbleCanvas.getContext('2d');
- const marbleBase=marbleCtx.createLinearGradient(0,0,512,512);
- marbleBase.addColorStop(0,'#f0e9dc');
- marbleBase.addColorStop(.48,'#e4dccd');
- marbleBase.addColorStop(1,'#f5efe5');
- marbleCtx.fillStyle=marbleBase;marbleCtx.fillRect(0,0,512,512);
- // Soft, branching grey-beige mineral veins; low contrast keeps the surface elegant.
- const marbleVeins=[
+
+ // MARBLE FORECOURT — OUTER PALACE: visible mirrored marble courts attached to the palace coordinate system.
+ // The palace group is translated and Z-flipped; using its local coordinates keeps the marble aligned with the new pavilions.
+ // Unique identifiers avoid collisions with the separate rooftop marble material.
+ const outerPalaceMarbleCanvas=document.createElement('canvas');
+ outerPalaceMarbleCanvas.width=outerPalaceMarbleCanvas.height=512;
+ const outerPalaceMarbleCtx=outerPalaceMarbleCanvas.getContext('2d');
+ const outerPalaceMarbleBase=outerPalaceMarbleCtx.createLinearGradient(0,0,512,512);
+ outerPalaceMarbleBase.addColorStop(0,'#f0e9dc');
+ outerPalaceMarbleBase.addColorStop(.48,'#e4dccd');
+ outerPalaceMarbleBase.addColorStop(1,'#f5efe5');
+ outerPalaceMarbleCtx.fillStyle=outerPalaceMarbleBase;
+ outerPalaceMarbleCtx.fillRect(0,0,512,512);
+ const outerPalaceMarbleVeins=[
   [[-20,95],[110,55],[160,160],[330,120],[545,185]],
   [[-30,300],[120,245],[205,330],[355,270],[540,345]],
   [[45,-20],[90,95],[45,190],[125,280],[95,540]],
   [[360,-20],[315,100],[390,185],[335,305],[420,540]],
   [[-10,430],[120,385],[190,420],[285,390],[520,450]]
  ];
- for(let i=0;i<marbleVeins.length;i++){
-  const pts=marbleVeins[i];
-  marbleCtx.beginPath();marbleCtx.moveTo(pts[0][0],pts[0][1]);
-  marbleCtx.bezierCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1],pts[3][0],pts[3][1]);
-  marbleCtx.quadraticCurveTo(pts[3][0]+42,pts[3][1]-18,pts[4][0],pts[4][1]);
-  marbleCtx.strokeStyle=i%2===0?'rgba(126,119,108,.19)':'rgba(183,157,123,.16)';
-  marbleCtx.lineWidth=i%2===0?2.0:1.2;marbleCtx.stroke();
-  marbleCtx.beginPath();marbleCtx.moveTo(pts[2][0],pts[2][1]);
-  marbleCtx.quadraticCurveTo(pts[2][0]+28,pts[2][1]+22,pts[3][0]+18,pts[3][1]+30);
-  marbleCtx.strokeStyle='rgba(255,255,255,.42)';marbleCtx.lineWidth=1.1;marbleCtx.stroke();
+ for(let i=0;i<outerPalaceMarbleVeins.length;i++){
+  const pts=outerPalaceMarbleVeins[i];
+  outerPalaceMarbleCtx.beginPath();
+  outerPalaceMarbleCtx.moveTo(pts[0][0],pts[0][1]);
+  outerPalaceMarbleCtx.bezierCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1],pts[3][0],pts[3][1]);
+  outerPalaceMarbleCtx.quadraticCurveTo(pts[3][0]+42,pts[3][1]-18,pts[4][0],pts[4][1]);
+  outerPalaceMarbleCtx.strokeStyle=i%2===0?'rgba(126,119,108,.19)':'rgba(183,157,123,.16)';
+  outerPalaceMarbleCtx.lineWidth=i%2===0?2.0:1.2;
+  outerPalaceMarbleCtx.stroke();
+  outerPalaceMarbleCtx.beginPath();
+  outerPalaceMarbleCtx.moveTo(pts[2][0],pts[2][1]);
+  outerPalaceMarbleCtx.quadraticCurveTo(pts[2][0]+28,pts[2][1]+22,pts[3][0]+18,pts[3][1]+30);
+  outerPalaceMarbleCtx.strokeStyle='rgba(255,255,255,.42)';
+  outerPalaceMarbleCtx.lineWidth=1.1;
+  outerPalaceMarbleCtx.stroke();
  }
- const marbleTexture=new THREE.CanvasTexture(marbleCanvas);
- marbleTexture.colorSpace=THREE.SRGBColorSpace;
- marbleTexture.wrapS=THREE.RepeatWrapping;marbleTexture.wrapT=THREE.RepeatWrapping;
- marbleTexture.repeat.set(2.2,1.35);
- marbleTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const palaceMarble=new THREE.MeshStandardMaterial({map:marbleTexture,color:0xffffff,roughness:.34,metalness:.035});
- const marbleJoint=extMaterial(0xbeb4a4,.78,.04);
- const marbleGold=extMaterial(0xb18a55,.30,.58);
- const marbleInset=extMaterial(0xd7c9b5,.52,.12);
+ const outerPalaceMarbleTexture=new THREE.CanvasTexture(outerPalaceMarbleCanvas);
+ outerPalaceMarbleTexture.colorSpace=THREE.SRGBColorSpace;
+ outerPalaceMarbleTexture.wrapS=THREE.RepeatWrapping;
+ outerPalaceMarbleTexture.wrapT=THREE.RepeatWrapping;
+ outerPalaceMarbleTexture.repeat.set(2.2,1.35);
+ outerPalaceMarbleTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ const outerPalaceMarbleMaterial=new THREE.MeshStandardMaterial({map:outerPalaceMarbleTexture,color:0xffffff,roughness:.34,metalness:.035,side:THREE.DoubleSide});
+ const outerPalaceMarbleJoint=extMaterial(0xbeb4a4,.78,.04);
+ const outerPalaceMarbleGold=extMaterial(0xb18a55,.30,.58);
+ const outerPalaceMarbleInset=extMaterial(0xd7c9b5,.52,.12);
  for(const side of [-1,1]){
   const cx=side*36.5;
-  // Broad 23m x 13.5m forecourt, centered on each new palace entrance.
-  extPlane(outdoorGroup,23.0,13.5,cx,-.157,41.65,palaceMarble);
-  // A short connector closes the gap to the existing central forecourt without covering its main roadway.
-  extPlane(outdoorGroup,4.9,13.5,side*22.55,-.155,41.65,palaceMarble);
-  // Fine perimeter inlay and a stepped pale-stone border.
+  // 26.5m x 16m marble forecourt in front of each new pavilion; local z=60.3 maps to world z=42.0.
+  extPlane(palace,26.5,16.0,cx,-.12,60.3,outerPalaceMarbleMaterial);
+  // Connect to the central forecourt while preserving the main central roadway.
+  extPlane(palace,5.2,16.0,side*22.1,-.118,60.3,outerPalaceMarbleMaterial);
   for(const edge of [-1,1]){
-   extBox(outdoorGroup,.095,.025,13.35,cx+edge*11.38,-.135,41.65,marbleGold);
-   extBox(outdoorGroup,.045,.018,13.15,cx+edge*11.20,-.132,41.65,marbleInset);
+   extBox(palace,.095,.025,15.85,cx+edge*13.12,-.098,60.3,outerPalaceMarbleGold);
+   extBox(palace,.045,.018,15.65,cx+edge*12.92,-.095,60.3,outerPalaceMarbleInset);
   }
-  for(const z of [34.98,48.32]){
-   extBox(outdoorGroup,22.8,.025,.095,cx,-.135,z,marbleGold);
-   extBox(outdoorGroup,22.5,.018,.045,cx,-.132,z+(z<40? .15:-.15),marbleInset);
+  for(const z of [52.35,68.25]){
+   extBox(palace,26.3,.025,.095,cx,-.098,z,outerPalaceMarbleGold);
+   extBox(palace,26.0,.018,.045,cx,-.095,z+(z<60? .15:-.15),outerPalaceMarbleInset);
   }
-  // Large-format stone joints: restrained 2.25m modules rather than a busy small-tile grid.
-  for(let n=1;n<10;n++){
-   const x=cx-11.5+n*2.3;
-   extBox(outdoorGroup,.018,.009,13.25,x,-.145,41.65,marbleJoint);
+  for(let n=1;n<12;n++){
+   const x=cx-13.25+n*(26.5/12);
+   extBox(palace,.018,.009,15.75,x,-.108,60.3,outerPalaceMarbleJoint);
   }
-  for(let n=1;n<6;n++){
-   const z=34.9+n*2.25;
-   extBox(outdoorGroup,22.85,.009,.018,cx,-.145,z,marbleJoint);
+  for(let n=1;n<8;n++){
+   const z=52.3+n*2.0;
+   extBox(palace,26.35,.009,.018,cx,-.108,z,outerPalaceMarbleJoint);
   }
-  // Small brass corner studs finish the border without distracting from the palace.
-  for(const dx of [-11.15,11.15]){
-   for(const dz of [-6.48,6.48]){
-    extCylinder(outdoorGroup,.055,.055,.025,16,cx+dx,-.119,41.65+dz,marbleGold);
+  for(const dx of [-12.9,12.9]){
+   for(const dz of [-7.7,7.7]){
+    extCylinder(palace,.055,.055,.025,16,cx+dx,-.082,60.3+dz,outerPalaceMarbleGold);
    }
   }
  }
