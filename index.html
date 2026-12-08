@@ -4610,12 +4610,27 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // Tall paneled side walls and a softly illuminated end wall.
   for(const x of [-9,9]){
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
-   // Decorative wall panels belong only to the gallery. Keep VIP walls visually sealed
-   // so record displays from the neighboring gallery cannot show through.
+   // Decorative framed wall panels: keep the VIP finish, but do not expose gallery artwork.
    if(side<0){
     for(let z=7;z<=32;z+=5){
      const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.4,2.7),darkWood);panel.position.set(cx+x*.975,3.7,z);g.add(panel);
      const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.9),brass);trim.position.set(cx+x*.965,6.45,z);g.add(trim);
+    }
+   }else{
+    // Restore the dark rectangular architectural frames on the VIP inner wall.
+    // These are solid decorative panels, not CSS3D record sleeves.
+    const inward=x<0?1:-1;
+    for(let z=7;z<=32;z+=5){
+     const frame=new THREE.Mesh(new THREE.BoxGeometry(.09,5.4,2.7),darkWood);
+     frame.position.set(cx+x*.975+inward*.10,3.7,z);g.add(frame);
+     const topTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
+     topTrim.position.set(cx+x*.965+inward*.13,6.45,z);g.add(topTrim);
+     const bottomTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
+     bottomTrim.position.set(cx+x*.965+inward*.13,.95,z);g.add(bottomTrim);
+     for(const dz of [-1.35,1.35]){
+      const sideTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,5.55,.09),brass);
+      sideTrim.position.set(cx+x*.965+inward*.13,3.7,z+dz);g.add(sideTrim);
+     }
     }
    }
   }
