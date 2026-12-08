@@ -4681,7 +4681,8 @@ function applyPalaceArchitecturalLighting(mode){
  roof.emissiveIntensity=night?.92:evening?.62:morning?.22:.10;
  roofL.emissiveIntensity=night?.78:evening?.52:morning?.18:.08;
 }
-function applyRooftopTimeOfDay(mode){\n applyPalaceArchitecturalLighting(mode);
+function applyRooftopTimeOfDay(mode){
+ applyPalaceArchitecturalLighting(mode);
  const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
  currentTimeOfDay=mode;
  timeOfDayButtons.forEach(button=>button.classList.toggle('active',button.dataset.time===mode));
@@ -4697,7 +4698,8 @@ function applyRooftopTimeOfDay(mode){\n applyPalaceArchitecturalLighting(mode);
  roofNeon.emissiveIntensity=mode==='DAY'?.45:mode==='MORNING'?.8:mode==='EVENING'?1.6:2.2;
  roofGold.emissiveIntensity=mode==='DAY'?.08:mode==='MORNING'?.18:mode==='EVENING'?.3:.42;
 }
-function applyTimeOfDay(mode){\n applyPalaceArchitecturalLighting(mode);
+function applyTimeOfDay(mode){
+ applyPalaceArchitecturalLighting(mode);
  const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
  setMonacoFacadeFill(mode);
  currentTimeOfDay=mode;
