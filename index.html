@@ -4654,7 +4654,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   activeSideRoom=side;
   sideRoomGroups.forEach(item=>item.group.visible=item.side===side);
   setOutdoorVisible(false);
-  camera.position.set(side*36.5,2.8,31.2);yaw=Math.PI;pitch=-.035;
+  camera.position.set(side*36.5,2.8,31.2);yaw=0;pitch=-.035;
   outsideModeBtn.textContent='↩ RETURN OUTSIDE';
   outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
   updateCameraLook();
