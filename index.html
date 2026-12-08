@@ -4275,9 +4275,10 @@ for(const side of [-1,1]){
  b(13.0,.22,2.0,cx,12.18,68,gold);
  b(12.9,.28,1.95,cx,12.42,68,stL);
  b(12.75,.34,2.08,cx,12.76,68,roof);
- // Five evenly spaced arched bays on each floor, matching the existing facade.
- for(let j=0;j<5;j++){
-  const wx=cx+(j-2)*2.25;
+ // Seven evenly spaced arched bays on each floor, filling the transition from the original palace facade into each extended side wing.
+ // The two inner bays close the previously blank wall sections; all use the palace's original archWin construction.
+ for(let j=0;j<7;j++){
+  const wx=cx+(j-3)*2.05;
   archWin(wx,3.18,1.05,2.65,66.88,true);
   archWin(wx,7.18,.96,2.12,66.86,true);
  }
