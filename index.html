@@ -4589,6 +4589,87 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
   }
  }
+ // TWO WALK-IN SIDE ROOMS — left vinyl gallery and right VIP lounge.
+ const sideRoomGroups=[];
+ let activeSideRoom=0; // -1 gallery, +1 VIP, 0 outside
+ function buildSideRoom(side){
+  const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
+  const stone=new THREE.MeshStandardMaterial({color:0xdbc7a7,roughness:.55});
+  const darkWood=new THREE.MeshStandardMaterial({color:0x281812,roughness:.34});
+  const brass=new THREE.MeshStandardMaterial({color:0xc49a5b,metalness:.72,roughness:.25,emissive:0x3a2209,emissiveIntensity:.16});
+  const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),stone);floor.position.set(cx,-.16,19.8);g.add(floor);
+  // Tall paneled side walls and a softly illuminated end wall.
+  for(const x of [-9,9]){
+   const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
+   for(let z=7;z<=32;z+=5){
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.4,2.7),darkWood);panel.position.set(cx+x*.975,3.7,z);g.add(panel);
+    const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.9),brass);trim.position.set(cx+x*.965,6.45,z);g.add(trim);
+   }
+  }
+  const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
+  const ceiling=new THREE.Mesh(new THREE.BoxGeometry(18,.3,30),darkWood);ceiling.position.set(cx,8.35,19.8);g.add(ceiling);
+  // Repeating gold ribs and warm ceiling lights.
+  for(let z=7;z<=32;z+=5){
+   const rib=new THREE.Mesh(new THREE.BoxGeometry(18,.16,.20),brass);rib.position.set(cx,8.12,z);g.add(rib);
+   const lamp=new THREE.PointLight(0xffc77d,side<0?1.0:1.35,13,2);lamp.position.set(cx,7.3,z);g.add(lamp);
+  }
+  if(side<0){
+   // VINYL GALLERY: deep walnut record cabinets and visible album sleeves on both walls.
+   for(const x of [-7.75,7.75]){
+    for(let z=8;z<=29;z+=3.5){
+     const cabinet=new THREE.Mesh(new THREE.BoxGeometry(.9,2.7,3.0),darkWood);cabinet.position.set(cx+x,1.35,z);g.add(cabinet);
+     for(let n=0;n<5;n++){
+      const sleeve=new THREE.Mesh(new THREE.BoxGeometry(.10,1.65,.48),new THREE.MeshStandardMaterial({color:[0x8c4935,0x345b58,0xb28a50,0x343d58,0x8a7358][n],roughness:.75}));
+      sleeve.position.set(cx+x*.985,2.0,z-1.0+n*.48);g.add(sleeve);
+     }
+    }
+   }
+   const island=new THREE.Mesh(new THREE.BoxGeometry(5.2,1.0,2.0),darkWood);island.position.set(cx,0.55,18);g.add(island);
+   for(let n=0;n<8;n++){
+    const sleeve=new THREE.Mesh(new THREE.BoxGeometry(.38,1.05,.055),new THREE.MeshStandardMaterial({color:[0x9a593b,0x456b62,0xc29a5a,0x394b69][n%4]}));
+    sleeve.position.set(cx-1.8+n*.5,1.25,17.35);g.add(sleeve);
+   }
+   const sign=new THREE.Mesh(new THREE.BoxGeometry(5.2,.65,.12),darkWood);sign.position.set(cx,6.7,5.22);g.add(sign);
+   const glow=new THREE.PointLight(0xffbd70,1.5,8);glow.position.set(cx,6.5,6.2);g.add(glow);
+  }else{
+   // VIP LOUNGE: paired velvet sofas, marble cocktail tables and a private listening bar.
+   for(const x of [-5.2,5.2]){
+    const sofa=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.0,1.55),velvet);sofa.position.set(cx+x,.62,17);g.add(sofa);
+    const back=new THREE.Mesh(new THREE.BoxGeometry(3.8,1.35,.42),velvet);back.position.set(cx+x,1.35,17.65);g.add(back);
+    for(const dx of [-1.25,1.25]){const arm=new THREE.Mesh(new THREE.BoxGeometry(.48,1.15,1.6),darkWood);arm.position.set(cx+x+dx,1.0,17);g.add(arm);}
+   }
+   const table=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.55,.22,48),brass);table.position.set(cx,.72,17);g.add(table);
+   const top=new THREE.Mesh(new THREE.CylinderGeometry(1.38,1.38,.10,48),stone);top.position.set(cx,.88,17);g.add(top);
+   const bar=new THREE.Mesh(new THREE.BoxGeometry(7,.95,1.1),darkWood);bar.position.set(cx,1.0,7.5);g.add(bar);
+   const barTop=new THREE.Mesh(new THREE.BoxGeometry(7.2,.14,1.25),brass);barTop.position.set(cx,1.55,7.5);g.add(barTop);
+   for(let x=-2.5;x<=2.5;x+=1.25){const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.75,12),new THREE.MeshStandardMaterial({color:0x557b62,metalness:.12,roughness:.25}));bottle.position.set(cx+x,2.0,7.5);g.add(bottle);}
+  }
+  // Center aisle stays clear from the doorway to the far end for walk-in navigation.
+  sideRoomGroups.push({side,group:g});
+  return g;
+ }
+ buildSideRoom(-1);buildSideRoom(1);
+ function enterSideRoom(side){
+  activeSideRoom=side;
+  sideRoomGroups.forEach(item=>item.group.visible=item.side===side);
+  setOutdoorVisible(false);
+  camera.position.set(side*36.5,2.8,31.2);yaw=Math.PI;pitch=-.035;
+  outsideModeBtn.textContent='↩ RETURN OUTSIDE';
+  outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
+  updateCameraLook();
+ }
+ function leaveSideRoom(){
+  const side=activeSideRoom;activeSideRoom=0;
+  sideRoomGroups.forEach(item=>item.group.visible=false);
+  sidePalaceDoors[side<0?0:1].open=false;
+  setOutdoorVisible(true);
+  camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
+  outsideModeBtn.textContent='⌖ PALACE VIEW';
+  outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
+  updateCameraLook();
+ }
+
  // PALACE ARCHITECTURAL POLISH — refine both outer pavilions with depth and ceremonial detail.
  // Keep the central palace tallest and preserve all existing building footprints and camera presets.
  for(const side of [-1,1]){
@@ -4832,6 +4913,7 @@ function setPalaceFrontView(){
 }
 outsideModeBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
+ if(activeSideRoom!==0){leaveSideRoom();return;}
  if(outdoorVisible){setPalaceFrontView();return;}
  toggleOutdoorMode();
 });
@@ -5015,8 +5097,10 @@ canvas.addEventListener('pointerup',e=>{
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false).length){
    const hit=entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false)[0].object;
-   const doorIndex=hit.userData.sidePalaceDoor<0?0:1;
-   sidePalaceDoors[doorIndex].open=!sidePalaceDoors[doorIndex].open;
+   const side=hit.userData.sidePalaceDoor;
+   const doorIndex=side<0?0:1;
+   sidePalaceDoors[doorIndex].open=true;
+   enterSideRoom(side);
   }
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
@@ -5054,8 +5138,13 @@ function updateMovement(){
   const speed=.105;
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
-  camera.position.x=Math.max(-9.1,Math.min(9.1,camera.position.x+(fx*forward+rx*strafe)*speed));
-  camera.position.z=Math.max(onRoof? -22.5 : -1.15,Math.min(onRoof? 34.0 : 282.0,camera.position.z+(fz*forward+rz*strafe)*speed))
+  const sideBounds=activeSideRoom!==0;
+  const xMin=sideBounds?activeSideRoom*36.5-7.8:-9.1;
+  const xMax=sideBounds?activeSideRoom*36.5+7.8:9.1;
+  camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
+  const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
+  const zMax=sideBounds?33:(onRoof?34.0:282.0);
+  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed))
  }
 }
 function updateCameraLook(){
