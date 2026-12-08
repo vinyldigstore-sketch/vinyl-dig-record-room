@@ -1913,6 +1913,76 @@ function extPlane(parent,w,h,x,y,z,mat){
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
  mesh.rotation.x=-Math.PI/2;mesh.position.set(x,y,z);parent.add(mesh);return mesh;
 }
+
+ // MARBLE FORECOURT — OUTER PALACE: matching ceremonial stone aprons in front of both new pavilions.
+ // Two mirrored marble courts sit directly before the new side-palace entrances and join the existing forecourt.
+ const marbleCanvas=document.createElement('canvas');
+ marbleCanvas.width=marbleCanvas.height=512;
+ const marbleCtx=marbleCanvas.getContext('2d');
+ const marbleBase=marbleCtx.createLinearGradient(0,0,512,512);
+ marbleBase.addColorStop(0,'#f0e9dc');
+ marbleBase.addColorStop(.48,'#e4dccd');
+ marbleBase.addColorStop(1,'#f5efe5');
+ marbleCtx.fillStyle=marbleBase;marbleCtx.fillRect(0,0,512,512);
+ // Soft, branching grey-beige mineral veins; low contrast keeps the surface elegant.
+ const marbleVeins=[
+  [[-20,95],[110,55],[160,160],[330,120],[545,185]],
+  [[-30,300],[120,245],[205,330],[355,270],[540,345]],
+  [[45,-20],[90,95],[45,190],[125,280],[95,540]],
+  [[360,-20],[315,100],[390,185],[335,305],[420,540]],
+  [[-10,430],[120,385],[190,420],[285,390],[520,450]]
+ ];
+ for(let i=0;i<marbleVeins.length;i++){
+  const pts=marbleVeins[i];
+  marbleCtx.beginPath();marbleCtx.moveTo(pts[0][0],pts[0][1]);
+  marbleCtx.bezierCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1],pts[3][0],pts[3][1]);
+  marbleCtx.quadraticCurveTo(pts[3][0]+42,pts[3][1]-18,pts[4][0],pts[4][1]);
+  marbleCtx.strokeStyle=i%2===0?'rgba(126,119,108,.19)':'rgba(183,157,123,.16)';
+  marbleCtx.lineWidth=i%2===0?2.0:1.2;marbleCtx.stroke();
+  marbleCtx.beginPath();marbleCtx.moveTo(pts[2][0],pts[2][1]);
+  marbleCtx.quadraticCurveTo(pts[2][0]+28,pts[2][1]+22,pts[3][0]+18,pts[3][1]+30);
+  marbleCtx.strokeStyle='rgba(255,255,255,.42)';marbleCtx.lineWidth=1.1;marbleCtx.stroke();
+ }
+ const marbleTexture=new THREE.CanvasTexture(marbleCanvas);
+ marbleTexture.colorSpace=THREE.SRGBColorSpace;
+ marbleTexture.wrapS=THREE.RepeatWrapping;marbleTexture.wrapT=THREE.RepeatWrapping;
+ marbleTexture.repeat.set(2.2,1.35);
+ marbleTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ const palaceMarble=new THREE.MeshStandardMaterial({map:marbleTexture,color:0xffffff,roughness:.34,metalness:.035});
+ const marbleJoint=extMaterial(0xbeb4a4,.78,.04);
+ const marbleGold=extMaterial(0xb18a55,.30,.58);
+ const marbleInset=extMaterial(0xd7c9b5,.52,.12);
+ for(const side of [-1,1]){
+  const cx=side*36.5;
+  // Broad 23m x 13.5m forecourt, centered on each new palace entrance.
+  extPlane(outdoorGroup,23.0,13.5,cx,-.157,41.65,palaceMarble);
+  // A short connector closes the gap to the existing central forecourt without covering its main roadway.
+  extPlane(outdoorGroup,4.9,13.5,side*22.55,-.155,41.65,palaceMarble);
+  // Fine perimeter inlay and a stepped pale-stone border.
+  for(const edge of [-1,1]){
+   extBox(outdoorGroup,.095,.025,13.35,cx+edge*11.38,-.135,41.65,marbleGold);
+   extBox(outdoorGroup,.045,.018,13.15,cx+edge*11.20,-.132,41.65,marbleInset);
+  }
+  for(const z of [34.98,48.32]){
+   extBox(outdoorGroup,22.8,.025,.095,cx,-.135,z,marbleGold);
+   extBox(outdoorGroup,22.5,.018,.045,cx,-.132,z+(z<40? .15:-.15),marbleInset);
+  }
+  // Large-format stone joints: restrained 2.25m modules rather than a busy small-tile grid.
+  for(let n=1;n<10;n++){
+   const x=cx-11.5+n*2.3;
+   extBox(outdoorGroup,.018,.009,13.25,x,-.145,41.65,marbleJoint);
+  }
+  for(let n=1;n<6;n++){
+   const z=34.9+n*2.25;
+   extBox(outdoorGroup,22.85,.009,.018,cx,-.145,z,marbleJoint);
+  }
+  // Small brass corner studs finish the border without distracting from the palace.
+  for(const dx of [-11.15,11.15]){
+   for(const dz of [-6.48,6.48]){
+    extCylinder(outdoorGroup,.055,.055,.025,16,cx+dx,-.119,41.65+dz,marbleGold);
+   }
+  }
+ }
 // Extend the outdoor floor 10m to both sides while keeping the existing scene centered.
 extPlane(outdoorGroup,41.5,29.5,0,-.205,51.0,extAsphalt);
 extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
