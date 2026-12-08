@@ -4594,7 +4594,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  for(const side of [-1,1]){
   const cx=side*36.5;
   // A projecting four-column entrance porch gives each pavilion a clear architectural focal point.
-  for(const dx of [-1.52,-.52,.52,1.52]){
+  // Keep the full double-door opening clear: support the portico only at its outer flanks.
+  // The previous four-column layout placed two columns directly in front of the door leaves.
+  for(const dx of [-2.65,2.65]){
    column(cx+dx,.22,4.45,65.62,.19);
   }
   b(4.55,.42,.92,cx,4.72,65.62,stL);
