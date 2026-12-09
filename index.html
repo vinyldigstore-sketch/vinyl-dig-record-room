@@ -4338,6 +4338,13 @@ const musicSets={
   ['CITY POP','JAPANESE 70s–90s','EAc70qZ02nI'],
   ['DEEP HOUSE','MARKUS HOMM · LIVE VINYL SET','2-i-beFKSrA']
  ]},
+ gallery:{heading:'SELECT YOUR GALLERY MUSIC',genres:[
+  ['OPERA ARIAS · INSTRUMENTAL','HALIDONMUSIC · ORCHESTRAL ARIAS','3c29aA8kPzM'],
+  ['GREAT OPERA OVERTURES','HALIDONMUSIC · HANDEL, MOZART, ROSSINI','OKY2QouY2Ww'],
+  ['ITALIAN OPERA CLASSICS','HALIDONMUSIC · PUCCINI & VERDI','Bn5ZnPz29ck'],
+  ['OPERA ARIAS & CHORUSES','HALIDONMUSIC · VOCAL HIGHLIGHTS','CBJpkXxpvLU'],
+  ['OPERA CLASSICS','CORDLESS MUSIC · ICONIC ARIAS','swxBQ1NCf7A']
+ ]},
  rooftop:{heading:'SELECT YOUR ROOFTOP SOUND',genres:[
   ['CITY ROOFTOP JAZZ','NIGHT SAX · SKYLINE LOUNGE','2rXEatVi4Z0'],
   ['SUNSET DEEP HOUSE','ROOFTOP SESSION · MELODIC HOUSE','3sudwvSzxqk'],
@@ -4348,6 +4355,8 @@ const musicSets={
 };
 function renderMusicMenu(room){
  activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;musicGenreList.innerHTML='';
+ if(room==='gallery'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='GALLERY MUSIC';loungeMusicButton.setAttribute('aria-label','ギャラリーミュージック選曲メニューを開く');}
+ else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
  set.genres.forEach((genre,index)=>{
   const button=document.createElement('button');button.type='button';button.className='lounge-genre';button.dataset.video=genre[2];button.dataset.title=genre[0];
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
@@ -4416,8 +4425,9 @@ if(window.YT&&window.YT.Player){
 }
 function startLoungeMusic(videoId,title){
  loungeMusicFrame.classList.add('open');
- loungeMusicLabel.textContent='LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
+ const galleryMode=activeMusicRoom==='gallery';
+ loungeMusicLabel.textContent=galleryMode?'GALLERY MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',galleryMode?'ギャラリーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent=title;
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';
@@ -4432,15 +4442,16 @@ function stopLoungeMusic(){
  if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
  setLoungePlaybackActive(false);
  loungeMusicFrame.classList.remove('open');
- loungeMusicLabel.textContent='LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label','ラウンジミュージック選曲メニューを開く');
+ loungeMusicLabel.textContent=activeSideRoom===-1?'GALLERY MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',activeSideRoom===-1?'ギャラリーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent='';
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.remove('active'));
  loungePlayerVisibility.textContent='PLAYER HIDE';
 }
 loungeMusicButton.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(!loungeMusicMenu.hidden&&activeMusicRoom==='lounge'){loungeMusicMenu.hidden=true;return;}openMusicMenu('lounge');
+ const targetRoom=activeSideRoom===-1?'gallery':'lounge';
+ if(!loungeMusicMenu.hidden&&activeMusicRoom===targetRoom){loungeMusicMenu.hidden=true;return;}openMusicMenu(targetRoom);
 });
 rooftopMusicTab.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
@@ -5058,7 +5069,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   updateCameraLook();
  }
  function leaveSideRoom(){
-  const side=activeSideRoom;activeSideRoom=0;
+  const side=activeSideRoom;
+  if(side===-1&&activeMusicRoom==='gallery')stopLoungeMusic();
+  activeSideRoom=0;
   sideRoomGroups.forEach(item=>item.group.visible=false);
   sidePalaceDoors[side<0?0:1].open=false;
   // Restore the three interior tabs when returning to the OUTSIDE palace area / main lounge.
