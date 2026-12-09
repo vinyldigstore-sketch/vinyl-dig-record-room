@@ -2001,8 +2001,8 @@ function extPlane(parent,w,h,x,y,z,mat){
   const cx=side*36.5;
   // 26.5m x 24m marble forecourt in front of each new pavilion; extended 8m toward the approach to fill the previously missing left/right floor areas. Local z=56.3 maps to world z=46.0.
   extPlane(palace,26.5,24.0,cx,-.12,56.3,outerPalaceMarbleMaterial);
-  // Keep the left-side connector; remove only the marked right-palace-side walkway strip.
-  if(side<0)extPlane(palace,5.2,24.0,side*22.1,-.118,56.3,outerPalaceMarbleMaterial);
+  // Connect to the central forecourt while preserving the main central roadway.
+  extPlane(palace,5.2,24.0,side*22.1,-.118,56.3,outerPalaceMarbleMaterial);
   for(const edge of [-1,1]){
    extBox(palace,.095,.025,23.85,cx+edge*13.12,-.098,56.3,outerPalaceMarbleGold);
    extBox(palace,.045,.018,23.65,cx+edge*12.92,-.095,56.3,outerPalaceMarbleInset);
