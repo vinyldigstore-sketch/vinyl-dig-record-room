@@ -4680,6 +4680,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  // TWO WALK-IN SIDE ROOMS — immersive art gallery on the left, VIP lounge on the right.
  const sideRoomGroups=[];
  const galleryArtObjects=[];
+ let galleryDiscoBall=null;
  let activeSideRoom=0; // -1 gallery, +1 VIP, 0 outside
  function animateGalleryArt(t){
   if(activeSideRoom!==-1)return;
@@ -4689,6 +4690,10 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     mat.uniforms.uScene.value=(t/24)%5;
    });
   });
+  if(galleryDiscoBall){
+   galleryDiscoBall.rotation.y=t*.12;
+   galleryDiscoBall.rotation.z=Math.sin(t*.18)*.025;
+  }
  }
  function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
@@ -4922,6 +4927,48 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     spot.target.position.set(cx+side*8.35,4.5,z);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
    });
+   // CENTRAL GALLERY INSTALLATION — a slowly turning, silver mirrored disco ball.
+   // Keep it above the clear central aisle so none of the four artworks is obscured.
+   galleryDiscoBall=new THREE.Group();
+   galleryDiscoBall.position.set(cx,6.55,19.8);
+   g.add(galleryDiscoBall);
+   const ceilingCanopy=new THREE.Mesh(
+    new THREE.CylinderGeometry(.34,.34,.10,32),
+    new THREE.MeshStandardMaterial({color:0x9d7a4c,metalness:.78,roughness:.24})
+   );
+   ceilingCanopy.position.set(cx,8.27,19.8);g.add(ceilingCanopy);
+   const hangingStem=new THREE.Mesh(
+    new THREE.CylinderGeometry(.018,.018,1.62,12),
+    new THREE.MeshStandardMaterial({color:0xb99a6a,metalness:.86,roughness:.22})
+   );
+   hangingStem.position.set(0,.86,0);galleryDiscoBall.add(hangingStem);
+   const ballMount=new THREE.Mesh(
+    new THREE.CylinderGeometry(.18,.22,.12,24),
+    new THREE.MeshStandardMaterial({color:0xb08b57,metalness:.86,roughness:.2})
+   );
+   ballMount.position.set(0,.02,0);galleryDiscoBall.add(ballMount);
+   const mirrorBall=new THREE.Mesh(
+    new THREE.SphereGeometry(.70,32,20),
+    new THREE.MeshStandardMaterial({color:0xdce2e8,metalness:.98,roughness:.13})
+   );
+   mirrorBall.position.set(0,-.28,0);galleryDiscoBall.add(mirrorBall);
+   // Fine square mirror facets catch the gallery spotlights without overwhelming the art.
+   const tileMaterialA=new THREE.MeshStandardMaterial({color:0xf0f2f4,metalness:1,roughness:.10});
+   const tileMaterialB=new THREE.MeshStandardMaterial({color:0xaebdca,metalness:1,roughness:.16});
+   const tileGeometry=new THREE.PlaneGeometry(.155,.155);
+   for(let lat=0;lat<7;lat++){
+    const phi=Math.PI*(.12+lat*.126);
+    for(let lon=0;lon<16;lon++){
+     const theta=(lon/16)*Math.PI*2;
+     const normal=new THREE.Vector3(Math.sin(phi)*Math.cos(theta),Math.cos(phi),Math.sin(phi)*Math.sin(theta));
+     const tile=new THREE.Mesh(tileGeometry,(lat+lon)%3===0?tileMaterialB:tileMaterialA);
+     tile.position.copy(normal).multiplyScalar(.706);
+     tile.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),normal);
+     galleryDiscoBall.add(tile);
+    }
+   }
+   const discoAccent=new THREE.PointLight(0xdce8ff,1.1,13,2);
+   discoAccent.position.set(cx,6.35,19.8);g.add(discoAccent);
    // Soft ambient projectors add colored spill to the room, not hard spotlight beams.
    const projectorLights=[
     new THREE.PointLight(0x31bfff,1.8,22,2),
