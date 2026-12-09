@@ -2071,6 +2071,36 @@ function extPlane(parent,w,h,x,y,z,mat){
     const glow=new THREE.PointLight(0xffc77d,.24,2.6,2);
     glow.position.set(x,1.72,edgeLocalZ-.22);palace.add(glow);
    }
+   // 90-degree return rails: continue from both ends of the front balustrade along the two side edges of the marble terrace.
+   // This closes the missing perpendicular direction while leaving the palace-facing opening accessible.
+   const returnStartZ=edgeLocalZ+.22;
+   const returnEndZ=68.05;
+   const returnLength=returnEndZ-returnStartZ;
+   const returnCenterZ=(returnStartZ+returnEndZ)/2;
+   for(const x of [leftX,rightX]){
+    extBox(palace,.34,.20,returnLength,x,.12,returnCenterZ,balustradeShadow);
+    extBox(palace,.39,.12,returnLength,x,.27,returnCenterZ,balustradeStone);
+    extBox(palace,.42,.18,returnLength,x,1.22,returnCenterZ,balustradeStone);
+    extBox(palace,.47,.055,returnLength+.18,x,1.34,returnCenterZ,balustradeGold);
+    const returnPostCount=6;
+    for(let i=0;i<returnPostCount;i++){
+     const z=returnStartZ+i*returnLength/(returnPostCount-1);
+     extBox(palace,.62,.22,.62,x,.22,z,balustradeStone);
+     extBox(palace,.48,.13,.48,x,.395,z,balustradeGold);
+     extCylinder(palace,.19,.23,.66,20,x,.79,z,balustradeStone);
+     extCylinder(palace,.25,.25,.12,20,x,1.18,z,balustradeStone);
+     extBox(palace,.42,.12,.42,x,1.30,z,balustradeGold);
+     const finial=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),balustradeStone);
+     finial.position.set(x,1.49,z);palace.add(finial);
+     const finialTip=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),balustradeGold);
+     finialTip.position.set(x,1.63,z);palace.add(finialTip);
+    }
+    for(let z=returnStartZ+.58;z<returnEndZ-.30;z+=.78){
+     extCylinder(palace,.075,.105,.66,12,x,.72,z,balustradeStone);
+     extCylinder(palace,.12,.12,.09,12,x,.43,z,balustradeStone);
+     extCylinder(palace,.12,.12,.09,12,x,1.01,z,balustradeStone);
+    }
+   }
   }
  }
 
