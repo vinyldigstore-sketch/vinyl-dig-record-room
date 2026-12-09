@@ -4790,10 +4790,13 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
       float ocean=sin((p.y*7.+sin(p.x*5.+t*.16)*1.4+fbm(p*2.)*2.-t*.3)*8.);
       luminous=pow(.5+.5*ocean,8.)*.85;
      }
-     float glow=pow(max(0.,1.-length(p)*.55),2.)*.22;
+     float glow=pow(max(0.,1.-length(p)*.55),2.)*.26;
+     float grain=hash(floor(uv*vec2(260.,150.)+t*2.));
+     float sparkle=pow(max(0.,sin((uv.x*91.+uv.y*63.)+t*.7+grain*6.)),28.)*step(.82,grain);
      vec3 color=mix(c0,c1,.42+.32*sin(t*.11+n*4.));
-     color=color*(.24+glow)+color*(luminous*.95);
-     color+=vec3(.12,.18,.28)*threads*.18;
+     color=color*(.27+glow)+color*(luminous*.92);
+     color+=vec3(.12,.18,.28)*threads*.14;
+     color+=vec3(.48,.66,.92)*sparkle*.22;
      return color;
     }
     void main(){
@@ -4810,6 +4813,28 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);mesh.position.set(pos[0],pos[1],pos[2]);mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.renderOrder=4;g.add(mesh);return mat;
    };
    const projectionMaterials=[];
+   // Refined museum architecture: discreet champagne-metal reveals and soft cove lighting.
+   // Details sit at the room edges so the six projection canvases remain unobstructed.
+   const champagne=new THREE.MeshStandardMaterial({color:0xb8a17b,metalness:.82,roughness:.24,emissive:0x332515,emissiveIntensity:.18});
+   const coveMat=new THREE.MeshBasicMaterial({color:0x83dfff,transparent:true,opacity:.48});
+   for(const x of [-8.62,8.62]){
+    for(const z of [5.65,33.95]){
+     const pilaster=new THREE.Mesh(new THREE.BoxGeometry(.075,8.0,.075),champagne);
+     pilaster.position.set(cx+x,4.12,z);g.add(pilaster);
+    }
+    const cove=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,28.0),coveMat);
+    cove.position.set(cx+x,8.03,19.8);g.add(cove);
+    const baseReveal=new THREE.Mesh(new THREE.BoxGeometry(.035,.045,28.0),champagne);
+    baseReveal.position.set(cx+x,.16,19.8);g.add(baseReveal);
+   }
+   for(const z of [5.65,33.95]){
+    const ceilingReveal=new THREE.Mesh(new THREE.BoxGeometry(17.1,.045,.055),champagne);
+    ceilingReveal.position.set(cx,8.03,z);g.add(ceilingReveal);
+   }
+   const entryGlow=new THREE.PointLight(0x8edfff,.85,14,2);
+   entryGlow.position.set(cx,5.8,32.2);g.add(entryGlow);
+   const floorGlow=new THREE.PointLight(0x7868d8,.55,13,2);
+   floorGlow.position.set(cx,1.0,18.5);g.add(floorGlow);
    // Left and right walls.
    projectionMaterials.push(makeProjection(29.5,8.1,[cx-8.79,4.1,19.8],[0,Math.PI/2,0]));
    projectionMaterials.push(makeProjection(29.5,8.1,[cx+8.79,4.1,19.8],[0,-Math.PI/2,0]));
