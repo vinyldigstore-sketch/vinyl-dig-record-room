@@ -4677,14 +4677,31 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
   }
  }
- // TWO WALK-IN SIDE ROOMS — left vinyl gallery and right VIP lounge.
+ // TWO WALK-IN SIDE ROOMS — immersive art gallery on the left, VIP lounge on the right.
  const sideRoomGroups=[];
+ const galleryArtObjects=[];
  let activeSideRoom=0; // -1 gallery, +1 VIP, 0 outside
+ function animateGalleryArt(t){
+  if(activeSideRoom!==-1)return;
+  galleryArtObjects.forEach((art,i)=>{
+   art.core.rotation.y=t*.18;
+   art.core.rotation.x=Math.sin(t*.22)*.10;
+   art.rings.forEach((ring,n)=>{
+    ring.rotation.x=art.baseRot[n][0]+Math.sin(t*.24+n)*.12;
+    ring.rotation.y=art.baseRot[n][1]+t*(n%2?.12:-.09);
+    ring.rotation.z=art.baseRot[n][2]+Math.cos(t*.2+n)*.08;
+   });
+   art.particles.rotation.y=t*.025;
+   art.particles.rotation.x=Math.sin(t*.12)*.035;
+   art.particles.material.opacity=.48+Math.sin(t*1.2+i)*.12;
+   art.beacon.intensity=1.2+Math.sin(t*1.5+i)*.35;
+  });
+ }
  function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
-  const stone=new THREE.MeshStandardMaterial({color:0xdbc7a7,roughness:.55});
-  const darkWood=new THREE.MeshStandardMaterial({color:0x281812,roughness:.34});
-  const brass=new THREE.MeshStandardMaterial({color:0xc49a5b,metalness:.72,roughness:.25,emissive:0x3a2209,emissiveIntensity:.16});
+  const stone=new THREE.MeshStandardMaterial({color:side<0?0xdce2e8:0xdbc7a7,roughness:side<0?.28:.55,metalness:side<0?.34:0});
+  const darkWood=new THREE.MeshStandardMaterial({color:side<0?0x202b38:0x281812,roughness:side<0?.24:.34,metalness:side<0?.28:0});
+  const brass=new THREE.MeshStandardMaterial({color:side<0?0x9db9cb:0xc49a5b,metalness:.72,roughness:.25,emissive:side<0?0x17364d:0x3a2209,emissiveIntensity:side<0?.42:.16});
   const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
   const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),stone);floor.position.set(cx,-.16,19.8);g.add(floor);
   // Tall paneled side walls and a softly illuminated end wall.
@@ -4692,9 +4709,13 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
    // Decorative framed wall panels: keep the VIP finish, but do not expose gallery artwork.
    if(side<0){
-    for(let z=7;z<=32;z+=5){
-     const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.4,2.7),darkWood);panel.position.set(cx+x*.975,3.7,z);g.add(panel);
-     const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,2.9),brass);trim.position.set(cx+x*.965,6.45,z);g.add(trim);
+    for(let z=8;z<=31;z+=7.5){
+     const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.8,4.5),darkWood);panel.position.set(cx+x*.975,3.75,z);g.add(panel);
+     const panelGlow=new THREE.Mesh(new THREE.BoxGeometry(.035,4.9,3.7),new THREE.MeshBasicMaterial({color:0x183c58,transparent:true,opacity:.72}));
+     panelGlow.position.set(cx+x*.965,3.8,z);g.add(panelGlow);
+     for(const y of [1.0,6.55]){
+      const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.045,4.7),brass);trim.position.set(cx+x*.955,y,z);g.add(trim);
+     }
     }
    }else{
     // Restore the dark rectangular architectural frames on the VIP inner wall.
@@ -4723,29 +4744,59 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   }
   const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
   const ceiling=new THREE.Mesh(new THREE.BoxGeometry(18,.3,30),darkWood);ceiling.position.set(cx,8.35,19.8);g.add(ceiling);
-  // Repeating gold ribs and warm ceiling lights.
+  // Repeating ceiling ribs and architectural light: cool gallery light, warm VIP light.
   for(let z=7;z<=32;z+=5){
    const rib=new THREE.Mesh(new THREE.BoxGeometry(18,.16,.20),brass);rib.position.set(cx,8.12,z);g.add(rib);
-   const lamp=new THREE.PointLight(0xffc77d,side<0?1.0:1.35,13,2);lamp.position.set(cx,7.3,z);g.add(lamp);
+   const lamp=new THREE.PointLight(side<0?0x9bcfff:0xffc77d,side<0?1.15:1.35,15,2);lamp.position.set(cx,7.3,z);g.add(lamp);
   }
   if(side<0){
-   // VINYL GALLERY: deep walnut record cabinets and visible album sleeves on both walls.
-   for(const x of [-7.75,7.75]){
-    for(let z=8;z<=29;z+=3.5){
-     const cabinet=new THREE.Mesh(new THREE.BoxGeometry(.9,2.7,3.0),darkWood);cabinet.position.set(cx+x,1.35,z);g.add(cabinet);
-     for(let n=0;n<5;n++){
-      const sleeve=new THREE.Mesh(new THREE.BoxGeometry(.10,1.65,.48),new THREE.MeshStandardMaterial({color:[0x8c4935,0x345b58,0xb28a50,0x343d58,0x8a7358][n],roughness:.75}));
-      sleeve.position.set(cx+x*.985,2.0,z-1.0+n*.48);g.add(sleeve);
-     }
-    }
+   // IMMERSIVE ART MUSEUM: reflective mineral floor, luminous sculpture and projection portal.
+   const reflection=new THREE.Mesh(new THREE.PlaneGeometry(17.2,29.2),new THREE.MeshStandardMaterial({color:0x8d9eae,metalness:.72,roughness:.16,transparent:true,opacity:.36}));
+   reflection.rotation.x=-Math.PI/2;reflection.position.set(cx,.012,19.8);g.add(reflection);
+   const floorLineMat=new THREE.MeshBasicMaterial({color:0x5fc9ff,transparent:true,opacity:.46});
+   for(const x of [-7.6,7.6]){
+    const line=new THREE.Mesh(new THREE.BoxGeometry(.025,.025,27),floorLineMat);line.position.set(cx+x,.035,19.8);g.add(line);
    }
-   const island=new THREE.Mesh(new THREE.BoxGeometry(5.2,1.0,2.0),darkWood);island.position.set(cx,0.55,18);g.add(island);
-   for(let n=0;n<8;n++){
-    const sleeve=new THREE.Mesh(new THREE.BoxGeometry(.38,1.05,.055),new THREE.MeshStandardMaterial({color:[0x9a593b,0x456b62,0xc29a5a,0x394b69][n%4]}));
-    sleeve.position.set(cx-1.8+n*.5,1.25,17.35);g.add(sleeve);
+   // Central kinetic light sculpture on a dark mineral plinth.
+   const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.65,1.85,.48,64),darkWood);plinth.position.set(cx,.26,18.1);g.add(plinth);
+   const plinthEdge=new THREE.Mesh(new THREE.TorusGeometry(1.68,.035,10,96),brass);plinthEdge.rotation.x=Math.PI/2;plinthEdge.position.set(cx,.51,18.1);g.add(plinthEdge);
+   const sculpture=new THREE.Group();sculpture.position.set(cx,3.45,18.1);g.add(sculpture);
+   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.12,2),new THREE.MeshPhysicalMaterial({color:0x7edcff,metalness:.58,roughness:.12,transmission:.22,thickness:.8,emissive:0x124a70,emissiveIntensity:1.15}));
+   sculpture.add(core);
+   const ringMats=[0x7be5ff,0x8d9dff,0xe3f8ff].map(color=>new THREE.MeshBasicMaterial({color,transparent:true,opacity:.78}));
+   const rings=[];
+   for(let n=0;n<3;n++){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05+n*.62,.025,8,128),ringMats[n]);
+    ring.rotation.set(n*.9, n*1.15, n*.58);sculpture.add(ring);rings.push(ring);
    }
-   const sign=new THREE.Mesh(new THREE.BoxGeometry(5.2,.65,.12),darkWood);sign.position.set(cx,6.7,5.22);g.add(sign);
-   const glow=new THREE.PointLight(0xffbd70,1.5,8);glow.position.set(cx,6.5,6.2);g.add(glow);
+   const beacon=new THREE.PointLight(0x66cfff,1.4,13,2);beacon.position.set(cx,4.1,18.1);g.add(beacon);
+   const particleCount=190,positions=new Float32Array(particleCount*3);
+   for(let n=0;n<particleCount;n++){
+    const a=n*2.399963,rad=2.4+(n%17)*.19;
+    positions[n*3]=Math.cos(a)*rad;positions[n*3+1]=((n*7)%53)/10-2.6;positions[n*3+2]=Math.sin(a)*rad;
+   }
+   const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+   const particles=new THREE.Points(particleGeo,new THREE.PointsMaterial({color:0x9eeaff,size:.045,transparent:true,opacity:.55,depthWrite:false}));
+   sculpture.add(particles);
+   const baseRot=rings.map(r=>[r.rotation.x,r.rotation.y,r.rotation.z]);
+   galleryArtObjects.push({core,rings,baseRot,particles,beacon});
+   // Monumental projection portal at the far wall, framed in cool luminous metal.
+   const portal=new THREE.Group();portal.position.set(cx,4.15,5.18);g.add(portal);
+   const portalMat=new THREE.MeshBasicMaterial({color:0x071523});
+   const screen=new THREE.Mesh(new THREE.PlaneGeometry(10.8,5.6),portalMat);portal.add(screen);
+   const portalRim=new THREE.Mesh(new THREE.TorusGeometry(4.1,.055,10,4),new THREE.MeshBasicMaterial({color:0x6ad9ff,transparent:true,opacity:.88}));
+   portalRim.scale.set(1.32,.72,1);portal.add(portalRim);
+   const portalCore=new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,1),new THREE.MeshBasicMaterial({color:0x297ca5,wireframe:true,transparent:true,opacity:.78}));
+   portalCore.position.z=.06;portal.add(portalCore);
+   const portalLight=new THREE.PointLight(0x4abfff,2.2,15,2);portalLight.position.set(cx,4.2,7.3);g.add(portalLight);
+   // Floating light ribbons create a second immersive layer without blocking the clear central aisle.
+   for(const sideX of [-5.9,5.9]){
+    const ribbon=new THREE.Mesh(new THREE.TorusGeometry(1.5,.025,8,96),new THREE.MeshBasicMaterial({color:sideX<0?0x55cfff:0xb29cff,transparent:true,opacity:.68}));
+    ribbon.position.set(cx+sideX,4.2,11.5);ribbon.rotation.y=Math.PI/2;ribbon.scale.set(1,1.65,1);g.add(ribbon);
+    const wash=new THREE.PointLight(sideX<0?0x35bfff:0x9b7cff,.85,9,2);wash.position.set(cx+sideX*.72,4.8,12.5);g.add(wash);
+   }
+   const titlePlate=new THREE.Mesh(new THREE.BoxGeometry(5.8,.48,.12),darkWood);titlePlate.position.set(cx,6.85,5.25);g.add(titlePlate);
+   const titleGlow=new THREE.PointLight(0x83dfff,1.25,7,2);titleGlow.position.set(cx,6.4,6.0);g.add(titleGlow);
   }else{
    // VIP LOUNGE: paired velvet sofas, marble cocktail tables and a private listening bar.
    for(const x of [-5.2,5.2]){
@@ -5362,5 +5413,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
