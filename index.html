@@ -5045,6 +5045,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // Hide only the three interior navigation tabs while inside either side annex.
   document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=true;});
   setOutdoorVisible(false);
+  // The TIME tab is not part of the VINYL GALLERY experience.
+  if(side===-1){timeOfDayControl.hidden=true;timeOfDayReopen.hidden=true;}
   // CSS3D artwork in the main lounge ignores WebGL wall occlusion.
   // Switch its room ownership off while inside either annex, preventing gallery records from bleeding through VIP walls.
   applyCSS3DRoomVisibility(side<0?'side-gallery':'side-vip');
