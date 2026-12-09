@@ -5072,6 +5072,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   const side=activeSideRoom;
   if(side===-1&&activeMusicRoom==='gallery')stopLoungeMusic();
   activeSideRoom=0;
+  if(side===-1){loungeMusicLabel.textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
   sideRoomGroups.forEach(item=>item.group.visible=false);
   sidePalaceDoors[side<0?0:1].open=false;
   // Restore the three interior tabs when returning to the OUTSIDE palace area / main lounge.
