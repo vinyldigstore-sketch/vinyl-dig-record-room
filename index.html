@@ -4865,13 +4865,16 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // The six projection surfaces remain active and visible around each artwork.
    const frameGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.86,roughness:.2,emissive:0x2b1d0c,emissiveIntensity:.12});
    const frameInner=new THREE.MeshStandardMaterial({color:0x090d16,metalness:.42,roughness:.28});
-   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE"];
+   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE","WATER SERPENTS","THE DANCERS","NOIR PORTRAIT"];
    const galleryTextureLoader=new THREE.TextureLoader();
    const galleryImageUrls=[
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-chrome-couture.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-golden-future.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-future-icon.jpeg",
-    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-divine-machine.jpeg"
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-divine-machine.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-klimt-water-serpents.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-botero-dancers.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-noir-portrait.jpeg"
    ];
    function makeGalleryCanvas(index){
     const texture=galleryTextureLoader.load(galleryImageUrls[index],undefined,undefined,error=>{
@@ -4920,6 +4923,39 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
     spot.position.set(cx+side*7.15,7.4,z-0.15);
     spot.target.position.set(cx+side*8.35,4.5,z);
+    g.add(spot);g.add(spot.target);frameSpots.push(spot);
+   });
+   // Three additional framed works on the gallery's far end wall.
+   // Existing four side-wall works remain untouched.
+   const endWallArtworkPositions=[
+    {x:-5.1,index:4},{x:0,index:5},{x:5.1,index:6}
+   ];
+   endWallArtworkPositions.forEach(({x,index})=>{
+    const frameGroup=new THREE.Group();
+    frameGroup.position.set(cx+x,4.45,5.22);
+    frameGroup.rotation.y=0;
+    g.add(frameGroup);
+    const w=2.42,h=3.22,rail=.105,depth=.16;
+    const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);
+    frameGroup.add(outer);
+    const canvas=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeGalleryCanvas(index),toneMapped:false}));
+    canvas.position.z=.075;frameGroup.add(canvas);
+    const rails=[
+     [w+.22,rail,depth,0,h/2+rail/2],[w+.22,rail,depth,0,-h/2-rail/2],
+     [rail,h,depth,-w/2-rail/2,0],[rail,h,depth,w/2+rail/2,0]
+    ];
+    rails.forEach(([rw,rh,rd,rx,ry])=>{
+     const bar=new THREE.Mesh(new THREE.BoxGeometry(rw,rh,rd),frameGold);
+     bar.position.set(rx,ry,.09);frameGroup.add(bar);
+    });
+    const innerLine=new THREE.Mesh(new THREE.BoxGeometry(w+.02,.025,.11),frameGold);
+    innerLine.position.set(0,h/2-.045,.12);frameGroup.add(innerLine);
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index]),transparent:false,toneMapped:false}));
+    plaque.position.set(0,-h/2-.43,.08);frameGroup.add(plaque);
+    galleryFrames.push(frameGroup);
+    const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
+    spot.position.set(cx+x,7.4,6.8);
+    spot.target.position.set(cx+x,4.5,5.35);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
    });
    // Soft ambient projectors add colored spill to the room, not hard spotlight beams.
