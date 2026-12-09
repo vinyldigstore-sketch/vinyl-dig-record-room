@@ -2025,6 +2025,55 @@ function extPlane(parent,w,h,x,y,z,mat){
    }
   }
  }
+// PALACE MARBLE EDGE BALUSTRADES — elegant French-classical stone rails on the two white-marked forecourt edges.
+ // Set just inside the approach-facing edge of each marble court (local z≈44.3 / world z≈58.0).
+ // The central carriageway and inner pedestrian connection remain completely open.
+ {
+  const balustradeStone=new THREE.MeshStandardMaterial({color:0xe8dfcf,roughness:.58,metalness:.025});
+  const balustradeShadow=new THREE.MeshStandardMaterial({color:0xbeb09b,roughness:.72,metalness:.02});
+  const balustradeGold=new THREE.MeshStandardMaterial({color:0xb58d55,metalness:.62,roughness:.32});
+  const edgeLocalZ=44.85;
+  for(const side of [-1,1]){
+   const centerX=side*36.5;
+   const leftX=centerX-13.05,rightX=centerX+13.05;
+   const span=rightX-leftX;
+   const postCount=7;
+   const postXs=Array.from({length:postCount},(_,i)=>leftX+i*span/(postCount-1));
+   // Continuous low plinth and finely capped upper handrail.
+   extBox(palace,span,.20,.34,centerX,.12,edgeLocalZ,balustradeShadow);
+   extBox(palace,span,.12,.39,centerX,.27,edgeLocalZ,balustradeStone);
+   extBox(palace,span,.18,.42,centerX,1.22,edgeLocalZ,balustradeStone);
+   extBox(palace,span+.18,.055,.47,centerX,1.34,edgeLocalZ,balustradeGold);
+   // Seven substantial stone piers, each with a stepped base, neck and sculpted finial.
+   for(const x of postXs){
+    extBox(palace,.62,.22,.62,x,.22,edgeLocalZ,balustradeStone);
+    extBox(palace,.48,.13,.48,x,.395,edgeLocalZ,balustradeGold);
+    extCylinder(palace,.19,.23,.66,20,x,.79,edgeLocalZ,balustradeStone);
+    extCylinder(palace,.25,.25,.12,20,x,1.18,edgeLocalZ,balustradeStone);
+    extBox(palace,.42,.12,.42,x,1.30,edgeLocalZ,balustradeGold);
+    const finial=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),balustradeStone);
+    finial.position.set(x,1.49,edgeLocalZ);palace.add(finial);
+    const finialTip=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),balustradeGold);
+    finialTip.position.set(x,1.63,edgeLocalZ);palace.add(finialTip);
+   }
+   // Repeated turned balusters create an airy palace-style rail rather than a solid wall.
+   const bay=span/(postCount-1);
+   for(let i=0;i<postCount-1;i++){
+    const start=postXs[i],end=postXs[i+1];
+    for(let x=start+.58;x<end-.30;x+=.78){
+     extCylinder(palace,.075,.105,.66,12,x,.72,edgeLocalZ,balustradeStone);
+     extCylinder(palace,.12,.12,.09,12,x,.43,edgeLocalZ,balustradeStone);
+     extCylinder(palace,.12,.12,.09,12,x,1.01,edgeLocalZ,balustradeStone);
+    }
+   }
+   // Warm pinpoints on the terminal piers subtly pick up the stonework after dusk.
+   for(const x of [leftX,rightX]){
+    const glow=new THREE.PointLight(0xffc77d,.24,2.6,2);
+    glow.position.set(x,1.72,edgeLocalZ-.22);palace.add(glow);
+   }
+  }
+ }
+
 // Extend the outdoor floor 10m to both sides while keeping the existing scene centered.
 extPlane(outdoorGroup,41.5,29.5,0,-.205,51.0,extAsphalt);
 extPlane(outdoorGroup,8.8,5.8,0,-.178,39.2,extPaving);
