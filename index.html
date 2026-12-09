@@ -4887,11 +4887,21 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     texture.magFilter=THREE.LinearFilter;
     return texture;
    }
-   function makeArtworkPlaque(title){
-    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
-    const ctx=canvas.getContext('2d');ctx.fillStyle="#090d16";ctx.fillRect(0,0,512,96);
-    ctx.fillStyle="#d8c39b";ctx.font="24px Georgia";ctx.fillText(title,22,39);
-    ctx.fillStyle="#8f9eac";ctx.font="14px Arial";ctx.fillText("VINYL DIG  /  DIGITAL ART COLLECTION",22,68);
+   const artworkCredits=[
+    "VINYL DIG  /  DIGITAL ART COLLECTION",
+    "VINYL DIG  /  DIGITAL ART COLLECTION",
+    "VINYL DIG  /  DIGITAL ART COLLECTION",
+    "VINYL DIG  /  DIGITAL ART COLLECTION",
+    "GUSTAV KLIMT  /  1904–1907",
+    "FERNANDO BOTERO  /  2001",
+    "ART DECO  /  PORTRAIT COLLECTION"
+   ];
+   function makeArtworkPlaque(title,index){
+    const canvas=document.createElement('canvas');canvas.width=640;canvas.height=112;
+    const ctx=canvas.getContext('2d');ctx.fillStyle="#080b11";ctx.fillRect(0,0,640,112);
+    ctx.strokeStyle="#9d7c4e";ctx.lineWidth=2;ctx.strokeRect(5,5,630,102);
+    ctx.fillStyle="#e4cfaa";ctx.font="26px Georgia";ctx.textAlign="center";ctx.fillText(title,320,43);
+    ctx.fillStyle="#aeb3bb";ctx.font="16px Arial";ctx.fillText(artworkCredits[index],320,76);
     const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;return tex;
    }
    const galleryFrames=[];
@@ -4917,8 +4927,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      const bar=new THREE.Mesh(new THREE.BoxGeometry(rw,rh,rd),frameGold);bar.position.set(x,y,.09);frameGroup.add(bar);
     });
     const innerLine=new THREE.Mesh(new THREE.BoxGeometry(w+.02,.025,.11),frameGold);innerLine.position.set(0,h/2-.045,.12);frameGroup.add(innerLine);
-    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index]),transparent:false,toneMapped:false}));
-    plaque.position.set(0,-h/2-.43,.08);frameGroup.add(plaque);
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w+.12,3.05),.52),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index],index),transparent:false,toneMapped:false}));
+    plaque.position.set(0,-h/2-.45,.08);frameGroup.add(plaque);
     galleryFrames.push(frameGroup);
     const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
     spot.position.set(cx+side*7.15,7.4,z-0.15);
@@ -4935,7 +4945,14 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     frameGroup.position.set(cx+x,4.45,5.22);
     frameGroup.rotation.y=0;
     g.add(frameGroup);
-    const w=2.42,h=3.22,rail=.105,depth=.16;
+    // Match each frame to the actual artwork ratio instead of forcing every work into portrait format.
+    const artworkDimensions={
+     4:{w:2.85,h:2.70}, // Klimt: near-square composition
+     5:{w:2.22,h:3.06}, // Botero: tall portrait canvas
+     6:{w:2.30,h:3.00}  // Art Deco portrait
+    };
+    const {w,h}=artworkDimensions[index];
+    const rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);
     frameGroup.add(outer);
     const canvas=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeGalleryCanvas(index),toneMapped:false}));
