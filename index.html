@@ -3184,88 +3184,10 @@ for(let index=sideStartIndex;index<records.length;index++){
  addRecordCover(index,x,rowY(row)+.56,z,side==='left'?Math.PI/2:-Math.PI/2);
 }
 
-// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
-// VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
-const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
+// VINYL DIG — legacy flat-image guests removed; keep a shared container for the 3D guest.
 const shopperGroup=new THREE.Group();
-shopperGroup.name='VINYL DIG — two record browsers';
+shopperGroup.name='VINYL DIG — 3D lounge guest';
 room.add(shopperGroup);
-const shopperActors=[];
-const shopperShadowMaterial=new THREE.MeshBasicMaterial({
- color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
-});
-function addShopperShadow(x,z){
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
- shadow.rotation.x=-Math.PI/2;
- shadow.scale.set(1.0,.34,1.0);
- shadow.position.set(x,-.192,z);
- shopperGroup.add(shadow);
- return shadow;
-}
-function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
- const tex=baseTexture.clone();
- tex.wrapS=THREE.ClampToEdgeWrapping;
- tex.wrapT=THREE.ClampToEdgeWrapping;
- tex.repeat.set(widthFraction,1);
- tex.offset.set(offset,0);
- tex.colorSpace=THREE.SRGBColorSpace;
- tex.needsUpdate=true;
- const height=2.24;
- const width=height*1.5*widthFraction;
- const figureMaterial=new THREE.MeshBasicMaterial({
-  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
-  side:THREE.DoubleSide,toneMapped:false
- });
- const figure=new THREE.Group();
- figure.name=kind;
- figure.position.set(x,y,z);
- figure.rotation.y=rotationY;
- const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
- body.position.y=height/2;
- figure.add(body);
- figure.userData.baseY=y;
- figure.userData.baseRotation=rotationY;
- figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
- shopperGroup.add(figure);
- shopperActors.push(figure);
- addShopperShadow(x,z);
-}
-const shopperLoader=new THREE.TextureLoader();
-shopperLoader.load(
- shopperImageUrl,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
-  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
- },
- undefined,
- error=>console.warn('VINYL DIG shopper PNG did not load.',error)
-);
-function animateShoppers(time){
- for(const actor of shopperActors){
-  const phase=actor.userData.phase;
-  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
-  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
- }
- const guest=loungeGuest;
- if(!guest.root)return;
- const dt=guest.lastTime?Math.min(.05,Math.max(0,time-guest.lastTime)):0;
- guest.lastTime=time;
- if(time>=guest.waitUntil){
-  guest.root.position.z+=guest.direction*guest.speed*dt;
-  if(guest.root.position.z>=guest.maxZ){
-   guest.root.position.z=guest.maxZ;guest.direction=-1;
-   guest.waitUntil=time+1.8;setLoungeGuestAction('Idle');
-  }else if(guest.root.position.z<=guest.minZ){
-   guest.root.position.z=guest.minZ;guest.direction=1;
-   guest.waitUntil=time+2.4;setLoungeGuestAction('Idle');
-  }else setLoungeGuestAction('Walk');
-  guest.root.rotation.y=guest.direction>0?0:Math.PI;
- }else setLoungeGuestAction('Idle');
- if(guest.mixer&&dt>0)guest.mixer.update(dt);
-}
-
 
 // VINYL DIG — one animated 3D guest walking through the central lounge aisle.
 const loungeGuest={
@@ -3304,6 +3226,25 @@ loungeGuestLoader.load(
  undefined,
  error=>console.error('VINYL DIG 3D lounge guest failed to load.',error)
 );
+function animateShoppers(time){
+ const guest=loungeGuest;
+ if(!guest.root)return;
+ const dt=guest.lastTime?Math.min(.05,Math.max(0,time-guest.lastTime)):0;
+ guest.lastTime=time;
+ if(time>=guest.waitUntil){
+  guest.root.position.z+=guest.direction*guest.speed*dt;
+  if(guest.root.position.z>=guest.maxZ){
+   guest.root.position.z=guest.maxZ;guest.direction=-1;
+   guest.waitUntil=time+1.8;setLoungeGuestAction('Idle');
+  }else if(guest.root.position.z<=guest.minZ){
+   guest.root.position.z=guest.minZ;guest.direction=1;
+   guest.waitUntil=time+2.4;setLoungeGuestAction('Idle');
+  }else setLoungeGuestAction('Walk');
+  guest.root.rotation.y=guest.direction>0?0:Math.PI;
+ }else setLoungeGuestAction('Idle');
+ if(guest.mixer&&dt>0)guest.mixer.update(dt);
+}
+
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
 const walnut=material('#56331f');
 const walnutDark=material('#2b1a12');
