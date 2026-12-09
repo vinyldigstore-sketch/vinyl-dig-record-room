@@ -4702,14 +4702,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
    // Decorative framed wall panels: keep the VIP finish, but do not expose gallery artwork.
    if(side<0){
-    for(let z=8;z<=31;z+=7.5){
-     const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,5.8,4.5),darkWood);panel.position.set(cx+x*.975,3.75,z);g.add(panel);
-     const panelGlow=new THREE.Mesh(new THREE.BoxGeometry(.035,4.9,3.7),new THREE.MeshBasicMaterial({color:0x183c58,transparent:true,opacity:.72}));
-     panelGlow.position.set(cx+x*.965,3.8,z);g.add(panelGlow);
-     for(const y of [1.0,6.55]){
-      const trim=new THREE.Mesh(new THREE.BoxGeometry(.12,.045,4.7),brass);trim.position.set(cx+x*.955,y,z);g.add(trim);
-     }
-    }
+    // Gallery wall faces are reserved for uninterrupted projection surfaces.
    }else{
     // Restore the dark rectangular architectural frames on the VIP inner wall.
     // These are solid decorative panels, not CSS3D record sleeves.
@@ -4737,17 +4730,12 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   }
   const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
   const ceiling=new THREE.Mesh(new THREE.BoxGeometry(18,.3,30),darkWood);ceiling.position.set(cx,8.35,19.8);g.add(ceiling);
-  if(side<0){
-   // Continuous luminous ceiling channels make the gallery feel like one immersive installation.
-   for(let x=-6;x<=6;x+=4){
-    const channel=new THREE.Mesh(new THREE.BoxGeometry(.055,.035,28),new THREE.MeshBasicMaterial({color:x===0?0x8cecff:0x586fff,transparent:true,opacity:.72}));
-    channel.position.set(cx+x,8.16,19.8);g.add(channel);
+  // Keep VIP ceiling ribs and warm lamps; the gallery ceiling is a continuous projection canvas.
+  if(side>0){
+   for(let z=7;z<=32;z+=5){
+    const rib=new THREE.Mesh(new THREE.BoxGeometry(18,.16,.20),brass);rib.position.set(cx,8.12,z);g.add(rib);
+    const lamp=new THREE.PointLight(0xffc77d,1.35,15,2);lamp.position.set(cx,7.3,z);g.add(lamp);
    }
-  }
-  // Repeating ceiling ribs and architectural light: cool gallery light, warm VIP light.
-  for(let z=7;z<=32;z+=5){
-   const rib=new THREE.Mesh(new THREE.BoxGeometry(18,.16,.20),brass);rib.position.set(cx,8.12,z);g.add(rib);
-   const lamp=new THREE.PointLight(side<0?0x9bcfff:0xffc77d,side<0?1.15:1.35,15,2);lamp.position.set(cx,7.3,z);g.add(lamp);
   }
   if(side<0){
    // SIX-SURFACE IMMERSIVE PROJECTION — four walls, ceiling and reflective floor.
