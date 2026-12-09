@@ -2078,7 +2078,7 @@ function extPlane(parent,w,h,x,y,z,mat){
    const returnLength=returnEndZ-returnStartZ;
    const returnCenterZ=(returnStartZ+returnEndZ)/2;
    // Only the opposite-side return is retained, forming a single L rather than a U.
-   for(const x of [leftX]){
+   for(const x of [centerX+side*13.05]){
     extBox(palace,.34,.20,returnLength,x,.12,returnCenterZ,balustradeShadow);
     extBox(palace,.39,.12,returnLength,x,.27,returnCenterZ,balustradeStone);
     extBox(palace,.42,.18,returnLength,x,1.22,returnCenterZ,balustradeStone);
