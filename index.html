@@ -82,6 +82,7 @@
 import * as THREE from 'three';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 const records=[
   [
@@ -3184,69 +3185,72 @@ for(let index=sideStartIndex;index<records.length;index++){
 }
 
 // VINYL DIG SHOPPERS — transparent 2.5D visitors browsing the side-wall record racks.
-const shopperImageUrl='https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-two-stylish-record-shoppers.png';
 const shopperGroup=new THREE.Group();
-shopperGroup.name='VINYL DIG — two record browsers';
+shopperGroup.name='VINYL DIG — single 3D lounge guest';
 room.add(shopperGroup);
-const shopperActors=[];
-const shopperShadowMaterial=new THREE.MeshBasicMaterial({
- color:0x100c09,transparent:true,opacity:.34,depthWrite:false,side:THREE.DoubleSide
-});
-function addShopperShadow(x,z){
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(.52,32),shopperShadowMaterial);
- shadow.rotation.x=-Math.PI/2;
- shadow.scale.set(1.0,.34,1.0);
- shadow.position.set(x,-.192,z);
- shopperGroup.add(shadow);
- return shadow;
+const loungeGuest={
+ root:null,mixer:null,actions:{},current:null,
+ minZ:7.6,maxZ:13.4,speed:.58,direction:1,waitUntil:0,
+};
+function setLoungeGuestAction(name,fade=.25){
+ const next=loungeGuest.actions[name];
+ if(!next)return;
+ if(loungeGuest.current===next)return;
+ next.reset().fadeIn(fade).play();
+ if(loungeGuest.current)loungeGuest.current.fadeOut(fade);
+ loungeGuest.current=next;
 }
-function createShopperFigure(baseTexture,kind,offset,widthFraction,x,y,z,rotationY){
- const tex=baseTexture.clone();
- tex.wrapS=THREE.ClampToEdgeWrapping;
- tex.wrapT=THREE.ClampToEdgeWrapping;
- tex.repeat.set(widthFraction,1);
- tex.offset.set(offset,0);
- tex.colorSpace=THREE.SRGBColorSpace;
- tex.needsUpdate=true;
- const height=2.24;
- const width=height*1.5*widthFraction;
- const figureMaterial=new THREE.MeshBasicMaterial({
-  map:tex,transparent:true,alphaTest:.015,depthWrite:false,
-  side:THREE.DoubleSide,toneMapped:false
- });
- const figure=new THREE.Group();
- figure.name=kind;
- figure.position.set(x,y,z);
- figure.rotation.y=rotationY;
- const body=new THREE.Mesh(new THREE.PlaneGeometry(width,height),figureMaterial);
- body.position.y=height/2;
- figure.add(body);
- figure.userData.baseY=y;
- figure.userData.baseRotation=rotationY;
- figure.userData.phase=kind==='VINYL DIG — female guest'?.7:2.4;
- shopperGroup.add(figure);
- shopperActors.push(figure);
- addShopperShadow(x,z);
+function animateShoppers(time){
+ const guest=loungeGuest;
+ if(!guest.root)return;
+ const now=time;
+ if(now>=guest.waitUntil){
+  const dz=guest.direction*guest.speed/60;
+  guest.root.position.z+=dz;
+  if(guest.root.position.z>=guest.maxZ){
+   guest.root.position.z=guest.maxZ;guest.direction=-1;
+   guest.waitUntil=now+1.8;setLoungeGuestAction('Idle');
+   guest.root.rotation.y=0;
+  }else if(guest.root.position.z<=guest.minZ){
+   guest.root.position.z=guest.minZ;guest.direction=1;
+   guest.waitUntil=now+2.4;setLoungeGuestAction('Idle');
+   guest.root.rotation.y=Math.PI;
+  }else{
+   guest.root.rotation.y=guest.direction>0?Math.PI:0;
+   setLoungeGuestAction('Walk');
+  }
+ }else{
+  setLoungeGuestAction('Idle');
+ }
+ if(guest.mixer)guest.mixer.update(1/60);
 }
-const shopperLoader=new THREE.TextureLoader();
-shopperLoader.load(
- shopperImageUrl,
- texture=>{
-  texture.colorSpace=THREE.SRGBColorSpace;
-  texture.needsUpdate=true;
-  createShopperFigure(texture,'VINYL DIG — female guest',.145,.34,-8.55,-.205,8.4,.10);
-  createShopperFigure(texture,'VINYL DIG — male guest',.53,.34,8.55,-.205,13.2,-.10);
+const loungeGuestLoader=new GLTFLoader();
+loungeGuestLoader.load(
+ 'https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0',
+ gltf=>{
+  const root=gltf.scene;
+  root.name='The_Gentleman — lounge guest';
+  root.scale.setScalar(.88);
+  root.position.set(-6.6,-.205,7.6);
+  root.traverse(node=>{
+   if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}
+  });
+  shopperGroup.add(root);
+  loungeGuest.root=root;
+  loungeGuest.mixer=new THREE.AnimationMixer(root);
+  for(const clip of gltf.animations){
+   const key=clip.name.toLowerCase();
+   if(key==='idle'||key==='walk')loungeGuest.actions[key[0].toUpperCase()+key.slice(1)]=loungeGuest.mixer.clipAction(clip);
+  }
+  if(!loungeGuest.actions.Walk||!loungeGuest.actions.Idle){
+   console.warn('The_Gentleman model is missing Idle or Walk animation.');
+  }
+  setLoungeGuestAction('Walk',0);
+  console.info('VINYL DIG 3D lounge guest loaded.',gltf.animations.map(a=>a.name));
  },
  undefined,
- error=>console.warn('VINYL DIG shopper PNG did not load.',error)
+ error=>console.error('VINYL DIG 3D lounge guest failed to load.',error)
 );
-function animateShoppers(time){
- for(const actor of shopperActors){
-  const phase=actor.userData.phase;
-  actor.position.y=actor.userData.baseY+Math.sin(time*1.15+phase)*.009;
-  actor.rotation.y=actor.userData.baseRotation+Math.sin(time*.72+phase)*.012;
- }
-}
 
 // REAR DJ BOOTH — walnut listening-bar style, inspired by the supplied reference.
 const walnut=material('#56331f');
