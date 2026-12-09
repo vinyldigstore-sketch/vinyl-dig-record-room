@@ -82,6 +82,7 @@
 import * as THREE from 'three';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 const records=[
   [
@@ -4163,6 +4164,62 @@ renderer.toneMappingExposure=1.18;
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:16.5,yaw:0,pitch:-.08});
 const pressed=new Set();
+
+// PLAYER CHARACTER — loaded as a separate animated GLB so the existing room geometry stays untouched.
+const PLAYER_MODEL_URL='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
+const PLAYER_CAMERA_DISTANCE=3.6;
+const PLAYER_CAMERA_HEIGHT=2.95;
+const playerRoot=new THREE.Group();
+playerRoot.name='VINYL DIG Player Character';
+scene.add(playerRoot);
+let playerMixer=null;
+let playerActions={};
+let playerCurrentAction=null;
+let playerFloorY=0;
+const playerClock=new THREE.Clock();
+
+function setPlayerAnimation(name,fade=.18){
+ const next=playerActions[name]||playerActions.Idle;
+ if(!next||next===playerCurrentAction)return;
+ next.reset().setEffectiveTimeScale(name==='Run'?1.12:1).setEffectiveWeight(1).fadeIn(fade).play();
+ if(playerCurrentAction)playerCurrentAction.fadeOut(fade);
+ playerCurrentAction=next;
+}
+function followPlayerCamera(){
+ camera.position.set(
+  playerRoot.position.x-Math.sin(yaw)*PLAYER_CAMERA_DISTANCE,
+  playerFloorY+PLAYER_CAMERA_HEIGHT,
+  playerRoot.position.z+Math.cos(yaw)*PLAYER_CAMERA_DISTANCE
+ );
+}
+function syncPlayerToCamera(floorY=0){
+ playerFloorY=floorY;
+ playerRoot.position.set(
+  camera.position.x+Math.sin(yaw)*PLAYER_CAMERA_DISTANCE,
+  floorY,
+  camera.position.z-Math.cos(yaw)*PLAYER_CAMERA_DISTANCE
+ );
+ playerRoot.rotation.y=yaw+Math.PI;
+ followPlayerCamera();
+}
+const playerLoader=new GLTFLoader();
+playerLoader.load(PLAYER_MODEL_URL,gltf=>{
+ const visual=gltf.scene;
+ visual.name='The_Gentleman';
+ visual.traverse(object=>{
+  if(object.isMesh){object.castShadow=true;object.receiveShadow=true;}
+ });
+ playerRoot.add(visual);
+ playerMixer=new THREE.AnimationMixer(visual);
+ for(const clip of gltf.animations){
+  const key=/^idle$/i.test(clip.name)?'Idle':(/^walk$/i.test(clip.name)?'Walk':(/^run$/i.test(clip.name)?'Run':clip.name));
+  playerActions[key]=playerMixer.clipAction(clip);
+ }
+ setPlayerAnimation('Idle',0);
+ console.info('[VINYL DIG] The_Gentleman character loaded.',gltf.animations.map(clip=>clip.name));
+},undefined,error=>{
+ console.error('[VINYL DIG] Character model failed to load:',error);
+});
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djVideoList=document.getElementById('djVideoList');
 const DJ_ARTICLE_URL='https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/';
@@ -5110,7 +5167,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // CSS3D artwork in the main lounge ignores WebGL wall occlusion.
   // Switch its room ownership off while inside either annex, preventing gallery records from bleeding through VIP walls.
   applyCSS3DRoomVisibility(side<0?'side-gallery':'side-vip');
-  camera.position.set(side*36.5,2.8,31.2);yaw=0;pitch=-.035;
+  camera.position.set(side*36.5,2.8,31.2);yaw=0;pitch=-.035;syncPlayerToCamera(0);
   outsideModeBtn.textContent='↩ RETURN OUTSIDE';
   outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
   updateCameraLook();
@@ -5126,7 +5183,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=false;});
   setOutdoorVisible(true);
   applyCSS3DRoomVisibility('lounge');
-  camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
+  camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;syncPlayerToCamera(0);
   outsideModeBtn.textContent='⌖ PALACE VIEW';
   outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
   updateCameraLook();
@@ -5491,6 +5548,7 @@ function moveToRoomPreset(name){
  applyCSS3DRoomVisibility(onRoof?'rooftop':'lounge');
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
+ syncPlayerToCamera(onRoof?7.443:0);
  if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
  updateCameraLook();
  presetPositionButtons.forEach(button=>{
@@ -5574,11 +5632,12 @@ canvas.addEventListener('pointerup',e=>{
 canvas.addEventListener('pointercancel',stopLook);
 window.addEventListener('keydown',e=>{
  const k=e.key.toLowerCase();
- if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(k)){
   e.preventDefault();pressed.add(k);
  }
 });
 window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
+syncPlayerToCamera(0);
 window.addEventListener('blur',()=>pressed.clear());
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
 moveButtons.forEach(btn=>{
@@ -5598,26 +5657,28 @@ function updateMovement(){
  if(movementAliases.back.some(k=>pressed.has(k)))forward-=1;
  if(movementAliases.right.some(k=>pressed.has(k)))strafe+=1;
  if(movementAliases.left.some(k=>pressed.has(k)))strafe-=1;
+ const running=pressed.has('shift');
  if(forward||strafe){
   const len=Math.hypot(forward,strafe);forward/=len;strafe/=len;
-  const speed=.105;
+  const speed=running?.16:.105;
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   const sideBounds=activeSideRoom!==0;
   const xMin=sideBounds?activeSideRoom*36.5-7.8:-9.1;
   const xMax=sideBounds?activeSideRoom*36.5+7.8:9.1;
-  camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
+  playerRoot.position.x=Math.max(xMin,Math.min(xMax,playerRoot.position.x+(fx*forward+rx*strafe)*speed));
   const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
   const zMax=sideBounds?33:(onRoof?34.0:282.0);
-  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed))
+  playerRoot.position.z=Math.max(zMin,Math.min(zMax,playerRoot.position.z+(fz*forward+rz*strafe)*speed));
+  playerRoot.rotation.y=yaw+Math.PI;
  }
+ setPlayerAnimation(forward||strafe?(running?'Run':'Walk'):'Idle');
 }
 function updateCameraLook(){
- const cp=Math.cos(pitch);
  camera.lookAt(
-  camera.position.x+Math.sin(yaw)*cp,
-  camera.position.y+Math.sin(pitch),
-  camera.position.z-Math.cos(yaw)*cp
+  playerRoot.position.x,
+  playerRoot.position.y+1.25+Math.sin(pitch)*2,
+  playerRoot.position.z
  );
 }
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cssRenderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
@@ -5702,5 +5763,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;[...bar.children].forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const playerDelta=Math.min(playerClock.getDelta(),.05);if(playerMixer)playerMixer.update(playerDelta);const t=performance.now()*.001;updateMovement();followPlayerCamera();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
