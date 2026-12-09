@@ -4865,38 +4865,24 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // The six projection surfaces remain active and visible around each artwork.
    const frameGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.86,roughness:.2,emissive:0x2b1d0c,emissiveIntensity:.12});
    const frameInner=new THREE.MeshStandardMaterial({color:0x090d16,metalness:.42,roughness:.28});
-   const artworkPalettes=[
-    ["#071a38","#087e9a","#59e0df","#e5c5ff"],
-    ["#24113f","#9d3b83","#fa8fbd","#f7d8a5"],
-    ["#201326","#b76b2b","#f4c66a","#fff0c2"],
-    ["#061f32","#285c91","#8dd7e8","#d7f5ed"]
+   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE"];
+   const galleryTextureLoader=new THREE.TextureLoader();
+   const galleryImageUrls=[
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-chrome-couture.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-golden-future.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-future-icon.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-divine-machine.jpeg"
    ];
-   const artworkTitles=["CHROMATIC CURRENT","FLORAL ECHOES","GOLDEN MEMORY","DEEP BLUE STUDY"];
    function makeGalleryCanvas(index){
-    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;
-    const ctx=canvas.getContext('2d'),colors=artworkPalettes[index];
-    const bg=ctx.createLinearGradient(0,0,512,640);bg.addColorStop(0,colors[0]);bg.addColorStop(.55,colors[1]);bg.addColorStop(1,colors[0]);
-    ctx.fillStyle=bg;ctx.fillRect(0,0,512,640);
-    // Painterly layered forms, fine brush lines and luminous details.
-    for(let n=0;n<18;n++){
-     const x=45+(n*83+index*47)%430,y=35+(n*137+index*61)%560;
-     const radius=24+(n*17)%92;
-     const glow=ctx.createRadialGradient(x,y,2,x,y,radius);
-     glow.addColorStop(0,colors[3]+"cc");glow.addColorStop(.42,colors[2]+"88");glow.addColorStop(1,colors[1]+"00");
-     ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();
-    }
-    for(let n=0;n<34;n++){
-     ctx.beginPath();const y=(n*23+index*31)%640;
-     ctx.moveTo(-20,y);ctx.bezierCurveTo(130,y-80+index*12,340,y+75,540,y-35);
-     ctx.strokeStyle=colors[n%2?2:3]+(n%3?"55":"99");ctx.lineWidth=n%5===0?3:1.2;ctx.stroke();
-    }
-    for(let n=0;n<90;n++){
-     const x=(n*67+index*29)%512,y=(n*113+index*43)%640;
-     ctx.fillStyle=colors[n%2?3:2]+"bb";ctx.beginPath();ctx.arc(x,y,1+(n%4)*.65,0,Math.PI*2);ctx.fill();
-    }
-    const shade=ctx.createLinearGradient(0,0,0,640);shade.addColorStop(0,"#00000022");shade.addColorStop(.5,"#00000000");shade.addColorStop(1,"#00000055");
-    ctx.fillStyle=shade;ctx.fillRect(0,0,512,640);
-    const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;return texture;
+    const texture=galleryTextureLoader.load(galleryImageUrls[index],undefined,undefined,error=>{
+     console.warn("[VINYL DIG] Gallery artwork could not be loaded:",galleryImageUrls[index],error);
+    });
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+    texture.generateMipmaps=true;
+    texture.minFilter=THREE.LinearMipmapLinearFilter;
+    texture.magFilter=THREE.LinearFilter;
+    return texture;
    }
    function makeArtworkPlaque(title){
     const canvas=document.createElement('canvas');canvas.width=512;canvas.height=96;
@@ -4916,7 +4902,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     frameGroup.position.set(cx+side*8.43,4.45,z);
     frameGroup.rotation.y=side<0?Math.PI/2:-Math.PI/2;
     g.add(frameGroup);
-    const w=2.65,h=2.95,rail=.105,depth=.16;
+    const w=2.42,h=3.22,rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);outer.position.z=0;frameGroup.add(outer);
     const canvas=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeGalleryCanvas(index),toneMapped:false}));
     canvas.position.z=.075;frameGroup.add(canvas);
@@ -4928,7 +4914,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      const bar=new THREE.Mesh(new THREE.BoxGeometry(rw,rh,rd),frameGold);bar.position.set(x,y,.09);frameGroup.add(bar);
     });
     const innerLine=new THREE.Mesh(new THREE.BoxGeometry(w+.02,.025,.11),frameGold);innerLine.position.set(0,h/2-.045,.12);frameGroup.add(innerLine);
-    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.7,.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index]),transparent:false,toneMapped:false}));
+    const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index]),transparent:false,toneMapped:false}));
     plaque.position.set(0,-h/2-.43,.08);frameGroup.add(plaque);
     galleryFrames.push(frameGroup);
     const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
