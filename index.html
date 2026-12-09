@@ -4975,6 +4975,46 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     spot.target.position.set(cx+x,4.5,5.35);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
    });
+   // Central gallery seating: a low, tufted dark-leather bench inspired by the reference photo.
+   const gallerySofa=new THREE.Group();
+   gallerySofa.position.set(cx,.0,19.8);
+   g.add(gallerySofa);
+   const sofaLeather=new THREE.MeshStandardMaterial({color:0x342019,roughness:.72,metalness:.04});
+   const sofaLeatherTop=new THREE.MeshStandardMaterial({color:0x4a2b20,roughness:.78,metalness:.02});
+   const sofaBrass=new THREE.MeshStandardMaterial({color:0xb58a4e,roughness:.3,metalness:.78});
+   const sofaDark=new THREE.MeshStandardMaterial({color:0x17100d,roughness:.55,metalness:.12});
+   const sofaBase=new THREE.Mesh(new THREE.BoxGeometry(3.55,.34,1.34),sofaDark);
+   sofaBase.position.y=.43;gallerySofa.add(sofaBase);
+   const sofaApron=new THREE.Mesh(new THREE.BoxGeometry(3.72,.20,1.48),sofaLeather);
+   sofaApron.position.y=.62;gallerySofa.add(sofaApron);
+   const sofaSeat=new THREE.Mesh(new THREE.BoxGeometry(3.82,.48,1.58),sofaLeatherTop);
+   sofaSeat.position.y=.91;gallerySofa.add(sofaSeat);
+   // Subtle tufting gives the broad seat the same tailored, buttoned finish as the reference.
+   const tuftButtonGeo=new THREE.SphereGeometry(.035,8,6);
+   for(let ix=0;ix<7;ix++){
+    for(let iz=0;iz<3;iz++){
+     const button=new THREE.Mesh(tuftButtonGeo,sofaBrass);
+     button.position.set(-1.42+ix*.473,1.155,-.48+iz*.48);
+     button.scale.set(1,.34,1);gallerySofa.add(button);
+    }
+   }
+   // Brass nailhead trim along the upholstered apron.
+   const nailGeo=new THREE.SphereGeometry(.027,7,5);
+   for(let i=0;i<25;i++){
+    const x=-1.72+i*(3.44/24);
+    for(const z of [-.752,.752]){
+     const nail=new THREE.Mesh(nailGeo,sofaBrass);nail.position.set(x,.65,z);gallerySofa.add(nail);
+    }
+   }
+   // Four compact tapered feet keep the silhouette visually light.
+   for(const x of [-1.48,1.48]){
+    for(const z of [-.53,.53]){
+     const foot=new THREE.Mesh(new THREE.CylinderGeometry(.075,.105,.34,10),sofaBrass);
+     foot.position.set(x,.20,z);gallerySofa.add(foot);
+     const pad=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.035,10),sofaDark);
+     pad.position.set(x,.035,z);gallerySofa.add(pad);
+    }
+   }
    // Soft ambient projectors add colored spill to the room, not hard spotlight beams.
    const projectorLights=[
     new THREE.PointLight(0x31bfff,1.8,22,2),
