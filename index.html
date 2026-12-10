@@ -2118,12 +2118,20 @@ for(const x of [-20.25,20.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extG
 for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
 for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
 extBox(outdoorGroup,41,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+// ESTATE BOUNDARY FENCE — preserve the central fence, opening only the two sidewalk crossings.
+// Sidewalk centerlines are x=±18.90m, each 3.10m wide: clear x=[-20.45,-17.35] and [17.35,20.45].
 for(let n=0;n<26;n++){
  const x=-20+n*(40/25);
+ if((x>=-20.45&&x<=-17.35)||(x>=17.35&&x<=20.45)) continue;
  extBox(outdoorGroup,.07,1.05,.07,x,.52,59.6,extChrome);
 }
-extBox(outdoorGroup,41,.07,.07,0,1.02,59.6,extChrome);
-extBox(outdoorGroup,41,.07,.07,0,.22,59.6,extChrome);
+// Upper and lower rails stop at the exact sidewalk edges, leaving both 3.10m passages open.
+for(const [a,b] of [[-20.5,-20.45],[-17.35,17.35],[20.45,20.5]]){
+ const span=b-a,mid=(a+b)/2;
+ if(span<.1) continue;
+ extBox(outdoorGroup,span,.07,.07,mid,1.02,59.6,extChrome);
+ extBox(outdoorGroup,span,.07,.07,mid,.22,59.6,extChrome);
+}
 
 // A long black luxury limousine faces back toward the entrance.
 const exteriorLimo=new THREE.Group();
