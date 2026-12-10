@@ -2117,7 +2117,12 @@ extPlane(outdoorGroup,41.0,4.0,0,-.19,60.0,extPaving);
 for(const x of [-20.25,20.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extGold);
 for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
 for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
-extBox(outdoorGroup,41,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+// Low dark base rail: leave only the two 3.10m sidewalk crossings open.
+for(const [a,b] of [[-20.5,-20.45],[-17.35,17.35],[20.45,20.5]]){
+ const span=b-a,mid=(a+b)/2;
+ if(span<.1) continue;
+ extBox(outdoorGroup,span,.22,.48,mid,-.04,58.2,extMaterial(0x4a4544,.8,.05));
+}
 // ESTATE BOUNDARY FENCE — preserve the central fence, opening only the two sidewalk crossings.
 // Sidewalk centerlines are x=±18.90m, each 3.10m wide: clear x=[-20.45,-17.35] and [17.35,20.45].
 for(let n=0;n<26;n++){
