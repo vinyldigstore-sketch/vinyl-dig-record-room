@@ -4112,7 +4112,7 @@ const pressed=new Set();
 const PLAYER_MODEL_URL='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
 const playerDisplayRoot=new THREE.Group();
 playerDisplayRoot.name='VINYL DIG Player Character — display prototype';
-playerDisplayRoot.position.set(0,0,1.5);
+playerDisplayRoot.position.set(0,0,-2.5);
 playerDisplayRoot.rotation.y=Math.PI;
 scene.add(playerDisplayRoot);
 const playerDisplayLoader=new GLTFLoader();
@@ -4125,7 +4125,7 @@ playerDisplayLoader.load(PLAYER_MODEL_URL,gltf=>{
  const initialBounds=new THREE.Box3().setFromObject(visual);
  const initialSize=new THREE.Vector3();
  initialBounds.getSize(initialSize);
- if(initialSize.y>0)visual.scale.setScalar(1.75/initialSize.y);
+ if(initialSize.y>0)visual.scale.setScalar(1.1/initialSize.y);
  visual.updateMatrixWorld(true);
  const fittedBounds=new THREE.Box3().setFromObject(visual);
  const fittedCenter=new THREE.Vector3();
@@ -4134,7 +4134,7 @@ playerDisplayLoader.load(PLAYER_MODEL_URL,gltf=>{
  visual.position.y-=fittedBounds.min.y;
  visual.position.z-=fittedCenter.z;
  playerDisplayRoot.add(visual);
- console.info('[VINYL DIG] Phase 1 character display loaded.',{height:1.75,animationsAvailable:gltf.animations.map(clip=>clip.name)});
+ console.info('[VINYL DIG] Phase 1 character display loaded.',{height:1.1,animationsAvailable:gltf.animations.map(clip=>clip.name)});
 },undefined,error=>{
  console.warn('[VINYL DIG] Phase 1 character display could not load; existing room remains unchanged.',error);
 });
