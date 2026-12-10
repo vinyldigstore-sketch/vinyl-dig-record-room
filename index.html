@@ -87,6 +87,7 @@
 import * as THREE from 'three';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 const records=[
   [
@@ -4106,6 +4107,37 @@ renderer.toneMappingExposure=1.18;
 let yaw=0,pitch=-.08,lookActive=false,lastX=0,lastY=0;
 const HOME_PRESET=Object.freeze({x:0,y:3.35,z:16.5,yaw:0,pitch:-.08});
 const pressed=new Set();
+
+// PHASE 1 — display-only character proof. This does not control or reposition the camera.
+const PLAYER_MODEL_URL='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
+const playerDisplayRoot=new THREE.Group();
+playerDisplayRoot.name='VINYL DIG Player Character — display prototype';
+playerDisplayRoot.position.set(0,0,11);
+playerDisplayRoot.rotation.y=Math.PI;
+scene.add(playerDisplayRoot);
+const playerDisplayLoader=new GLTFLoader();
+playerDisplayLoader.load(PLAYER_MODEL_URL,gltf=>{
+ const visual=gltf.scene;
+ visual.name='The_Gentleman — display only';
+ visual.traverse(object=>{
+  if(object.isMesh){object.castShadow=true;object.receiveShadow=true;}
+ });
+ const initialBounds=new THREE.Box3().setFromObject(visual);
+ const initialSize=new THREE.Vector3();
+ initialBounds.getSize(initialSize);
+ if(initialSize.y>0)visual.scale.setScalar(1.75/initialSize.y);
+ visual.updateMatrixWorld(true);
+ const fittedBounds=new THREE.Box3().setFromObject(visual);
+ const fittedCenter=new THREE.Vector3();
+ fittedBounds.getCenter(fittedCenter);
+ visual.position.x-=fittedCenter.x;
+ visual.position.y-=fittedBounds.min.y;
+ visual.position.z-=fittedCenter.z;
+ playerDisplayRoot.add(visual);
+ console.info('[VINYL DIG] Phase 1 character display loaded.',{height:1.75,animationsAvailable:gltf.animations.map(clip=>clip.name)});
+},undefined,error=>{
+ console.warn('[VINYL DIG] Phase 1 character display could not load; existing room remains unchanged.',error);
+});
 const djPlayerModal=document.getElementById('djPlayerModal');
 const djVideoList=document.getElementById('djVideoList');
 const DJ_ARTICLE_URL='https://vinyldigstore.wordpress.com/2026/11/24/dj-sets-culture-vinyl-sessions/';
