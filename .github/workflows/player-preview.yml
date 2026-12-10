@@ -52,3 +52,5 @@ jobs:
 # Preview revision: rooftop guest rotated right 180 degrees
 
 # Preview revision: guest walks 1.5m toward DJ booth
+
+# Retry preview deploy for 1.5m rooftop guest walk
