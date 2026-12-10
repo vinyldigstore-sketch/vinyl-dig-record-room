@@ -1380,7 +1380,7 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  const size=bounds.getSize(new THREE.Vector3());
  const center=bounds.getCenter(new THREE.Vector3());
  const height=Math.max(size.y,.001);
- model.scale.setScalar(0.55/height);
+ model.scale.setScalar(0.90/height);
  model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
  rooftopWalkerRoot.add(model);
  rooftopWalkerModel=model;
