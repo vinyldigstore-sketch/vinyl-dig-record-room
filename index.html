@@ -87,6 +87,7 @@
 import * as THREE from 'three';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 const records=[
   [
@@ -1358,6 +1359,72 @@ function applyCSS3DRoomVisibility(activeRoom){
   const owner=object.userData.room;
   object.visible=(owner===activeRoom)&&(object.userData.roomBaseVisible!==false);
  });
+}
+
+// PHASE 2 TEST — one full 3D guest walking slowly around the open rooftop promenade.
+// Isolated to the rooftop group: no camera, controls, audio or lounge scene changes.
+const rooftopWalkerRoot=new THREE.Group();
+rooftopWalkerRoot.name='VINYL DIG rooftop walking guest';
+rooftopWalkerRoot.visible=false;
+rooftop.add(rooftopWalkerRoot);
+let rooftopWalkerMixer=null;
+let rooftopWalkerModel=null;
+let rooftopWalkerWalkClip=false;
+let rooftopWalkerLoadState='loading';
+const rooftopWalkerLoader=new GLTFLoader();
+const rooftopWalkerModelUrl='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
+rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
+ const model=gltf.scene;
+ model.name='The_Gentleman_rooftop_guest';
+ const bounds=new THREE.Box3().setFromObject(model);
+ const size=bounds.getSize(new THREE.Vector3());
+ const center=bounds.getCenter(new THREE.Vector3());
+ const height=Math.max(size.y,.001);
+ model.scale.setScalar(1.68/height);
+ model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
+ rooftopWalkerRoot.add(model);
+ rooftopWalkerModel=model;
+ if(gltf.animations&&gltf.animations.length){
+  rooftopWalkerMixer=new THREE.AnimationMixer(model);
+  const walkClip=gltf.animations.find(clip=>/walk|walking|locomotion/i.test(clip.name))||gltf.animations[0];
+  rooftopWalkerMixer.clipAction(walkClip).play();
+  rooftopWalkerWalkClip=true;
+ }
+ rooftopWalkerRoot.position.set(-2.15,7.46,-17.5);
+ rooftopWalkerRoot.visible=true;
+ rooftopWalkerLoadState='loaded';
+ console.info('[VINYL DIG] Rooftop walking guest loaded',gltf.animations?.map(clip=>clip.name)||[]);
+},undefined,error=>{
+ rooftopWalkerLoadState='failed';
+ console.error('[VINYL DIG] Rooftop walking guest failed to load',error);
+});
+const rooftopWalkWaypoints=[
+ new THREE.Vector3(-2.15,7.46,-17.5),
+ new THREE.Vector3( 2.15,7.46,-17.5),
+ new THREE.Vector3( 2.15,7.46, 30.5),
+ new THREE.Vector3(-2.15,7.46, 30.5)
+];
+const rooftopWalkerSpeed=1.05;
+let rooftopWalkerSegment=0;
+let rooftopWalkerProgress=0;
+function animateRooftopWalker(delta,time){
+ if(!rooftopWalkerRoot.visible)return;
+ if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
+ const from=rooftopWalkWaypoints[rooftopWalkerSegment];
+ const to=rooftopWalkWaypoints[(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length];
+ const distance=from.distanceTo(to);
+ rooftopWalkerProgress+=rooftopWalkerSpeed*delta/Math.max(distance,.001);
+ if(rooftopWalkerProgress>=1){
+  rooftopWalkerSegment=(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length;
+  rooftopWalkerProgress=0;
+ }
+ const a=rooftopWalkWaypoints[rooftopWalkerSegment];
+ const b=rooftopWalkWaypoints[(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length];
+ rooftopWalkerRoot.position.lerpVectors(a,b,rooftopWalkerProgress);
+ const dx=b.x-a.x,dz=b.z-a.z;
+ rooftopWalkerRoot.rotation.y=Math.atan2(dx,dz);
+ // Subtle body bounce if the source model has no embedded walk cycle.
+ if(!rooftopWalkerWalkClip)rooftopWalkerRoot.position.y=7.46+Math.abs(Math.sin(time*7.2))*.035;
 }
 
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
@@ -5656,5 +5723,6 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+let rooftopWalkerPreviousTime=performance.now()*.001;
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;const rooftopWalkerDelta=Math.min(t-rooftopWalkerPreviousTime,.05);rooftopWalkerPreviousTime=t;animateRooftopWalker(rooftopWalkerDelta,t);updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
