@@ -1361,73 +1361,57 @@ function applyCSS3DRoomVisibility(activeRoom){
  });
 }
 
-// PHASE 2 TEST — one full 3D guest walking slowly around the open rooftop promenade.
-// Isolated to the rooftop group: no camera, controls, audio or lounge scene changes.
+// PHASE 3 — rooftop guest enjoying the music, facing the DJ booth.
 const rooftopWalkerRoot=new THREE.Group();
-rooftopWalkerRoot.name='VINYL DIG rooftop walking guest';
+rooftopWalkerRoot.name='VINYL DIG rooftop music guest';
 rooftopWalkerRoot.visible=false;
 rooftop.add(rooftopWalkerRoot);
 let rooftopWalkerMixer=null;
 let rooftopWalkerModel=null;
-let rooftopWalkerWalkClip=false;
+let rooftopWalkerIdleAction=null;
 let rooftopWalkerLoadState='loading';
 const rooftopWalkerLoader=new GLTFLoader();
 const rooftopWalkerModelUrl='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
+const rooftopWalkerSpot=new THREE.Vector3(3.8,7.46,9.0);
+// DJ booth is at (-5.5, 7.75); keep the guest oriented toward it.
+const rooftopWalkerDJDirection=new THREE.Vector3(-5.5-3.8,0,7.75-9.0).normalize();
+const rooftopWalkerDJYaw=Math.atan2(rooftopWalkerDJDirection.x,rooftopWalkerDJDirection.z);
 rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  const model=gltf.scene;
- model.name='The_Gentleman_rooftop_guest';
+ model.name='The_Gentleman_rooftop_music_guest';
  const bounds=new THREE.Box3().setFromObject(model);
- const size=bounds.getSize(new THREE.Vector3());
  const center=bounds.getCenter(new THREE.Vector3());
- const height=Math.max(size.y,.001);
- model.scale.setScalar(0.90/height);
+ const height=Math.max(bounds.getSize(new THREE.Vector3()).y,.001);
+ model.scale.setScalar(.90/height);
  model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
  rooftopWalkerRoot.add(model);
  rooftopWalkerModel=model;
  if(gltf.animations&&gltf.animations.length){
   rooftopWalkerMixer=new THREE.AnimationMixer(model);
-  const walkClip=gltf.animations.find(clip=>/walk|walking|locomotion/i.test(clip.name))||gltf.animations[0];
-  rooftopWalkerMixer.clipAction(walkClip).play();
-  rooftopWalkerWalkClip=true;
+  const idleClip=gltf.animations.find(clip=>/idle|dance|groove|music|listen/i.test(clip.name));
+  if(idleClip)rooftopWalkerIdleAction=rooftopWalkerMixer.clipAction(idleClip);
+  if(rooftopWalkerIdleAction)rooftopWalkerIdleAction.play();
+  console.info('[VINYL DIG] Rooftop music guest loaded',gltf.animations.map(clip=>clip.name));
  }
- rooftopWalkerRoot.position.set(3.35,7.46,7.4);
+ rooftopWalkerRoot.position.copy(rooftopWalkerSpot);
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw;
  rooftopWalkerRoot.visible=true;
  rooftopWalkerLoadState='loaded';
- console.info('[VINYL DIG] Rooftop walking guest loaded',gltf.animations?.map(clip=>clip.name)||[]);
 },undefined,error=>{
  rooftopWalkerLoadState='failed';
- console.error('[VINYL DIG] Rooftop walking guest failed to load',error);
+ console.error('[VINYL DIG] Rooftop music guest failed to load',error);
 });
-// Compact walking loop placed in the red-marked open floor area on the right side of the promenade.
-const rooftopWalkWaypoints=[
- new THREE.Vector3(3.35,7.46,7.4),
- new THREE.Vector3(4.25,7.46,7.4),
- new THREE.Vector3(4.25,7.46,10.6),
- new THREE.Vector3(3.35,7.46,10.6)
-];
-const rooftopWalkerSpeed=1.05;
-let rooftopWalkerSegment=0;
-let rooftopWalkerProgress=0;
 function animateRooftopWalker(delta,time){
  if(!rooftopWalkerRoot.visible)return;
  if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
- const from=rooftopWalkWaypoints[rooftopWalkerSegment];
- const to=rooftopWalkWaypoints[(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length];
- const distance=from.distanceTo(to);
- rooftopWalkerProgress+=rooftopWalkerSpeed*delta/Math.max(distance,.001);
- if(rooftopWalkerProgress>=1){
-  rooftopWalkerSegment=(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length;
-  rooftopWalkerProgress=0;
+ // A relaxed, understated groove: gentle knee/body bounce and shoulder sway, without changing location.
+ rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+Math.abs(Math.sin(time*3.4))*.025;
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+Math.sin(time*1.7)*.075;
+ if(rooftopWalkerModel&&!rooftopWalkerIdleAction){
+  rooftopWalkerModel.rotation.z=Math.sin(time*3.4)*.025;
+  rooftopWalkerModel.rotation.x=Math.sin(time*1.7+.5)*.018;
  }
- const a=rooftopWalkWaypoints[rooftopWalkerSegment];
- const b=rooftopWalkWaypoints[(rooftopWalkerSegment+1)%rooftopWalkWaypoints.length];
- rooftopWalkerRoot.position.lerpVectors(a,b,rooftopWalkerProgress);
- const dx=b.x-a.x,dz=b.z-a.z;
- rooftopWalkerRoot.rotation.y=Math.atan2(dx,dz);
- // Subtle body bounce if the source model has no embedded walk cycle.
- if(!rooftopWalkerWalkClip)rooftopWalkerRoot.position.y=7.46+Math.abs(Math.sin(time*7.2))*.035;
 }
-
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
 const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
 rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
