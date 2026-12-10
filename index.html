@@ -1376,6 +1376,8 @@ const rooftopWalkerSpot=new THREE.Vector3(3.8,7.46,9.0);
 // DJ booth is at (-5.5, 7.75); keep the guest oriented toward it.
 const rooftopWalkerDJDirection=new THREE.Vector3(-5.5-3.8,0,7.75-9.0).normalize();
 const rooftopWalkerDJYaw=Math.atan2(rooftopWalkerDJDirection.x,rooftopWalkerDJDirection.z);
+// This GLTF character's forward axis is local +X, so align that axis toward the DJ.
+const rooftopWalkerModelForwardCorrection=Math.PI/2;
 rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  const model=gltf.scene;
  model.name='The_Gentleman_rooftop_music_guest';
@@ -1394,7 +1396,7 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
   console.info('[VINYL DIG] Rooftop music guest loaded',gltf.animations.map(clip=>clip.name));
  }
  rooftopWalkerRoot.position.copy(rooftopWalkerSpot);
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw;
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
  rooftopWalkerRoot.visible=true;
  rooftopWalkerLoadState='loaded';
 },undefined,error=>{
@@ -1406,7 +1408,7 @@ function animateRooftopWalker(delta,time){
  if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
  // A relaxed, understated groove: gentle knee/body bounce and shoulder sway, without changing location.
  rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+Math.abs(Math.sin(time*3.4))*.025;
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+Math.sin(time*1.7)*.075;
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection+Math.sin(time*1.7)*.025;
  if(rooftopWalkerModel&&!rooftopWalkerIdleAction){
   rooftopWalkerModel.rotation.z=Math.sin(time*3.4)*.025;
   rooftopWalkerModel.rotation.x=Math.sin(time*1.7+.5)*.018;
