@@ -1380,7 +1380,7 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  const size=bounds.getSize(new THREE.Vector3());
  const center=bounds.getCenter(new THREE.Vector3());
  const height=Math.max(size.y,.001);
- model.scale.setScalar(1.68/height);
+ model.scale.setScalar(1.10/height);
  model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
  rooftopWalkerRoot.add(model);
  rooftopWalkerModel=model;
@@ -1390,7 +1390,7 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
   rooftopWalkerMixer.clipAction(walkClip).play();
   rooftopWalkerWalkClip=true;
  }
- rooftopWalkerRoot.position.set(-2.15,7.46,-17.5);
+ rooftopWalkerRoot.position.set(3.35,7.46,7.4);
  rooftopWalkerRoot.visible=true;
  rooftopWalkerLoadState='loaded';
  console.info('[VINYL DIG] Rooftop walking guest loaded',gltf.animations?.map(clip=>clip.name)||[]);
@@ -1398,11 +1398,12 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  rooftopWalkerLoadState='failed';
  console.error('[VINYL DIG] Rooftop walking guest failed to load',error);
 });
+// Compact walking loop placed in the red-marked open floor area on the right side of the promenade.
 const rooftopWalkWaypoints=[
- new THREE.Vector3(-2.15,7.46,-17.5),
- new THREE.Vector3( 2.15,7.46,-17.5),
- new THREE.Vector3( 2.15,7.46, 30.5),
- new THREE.Vector3(-2.15,7.46, 30.5)
+ new THREE.Vector3(3.35,7.46,7.4),
+ new THREE.Vector3(4.25,7.46,7.4),
+ new THREE.Vector3(4.25,7.46,10.6),
+ new THREE.Vector3(3.35,7.46,10.6)
 ];
 const rooftopWalkerSpeed=1.05;
 let rooftopWalkerSegment=0;
