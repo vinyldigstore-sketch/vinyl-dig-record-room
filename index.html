@@ -1397,16 +1397,11 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
   const idleClip=gltf.animations.find(clip=>/idle|dance|groove|music|listen/i.test(clip.name));
   if(walkClip)rooftopWalkerWalkAction=rooftopWalkerMixer.clipAction(walkClip);
   if(idleClip)rooftopWalkerIdleAction=rooftopWalkerMixer.clipAction(idleClip);
-  if(rooftopWalkerWalkAction){
-   rooftopWalkerWalkAction.play();
-   rooftopWalkerWalkStartedAt=performance.now()*.001;
-  }else if(rooftopWalkerIdleAction){
-   rooftopWalkerIdleAction.play();
-   rooftopWalkerWalkFinished=true;
-  }
+  if(rooftopWalkerWalkAction)rooftopWalkerWalkAction.play();
   console.info('[VINYL DIG] Rooftop music guest loaded',gltf.animations.map(clip=>clip.name));
  }
  rooftopWalkerRoot.position.copy(rooftopWalkerSpot);
+ rooftopWalkerWalkStartedAt=performance.now()*.001;
  rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
  rooftopWalkerRoot.visible=true;
  rooftopWalkerLoadState='loaded';
