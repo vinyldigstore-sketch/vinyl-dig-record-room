@@ -32,3 +32,5 @@ jobs:
       - name: Deploy preview
         id: deployment
         uses: actions/deploy-pages@v4
+
+# Preview revision: rooftop guest height 1.1m and marked-area route
