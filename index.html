@@ -1369,6 +1369,9 @@ rooftop.add(rooftopWalkerRoot);
 let rooftopWalkerMixer=null;
 let rooftopWalkerModel=null;
 let rooftopWalkerIdleAction=null;
+let rooftopWalkerWalkAction=null;
+let rooftopWalkerWalkStartedAt=null;
+let rooftopWalkerWalkFinished=false;
 let rooftopWalkerLoadState='loading';
 const rooftopWalkerLoader=new GLTFLoader();
 const rooftopWalkerModelUrl='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
@@ -1390,12 +1393,15 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  rooftopWalkerModel=model;
  if(gltf.animations&&gltf.animations.length){
   rooftopWalkerMixer=new THREE.AnimationMixer(model);
+  const walkClip=gltf.animations.find(clip=>/walk|walking|locomotion/i.test(clip.name));
   const idleClip=gltf.animations.find(clip=>/idle|dance|groove|music|listen/i.test(clip.name));
+  if(walkClip)rooftopWalkerWalkAction=rooftopWalkerMixer.clipAction(walkClip);
   if(idleClip)rooftopWalkerIdleAction=rooftopWalkerMixer.clipAction(idleClip);
-  if(rooftopWalkerIdleAction)rooftopWalkerIdleAction.play();
+  if(rooftopWalkerWalkAction)rooftopWalkerWalkAction.play();
   console.info('[VINYL DIG] Rooftop music guest loaded',gltf.animations.map(clip=>clip.name));
  }
  rooftopWalkerRoot.position.copy(rooftopWalkerSpot);
+ rooftopWalkerWalkStartedAt=performance.now()*.001;
  rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
  rooftopWalkerRoot.visible=true;
  rooftopWalkerLoadState='loaded';
@@ -1406,11 +1412,25 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
 function animateRooftopWalker(delta,time){
  if(!rooftopWalkerRoot.visible)return;
  if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
- // A relaxed, understated groove: gentle knee/body bounce and shoulder sway, without changing location.
- rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+Math.abs(Math.sin(time*3.4))*.025;
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection+Math.sin(time*1.7)*.025;
+ // Walk 1.5m toward the DJ booth once, then stop and enjoy the music in place.
+ const walkDistance=1.5;
+ const walkDuration=3.0;
+ const walkElapsed=rooftopWalkerWalkStartedAt===null?walkDuration:Math.max(0,time-rooftopWalkerWalkStartedAt);
+ const walkProgress=Math.min(walkElapsed/walkDuration,1);
+ const walkEase=walkProgress*walkProgress*(3-2*walkProgress);
+ const walkTarget=rooftopWalkerSpot.clone().addScaledVector(rooftopWalkerDJDirection,walkDistance);
+ rooftopWalkerRoot.position.lerpVectors(rooftopWalkerSpot,walkTarget,walkEase);
+ if(walkProgress>=1&&!rooftopWalkerWalkFinished){
+  rooftopWalkerWalkFinished=true;
+  if(rooftopWalkerWalkAction)rooftopWalkerWalkAction.stop();
+  if(rooftopWalkerIdleAction)rooftopWalkerIdleAction.play();
+ }
+ // Once the short walk is complete, keep a relaxed subtle groove at the destination.
+ const groove=rooftopWalkerWalkFinished;
+ rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+walkDistance*0+ (groove?Math.abs(Math.sin(time*3.4))*.025:Math.abs(Math.sin(time*8))*.012);
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection+(groove?Math.sin(time*1.7)*.025:0);
  if(rooftopWalkerModel&&!rooftopWalkerIdleAction){
-  rooftopWalkerModel.rotation.z=Math.sin(time*3.4)*.025;
+  rooftopWalkerModel.rotation.z=Math.sin(time*(groove?3.4:8))*(groove?.025:.045);
   rooftopWalkerModel.rotation.x=Math.sin(time*1.7+.5)*.018;
  }
 }
