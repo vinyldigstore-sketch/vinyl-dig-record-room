@@ -1361,72 +1361,7 @@ function applyCSS3DRoomVisibility(activeRoom){
  });
 }
 
-// PHASE 3 — rooftop guest enjoying the music, facing the DJ booth.
-const rooftopWalkerRoot=new THREE.Group();
-rooftopWalkerRoot.name='VINYL DIG rooftop music guest';
-rooftopWalkerRoot.visible=false;
-rooftop.add(rooftopWalkerRoot);
-let rooftopWalkerMixer=null;
-let rooftopWalkerModel=null;
-let rooftopWalkerIdleAction=null;
-let rooftopWalkerWalkAction=null;
-let rooftopWalkerWalkStartedAt=null;
-let rooftopWalkerWalkFinished=false;
-let rooftopWalkerLoadState='loading';
-const rooftopWalkerLoader=new GLTFLoader();
-const rooftopWalkerModelUrl='https://vinyldigstore.com/wp-json/vinyl-dig/v1/character?v=1.2.0';
-const rooftopWalkerSpot=new THREE.Vector3(3.8,7.46,9.0);
-// DJ booth is at (-5.5, 7.75); keep the guest oriented toward it.
-const rooftopWalkerDJDirection=new THREE.Vector3(-5.5-3.8,0,7.75-9.0).normalize();
-const rooftopWalkerDJYaw=Math.atan2(rooftopWalkerDJDirection.x,rooftopWalkerDJDirection.z);
-// This GLTF character's forward axis is local +X, so align that axis toward the DJ.
-const rooftopWalkerModelForwardCorrection=Math.PI/2-Math.PI;
-rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
- const model=gltf.scene;
- model.name='The_Gentleman_rooftop_music_guest';
- const bounds=new THREE.Box3().setFromObject(model);
- const center=bounds.getCenter(new THREE.Vector3());
- const height=Math.max(bounds.getSize(new THREE.Vector3()).y,.001);
- model.scale.setScalar(.90/height);
- model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
- rooftopWalkerRoot.add(model);
- rooftopWalkerModel=model;
- if(gltf.animations&&gltf.animations.length){
-  rooftopWalkerMixer=new THREE.AnimationMixer(model);
-  const walkClip=gltf.animations.find(clip=>/walk|walking|locomotion/i.test(clip.name));
-  const idleClip=gltf.animations.find(clip=>/idle|dance|groove|music|listen/i.test(clip.name));
-  if(walkClip)rooftopWalkerWalkAction=rooftopWalkerMixer.clipAction(walkClip);
-  if(idleClip)rooftopWalkerIdleAction=rooftopWalkerMixer.clipAction(idleClip);
-  if(rooftopWalkerWalkAction)rooftopWalkerWalkAction.play();
-  console.info('[VINYL DIG] Rooftop music guest loaded',gltf.animations.map(clip=>clip.name));
- }
- rooftopWalkerRoot.position.copy(rooftopWalkerSpot);
- rooftopWalkerWalkStartedAt=performance.now()*.001;
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
- rooftopWalkerRoot.visible=true;
- rooftopWalkerLoadState='loaded';
-},undefined,error=>{
- rooftopWalkerLoadState='failed';
- console.error('[VINYL DIG] Rooftop music guest failed to load',error);
-});
-function animateRooftopWalker(delta,time){
- if(!rooftopWalkerRoot.visible)return;
- if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
- // Continuous 1.5m shuttle: walk toward the DJ, then return, repeating forever.
- const distance=1.5;
- const oneWaySeconds=3.0;
- const cycle=(Math.max(0,time-(rooftopWalkerWalkStartedAt??time))%(oneWaySeconds*2))/oneWaySeconds;
- const t=cycle<1?cycle:2-cycle;
- const eased=t*t*(3-2*t);
- const target=rooftopWalkerSpot.clone().addScaledVector(rooftopWalkerDJDirection,distance);
- rooftopWalkerRoot.position.lerpVectors(rooftopWalkerSpot,target,eased);
- rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+Math.abs(Math.sin(time*8))*.012;
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
- if(rooftopWalkerModel&&!rooftopWalkerWalkAction){
-  rooftopWalkerModel.rotation.z=Math.sin(time*8)*.045;
-  rooftopWalkerModel.rotation.x=Math.sin(time*1.7+.5)*.018;
- }
-}
+// PHASE 3 — rooftop guest temporarily removed after movement test.
 // ROOFTOP DJ — transparent cutout rendered in the rooftop WebGL group (not CSS3D).
 const rooftopDJTexture=new THREE.TextureLoader().load('https://vinyldigstore.wordpress.com/wp-content/uploads/2026/11/vinyl-dig-dj-performer-cutout.png?v=20261203-3');
 rooftopDJTexture.colorSpace=THREE.SRGBColorSpace;
@@ -5723,6 +5658,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-let rooftopWalkerPreviousTime=performance.now()*.001;
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;const rooftopWalkerDelta=Math.min(t-rooftopWalkerPreviousTime,.05);rooftopWalkerPreviousTime=t;animateRooftopWalker(rooftopWalkerDelta,t);updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
