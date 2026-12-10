@@ -1412,25 +1412,18 @@ rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
 function animateRooftopWalker(delta,time){
  if(!rooftopWalkerRoot.visible)return;
  if(rooftopWalkerMixer)rooftopWalkerMixer.update(delta);
- // Walk 1.5m toward the DJ booth once, then stop and enjoy the music in place.
- const walkDistance=1.5;
- const walkDuration=3.0;
- const walkElapsed=rooftopWalkerWalkStartedAt===null?walkDuration:Math.max(0,time-rooftopWalkerWalkStartedAt);
- const walkProgress=Math.min(walkElapsed/walkDuration,1);
- const walkEase=walkProgress*walkProgress*(3-2*walkProgress);
- const walkTarget=rooftopWalkerSpot.clone().addScaledVector(rooftopWalkerDJDirection,walkDistance);
- rooftopWalkerRoot.position.lerpVectors(rooftopWalkerSpot,walkTarget,walkEase);
- if(walkProgress>=1&&!rooftopWalkerWalkFinished){
-  rooftopWalkerWalkFinished=true;
-  if(rooftopWalkerWalkAction)rooftopWalkerWalkAction.stop();
-  if(rooftopWalkerIdleAction)rooftopWalkerIdleAction.play();
- }
- // Once the short walk is complete, keep a relaxed subtle groove at the destination.
- const groove=rooftopWalkerWalkFinished;
- rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+walkDistance*0+ (groove?Math.abs(Math.sin(time*3.4))*.025:Math.abs(Math.sin(time*8))*.012);
- rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection+(groove?Math.sin(time*1.7)*.025:0);
- if(rooftopWalkerModel&&!rooftopWalkerIdleAction){
-  rooftopWalkerModel.rotation.z=Math.sin(time*(groove?3.4:8))*(groove?.025:.045);
+ // Continuous 1.5m shuttle: walk toward the DJ, then return, repeating forever.
+ const distance=1.5;
+ const oneWaySeconds=3.0;
+ const cycle=(Math.max(0,time-(rooftopWalkerWalkStartedAt??time))%(oneWaySeconds*2))/oneWaySeconds;
+ const t=cycle<1?cycle:2-cycle;
+ const eased=t*t*(3-2*t);
+ const target=rooftopWalkerSpot.clone().addScaledVector(rooftopWalkerDJDirection,distance);
+ rooftopWalkerRoot.position.lerpVectors(rooftopWalkerSpot,target,eased);
+ rooftopWalkerRoot.position.y=rooftopWalkerSpot.y+Math.abs(Math.sin(time*8))*.012;
+ rooftopWalkerRoot.rotation.y=rooftopWalkerDJYaw+rooftopWalkerModelForwardCorrection;
+ if(rooftopWalkerModel&&!rooftopWalkerWalkAction){
+  rooftopWalkerModel.rotation.z=Math.sin(time*8)*.045;
   rooftopWalkerModel.rotation.x=Math.sin(time*1.7+.5)*.018;
  }
 }
