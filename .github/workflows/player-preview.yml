@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/player-character-phase1-display
+      - test/rooftop-walking-character
 
 permissions:
   contents: read
