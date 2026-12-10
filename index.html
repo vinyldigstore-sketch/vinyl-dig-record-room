@@ -1377,7 +1377,7 @@ const rooftopWalkerSpot=new THREE.Vector3(3.8,7.46,9.0);
 const rooftopWalkerDJDirection=new THREE.Vector3(-5.5-3.8,0,7.75-9.0).normalize();
 const rooftopWalkerDJYaw=Math.atan2(rooftopWalkerDJDirection.x,rooftopWalkerDJDirection.z);
 // This GLTF character's forward axis is local +X, so align that axis toward the DJ.
-const rooftopWalkerModelForwardCorrection=Math.PI;
+const rooftopWalkerModelForwardCorrection=Math.PI/2;
 rooftopWalkerLoader.load(rooftopWalkerModelUrl,gltf=>{
  const model=gltf.scene;
  model.name='The_Gentleman_rooftop_music_guest';
