@@ -3080,28 +3080,18 @@ function addRecordCover(index,x,y,z,rotationY=0){
  backing.userData.sideShelf=Math.abs(x)>9;
  clickable.push(backing);
  if(backing.userData.sideShelf)sideShelfObjects.push(backing);
- const image=document.createElement('img');
- image.src=r[6];
- image.alt=r[0]+' — '+r[1];
- image.width=100; image.height=105;
- image.draggable=false;
- image.decoding='async';
- image.loading='eager';
- image.style.width='100px';
- image.style.height='105px';
- image.style.objectFit='cover';
- image.style.display='block';
- image.style.pointerEvents='auto';
- image.style.cursor='pointer';
- image.style.touchAction='manipulation';
- image.style.userSelect='none';
- image.onerror=()=>{image.style.display='none'};
- image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(index)});
- const cover=new CSS3DObject(image);
+ // Album sleeves use WebGL planes so they share the depth buffer with 3D guests.
+ // CSS3D is a separate overlay and would incorrectly draw sleeves over characters.
+ const coverTexture=new THREE.TextureLoader().load(r[6],texture=>{
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ },undefined,()=>console.warn('[VINYL DIG] Album cover texture failed to load:',r[0],r[1]));
+ coverTexture.colorSpace=THREE.SRGBColorSpace;
+ const coverMaterial=new THREE.MeshBasicMaterial({map:coverTexture,side:THREE.DoubleSide,toneMapped:false});
+ const cover=new THREE.Mesh(new THREE.PlaneGeometry(1,1.05),coverMaterial);
  cover.position.set(x,y,z+.055);
  cover.rotation.y=rotationY;
  if(rotationY===Math.PI/2||rotationY===-Math.PI/2){cover.position.x=x+(rotationY===Math.PI/2?.055:-.055);cover.position.z=z;}
- cover.scale.set(.01,.01,.01);
  cover.userData.idx=index;
  cover.userData.sideShelf=Math.abs(x)>9;
  cover.userData.room='lounge';
