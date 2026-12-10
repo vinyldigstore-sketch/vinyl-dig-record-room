@@ -2118,16 +2118,12 @@ for(const x of [-20.25,20.25])extBox(outdoorGroup,.12,.08,28.8,x,-.105,51.0,extG
 for(const z of [41.2,55.7])extBox(outdoorGroup,15.6,.018,.035,0,-.164,z,extGold);
 for(const x of [-2.1,2.1])extBox(outdoorGroup,.055,.018,10.0,x,-.158,48.2,extGold);
 extBox(outdoorGroup,41,.22,.48,0,-.04,58.2,extMaterial(0x4a4544,.8,.05));
-// Keep the central estate boundary fence, but leave clear openings where
-// the left and right 3.10m promenades pass through it (x=±17.35..20.45).
 for(let n=0;n<26;n++){
  const x=-20+n*(40/25);
- if(Math.abs(x)>17.35) continue; // remove only posts inside the two sidewalk openings
  extBox(outdoorGroup,.07,1.05,.07,x,.52,59.6,extChrome);
 }
-// Split both horizontal rails at the sidewalk openings; preserve the central span.
-extBox(outdoorGroup,34.7,.07,.07,0,1.02,59.6,extChrome);
-extBox(outdoorGroup,34.7,.07,.07,0,.22,59.6,extChrome);
+extBox(outdoorGroup,41,.07,.07,0,1.02,59.6,extChrome);
+extBox(outdoorGroup,41,.07,.07,0,.22,59.6,extChrome);
 
 // A long black luxury limousine faces back toward the entrance.
 const exteriorLimo=new THREE.Group();
