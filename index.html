@@ -4426,7 +4426,7 @@ const timeOfDayClose=document.getElementById('timeOfDayClose');
 const timeOfDayReopen=document.getElementById('timeOfDayReopen');
 // Keep TIME at the beginning of the genre-filter row, above the 3D room.
 const genreFilterBar=document.getElementById('filters');
-if(genreFilterBar&&timeOfDayReopen){genreFilterBar.insertBefore(timeOfDayReopen,genreFilterBar.firstChild);timeOfDayReopen.classList.add('active');}
+if(genreFilterBar&&timeOfDayReopen){genreFilterBar.insertBefore(timeOfDayReopen,genreFilterBar.firstChild);timeOfDayReopen.hidden=false;timeOfDayReopen.classList.add('active');}
 function setTimeControlVisible(show){timeOfDayControl.hidden=!show;timeOfDayReopen.hidden=!!show;timeOfDayControl.classList.toggle('rooftop-mode',!!rooftop.visible);timeOfDayControl.classList.toggle('lounge-mode',!rooftop.visible&&!outdoorVisible);}
 timeOfDayClose.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(false);});
 timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setTimeControlVisible(true);});
@@ -5398,7 +5398,13 @@ function setRooftopNavigation(show){
    button.hidden=!!show&&button.dataset.presetPosition!=='rooftop';
   });
  }
- if(timeToggle){timeToggle.hidden=!!outdoorVisible;timeToggle.classList.add('active');}
+ if(timeToggle){
+  // Keep TIME visible in the filter row in the lounge, and beside ROOFTOP BAR on the roof.
+  const destination=show?presetTags:genreFilters;
+  if(destination&&timeToggle.parentElement!==destination)destination.insertBefore(timeToggle,destination.firstChild);
+  timeToggle.hidden=!!outdoorVisible;
+  timeToggle.classList.add('active');
+ }
 }
 function moveToRoomPreset(name){
  const preset=ROOM_POSITION_PRESETS[name];
