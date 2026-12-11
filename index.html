@@ -87,6 +87,7 @@
 import * as THREE from 'three';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 
 const records=[
   [
@@ -2988,6 +2989,53 @@ for(let n=0;n<8;n++){
  lampGlow.position.set(x,2.15,z);
  outdoorGroup.add(lampGlow);
 }
+// SUV traffic: a single endless loop confined to the palace roundabout.
+// The models and Drive SUV clips are loaded from the isolated backup branch assets.
+const estateSUVLoopRadius=9.75;
+const estateSUVLoopSeconds=75;
+let estateSUVRig=null,estateSUVMixerDriver=null,estateSUVMixerCar=null;
+let estateSUVStartTime=0,estateSUVLastFrame=0;
+const estateSUVLoader=new GLTFLoader();
+Promise.all([
+ estateSUVLoader.loadAsync('./assets/character.glb'),
+ estateSUVLoader.loadAsync('./assets/character_suv_driver.glb')
+]).then(([driverGLTF,vehicleGLTF])=>{
+ const driverRoot=driverGLTF.scene;
+ const vehicleRoot=vehicleGLTF.scene;
+ driverRoot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ vehicleRoot.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+ const rig=new THREE.Group();
+ rig.name='VINYL_DIG_ESTATE_ROUNDABOUT_SUV';
+ rig.add(vehicleRoot);
+ rig.add(driverRoot);
+ outdoorGroup.add(rig);
+ estateSUVRig=rig;
+ estateSUVMixerDriver=new THREE.AnimationMixer(driverRoot);
+ estateSUVMixerCar=new THREE.AnimationMixer(vehicleRoot);
+ const driverClip=driverGLTF.animations.find(a=>a.name==='Drive SUV')||driverGLTF.animations[0];
+ const vehicleClip=vehicleGLTF.animations.find(a=>a.name==='Drive SUV')||vehicleGLTF.animations[0];
+ if(driverClip)estateSUVMixerDriver.clipAction(driverClip).play();
+ if(vehicleClip)estateSUVMixerCar.clipAction(vehicleClip).play();
+ estateSUVStartTime=performance.now()*.001;
+ console.info('[VINYL DIG] Palace roundabout SUV loaded; circular loop active.');
+}).catch(error=>{
+ console.warn('[VINYL DIG] Palace roundabout SUV could not be loaded; existing exterior remains unchanged.',error);
+});
+function animateSUVTraffic(nowSeconds){
+ if(!estateSUVRig)return;
+ const dt=estateSUVLastFrame?Math.min(.05,Math.max(0,nowSeconds-estateSUVLastFrame)):0;
+ estateSUVLastFrame=nowSeconds;
+ estateSUVMixerDriver?.update(dt);
+ estateSUVMixerCar?.update(dt);
+ const progress=((nowSeconds-estateSUVStartTime)/estateSUVLoopSeconds)%1;
+ const angle=progress*Math.PI*2;
+ const x=Math.sin(angle)*estateSUVLoopRadius;
+ const z=estateRoundaboutZ+Math.cos(angle)*estateSUVLoopRadius;
+ // Tangent follows the circular lane; yaw matches the verified standalone SUV test.
+ const tangentX=Math.cos(angle),tangentZ=-Math.sin(angle);
+ estateSUVRig.position.set(x,0,z);
+ estateSUVRig.rotation.y=Math.atan2(tangentX,tangentZ);
+}
 // The distant end remains open, with a low boundary line at the 100m mark.
 // Removed the former boundary installation at the end of the deleted 25m section.
 
@@ -5655,5 +5703,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);animateSUVTraffic(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
