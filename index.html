@@ -3412,6 +3412,27 @@ function addLargeSpeaker(x){
 addLargeSpeaker(-6.15);
 addLargeSpeaker(6.15);
 
+// MIRRORED DJ BOOTH VIDEO SCREENS — both displays show the same selected DJ session.
+const djBoothScreenPlayers={left:null,right:null};
+const djBoothScreenReady={left:false,right:false};
+let pendingDJBoothScreenVideo=null;
+function createDJBoothScreen(id,x){
+ const frame=document.createElement('div');
+ frame.style.cssText='width:360px;height:225px;padding:9px;background:linear-gradient(145deg,#b18a55,#47321e 38%,#17130f 70%,#b18a55);border:2px solid #d0a66b;box-shadow:0 10px 26px #000c;box-sizing:border-box;';
+ const bezel=document.createElement('div');
+ bezel.style.cssText='width:100%;height:100%;padding:7px;background:#090807;border:1px solid #806541;box-sizing:border-box;';
+ const screen=document.createElement('div');
+ screen.id=id;screen.style.cssText='width:100%;height:100%;background:#000;';
+ bezel.appendChild(screen);frame.appendChild(bezel);
+ const display=new CSS3DObject(frame);
+ display.position.set(x,3.85,-3.68);display.scale.set(.01,.01,.01);
+ display.userData.room='lounge';display.userData.roomManaged=true;display.userData.roomBaseVisible=true;
+ room.add(display);return display;
+}
+const djBoothScreenLeft=createDJBoothScreen('djBoothScreenPlayerLeft',-4.55);
+const djBoothScreenRight=createDJBoothScreen('djBoothScreenPlayerRight',4.55);
+
+
 // Warm pendant-style spotlights over the booth.
 for(const x of [-2.05,2.05]){
  const cord=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.62,8),black);
@@ -4199,6 +4220,36 @@ const DJ_ARTICLE_API='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigs
 let djSessionPlayers=[];
 let djSessionStates=[];
 let djSessionVisualPlaying=false;
+function ensureDJBoothScreenPlayers(){
+ if(!window.YT||!window.YT.Player)return;
+ for(const side of ['left','right']){
+  if(djBoothScreenPlayers[side])continue;
+  const id=side==='left'?'djBoothScreenPlayerLeft':'djBoothScreenPlayerRight';
+  const frame=document.getElementById(id);if(!frame)continue;
+  djBoothScreenPlayers[side]=new window.YT.Player(frame,{
+   host:'https://www.youtube.com',
+   playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,iv_load_policy:3,enablejsapi:1,origin:window.location.origin},
+   events:{onReady:()=>{
+    djBoothScreenReady[side]=true;
+    try{djBoothScreenPlayers[side].mute();}catch(_){}
+    if(pendingDJBoothScreenVideo){try{djBoothScreenPlayers[side].loadVideoById(pendingDJBoothScreenVideo);djBoothScreenPlayers[side].mute();}catch(_){}}
+   }}
+  });
+ }
+}
+function syncDJBoothScreens(videoId,action='play'){
+ if(videoId)pendingDJBoothScreenVideo=videoId;
+ ensureDJBoothScreenPlayers();
+ for(const side of ['left','right']){
+  const player=djBoothScreenPlayers[side];if(!player||!djBoothScreenReady[side])continue;
+  try{
+   if(action==='play'&&pendingDJBoothScreenVideo){player.mute();player.loadVideoById(pendingDJBoothScreenVideo);player.mute();}
+   else if(action==='pause')player.pauseVideo();
+   else if(action==='stop')player.stopVideo();
+  }catch(_){}
+ }
+}
+
 let articleYouTubePlayers=[];
 let articleYouTubeStates=[];
 let articleYouTubePlaying=false;
@@ -4315,6 +4366,13 @@ function refreshDJSessionVisualState(){
 function handleDJSessionState(index,event){
  djSessionStates[index]=event.data;
  refreshDJSessionVisualState();
+ const frame=djVideoList.querySelectorAll('iframe[data-dj-player]')[index];
+ if(event.data===window.YT.PlayerState.PLAYING&&frame){
+  let videoId='';
+  try{const url=new URL(frame.getAttribute('src'),window.location.href);const parts=url.pathname.split('/').filter(Boolean);videoId=parts[parts.length-1]==='embed'?'':parts[parts.length-1];}catch(_){}
+  if(videoId)syncDJBoothScreens(videoId,'play');
+ }else if(event.data===window.YT.PlayerState.PAUSED)syncDJBoothScreens('', 'pause');
+ else if(event.data===window.YT.PlayerState.ENDED)syncDJBoothScreens('', 'stop');
 }
 function ensureDJSessionPlayers(){
  if(!window.YT||!window.YT.Player)return;
@@ -4568,6 +4626,7 @@ window.onYouTubeIframeAPIReady=ensureLoungeYouTubePlayer;
 const loungeYouTubeApiReadyCallback=window.onYouTubeIframeAPIReady;
 window.onYouTubeIframeAPIReady=function(){
  if(typeof loungeYouTubeApiReadyCallback==='function')loungeYouTubeApiReadyCallback();
+ ensureDJBoothScreenPlayers();
  ensureDJSessionPlayers();
  ensureArticleYouTubePlayers();
  ensureRooftopYouTubePlayer();
@@ -5556,6 +5615,7 @@ function stopAllRoomMusic(){
  try{if(rooftopYouTubePlayer&&rooftopYouTubeReady)rooftopYouTubePlayer.stopVideo();}catch(_){}
  try{if(recordDetailYouTubePlayer&&recordDetailYouTubeReady)recordDetailYouTubePlayer.stopVideo();}catch(_){}
  try{djSessionPlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
+ syncDJBoothScreens('', 'stop');
  try{articleYouTubePlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
  // Preserve YouTube iframe elements and player instances so playback can restart safely.
  const youtubeFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
