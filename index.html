@@ -4276,6 +4276,22 @@ function ensureRecordDetailYouTubePlayer(videoId){
   }
  });
 }
+function resetRecordDetailYouTubePlayer(){
+ const frame=document.getElementById('recordSpotifyEmbed');
+ const parent=frame&&frame.parentNode;
+ const next=frame&&frame.nextSibling;
+ const replacement=frame&&frame.cloneNode(false);
+ if(replacement){replacement.removeAttribute('src');replacement.src='about:blank';}
+ try{if(recordDetailYouTubePlayer&&typeof recordDetailYouTubePlayer.destroy==='function')recordDetailYouTubePlayer.destroy();}catch(_){}
+ if(parent&&replacement){
+  try{parent.insertBefore(replacement,next&&next.parentNode===parent?next:null);}catch(_){}
+ }
+ recordDetailYouTubePlayer=null;
+ recordDetailYouTubeReady=false;
+ recordDetailYouTubePlaying=false;
+ pendingRecordDetailVideo=null;
+ refreshRoomAudioIndicator();
+}
 function ensureArticleYouTubePlayers(){
  if(!window.YT||!window.YT.Player)return;
  const frames=[...articleReaderScroll.querySelectorAll('iframe[data-article-youtube]')];
@@ -5866,7 +5882,7 @@ document.getElementById('articleLink').addEventListener('click',event=>{
  openArticleReader(url);
 });
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&articleReaderModal.classList.contains('open'))closeArticleReader()});
-function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');recordDetailYouTubePlaying=false;refreshRoomAudioIndicator();if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.href=d[7];openSpotify.hidden=!d[9]}}else{link.removeAttribute('href');link.style.display='none';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.removeAttribute('href');openSpotify.hidden=true}}if(d[9]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');document.getElementById('loungeSpotifyOpenLink').hidden=false;playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);ensureRecordDetailYouTubePlayer(d[11])}else{playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
+function showRecord(i){const d=records[i];if(!d)return;['artist','album','year','desc'].forEach((id,j)=>document.getElementById(id).textContent=d[j]||'');const img=document.getElementById('artwork'),link=document.getElementById('spotifyLink'),apple=document.getElementById('appleLink'),article=document.getElementById('articleLink'),playerFrame=document.getElementById('recordSpotifyEmbed'),playerMessage=document.getElementById('loungeSpotifyMessage');recordDetailYouTubePlaying=false;refreshRoomAudioIndicator();if(d[6]){img.src=d[6];img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}if(d[7]){link.href=d[7];link.style.display='inline-block';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.href=d[7];openSpotify.hidden=!d[9]}}else{link.removeAttribute('href');link.style.display='none';const openSpotify=document.getElementById('loungeSpotifyOpenLink');if(openSpotify){openSpotify.removeAttribute('href');openSpotify.hidden=true}}if(d[9]){resetRecordDetailYouTubePlayer();playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（Spotify）';document.getElementById('loungeSpotifyTabTrack').textContent=(d[0]||'')+' · '+(d[1]||'');document.getElementById('loungeSpotifyOpenLink').hidden=false;playerFrame.src='https://open.spotify.com/embed/'+(d[10]==='track'?'track':'album')+'/'+d[9]+'?utm_source=generator&theme=0'}else if(d[11]){playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'選択した作品')+'（YouTube）';document.getElementById('loungeSpotifyTabTrack').textContent='YouTube · '+(d[0]||'')+' · '+(d[1]||'');playerFrame.src='https://www.youtube.com/embed/'+d[11]+'?rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);ensureRecordDetailYouTubePlayer(d[11])}else{resetRecordDetailYouTubePlayer();playerMessage.textContent=(d[0]||'')+' — '+(d[1]||'この作品')+'（音源未設定）';document.getElementById('loungeSpotifyTabTrack').textContent='Music unavailable';playerFrame.removeAttribute('src')}apple.href='https://music.apple.com/jp/search?term='+encodeURIComponent((d[0]||'')+' '+(d[1]||''));apple.style.display='inline-block';if(d[8]){article.href=d[8];article.style.display='inline-block'}else{article.removeAttribute('href');article.style.display='none'}document.querySelector('#detail').style.display='flex'}
 
 const VINYL_DIG_SUPABASE_URL='https://jogisbfsyjeqxduaebhy.supabase.co';
 const VINYL_DIG_SUPABASE_PUBLISHABLE_KEY='sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE';
