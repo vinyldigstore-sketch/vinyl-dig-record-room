@@ -3664,14 +3664,11 @@ djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
- // Keep speaker motion aligned with the same active embed sources used by the room audio indicator.
- // Spotify playback state is cross-origin and cannot be read directly; its loaded player is used as the visual activity signal.
- const loungeFrame=document.getElementById('loungeMusicFrame');
- const loungeEmbed=document.getElementById('loungeMusicVideo');
- const loungeEmbedActive=!!(loungeFrame&&loungeFrame.classList.contains('open')&&loungeEmbed&&loungeEmbed.getAttribute('src'));
+ // Speaker movement follows confirmed YouTube playback states for lounge, gallery, articles, DJ session and rooftop.
+ // Spotify is cross-origin, so only its loaded embed can be used as a visual activity signal.
  const spotifyEmbed=document.getElementById('recordSpotifyEmbed');
  const spotifyEmbedActive=!!(spotifyEmbed&&spotifyEmbed.getAttribute('src'));
- const active=!!loungeMusicPlaying||!!djSessionVisualPlaying||!!articleYouTubePlaying||!!rooftopYouTubePlaying||!!recordDetailYouTubePlaying||loungeEmbedActive||spotifyEmbedActive;
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying||!!articleYouTubePlaying||!!rooftopYouTubePlaying||!!recordDetailYouTubePlaying||spotifyEmbedActive;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
  boothAccentLight.intensity=active?3.2+pulse*1.8:0;
