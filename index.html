@@ -3643,7 +3643,7 @@ room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
  // DJ Session playback also drives first-floor speaker and lighting visuals.
- const active=!!loungeMusicPlaying||!!djSessionVisualPlaying||!!articleYouTubePlaying;
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying||!!articleYouTubePlaying||!!rooftopYouTubePlaying||!!recordDetailYouTubePlaying;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
  boothAccentLight.intensity=active?3.2+pulse*1.8:0;
@@ -4209,6 +4209,7 @@ let rooftopYouTubePlaying=false;
 let recordDetailYouTubePlayer=null;
 let recordDetailYouTubeReady=false;
 let recordDetailYouTubePlaying=false;
+let pendingRecordDetailVideo=null;
 let djArticleLoadRequest=0;
 let djArticleLoaded=false;
 function refreshRoomAudioIndicator(){
@@ -4244,7 +4245,9 @@ function ensureRooftopYouTubePlayer(){
  });
 }
 function ensureRecordDetailYouTubePlayer(videoId){
- if(!window.YT||!window.YT.Player||!videoId)return;
+ if(!videoId)return;
+ pendingRecordDetailVideo=videoId;
+ if(!window.YT||!window.YT.Player)return;
  if(recordDetailYouTubePlayer){
   try{
    if(recordDetailYouTubeReady)recordDetailYouTubePlayer.loadVideoById(videoId);
@@ -4258,7 +4261,10 @@ function ensureRecordDetailYouTubePlayer(videoId){
   host:'https://www.youtube.com',
   playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
   events:{
-   onReady:()=>{recordDetailYouTubeReady=true;},
+   onReady:()=>{
+    recordDetailYouTubeReady=true;
+    if(pendingRecordDetailVideo)recordDetailYouTubePlayer.loadVideoById(pendingRecordDetailVideo);
+   },
    onStateChange:event=>{
     recordDetailYouTubePlaying=event.data===window.YT.PlayerState.PLAYING;
     refreshRoomAudioIndicator();
@@ -4310,6 +4316,7 @@ window.onYouTubeIframeAPIReady=()=>{
  ensureDJSessionPlayers();
  ensureArticleYouTubePlayers();
  ensureRooftopYouTubePlayer();
+ if(pendingRecordDetailVideo)ensureRecordDetailYouTubePlayer(pendingRecordDetailVideo);
 };
 function stopDJSessionVisuals(){
  djSessionStates=djSessionStates.map(()=>-1);
@@ -5559,6 +5566,7 @@ function stopAllRoomMusic(){
  pendingRooftopVideo=null;
  rooftopYouTubePlaying=false;
  recordDetailYouTubePlaying=false;
+ pendingRecordDetailVideo=null;
  loungeMusicPlaying=false;
  loungeMusicCurrent='';
  setLoungePlaybackActive(false);
