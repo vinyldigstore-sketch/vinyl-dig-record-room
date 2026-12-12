@@ -4201,8 +4201,14 @@ let djSessionStates=[];
 let djSessionVisualPlaying=false;
 let djArticleLoadRequest=0;
 let djArticleLoaded=false;
+function refreshRoomAudioIndicator(){
+ const rooftopBar=document.getElementById('rooftopMusicBar');
+ const rooftopActive=!!(rooftopBar&&rooftopBar.classList.contains('open'));
+ stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive));
+}
 function refreshDJSessionVisualState(){
  djSessionVisualPlaying=djSessionStates.some(state=>state===1);
+ refreshRoomAudioIndicator();
 }
 function handleDJSessionState(index,event){
  djSessionStates[index]=event.data;
@@ -4404,7 +4410,7 @@ function startRooftopMusic(videoId,title){
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
 }
 function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlayerVisibility.textContent='PLAYER SHOW';}
-function stopRooftopMusic(){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';rooftopMusicBar.classList.remove('open');if(!loungeMusicPlaying)stage.classList.remove('audio-active');}
+function stopRooftopMusic(){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';rooftopMusicBar.classList.remove('open');refreshRoomAudioIndicator();}
 
 let loungeMusicPlaying=false;
 let loungeMusicCurrent='';
@@ -4414,7 +4420,7 @@ let pendingLoungeVideo=null;
 function setLoungePlaybackActive(active){
  loungeMusicPlaying=!!active;
  loungeMusicButton.classList.toggle('playing',loungeMusicPlaying);
- stage.classList.toggle('audio-active',loungeMusicPlaying);
+ refreshRoomAudioIndicator();
 }
 function handleLoungePlayerState(event){
  const state=event.data;
@@ -4467,7 +4473,7 @@ function startLoungeMusic(videoId,title){
  ensureLoungeYouTubePlayer();
  if(loungeYouTubeReady&&loungeYouTubePlayer)loungeYouTubePlayer.loadVideoById(videoId);
 }
-document.getElementById('loungeMusicStopFloating').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();stopLoungeMusic();stopRooftopMusic();});
+document.getElementById('loungeMusicStopFloating').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();stopAllRoomMusic();});
 function stopLoungeMusic(){
  pendingLoungeVideo=null;
  if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
