@@ -815,7 +815,10 @@ const records=[
     "album"
   ]
 ];
-const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+// Mobile GPUs have a much smaller thermal and memory budget than desktop GPUs.
+const isMobileDevice=matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileDevice?1.25:1.75));
 const cssRenderer=new CSS3DRenderer();
 cssRenderer.domElement.style.position='absolute';
 cssRenderer.domElement.style.left='0';
@@ -2986,29 +2989,35 @@ function startSUVAnimation(gltf,root){
  action.play();
  return mixer;
 }
-Promise.all([
- new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character_suv_driver.glb',import.meta.url).href,resolve,undefined,reject)),
- new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character.glb',import.meta.url).href,resolve,undefined,reject))
-]).then(([vehicleGLTF,driverGLTF])=>{
- const vehicle=vehicleGLTF.scene;
- const driver=driverGLTF.scene;
- vehicle.name='SUV vehicle';
- driver.name='SUV driver';
- vehicle.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}});
- driver.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;}});
- // Both source files use the same origin and metre units; do not offset either model.
- suvAssembly.add(vehicle);
- suvAssembly.add(driver);
- suvVehicleMixer=startSUVAnimation(vehicleGLTF,vehicle);
- suvDriverMixer=startSUVAnimation(driverGLTF,driver);
- suvLoadState='ready';
- console.info('[VINYL DIG SUV] Vehicle and driver loaded; paired Drive SUV animations started.');
-}).catch(error=>{
- suvLoadState='error';
- console.error('[VINYL DIG SUV] Could not load the paired SUV assets:',error);
-});
+let suvLoadStarted=false;
+function loadSUVOnce(){
+ if(suvLoadStarted||suvLoadState!=='loading')return;
+ suvLoadStarted=true;
+ Promise.all([
+  new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character_suv_driver.glb',import.meta.url).href,resolve,undefined,reject)),
+  new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character.glb',import.meta.url).href,resolve,undefined,reject))
+ ]).then(([vehicleGLTF,driverGLTF])=>{
+  const vehicle=vehicleGLTF.scene;
+  const driver=driverGLTF.scene;
+  vehicle.name='SUV vehicle';
+  driver.name='SUV driver';
+  // Avoid expensive dynamic shadow work on mobile; retain the models and their animations.
+  vehicle.traverse(node=>{if(node.isMesh){node.castShadow=!isMobileDevice;node.receiveShadow=!isMobileDevice;}});
+  driver.traverse(node=>{if(node.isMesh){node.castShadow=!isMobileDevice;node.receiveShadow=!isMobileDevice;}});
+  // Both source files use the same origin and metre units; do not offset either model.
+  suvAssembly.add(vehicle);
+  suvAssembly.add(driver);
+  suvVehicleMixer=startSUVAnimation(vehicleGLTF,vehicle);
+  suvDriverMixer=startSUVAnimation(driverGLTF,driver);
+  suvLoadState='ready';
+  console.info('[VINYL DIG SUV] Vehicle and driver loaded on demand.');
+ }).catch(error=>{
+  suvLoadState='error';
+  console.error('[VINYL DIG SUV] Could not load the paired SUV assets:',error);
+ });
+}
 function animateSUV(time){
- if(suvLoadState!=='ready')return;
+ if(!outdoorVisible||suvLoadState!=='ready')return;
  const angle=(time/suvRoundaboutDuration)*Math.PI*2;
  suvAssembly.position.set(
   Math.cos(angle)*suvRoundaboutRadius,
@@ -5259,6 +5268,7 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
+ if(outdoorVisible)loadSUVOnce();
  const loungeMusicBar=document.getElementById('loungeSpotifyBar');
  const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
