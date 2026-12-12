@@ -85,7 +85,6 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { CSS3DRenderer, CSS3DObject } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/renderers/CSS3DRenderer.js';
 
@@ -815,11 +814,7 @@ const records=[
     "album"
   ]
 ];
-const canvas=document.querySelector('#view'),stage=document.querySelector('#stage');
-// Use a conservative WebGL profile on phones to avoid GPU resets when the SUV is uploaded.
-const isMobileDevice=matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:!isMobileDevice,alpha:true,powerPreference:isMobileDevice?'low-power':'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,isMobileDevice?1:1.75));
+const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
 cssRenderer.domElement.style.position='absolute';
 cssRenderer.domElement.style.left='0';
@@ -2964,75 +2959,7 @@ function setMonacoFacadeFill(mode){
 
 // Removed all carousel installations in the deleted final 25m section.
 // Circular roundabout at the palace end; the two carriageways meet its east/west sides.
-
 const estateRoundaboutZ=72.0;
-
-// VINYL DIG SUV ROUNDABOUT — paired vehicle + driver GLBs, isolated on the feature branch.
-// The two supplied GLBs share an origin; keep their transforms aligned as one assembly.
-const suvAssembly=new THREE.Group();
-suvAssembly.name='VINYL DIG SUV + DRIVER';
-suvAssembly.visible=true;
-outdoorGroup.add(suvAssembly);
-const suvLoader=new GLTFLoader();
-let suvVehicleMixer=null;
-let suvDriverMixer=null;
-let suvLoadState='loading';
-let suvLastFrameTime=null;
-const suvRoundaboutRadius=9.72;
-const suvRoundaboutDuration=48;
-function startSUVAnimation(gltf,root){
- if(!gltf.animations||!gltf.animations.length)return null;
- const mixer=new THREE.AnimationMixer(root);
- const driveClip=gltf.animations.find(clip=>/drive suv/i.test(clip.name))||gltf.animations[0];
- const action=mixer.clipAction(driveClip);
- action.reset();
- action.setLoop(THREE.LoopRepeat,Infinity);
- action.play();
- return mixer;
-}
-let suvLoadStarted=false;
-function loadSUVOnce(){
- if(suvLoadStarted||suvLoadState!=='loading')return;
- suvLoadStarted=true;
- Promise.all([
-  new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character_suv_driver.glb',import.meta.url).href,resolve,undefined,reject)),
-  new Promise((resolve,reject)=>suvLoader.load(new URL('./assets/suv/character.glb',import.meta.url).href,resolve,undefined,reject))
- ]).then(([vehicleGLTF,driverGLTF])=>{
-  const vehicle=vehicleGLTF.scene;
-  const driver=driverGLTF.scene;
-  vehicle.name='SUV vehicle';
-  driver.name='SUV driver';
-  // Avoid expensive dynamic shadow work on mobile; retain the models and their animations.
-  vehicle.traverse(node=>{if(node.isMesh){node.castShadow=!isMobileDevice;node.receiveShadow=!isMobileDevice;}});
-  driver.traverse(node=>{if(node.isMesh){node.castShadow=!isMobileDevice;node.receiveShadow=!isMobileDevice;}});
-  // Both source files use the same origin and metre units; do not offset either model.
-  suvAssembly.add(vehicle);
-  suvAssembly.add(driver);
-  suvVehicleMixer=startSUVAnimation(vehicleGLTF,vehicle);
-  suvDriverMixer=startSUVAnimation(driverGLTF,driver);
-  suvLoadState='ready';
-  console.info('[VINYL DIG SUV] Vehicle and driver loaded on demand.');
- }).catch(error=>{
-  suvLoadState='error';
-  console.error('[VINYL DIG SUV] Could not load the paired SUV assets:',error);
- });
-}
-function animateSUV(time){
- if(!outdoorVisible||suvLoadState!=='ready')return;
- const angle=(time/suvRoundaboutDuration)*Math.PI*2;
- suvAssembly.position.set(
-  Math.cos(angle)*suvRoundaboutRadius,
-  -.17,
-  estateRoundaboutZ+Math.sin(angle)*suvRoundaboutRadius
- );
- // The models face +Z. This yaw aligns the vehicle with the circular tangent.
- suvAssembly.rotation.set(0,-angle,0);
- const dt=suvLastFrameTime===null?0:Math.min(.05,Math.max(0,time-suvLastFrameTime));
- suvLastFrameTime=time;
- if(suvVehicleMixer)suvVehicleMixer.update(dt);
- if(suvDriverMixer)suvDriverMixer.update(dt);
-}
-
 const estateRoundaboutRoad=new THREE.Mesh(new THREE.RingGeometry(7.35,12.15,96),estateRoadSurface);
 estateRoundaboutRoad.rotation.x=-Math.PI/2;
 estateRoundaboutRoad.position.set(0,-.185,estateRoundaboutZ);
@@ -5269,7 +5196,6 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
- if(outdoorVisible)loadSUVOnce();
  const loungeMusicBar=document.getElementById('loungeSpotifyBar');
  const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
@@ -5742,14 +5668,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
-(function animate(){
- let lastRenderTime=0;
- function frame(now){
-  requestAnimationFrame(frame);
-  if(isMobileDevice&&now-lastRenderTime<33)return;
-  lastRenderTime=now;
-  const t=now*.001;animateSUV(t);updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera);
- }
- requestAnimationFrame(frame);
-})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
