@@ -4204,7 +4204,9 @@ let djArticleLoaded=false;
 function refreshRoomAudioIndicator(){
  const rooftopBar=document.getElementById('rooftopMusicBar');
  const rooftopActive=!!(rooftopBar&&rooftopBar.classList.contains('open'));
- stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive));
+ const articleReader=document.getElementById('articleReaderScroll');
+ const articleYouTubeActive=!!(articleReader&&[...articleReader.querySelectorAll('iframe')].some(frame=>/youtube(?:-nocookie)?\\.com/i.test(frame.getAttribute('src')||'')));
+ stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive||articleYouTubeActive));
 }
 function refreshDJSessionVisualState(){
  djSessionVisualPlaying=djSessionStates.some(state=>state===1);
@@ -5464,6 +5466,7 @@ function stopAllRoomMusic(){
  const reader=document.getElementById('articleReaderScroll');
  if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
  if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
+ refreshRoomAudioIndicator();
 }
 const presetPositionButtons=[...document.querySelectorAll('[data-preset-position]')];
 const ROOM_POSITION_PRESETS={
@@ -5724,6 +5727,8 @@ async function openArticleReader(articleUrl){
   parsedContent.querySelectorAll('img').forEach(img=>{img.setAttribute('loading','lazy');img.removeAttribute('srcset');img.removeAttribute('sizes')});
   article.innerHTML=parsedContent.body.innerHTML;
   articleReaderScroll.replaceChildren(title,date,article);
+  // Reveal the room-wide stop control whenever an article brings YouTube embeds into the reader.
+  refreshRoomAudioIndicator();
  }catch(error){
   if(requestId!==articleReaderRequest)return;
   const status=document.createElement('div');status.className='article-reader-status';
