@@ -5486,10 +5486,18 @@ function stopAllRoomMusic(){
  const spotifyChevron=document.getElementById('loungeSpotifyChevron');
  if(spotifyChevron)spotifyChevron.textContent='▲';
  loungeMusicMenu.hidden=true;
- // Also stop any media embedded in an article currently open in the room.
+ // Stop article YouTube players before tearing down their iframe elements.
+ articleYouTubePlayers.forEach(player=>{
+  if(player){
+   try{if(typeof player.stopVideo==='function')player.stopVideo();}catch(_){}
+   try{if(typeof player.destroy==='function')player.destroy();}catch(_){}
+  }
+ });
  const reader=document.getElementById('articleReaderScroll');
- if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
- articleYouTubePlayers.forEach(player=>{if(player&&window.YT&&window.YT.PlayerState){try{player.stopVideo()}catch(_){}}});
+ if(reader)reader.querySelectorAll('iframe').forEach(frame=>{
+  try{frame.src='about:blank';}catch(_){}
+  frame.removeAttribute('src');
+ });
  articleYouTubeStates=articleYouTubeStates.map(()=>-1);
  articleYouTubePlaying=false;
  articleYouTubePlayers=[];
