@@ -3418,20 +3418,20 @@ const djBoothScreenReady={left:false,right:false};
 let pendingDJBoothScreenVideo=null;
 function createDJBoothScreen(id,x){
  const frame=document.createElement('div');
- // Compact landscape monitors placed at the two white-marked positions above the outer speakers.
- frame.style.cssText='width:240px;height:150px;padding:7px;background:linear-gradient(145deg,#b18a55,#47321e 38%,#17130f 70%,#b18a55);border:2px solid #d0a66b;box-shadow:0 10px 26px #000c;box-sizing:border-box;';
+ // Compact landscape monitors mounted in the empty rear-wall panels, clear of speakers and vinyl.
+ frame.style.cssText='width:190px;height:120px;padding:6px;background:linear-gradient(145deg,#b18a55,#47321e 38%,#17130f 70%,#b18a55);border:2px solid #d0a66b;box-shadow:0 8px 20px #000b;box-sizing:border-box;';
  const bezel=document.createElement('div');
- bezel.style.cssText='width:100%;height:100%;padding:5px;background:#090807;border:1px solid #806541;box-sizing:border-box;';
+ bezel.style.cssText='width:100%;height:100%;padding:4px;background:#090807;border:1px solid #806541;box-sizing:border-box;';
  const screen=document.createElement('div');
  screen.id=id;screen.style.cssText='width:100%;height:100%;background:#000;';
  bezel.appendChild(screen);frame.appendChild(bezel);
  const display=new CSS3DObject(frame);
- display.position.set(x,4.12,-3.68);display.scale.set(.01,.01,.01);
+ display.position.set(x,3.92,-3.68);display.scale.set(.01,.01,.01);
  display.userData.room='lounge';display.userData.roomManaged=true;display.userData.roomBaseVisible=true;
  room.add(display);return display;
 }
-const djBoothScreenLeft=createDJBoothScreen('djBoothScreenPlayerLeft',-6.15);
-const djBoothScreenRight=createDJBoothScreen('djBoothScreenPlayerRight',6.15);
+const djBoothScreenLeft=createDJBoothScreen('djBoothScreenPlayerLeft',-8.05);
+const djBoothScreenRight=createDJBoothScreen('djBoothScreenPlayerRight',8.05);
 
 
 // Warm pendant-style spotlights over the booth.
@@ -5666,7 +5666,8 @@ const presetPositionButtons=[...document.querySelectorAll('[data-preset-position
 const ROOM_POSITION_PRESETS={
  entrance:{x:0,y:3.35,z:25.5,yaw:Math.PI,pitch:-.04},
  dj:{x:0,y:2.85,z:-7.0,yaw:Math.PI,pitch:-.035},
- lounge:{x:0,y:2.65,z:4.8,yaw:Math.PI,pitch:-.045},
+ // Lounge preset matches the centered, full-room viewpoint shown in the user's reference image.
+ lounge:{x:0,y:3.35,z:16.5,yaw:0,pitch:-.08},
  // Rooftop bar preset: terrace center, facing away from the palace toward the open waterfront/DJ-bar side.
  rooftop:{x:0,y:10.35,z:25.5,yaw:0,pitch:-.08},
  ground:{x:0,y:3.35,z:16.5,yaw:0,pitch:-.08}
