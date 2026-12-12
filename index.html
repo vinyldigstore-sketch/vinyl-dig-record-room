@@ -4235,13 +4235,39 @@ function ensureDJBoothScreenPlayers(){
   djBoothScreenPlayers[side]=new window.YT.Player(frame,{
    host:'https://www.youtube.com',
    playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,iv_load_policy:3,enablejsapi:1,origin:window.location.origin},
-   events:{onReady:()=>{
-    djBoothScreenReady[side]=true;
-    try{djBoothScreenPlayers[side].mute();}catch(_){}
-    if(pendingDJBoothScreenVideo){try{djBoothScreenPlayers[side].loadVideoById(pendingDJBoothScreenVideo);djBoothScreenPlayers[side].mute();}catch(_){}}
-   }}
+   events:{
+    onReady:()=>{
+     djBoothScreenReady[side]=true;
+     try{djBoothScreenPlayers[side].mute();}catch(_){}
+     if(pendingDJBoothScreenVideo){try{djBoothScreenPlayers[side].loadVideoById(pendingDJBoothScreenVideo);djBoothScreenPlayers[side].mute();}catch(_){}}
+    },
+    onStateChange:event=>{
+     try{djBoothScreenPlayers[side].mute();}catch(_){}
+     if(event.data===window.YT.PlayerState.PLAYING)syncDJBoothScreenPlaybackClock();
+    }
+   }
   });
  }
+}
+let djBoothScreenSyncTimer=null;
+function syncDJBoothScreenPlaybackClock(){
+ if(!loungeYouTubePlayer||!loungeYouTubeReady||!window.YT||!window.YT.PlayerState)return;
+ let masterState,masterTime;
+ try{masterState=loungeYouTubePlayer.getPlayerState();masterTime=loungeYouTubePlayer.getCurrentTime();}catch(_){return;}
+ if(masterState!==window.YT.PlayerState.PLAYING||!Number.isFinite(masterTime))return;
+ for(const side of ['left','right']){
+  const player=djBoothScreenPlayers[side];if(!player||!djBoothScreenReady[side])continue;
+  try{
+   player.mute();
+   if(player.getPlayerState()!==window.YT.PlayerState.PLAYING)continue;
+   const screenTime=player.getCurrentTime();
+   if(Number.isFinite(screenTime)&&Math.abs(screenTime-masterTime)>1.25)player.seekTo(masterTime,true);
+  }catch(_){}
+ }
+}
+function startDJBoothScreenSync(){
+ if(djBoothScreenSyncTimer!==null)return;
+ djBoothScreenSyncTimer=window.setInterval(syncDJBoothScreenPlaybackClock,1200);
 }
 function syncDJBoothScreens(videoId,action='play'){
  if(videoId)pendingDJBoothScreenVideo=videoId;
@@ -4255,6 +4281,7 @@ function syncDJBoothScreens(videoId,action='play'){
    else if(action==='stop')player.stopVideo();
   }catch(_){}
  }
+ if(action==='play')startDJBoothScreenSync();
 }
 
 let articleYouTubePlayers=[];
@@ -4370,7 +4397,7 @@ function ensureArticleYouTubePlayers(){
       videoId=url.searchParams.get('v')||url.pathname.split('/').filter(Boolean).pop()||'';
       if(videoId==='embed')videoId='';
      }catch(_){}
-     if(videoId)syncDJBoothScreens(videoId,'play');
+     if(videoId){syncDJBoothScreens(videoId,'play');syncDJBoothScreenPlaybackClock();}
     }else if(event.data===window.YT.PlayerState.PAUSED){
      syncDJBoothScreens('', 'pause');
     }else if(event.data===window.YT.PlayerState.ENDED){
