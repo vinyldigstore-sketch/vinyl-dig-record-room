@@ -5468,7 +5468,7 @@ function stopAllRoomMusic(){
  // IFrame APIの状態やプレイヤー登録に依存せず、ページ内のYouTube iframe自体を取り除く。
  const youtubeFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
   const raw=frame.getAttribute('src')||frame.src||'';
-  return /(?:youtube(?:-nocookie)?\\.com|youtu\\.be)/i.test(raw);
+  return raw.includes('youtube.com')||raw.includes('youtube-nocookie.com')||raw.includes('youtu.be');
  });
  youtubeFrames.forEach(frame=>{
   try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}),'*');}catch(_){}
@@ -5478,7 +5478,7 @@ function stopAllRoomMusic(){
  // iframe自体はDOMに残し、次回選曲時にsrcを再設定できるようにする。
  const spotifyFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
   const raw=frame.getAttribute('src')||frame.src||'';
-  return /(?:open\\.)?spotify\\.com\\/embed\\//i.test(raw);
+  return raw.includes('spotify.com/embed/');
  });
  spotifyFrames.forEach(frame=>{
   try{frame.src='about:blank';}catch(_){}
