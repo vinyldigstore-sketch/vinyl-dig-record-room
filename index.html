@@ -3643,7 +3643,7 @@ room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
  // DJ Session playback also drives first-floor speaker and lighting visuals.
- const active=!!loungeMusicPlaying||!!djSessionVisualPlaying;
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying||!!articleYouTubePlaying;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
  boothAccentLight.intensity=active?3.2+pulse*1.8:0;
