@@ -3642,8 +3642,8 @@ djPhotoHit.name='djPhotoTapTarget';
 room.add(djPhotoHit);
 
 function animateMusicAtmosphere(time){
- // Every actual YouTube playback in the room drives the lounge speaker and lighting visuals.
- const active=hasActiveYouTubePlayback();
+ // DJ Session playback also drives first-floor speaker and lighting visuals.
+ const active=!!loungeMusicPlaying||!!djSessionVisualPlaying;
  const pulse=active?(0.5+0.5*Math.sin(time*5.2))*.32:0;
  musicAccentLights.forEach((light,index)=>{light.intensity=active?4.2+pulse*2.4+(index===0?.35:0):0;});
  boothAccentLight.intensity=active?3.2+pulse*1.8:0;
@@ -4204,13 +4204,16 @@ let articleYouTubeStates=[];
 let articleYouTubePlaying=false;
 let djArticleLoadRequest=0;
 let djArticleLoaded=false;
-function hasActiveYouTubePlayback(){
- return !!(loungeMusicPlaying||djSessionVisualPlaying||articleYouTubePlaying||rooftopYouTubePlaying);
-}
 function refreshRoomAudioIndicator(){
+ const rooftopBar=document.getElementById('rooftopMusicBar');
+ const rooftopActive=!!(rooftopBar&&rooftopBar.classList.contains('open'));
+ const articleYouTubeActive=articleYouTubePlaying;
+ const loungeFrame=document.getElementById('loungeMusicFrame');
+ const loungeEmbed=document.getElementById('loungeMusicVideo');
+ const loungeEmbedActive=!!(loungeFrame&&loungeFrame.classList.contains('open')&&loungeEmbed&&loungeEmbed.getAttribute('src'));
  const spotifyEmbed=document.getElementById('recordSpotifyEmbed');
- const spotifyEmbedActive=!!(spotifyEmbed&&spotifyEmbed.getAttribute('src')&&spotifyEmbed.getAttribute('src')!=='about:blank');
- stage.classList.toggle('audio-active',hasActiveYouTubePlayback()||spotifyEmbedActive);
+ const spotifyEmbedActive=!!(spotifyEmbed&&spotifyEmbed.getAttribute('src'));
+ stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive||articleYouTubeActive||loungeEmbedActive||spotifyEmbedActive));
 }
 function ensureArticleYouTubePlayers(){
  if(!window.YT||!window.YT.Player)return;
@@ -4425,45 +4428,14 @@ function renderMusicMenu(room){
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
 }
 function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;}
-let rooftopYouTubePlayer=null;
-let rooftopYouTubeReady=false;
-let rooftopYouTubePlaying=false;
-let pendingRooftopVideo=null;
-function ensureRooftopYouTubePlayer(){
- if(rooftopYouTubePlayer||!window.YT||!window.YT.Player)return;
- rooftopYouTubePlayer=new YT.Player('rooftopMusicPlayer',{
-  host:'https://www.youtube.com',
-  playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
-  events:{
-   onReady:()=>{
-   rooftopYouTubeReady=true;
-   if(pendingRooftopVideo){rooftopYouTubePlayer.loadVideoById(pendingRooftopVideo);pendingRooftopVideo=null;}
-  },
-   onStateChange:event=>{
-    rooftopYouTubePlaying=event.data===YT.PlayerState.PLAYING;
-    refreshRoomAudioIndicator();
-   },
-   onError:()=>{rooftopYouTubePlaying=false;refreshRoomAudioIndicator();}
-  }
- });
-}
 function startRooftopMusic(videoId,title){
- rooftopMusicBar.classList.add('open');
- pendingRooftopVideo=videoId;
- ensureRooftopYouTubePlayer();
- if(rooftopYouTubeReady&&rooftopYouTubePlayer){rooftopYouTubePlayer.loadVideoById(videoId);pendingRooftopVideo=null;}
+ stage.classList.add('audio-active');
+ rooftopMusicBar.classList.add('open');rooftopMusicPlayer.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&rel=0';
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
- refreshRoomAudioIndicator();
 }
 function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlayerVisibility.textContent='PLAYER SHOW';}
-function stopRooftopMusic(){
- if(rooftopYouTubePlayer&&rooftopYouTubeReady)rooftopYouTubePlayer.stopVideo();
- rooftopYouTubePlaying=false;
- pendingRooftopVideo=null;
- rooftopMusicBar.classList.remove('open');
- refreshRoomAudioIndicator();
-}
+function stopRooftopMusic(){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';rooftopMusicBar.classList.remove('open');refreshRoomAudioIndicator();}
 
 let loungeMusicPlaying=false;
 let loungeMusicCurrent='';
@@ -4508,12 +4480,10 @@ window.onYouTubeIframeAPIReady=function(){
  if(typeof loungeYouTubeApiReadyCallback==='function')loungeYouTubeApiReadyCallback();
  ensureDJSessionPlayers();
  ensureArticleYouTubePlayers();
- ensureRooftopYouTubePlayer();
 };
 if(window.YT&&window.YT.Player){
  ensureLoungeYouTubePlayer();
  ensureDJSessionPlayers();
- ensureRooftopYouTubePlayer();
 }
 function startLoungeMusic(videoId,title){
  loungeMusicFrame.classList.add('open');
@@ -5492,14 +5462,13 @@ function stopAllRoomMusic(){
  // 「音楽停止」= 3Dルーム内のYouTubeとSpotifyの埋め込みプレイヤーをすべて停止する。
  pendingLoungeVideo=null;
  try{if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();}catch(_){}
- try{if(rooftopYouTubePlayer&&rooftopYouTubeReady)rooftopYouTubePlayer.stopVideo();}catch(_){}
- rooftopYouTubePlaying=false;
+ try{if(rooftopMusicPlayer){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';}}catch(_){}
  try{djSessionPlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
  try{articleYouTubePlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
  // IFrame APIの状態やプレイヤー登録に依存せず、ページ内のYouTube iframe自体を取り除く。
  const youtubeFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
   const raw=frame.getAttribute('src')||frame.src||'';
-  return (raw.includes('youtube.com')||raw.includes('youtube-nocookie.com')||raw.includes('youtu.be'))&&frame.id!=='loungeMusicVideo'&&frame.id!=='rooftopMusicPlayer';
+  return raw.includes('youtube.com')||raw.includes('youtube-nocookie.com')||raw.includes('youtu.be');
  });
  youtubeFrames.forEach(frame=>{
   try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}),'*');}catch(_){}
