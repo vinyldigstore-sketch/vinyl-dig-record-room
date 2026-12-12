@@ -5676,12 +5676,26 @@ async function openArticleReader(articleUrl){
   const parsed=new URL(articleUrl);
   const slug=decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop()||'');
   if(!slug)throw new Error('記事URLを確認できません');
-  const api='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL';
-  const response=await fetch(api,{headers:{Accept:'application/json'}});
-  if(!response.ok)throw new Error('記事データを取得できませんでした');
-  const post=await response.json();
+  let post=null,lastError=null;
+  const endpoints=[
+   'https://vinyldigstore.com/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug),
+   'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL',
+   'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL'
+  ];
+  for(const endpoint of endpoints){
+   try{
+    const response=await fetch(endpoint,{headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    const item=Array.isArray(data)?data[0]:data;
+    const content=item?.content?.rendered||item?.content;
+    if(!item||!content)throw new Error('記事本文が空です');
+    post={title:item.title?.rendered||item.title||'VINYL DIG',content,date:item.date};
+    break;
+   }catch(error){lastError=error}
+  }
+  if(!post)throw lastError||new Error('記事データを取得できませんでした');
   if(requestId!==articleReaderRequest)return;
-  if(!post||!post.content)throw new Error('記事本文が見つかりませんでした');
   const title=document.createElement('h1');title.textContent=post.title||'VINYL DIG';
   const date=document.createElement('div');date.className='sub';date.style.marginBottom='22px';date.textContent=post.date?new Date(post.date).toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'}):'';
   const article=document.createElement('article');
