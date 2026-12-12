@@ -4428,13 +4428,17 @@ function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;
 let rooftopYouTubePlayer=null;
 let rooftopYouTubeReady=false;
 let rooftopYouTubePlaying=false;
+let pendingRooftopVideo=null;
 function ensureRooftopYouTubePlayer(){
  if(rooftopYouTubePlayer||!window.YT||!window.YT.Player)return;
  rooftopYouTubePlayer=new YT.Player('rooftopMusicPlayer',{
   host:'https://www.youtube.com',
   playerVars:{autoplay:1,playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
   events:{
-   onReady:()=>{rooftopYouTubeReady=true;},
+   onReady:()=>{
+   rooftopYouTubeReady=true;
+   if(pendingRooftopVideo){rooftopYouTubePlayer.loadVideoById(pendingRooftopVideo);pendingRooftopVideo=null;}
+  },
    onStateChange:event=>{
     rooftopYouTubePlaying=event.data===YT.PlayerState.PLAYING;
     refreshRoomAudioIndicator();
@@ -4445,8 +4449,9 @@ function ensureRooftopYouTubePlayer(){
 }
 function startRooftopMusic(videoId,title){
  rooftopMusicBar.classList.add('open');
+ pendingRooftopVideo=videoId;
  ensureRooftopYouTubePlayer();
- if(rooftopYouTubeReady&&rooftopYouTubePlayer)rooftopYouTubePlayer.loadVideoById(videoId);
+ if(rooftopYouTubeReady&&rooftopYouTubePlayer){rooftopYouTubePlayer.loadVideoById(videoId);pendingRooftopVideo=null;}
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
  refreshRoomAudioIndicator();
@@ -4455,6 +4460,7 @@ function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlay
 function stopRooftopMusic(){
  if(rooftopYouTubePlayer&&rooftopYouTubeReady)rooftopYouTubePlayer.stopVideo();
  rooftopYouTubePlaying=false;
+ pendingRooftopVideo=null;
  rooftopMusicBar.classList.remove('open');
  refreshRoomAudioIndicator();
 }
