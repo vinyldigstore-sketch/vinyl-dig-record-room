@@ -3180,7 +3180,7 @@ function addRecordCover(index,x,y,z,rotationY=0){
  image.style.touchAction='manipulation';
  image.style.userSelect='none';
  image.onerror=()=>{image.style.display='none'};
- image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showRecord(index)});
+ image.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openRecordArticle(index)});
  const cover=new CSS3DObject(image);
  cover.position.set(x,y,z+.055);
  cover.rotation.y=rotationY;
@@ -5676,7 +5676,7 @@ async function openArticleReader(articleUrl){
   const parsed=new URL(articleUrl);
   const slug=decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop()||'');
   if(!slug)throw new Error('記事URLを確認できません');
-  const api='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL';
+  const api='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL';
   const response=await fetch(api,{headers:{Accept:'application/json'}});
   if(!response.ok)throw new Error('記事データを取得できませんでした');
   const post=await response.json();
@@ -5704,6 +5704,14 @@ async function openArticleReader(articleUrl){
   articleReaderScroll.replaceChildren(status,fallback);
   console.warn('VINYL DIG article reader:',error);
  }
+}
+async function openRecordArticle(index){
+ const record=records[index];
+ if(!record)return;
+ try{await articleLinksReady}catch{}
+ const articleUrl=records[index]?.[8];
+ if(articleUrl){openArticleReader(articleUrl);return;}
+ showRecord(index);
 }
 document.getElementById('articleLink').addEventListener('click',event=>{
  event.preventDefault();
@@ -5737,7 +5745,7 @@ async function syncSupabaseArticleLinks(){
  }
  console.info('[VINYL DIG] Supabase article links synced:',updated,'existing room records from',data?.length||0,'published catalog records');
 }
-syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
+const articleLinksReady=syncSupabaseArticleLinks().catch(error=>{console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error)});
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});
 (function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
