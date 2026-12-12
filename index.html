@@ -4239,6 +4239,7 @@ function ensureDJBoothScreenPlayers(){
 }
 function syncDJBoothScreens(videoId,action='play'){
  if(videoId)pendingDJBoothScreenVideo=videoId;
+ if(action==='stop')pendingDJBoothScreenVideo=null;
  ensureDJBoothScreenPlayers();
  for(const side of ['left','right']){
   const player=djBoothScreenPlayers[side];if(!player||!djBoothScreenReady[side])continue;
