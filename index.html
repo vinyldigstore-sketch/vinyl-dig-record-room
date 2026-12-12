@@ -4205,7 +4205,7 @@ function refreshRoomAudioIndicator(){
  const rooftopBar=document.getElementById('rooftopMusicBar');
  const rooftopActive=!!(rooftopBar&&rooftopBar.classList.contains('open'));
  const articleReader=document.getElementById('articleReaderScroll');
- const articleYouTubeActive=!!(articleReader&&[...articleReader.querySelectorAll('iframe')].some(frame=>/youtube(?:-nocookie)?\\.com/i.test(frame.getAttribute('src')||'')));
+ const articleYouTubeActive=!!(articleReader&&[...articleReader.querySelectorAll('iframe')].some(frame=>/youtube(?:-nocookie)?\.com/i.test(frame.getAttribute('src')||'')));
  stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive||articleYouTubeActive));
 }
 function refreshDJSessionVisualState(){
