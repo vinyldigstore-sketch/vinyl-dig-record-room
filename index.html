@@ -5459,54 +5459,47 @@ roofLoungeNavBtn.addEventListener('click',e=>{
  moveToRoomPreset('ground');
 });
 function stopAllRoomMusic(){
- // Stop rooftop music together with the existing lounge and DJ players.
- stopRooftopMusic();
- const rooftopBar=document.getElementById('rooftopMusicBar');
- const rooftopTab=document.getElementById('rooftopMusicTab');
- if(rooftopBar)rooftopBar.classList.remove('open');
- if(rooftopTab)rooftopTab.setAttribute('aria-expanded','false');
- const rooftopChevron=document.getElementById('rooftopMusicChevron');
- if(rooftopChevron)rooftopChevron.textContent='▲';
- // Stop lounge YouTube, Spotify, and both DJ sessions, including hidden players.
- stopLoungeMusic();
- stopDJSessionVisuals();
- djSession01.removeAttribute('src');
- djSession02.removeAttribute('src');
- closeDJPlayer();
- const spotifyFrame=document.getElementById('recordSpotifyEmbed');
- if(spotifyFrame)spotifyFrame.removeAttribute('src');
- const spotifyMessage=document.getElementById('loungeSpotifyMessage');
- const spotifyTrack=document.getElementById('loungeSpotifyTabTrack');
- if(spotifyMessage)spotifyMessage.textContent='再生を停止しました';
- if(spotifyTrack)spotifyTrack.textContent='Stopped';
- const spotifyBar=document.getElementById('loungeSpotifyBar');
- const spotifyTab=document.getElementById('loungeSpotifyTab');
- if(spotifyBar)spotifyBar.classList.remove('open');
- if(spotifyTab)spotifyTab.setAttribute('aria-expanded','false');
- const spotifyChevron=document.getElementById('loungeSpotifyChevron');
- if(spotifyChevron)spotifyChevron.textContent='▲';
- loungeMusicMenu.hidden=true;
- // Send an explicit YouTube IFrame API stop command to every YouTube embed,
- // including article embeds that may not have completed API player initialization.
- const articleFrames=[...document.querySelectorAll('#articleReaderScroll iframe')];
- articleFrames.forEach(frame=>{
-  const src=frame.getAttribute('src')||'';
-  if(/youtube(?:-nocookie)?\.com/i.test(src)){
-   try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}), '*');}catch(_){}
-   try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');}catch(_){}
-  }
+ // 「音楽停止」= 3Dルーム内のYouTube埋め込み動画をすべて停止する。
+ // SpotifyなどYouTube以外のプレイヤーには触れない。
+ pendingLoungeVideo=null;
+ try{if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();}catch(_){}
+ try{if(rooftopMusicPlayer){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';}}catch(_){}
+ try{djSessionPlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
+ try{articleYouTubePlayers.forEach(player=>{if(player&&typeof player.stopVideo==='function')player.stopVideo();});}catch(_){}
+ // IFrame APIの状態やプレイヤー登録に依存せず、ページ内のYouTube iframe自体を取り除く。
+ const youtubeFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
+  const raw=frame.getAttribute('src')||frame.src||'';
+  return /(?:youtube(?:-nocookie)?\\.com|youtu\\.be)/i.test(raw);
  });
- articleYouTubePlayers.forEach(player=>{
-  if(player){try{if(typeof player.stopVideo==='function')player.stopVideo();}catch(_){} try{if(typeof player.destroy==='function')player.destroy();}catch(_){}}
+ youtubeFrames.forEach(frame=>{
+  try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}),'*');}catch(_){}
+  frame.remove();
  });
- articleFrames.forEach(frame=>{
-  try{frame.src='about:blank';}catch(_){}
-  frame.removeAttribute('src');
- });
- articleYouTubeStates=articleYouTubeStates.map(()=>-1);
- articleYouTubePlaying=false;
+ // 再生状態とUIを初期化。次回再生時はプレイヤーを新規生成する。
+ try{articleYouTubePlayers.forEach(player=>{if(player&&typeof player.destroy==='function')player.destroy();});}catch(_){}
  articleYouTubePlayers=[];
- if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
+ articleYouTubeStates=[];
+ articleYouTubePlaying=false;
+ djSessionPlayers=[];
+ djSessionStates=[];
+ djSessionVisualPlaying=false;
+ loungeYouTubePlayer=null;
+ loungeYouTubeReady=false;
+ loungeMusicPlaying=false;
+ loungeMusicCurrent='';
+ setLoungePlaybackActive(false);
+ const loungeFrame=document.getElementById('loungeMusicFrame');
+ if(loungeFrame)loungeFrame.classList.remove('open');
+ const rooftopBar=document.getElementById('rooftopMusicBar');
+ if(rooftopBar)rooftopBar.classList.remove('open');
+ const rooftopTab=document.getElementById('rooftopMusicTab');
+ if(rooftopTab)rooftopTab.setAttribute('aria-expanded','false');
+ const loungeMenu=document.getElementById('loungeMusicMenu');
+ if(loungeMenu)loungeMenu.hidden=true;
+ const loungeSpotifyMessage=document.getElementById('loungeSpotifyMessage');
+ if(loungeSpotifyMessage)loungeSpotifyMessage.textContent='YouTube動画を停止しました';
+ const loungeSpotifyTrack=document.getElementById('loungeSpotifyTabTrack');
+ if(loungeSpotifyTrack)loungeSpotifyTrack.textContent='Spotifyは停止していません';
  refreshRoomAudioIndicator();
 }
 const presetPositionButtons=[...document.querySelectorAll('[data-preset-position]')];
