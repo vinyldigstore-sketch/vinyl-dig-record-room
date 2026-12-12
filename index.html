@@ -5459,8 +5459,7 @@ roofLoungeNavBtn.addEventListener('click',e=>{
  moveToRoomPreset('ground');
 });
 function stopAllRoomMusic(){
- // 「音楽停止」= 3Dルーム内のYouTube埋め込み動画をすべて停止する。
- // SpotifyなどYouTube以外のプレイヤーには触れない。
+ // 「音楽停止」= 3Dルーム内のYouTubeとSpotifyの埋め込みプレイヤーをすべて停止する。
  pendingLoungeVideo=null;
  try{if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();}catch(_){}
  try{if(rooftopMusicPlayer){rooftopMusicPlayer.removeAttribute('src');rooftopMusicPlayer.src='about:blank';}}catch(_){}
@@ -5474,6 +5473,15 @@ function stopAllRoomMusic(){
  youtubeFrames.forEach(frame=>{
   try{frame.contentWindow?.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}),'*');}catch(_){}
   frame.remove();
+ });
+ // Spotifyは埋め込みiframeのsrcをabout:blankへ切り替えて再生を終了する。
+ // iframe自体はDOMに残し、次回選曲時にsrcを再設定できるようにする。
+ const spotifyFrames=[...document.querySelectorAll('iframe')].filter(frame=>{
+  const raw=frame.getAttribute('src')||frame.src||'';
+  return /(?:open\\.)?spotify\\.com\\/embed\\//i.test(raw);
+ });
+ spotifyFrames.forEach(frame=>{
+  try{frame.src='about:blank';}catch(_){}
  });
  // 再生状態とUIを初期化。次回再生時はプレイヤーを新規生成する。
  try{articleYouTubePlayers.forEach(player=>{if(player&&typeof player.destroy==='function')player.destroy();});}catch(_){}
@@ -5497,9 +5505,9 @@ function stopAllRoomMusic(){
  const loungeMenu=document.getElementById('loungeMusicMenu');
  if(loungeMenu)loungeMenu.hidden=true;
  const loungeSpotifyMessage=document.getElementById('loungeSpotifyMessage');
- if(loungeSpotifyMessage)loungeSpotifyMessage.textContent='YouTube動画を停止しました';
+ if(loungeSpotifyMessage)loungeSpotifyMessage.textContent='YouTube・Spotifyを停止しました';
  const loungeSpotifyTrack=document.getElementById('loungeSpotifyTabTrack');
- if(loungeSpotifyTrack)loungeSpotifyTrack.textContent='Spotifyは停止していません';
+ if(loungeSpotifyTrack)loungeSpotifyTrack.textContent='YouTube・Spotify 停止済み';
  refreshRoomAudioIndicator();
 }
 const presetPositionButtons=[...document.querySelectorAll('[data-preset-position]')];
