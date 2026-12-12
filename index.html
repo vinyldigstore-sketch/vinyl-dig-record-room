@@ -4623,7 +4623,17 @@ function handleLoungePlayerState(event){
  if(state===YT.PlayerState.PLAYING){
   pendingLoungeVideo=null;
   setLoungePlaybackActive(true);
- }else if(state===YT.PlayerState.PAUSED||state===YT.PlayerState.ENDED||state===YT.PlayerState.BUFFERING||state===YT.PlayerState.CUED||state===YT.PlayerState.UNSTARTED){
+  // Mirror every selected lounge/gallery YouTube track to both DJ booth monitors.
+  let videoId='';
+  try{videoId=loungeYouTubePlayer&&loungeYouTubePlayer.getVideoData?loungeYouTubePlayer.getVideoData().video_id||'':'';}catch(_){}
+  if(videoId)syncDJBoothScreens(videoId,'play');
+ }else if(state===YT.PlayerState.PAUSED){
+  syncDJBoothScreens('', 'pause');
+  setLoungePlaybackActive(false);
+ }else if(state===YT.PlayerState.ENDED){
+  syncDJBoothScreens('', 'stop');
+  setLoungePlaybackActive(false);
+ }else if(state===YT.PlayerState.BUFFERING||state===YT.PlayerState.CUED||state===YT.PlayerState.UNSTARTED){
   setLoungePlaybackActive(false);
  }
 }
