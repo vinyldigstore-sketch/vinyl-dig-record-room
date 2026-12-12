@@ -5486,15 +5486,20 @@ function stopAllRoomMusic(){
  const spotifyChevron=document.getElementById('loungeSpotifyChevron');
  if(spotifyChevron)spotifyChevron.textContent='▲';
  loungeMusicMenu.hidden=true;
- // Stop article YouTube players before tearing down their iframe elements.
- articleYouTubePlayers.forEach(player=>{
-  if(player){
-   try{if(typeof player.stopVideo==='function')player.stopVideo();}catch(_){}
-   try{if(typeof player.destroy==='function')player.destroy();}catch(_){}
+ // Send an explicit YouTube IFrame API stop command to every YouTube embed,
+ // including article embeds that may not have completed API player initialization.
+ const articleFrames=[...document.querySelectorAll('#articleReaderScroll iframe')];
+ articleFrames.forEach(frame=>{
+  const src=frame.getAttribute('src')||'';
+  if(/youtube(?:-nocookie)?\.com/i.test(src)){
+   try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'stopVideo',args:[]}), '*');}catch(_){}
+   try{frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*');}catch(_){}
   }
  });
- const reader=document.getElementById('articleReaderScroll');
- if(reader)reader.querySelectorAll('iframe').forEach(frame=>{
+ articleYouTubePlayers.forEach(player=>{
+  if(player){try{if(typeof player.stopVideo==='function')player.stopVideo();}catch(_){} try{if(typeof player.destroy==='function')player.destroy();}catch(_){}}
+ });
+ articleFrames.forEach(frame=>{
   try{frame.src='about:blank';}catch(_){}
   frame.removeAttribute('src');
  });
