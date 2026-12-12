@@ -4199,19 +4199,37 @@ const DJ_ARTICLE_API='https://public-api.wordpress.com/rest/v1.1/sites/vinyldigs
 let djSessionPlayers=[];
 let djSessionStates=[];
 let djSessionVisualPlaying=false;
+let articleYouTubePlayers=[];
+let articleYouTubeStates=[];
+let articleYouTubePlaying=false;
 let djArticleLoadRequest=0;
 let djArticleLoaded=false;
 function refreshRoomAudioIndicator(){
  const rooftopBar=document.getElementById('rooftopMusicBar');
  const rooftopActive=!!(rooftopBar&&rooftopBar.classList.contains('open'));
- const articleReader=document.getElementById('articleReaderScroll');
- const articleYouTubeActive=!!(articleReader&&[...articleReader.querySelectorAll('iframe')].some(frame=>/youtube(?:-nocookie)?\.com/i.test(frame.getAttribute('src')||'')));
+ const articleYouTubeActive=articleYouTubePlaying;
  const loungeFrame=document.getElementById('loungeMusicFrame');
  const loungeEmbed=document.getElementById('loungeMusicVideo');
  const loungeEmbedActive=!!(loungeFrame&&loungeFrame.classList.contains('open')&&loungeEmbed&&loungeEmbed.getAttribute('src'));
  const spotifyEmbed=document.getElementById('recordSpotifyEmbed');
  const spotifyEmbedActive=!!(spotifyEmbed&&spotifyEmbed.getAttribute('src'));
  stage.classList.toggle('audio-active',!!(loungeMusicPlaying||djSessionVisualPlaying||rooftopActive||articleYouTubeActive||loungeEmbedActive||spotifyEmbedActive));
+}
+function ensureArticleYouTubePlayers(){
+ if(!window.YT||!window.YT.Player)return;
+ const frames=[...articleReaderScroll.querySelectorAll('iframe[data-article-youtube]')];
+ frames.forEach((frame,index)=>{
+  if(articleYouTubePlayers[index]||!frame.getAttribute('src'))return;
+  articleYouTubePlayers[index]=new window.YT.Player(frame,{
+   host:'https://www.youtube.com',
+   playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin},
+   events:{onStateChange:event=>{
+    articleYouTubeStates[index]=event.data;
+    articleYouTubePlaying=articleYouTubeStates.some(state=>state===1);
+    refreshRoomAudioIndicator();
+   }}
+  });
+ });
 }
 function refreshDJSessionVisualState(){
  djSessionVisualPlaying=djSessionStates.some(state=>state===1);
@@ -4233,7 +4251,7 @@ function ensureDJSessionPlayers(){
   });
  });
 }
-window.onYouTubeIframeAPIReady=()=>{ensureDJSessionPlayers();};
+window.onYouTubeIframeAPIReady=()=>{ensureDJSessionPlayers();ensureArticleYouTubePlayers();};
 function stopDJSessionVisuals(){
  djSessionStates=djSessionStates.map(()=>-1);
  djSessionVisualPlaying=false;
@@ -5470,6 +5488,10 @@ function stopAllRoomMusic(){
  // Also stop any media embedded in an article currently open in the room.
  const reader=document.getElementById('articleReaderScroll');
  if(reader)reader.querySelectorAll('iframe').forEach(frame=>frame.removeAttribute('src'));
+ articleYouTubePlayers.forEach(player=>{if(player&&window.YT&&window.YT.PlayerState){try{player.stopVideo()}catch(_){}}});
+ articleYouTubeStates=articleYouTubeStates.map(()=>-1);
+ articleYouTubePlaying=false;
+ articleYouTubePlayers=[];
  if(reader)reader.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.querySelectorAll('source').forEach(source=>source.removeAttribute('src'));media.load();});
  refreshRoomAudioIndicator();
 }
@@ -5726,13 +5748,19 @@ async function openArticleReader(articleUrl){
   parsedContent.querySelectorAll('iframe').forEach(frame=>{
    const src=frame.getAttribute('src')||'';
    if(!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com|open\.spotify\.com|w\.soundcloud\.com|player\.vimeo\.com)\//i.test(src)){frame.remove();return}
+   if(/youtube(?:-nocookie)?\.com/i.test(src)){
+    try{const youtubeUrl=new URL(src);youtubeUrl.searchParams.set('enablejsapi','1');youtubeUrl.searchParams.set('origin',window.location.origin);frame.setAttribute('src',youtubeUrl.toString());frame.setAttribute('data-article-youtube','true')}catch(_){}
+   }
    frame.setAttribute('loading','lazy');frame.setAttribute('allowfullscreen','');frame.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');
   });
   parsedContent.querySelectorAll('a').forEach(link=>{link.setAttribute('target','_blank');link.setAttribute('rel','noopener noreferrer')});
   parsedContent.querySelectorAll('img').forEach(img=>{img.setAttribute('loading','lazy');img.removeAttribute('srcset');img.removeAttribute('sizes')});
   article.innerHTML=parsedContent.body.innerHTML;
   articleReaderScroll.replaceChildren(title,date,article);
-  // Reveal the room-wide stop control whenever an article brings YouTube embeds into the reader.
+  articleYouTubePlayers=[];
+  articleYouTubeStates=[...articleReaderScroll.querySelectorAll('iframe[data-article-youtube]')].map(()=>-1);
+  articleYouTubePlaying=false;
+  ensureArticleYouTubePlayers();
   refreshRoomAudioIndicator();
  }catch(error){
   if(requestId!==articleReaderRequest)return;
