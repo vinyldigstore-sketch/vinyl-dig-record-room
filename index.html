@@ -4403,7 +4403,7 @@ function startRooftopMusic(videoId,title){
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
 }
 function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlayerVisibility.textContent='PLAYER SHOW';}
-function stopRooftopMusic(){rooftopMusicPlayer.src='about:blank';rooftopMusicBar.classList.remove('open');}
+function stopRooftopMusic(){rooftopMusicPlayer.removeAttribute('src');rooftopMusicBar.classList.remove('open');}
 
 let loungeMusicPlaying=false;
 let loungeMusicCurrent='';
@@ -4466,17 +4466,7 @@ function startLoungeMusic(videoId,title){
  ensureLoungeYouTubePlayer();
  if(loungeYouTubeReady&&loungeYouTubePlayer)loungeYouTubePlayer.loadVideoById(videoId);
 }
-document.getElementById('loungeMusicStopFloating').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();stopAllRoomMusic();});
-function stopAllRoomMusic(){
- stopLoungeMusic();
- stopRooftopMusic();
- rooftopMusicPlayer.src='about:blank';
- rooftopMusicBar.classList.remove('open');
- loungeMusicFrame.classList.remove('open');
- pendingLoungeVideo=null;
- setLoungePlaybackActive(false);
- loungeMusicMenu.hidden=true;
-}
+document.getElementById('loungeMusicStopFloating').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(activeMusicRoom==='rooftop')stopRooftopMusic();else stopLoungeMusic();});
 function stopLoungeMusic(){
  pendingLoungeVideo=null;
  if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
