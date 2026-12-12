@@ -5674,10 +5674,15 @@ async function openArticleReader(articleUrl){
  articleReaderScroll.innerHTML='<div class="article-reader-status">VINYL DIGの記事を読み込んでいます…</div>';
  try{
   const parsed=new URL(articleUrl);
+  const postId=parsed.searchParams.get('p')||parsed.searchParams.get('post');
   const slug=decodeURIComponent(parsed.pathname.split('/').filter(Boolean).pop()||'');
-  if(!slug)throw new Error('記事URLを確認できません');
+  if(!postId&&!slug)throw new Error('記事URLを確認できません');
   let post=null,lastError=null;
-  const endpoints=[
+  const endpoints=postId?[
+   'https://vinyldigstore.com/wp-json/wp/v2/posts/'+encodeURIComponent(postId),
+   'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.com/posts/'+encodeURIComponent(postId)+'?fields=title,content,date,URL',
+   'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/'+encodeURIComponent(postId)+'?fields=title,content,date,URL'
+  ]:[
    'https://vinyldigstore.com/wp-json/wp/v2/posts?slug='+encodeURIComponent(slug),
    'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL',
    'https://public-api.wordpress.com/rest/v1.1/sites/vinyldigstore.wordpress.com/posts/slug:'+encodeURIComponent(slug)+'?fields=title,content,date,URL'
