@@ -5677,7 +5677,7 @@ const loungeBar=document.getElementById('loungeSpotifyBar'),loungeTab=document.g
 const articleReaderModal=document.getElementById('articleReaderModal');
 const articleReaderScroll=document.getElementById('articleReaderScroll');
 let articleReaderRequest=0;
-function closeArticleReader(){articleReaderModal.classList.remove('open');articleReaderModal.setAttribute('aria-hidden','true')}
+function closeArticleReader(){articleReaderModal.classList.remove('open');articleReaderModal.setAttribute('aria-hidden','true');refreshRoomAudioIndicator()}
 document.getElementById('articleReaderClose').addEventListener('click',closeArticleReader);
 async function openArticleReader(articleUrl){
  if(!articleUrl)return;
