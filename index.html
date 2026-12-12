@@ -4479,6 +4479,7 @@ const loungeYouTubeApiReadyCallback=window.onYouTubeIframeAPIReady;
 window.onYouTubeIframeAPIReady=function(){
  if(typeof loungeYouTubeApiReadyCallback==='function')loungeYouTubeApiReadyCallback();
  ensureDJSessionPlayers();
+ ensureArticleYouTubePlayers();
 };
 if(window.YT&&window.YT.Player){
  ensureLoungeYouTubePlayer();
