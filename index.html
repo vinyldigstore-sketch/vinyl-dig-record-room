@@ -4362,6 +4362,21 @@ function ensureArticleYouTubePlayers(){
    events:{onStateChange:event=>{
     articleYouTubeStates[index]=event.data;
     articleYouTubePlaying=articleYouTubeStates.some(state=>state===1);
+    // Mirror whichever record-article YouTube embed is actively playing on both booth monitors.
+    const currentFrame=articleReaderScroll.querySelectorAll('iframe[data-article-youtube]')[index];
+    if(event.data===window.YT.PlayerState.PLAYING&&currentFrame){
+     let videoId='';
+     try{
+      const url=new URL(currentFrame.getAttribute('src')||currentFrame.src,window.location.href);
+      videoId=url.searchParams.get('v')||url.pathname.split('/').filter(Boolean).pop()||'';
+      if(videoId==='embed')videoId='';
+     }catch(_){}
+     if(videoId)syncDJBoothScreens(videoId,'play');
+    }else if(event.data===window.YT.PlayerState.PAUSED){
+     syncDJBoothScreens('', 'pause');
+    }else if(event.data===window.YT.PlayerState.ENDED){
+     syncDJBoothScreens('', 'stop');
+    }
     refreshRoomAudioIndicator();
    }}
   });
