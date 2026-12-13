@@ -6010,13 +6010,19 @@ const VINYL_DIG_SUPABASE_PUBLISHABLE_KEY='sb_publishable_pSkU62wy-HysJsXveZL8TQ_
 const vinylDigSupabase=createClient(VINYL_DIG_SUPABASE_URL,VINYL_DIG_SUPABASE_PUBLISHABLE_KEY);
 const normalizeCatalogText=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
 async function syncSupabaseArticleLinks(){
- const {data,error}=await vinylDigSupabase.from('records').select('artist,album,article_url,is_published').eq('is_published',true);
+ const {data,error}=await vinylDigSupabase.from('records').select('artist,album,article_url,spotify_id,spotify_type,is_published').eq('is_published',true);
  if(error)throw error;
  const catalogByRecord=new Map((data||[]).map(row=>[normalizeCatalogText(row.artist)+'|'+normalizeCatalogText(row.album),row]));
  let updated=0;
  for(const record of records){
   const row=catalogByRecord.get(normalizeCatalogText(record[0])+'|'+normalizeCatalogText(record[1]));
-  if(row&&row.article_url){
+  if(row){
+   if(row.spotify_id&&['album','track'].includes(row.spotify_type)){
+    record[9]=row.spotify_id;
+    record[10]=row.spotify_type;
+    record[7]='https://open.spotify.com/'+row.spotify_type+'/'+row.spotify_id;
+   }
+   if(row.article_url){
    try{
     const articleUrl=new URL(row.article_url);
     if(articleUrl.hostname==='vinyldigstore.wordpress.com')articleUrl.hostname='vinyldigstore.com';
@@ -6024,10 +6030,11 @@ async function syncSupabaseArticleLinks(){
    }catch{
     record[8]=row.article_url;
    }
+   }
    updated++;
   }
  }
- console.info('[VINYL DIG] Supabase article links synced:',updated,'existing room records from',data?.length||0,'published catalog records');
+ console.info('[VINYL DIG] Supabase article and Spotify metadata synced:',updated,'existing room records from',data?.length||0,'published catalog records');
 }
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
