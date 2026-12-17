@@ -5245,6 +5245,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const frameGroup=new THREE.Group();
     frameGroup.position.set(cx+side*8.43,4.45,z);
     frameGroup.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+    frameGroup.traverse(object=>{object.renderOrder=5;});
     g.add(frameGroup);
     const rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);
