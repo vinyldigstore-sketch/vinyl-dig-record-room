@@ -5941,12 +5941,19 @@ function updateMovement(){
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
   const sideBounds=activeSideRoom!==0;
-  const xMin=sideBounds?activeSideRoom*36.5-7.8:-9.1;
-  const xMax=sideBounds?activeSideRoom*36.5+7.8:9.1;
+  const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
+  const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
   camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
-  const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
+  // The gallery's rear exit is passable only while its double doors are open.
+  const galleryExitOpen=activeSideRoom===-1&&galleryFarDoorOpen;
+  const zMin=sideBounds?(galleryExitOpen?4.55:6):(onRoof?-22.5:-1.15);
   const zMax=sideBounds?33:(onRoof?34.0:282.0);
-  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed))
+  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed));
+  // Crossing the rear threshold transfers the visitor into the established OUTSIDE palace area.
+  if(galleryExitOpen&&camera.position.z<5.15&&Math.abs(camera.position.x+36.5)<2.65){
+   pressed.clear();
+   leaveSideRoom();
+  }
  }
 }
 function updateCameraLook(){
