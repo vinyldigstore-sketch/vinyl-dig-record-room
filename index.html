@@ -5233,11 +5233,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Five additional classical works are interleaved along both long gallery walls.
    // Landscape works retain their wide proportions; portrait works keep a taller format.
    const addedGalleryWorks=[
-    // Five artworks on each long wall are distributed at equal 6.3-unit intervals.
-    {side:-1,z:7.2,index:7,w:3.45,h:2.26},
+    // Remove the two entrance-side corner artworks; retain the remaining gallery works.
     {side:-1,z:19.8,index:8,w:3.72,h:1.88},
     {side:-1,z:32.4,index:9,w:2.25,h:2.84},
-    {side:1,z:7.2,index:10,w:2.20,h:2.94},
     {side:1,z:32.4,index:11,w:1.72,h:4.22}
    ];
    addedGalleryWorks.forEach(({side,z,index,w,h})=>{
