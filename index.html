@@ -5026,7 +5026,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   if(side<0){
    // SIX-SURFACE IMMERSIVE PROJECTION — four walls, ceiling and reflective floor.
    // One shared procedural artwork shader keeps the scene animated without video assets.
-   const projectionUniforms={uTime:{value:0},uScene:{value:0},uIntensity:{value:1}};
+   const projectionUniforms={uTime:{value:0},uScene:{value:0}};
    const projectionVertex=`
     varying vec2 vUv;
     void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}
@@ -5036,7 +5036,6 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     varying vec2 vUv;
     uniform float uTime;
     uniform float uScene;
-    uniform float uIntensity;
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
     float noise(vec2 p){
      vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
@@ -5101,7 +5100,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      float grain=hash(floor(uv*vec2(220.,140.)+t*1.5));
      float sparkle=pow(max(0.,sin(uv.x*93.+uv.y*71.+t*.65+grain*6.)),25.)*step(.87,grain);
      color+=vec3(.52,.72,1.)*sparkle*.18;
-     return color;
+     return color*1.08;
     }
     void main(){
      float s=mod(uScene,5.);
@@ -5109,11 +5108,11 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      vec3 color=mix(a,b,smoothstep(.72,1.,fract(s)));
      float vignette=smoothstep(0.,.22,min(min(vUv.x,1.-vUv.x),min(vUv.y,1.-vUv.y)));
      color*=.72+.28*vignette;
-     gl_FragColor=vec4(color*uIntensity,1.);
+     gl_FragColor=vec4(color,1.);
     }
    `;
    const makeProjection=(w,h,pos,rot,face)=>{
-    const mat=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.clone(projectionUniforms),vertexShader:projectionVertex,fragmentShader:projectionFragment,side:THREE.DoubleSide,depthWrite:false});
+    const mat=new THREE.ShaderMaterial({uniforms:projectionUniforms,vertexShader:projectionVertex,fragmentShader:projectionFragment,side:THREE.DoubleSide,depthWrite:false});
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);mesh.position.set(pos[0],pos[1],pos[2]);mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.renderOrder=0;g.add(mesh);return mat;
    };
    const projectionMaterials=[];
@@ -5135,19 +5134,19 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const ceilingReveal=new THREE.Mesh(new THREE.BoxGeometry(17.1,.045,.055),champagne);
     ceilingReveal.position.set(cx,8.03,z);g.add(ceilingReveal);
    }
-   const entryGlow=new THREE.PointLight(0x8edfff,.42,14,2);
+   const entryGlow=new THREE.PointLight(0x8edfff,.85,14,2);
    entryGlow.position.set(cx,5.8,32.2);g.add(entryGlow);
-   const floorGlow=new THREE.PointLight(0x7868d8,.18,13,2);
+   const floorGlow=new THREE.PointLight(0x7868d8,.55,13,2);
    floorGlow.position.set(cx,1.0,18.5);g.add(floorGlow);
    // Left and right walls.
-   const leftWallProjection=makeProjection(29.5,8.1,[cx-8.79,4.1,19.8],[0,Math.PI/2,0]);leftWallProjection.uniforms.uIntensity.value=.76;projectionMaterials.push(leftWallProjection);
-   const rightWallProjection=makeProjection(29.5,8.1,[cx+8.79,4.1,19.8],[0,-Math.PI/2,0]);rightWallProjection.uniforms.uIntensity.value=.76;projectionMaterials.push(rightWallProjection);
+   projectionMaterials.push(makeProjection(29.5,8.1,[cx-8.79,4.1,19.8],[0,Math.PI/2,0]));
+   projectionMaterials.push(makeProjection(29.5,8.1,[cx+8.79,4.1,19.8],[0,-Math.PI/2,0]));
    // Far wall and the open-entry-side visual plane, placed behind the user's approach boundary.
-   const farWallProjection=makeProjection(17.5,8.1,[cx,4.1,5.19],[0,0,0]);farWallProjection.uniforms.uIntensity.value=.64;projectionMaterials.push(farWallProjection);
-   const entryWallProjection=makeProjection(17.5,8.1,[cx,4.1,34.38],[0,Math.PI,0]);entryWallProjection.uniforms.uIntensity.value=.34;projectionMaterials.push(entryWallProjection);
+   projectionMaterials.push(makeProjection(17.5,8.1,[cx,4.1,5.19],[0,0,0]));
+   projectionMaterials.push(makeProjection(17.5,8.1,[cx,4.1,34.38],[0,Math.PI,0]));
    // Ceiling and floor: the same artwork wraps across the horizontal surfaces.
-   const ceilingProjection=makeProjection(17.5,29.3,[cx,8.17,19.8],[Math.PI/2,0,0]);ceilingProjection.uniforms.uIntensity.value=.27;projectionMaterials.push(ceilingProjection);
-   const floorProjection=makeProjection(17.5,29.3,[cx,.025,19.8],[-Math.PI/2,0,0]);floorProjection.uniforms.uIntensity.value=.06;projectionMaterials.push(floorProjection);
+   projectionMaterials.push(makeProjection(17.5,29.3,[cx,8.17,19.8],[Math.PI/2,0,0]));
+   projectionMaterials.push(makeProjection(17.5,29.3,[cx,.025,19.8],[-Math.PI/2,0,0]));
    // CURATED FRAMED COLLECTION — four original abstract works mounted over the side projections.
    // The six projection surfaces remain active and visible around each artwork.
    const frameGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.86,roughness:.2,emissive:0x2b1d0c,emissiveIntensity:.12});
