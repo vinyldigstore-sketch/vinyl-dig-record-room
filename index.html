@@ -5114,7 +5114,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    `;
    const makeProjection=(w,h,pos,rot,face)=>{
     const mat=new THREE.ShaderMaterial({uniforms:THREE.UniformsUtils.clone(projectionUniforms),vertexShader:projectionVertex,fragmentShader:projectionFragment,side:THREE.DoubleSide,depthWrite:false});
-    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);mesh.position.set(pos[0],pos[1],pos[2]);mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.renderOrder=4;g.add(mesh);return mat;
+    const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);mesh.position.set(pos[0],pos[1],pos[2]);mesh.rotation.set(rot[0],rot[1],rot[2]);mesh.renderOrder=0;g.add(mesh);return mat;
    };
    const projectionMaterials=[];
    // Refined museum architecture: discreet champagne-metal reveals and soft cove lighting.
@@ -5211,6 +5211,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const frameGroup=new THREE.Group();
     frameGroup.position.set(cx+side*8.43,4.45,z);
     frameGroup.rotation.y=side<0?Math.PI/2:-Math.PI/2;
+    frameGroup.traverse(object=>{object.renderOrder=5;});
     g.add(frameGroup);
     const w=2.42,h=3.22,rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);outer.position.z=0;frameGroup.add(outer);
@@ -5277,6 +5278,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const frameGroup=new THREE.Group();
     frameGroup.position.set(cx+x,4.45,5.22);
     frameGroup.rotation.y=0;
+    frameGroup.traverse(object=>{object.renderOrder=5;});
     g.add(frameGroup);
     // Match each frame to the actual artwork ratio instead of forcing every work into portrait format.
     const artworkDimensions={
