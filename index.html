@@ -5202,8 +5202,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const galleryFrames=[];
    const frameSpots=[];
    const frameLocations=[
-    {side:-1,z:12.6,index:0},{side:-1,z:27.0,index:1},
-    {side:1,z:12.6,index:2},{side:1,z:27.0,index:3}
+    {side:-1,z:13.5,index:0},{side:-1,z:26.1,index:1},
+    {side:1,z:13.5,index:2},{side:1,z:26.1,index:3}
    ];
    frameLocations.forEach(({side,z,index})=>{
     const frameGroup=new THREE.Group();
@@ -5233,11 +5233,11 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Five additional classical works are interleaved along both long gallery walls.
    // Landscape works retain their wide proportions; portrait works keep a taller format.
    const addedGalleryWorks=[
-    // Pull the end artworks away from the room corners so each frame is easier to view head-on.
-    {side:-1,z:9.0,index:7,w:3.45,h:2.26},
+    // Five artworks on each long wall are distributed at equal 6.3-unit intervals.
+    {side:-1,z:7.2,index:7,w:3.45,h:2.26},
     {side:-1,z:19.8,index:8,w:3.72,h:1.88},
-    {side:-1,z:30.5,index:9,w:2.25,h:2.84},
-    {side:1,z:9.0,index:10,w:2.20,h:2.94},
+    {side:-1,z:32.4,index:9,w:2.25,h:2.84},
+    {side:1,z:7.2,index:10,w:2.20,h:2.94},
     {side:1,z:19.8,index:11,w:1.72,h:4.22}
    ];
    addedGalleryWorks.forEach(({side,z,index,w,h})=>{
