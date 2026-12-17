@@ -4981,7 +4981,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   const darkWood=new THREE.MeshStandardMaterial({color:side<0?0x050b16:0x281812,roughness:side<0?.18:.34,metalness:side<0?.34:0});
   const brass=new THREE.MeshStandardMaterial({color:side<0?0x9db9cb:0xc49a5b,metalness:.72,roughness:.25,emissive:side<0?0x17364d:0x3a2209,emissiveIntensity:side<0?.42:.16});
   const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
-  const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),side<0?new THREE.MeshStandardMaterial({color:0x07111f,metalness:.78,roughness:.13}):stone);floor.position.set(cx,-.16,19.8);g.add(floor);
+  const galleryFloorMaterial=side<0?new THREE.MeshPhysicalMaterial({color:0x07111f,metalness:.58,roughness:.16,clearcoat:.92,clearcoatRoughness:.12}):stone;
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),galleryFloorMaterial);floor.position.set(cx,-.16,19.8);g.add(floor);
   // Tall paneled side walls and a softly illuminated end wall.
   for(const x of [-9,9]){
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
@@ -5225,7 +5226,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const plaque=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w+.12,3.05),.52),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index],index),transparent:false,toneMapped:false}));
     plaque.position.set(0,-h/2-.45,.08);frameGroup.add(plaque);
     galleryFrames.push(frameGroup);
-    const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
+    const spot=new THREE.SpotLight(0xffe8c8,2.45,9.5,Math.PI/6,.62,1.25);
     spot.position.set(cx+side*7.15,7.4,z-0.15);
     spot.target.position.set(cx+side*8.35,4.5,z);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
@@ -5261,7 +5262,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const plaque=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w+.12,3.55),.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index],index),transparent:false,toneMapped:false}));
     plaque.position.set(0,-h/2-.43,.08);frameGroup.add(plaque);
     galleryFrames.push(frameGroup);
-    const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
+    const spot=new THREE.SpotLight(0xffe8c8,2.45,9.5,Math.PI/6,.62,1.25);
     spot.position.set(cx+side*7.15,7.4,z-.15);
     spot.target.position.set(cx+side*8.35,4.5,z);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
@@ -5301,7 +5302,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const plaque=new THREE.Mesh(new THREE.PlaneGeometry(2.55,.48),new THREE.MeshBasicMaterial({map:makeArtworkPlaque(artworkTitles[index]),transparent:false,toneMapped:false}));
     plaque.position.set(0,-h/2-.43,.08);frameGroup.add(plaque);
     galleryFrames.push(frameGroup);
-    const spot=new THREE.SpotLight(0xffe2b2,1.6,7,Math.PI/7,.55,1.4);
+    const spot=new THREE.SpotLight(0xffe8c8,2.45,9.5,Math.PI/6,.62,1.25);
     spot.position.set(cx+x,7.4,6.8);
     spot.target.position.set(cx+x,4.5,5.35);
     g.add(spot);g.add(spot.target);frameSpots.push(spot);
