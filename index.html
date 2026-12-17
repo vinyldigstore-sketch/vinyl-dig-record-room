@@ -4965,6 +4965,10 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  // TWO WALK-IN SIDE ROOMS — immersive art gallery on the left, VIP lounge on the right.
  const sideRoomGroups=[];
  const galleryArtObjects=[];
+ const galleryFarDoorLeaves=[];
+ const galleryFarDoorHitMeshes=[];
+ let galleryFarDoorOpen=false;
+ function animateGalleryFarDoor(){for(const leaf of galleryFarDoorLeaves){const target=galleryFarDoorOpen?leaf.openAngle:0;leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.10;}}
  let activeSideRoom=0; // -1 gallery, +1 VIP, 0 outside
  function animateGalleryArt(t){
   if(activeSideRoom!==-1)return;
@@ -5014,7 +5018,33 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const privacyWall=new THREE.Mesh(new THREE.BoxGeometry(.42,8.45,30.2),stone);
    privacyWall.position.set(cx-8.48,4.08,19.8);g.add(privacyWall);
   }
-  const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
+  if(side<0){
+   // Gallery far wall: centered monumental double doors to the outside.
+   const endLeft=new THREE.Mesh(new THREE.BoxGeometry(6.35,8.5,.32),stone);endLeft.position.set(cx-5.825,4.1,5);g.add(endLeft);
+   const endRight=new THREE.Mesh(new THREE.BoxGeometry(6.35,8.5,.32),stone);endRight.position.set(cx+5.825,4.1,5);g.add(endRight);
+   const endHeader=new THREE.Mesh(new THREE.BoxGeometry(5.3,2.0,.32),stone);endHeader.position.set(cx,7.5,5);g.add(endHeader);
+   const doorGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.82,roughness:.22,emissive:0x291a08,emissiveIntensity:.12});
+   const doorWood=new THREE.MeshStandardMaterial({color:0x24150f,metalness:.22,roughness:.3});
+   const doorInset=new THREE.MeshStandardMaterial({color:0x080f19,metalness:.32,roughness:.2});
+   const doorGlass=new THREE.MeshPhysicalMaterial({color:0x8296a4,metalness:.22,roughness:.12,transparent:true,opacity:.38,clearcoat:1,depthWrite:false});
+   for(const sideDoor of [-1,1]){
+    const hinge=new THREE.Group();hinge.position.set(cx+sideDoor*2.62,0,5.18);g.add(hinge);
+    const localX=sideDoor<0?1.27:-1.27;
+    const leaf=new THREE.Group();leaf.position.x=localX;hinge.add(leaf);
+    const body=new THREE.Mesh(new THREE.BoxGeometry(2.5,6.25,.22),doorWood);body.position.y=3.16;leaf.add(body);galleryFarDoorHitMeshes.push(body);
+    const glass=new THREE.Mesh(new THREE.BoxGeometry(1.65,2.05,.035),doorGlass);glass.position.set(0,4.35,-.13);leaf.add(glass);
+    for(const x of [-.91,.91]){const stile=new THREE.Mesh(new THREE.BoxGeometry(.09,2.28,.07),doorGold);stile.position.set(x,4.35,-.17);leaf.add(stile);}
+    for(const y of [3.22,5.48]){const rail=new THREE.Mesh(new THREE.BoxGeometry(1.9,.09,.07),doorGold);rail.position.set(0,y,-.17);leaf.add(rail);}
+    for(const y of [1.12,2.25]){const panel=new THREE.Mesh(new THREE.BoxGeometry(2.0,.88,.055),doorInset);panel.position.set(0,y,-.15);leaf.add(panel);for(const x of [-1.02,1.02]){const trim=new THREE.Mesh(new THREE.BoxGeometry(.055,.98,.07),doorGold);trim.position.set(x,y,-.19);leaf.add(trim);}}
+    const centerBar=new THREE.Mesh(new THREE.BoxGeometry(.055,5.65,.07),doorGold);centerBar.position.set(sideDoor<0?1.12:-1.12,3.16,-.2);leaf.add(centerBar);
+    const handle=new THREE.Mesh(new THREE.BoxGeometry(.11,.72,.09),doorGold);handle.position.set(sideDoor<0?.91:-.91,2.9,-.24);leaf.add(handle);
+    galleryFarDoorLeaves.push({group:hinge,openAngle:sideDoor<0?1.38:-1.38});
+   }
+   const topTrim=new THREE.Mesh(new THREE.BoxGeometry(5.45,.13,.22),doorGold);topTrim.position.set(cx,6.55,4.82);g.add(topTrim);
+   const lintelLight=new THREE.PointLight(0xffd39a,.9,9,2);lintelLight.position.set(cx,6.45,3.9);g.add(lintelLight);
+  }else{
+   const end=new THREE.Mesh(new THREE.BoxGeometry(18,8.5,.32),stone);end.position.set(cx,4.1,5);g.add(end);
+  }
   const ceiling=new THREE.Mesh(new THREE.BoxGeometry(18,.3,30),darkWood);ceiling.position.set(cx,8.35,19.8);g.add(ceiling);
   // Keep VIP ceiling ribs and warm lamps; the gallery ceiling is a continuous projection canvas.
   if(side>0){
@@ -5873,6 +5903,7 @@ canvas.addEventListener('pointerup',e=>{
    sidePalaceDoors[doorIndex].open=true;
    enterSideRoom(side);
   }
+  else if(entranceRaycaster.intersectObjects(galleryFarDoorHitMeshes,false).length){galleryFarDoorOpen=!galleryFarDoorOpen;}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
@@ -6042,5 +6073,5 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});bar.append(document.getElementById('loungeMusicStopFloating'));
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateGalleryFarDoor();animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script></body></html>
