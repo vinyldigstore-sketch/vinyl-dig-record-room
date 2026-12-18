@@ -2430,19 +2430,21 @@ extPlane(outdoorGroup,2.6,57,0,-.188,112.75,estatePaving);
  });
  const treeTopper=new THREE.Mesh(new THREE.OctahedronGeometry(.62,0),christmasGold);
  treeTopper.position.y=8.75;treeTopper.scale.set(.78,1.35,.78);outsideChristmasTree.add(treeTopper);
- const christmasBulbMaterials=[
-  new THREE.MeshStandardMaterial({color:0xffdca0,emissive:0xffb64d,emissiveIntensity:0,roughness:.25,metalness:.18}),
-  new THREE.MeshStandardMaterial({color:0xffe6bd,emissive:0xffd18a,emissiveIntensity:0,roughness:.22,metalness:.12}),
-  new THREE.MeshStandardMaterial({color:0xc94d3d,emissive:0x7a160d,emissiveIntensity:0,roughness:.3,metalness:.12})
+ const christmasBulbColors=[
+  {color:0xffdca0,emissive:0xffb64d},
+  {color:0xffe6bd,emissive:0xffd18a},
+  {color:0xc94d3d,emissive:0x7a160d}
  ];
  const christmasTreeLights=[];
  const christmasBulbGeometry=new THREE.SphereGeometry(.105,10,8);
  for(let i=0;i<112;i++){
   const u=i/111,y=.95+u*7.35,radius=3.18*(1-u)+.16,angle=u*Math.PI*15;
-  const bulb=new THREE.Mesh(christmasBulbGeometry,christmasBulbMaterials[i%3]);
+  const colors=christmasBulbColors[i%3];
+  const bulbMaterial=new THREE.MeshStandardMaterial({...colors,emissiveIntensity:0,roughness:.25,metalness:.16});
+  const bulb=new THREE.Mesh(christmasBulbGeometry,bulbMaterial);
   bulb.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);
   outsideChristmasTree.add(bulb);
-  christmasTreeLights.push({material:christmasBulbMaterials[i%3],phase:i*.31});
+  christmasTreeLights.push({material:bulbMaterial,phase:i*.31});
  }
  const christmasTreeGlowLights=[];
  for(const y of [2.4,4.6,6.7]){
