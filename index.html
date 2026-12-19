@@ -5524,8 +5524,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Keep geometry static and deliberately light for mobile performance.
    const walnut=new THREE.MeshStandardMaterial({color:0x24140e,roughness:.72,metalness:.02});
    const walnutLight=new THREE.MeshStandardMaterial({color:0x382117,roughness:.66,metalness:.02});
-   const oxblood=new THREE.MeshStandardMaterial({color:0x481d19,roughness:.76,metalness:.01});
-   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x653128,roughness:.72,metalness:.01});
+   const oxblood=new THREE.MeshStandardMaterial({color:0x20372e,roughness:.82,metalness:.01});
+   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x304b3d,roughness:.78,metalness:.01});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
    const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg?v=20261220g');
@@ -5638,20 +5638,20 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    plinth.position.set(cx+5.55,1.18,25.95);g.add(plinth);
    const tonearm=new THREE.Mesh(new THREE.BoxGeometry(.72,.045,.055),brass);
    tonearm.position.set(cx+6.08,1.22,25.55);tonearm.rotation.y=-.28;g.add(tonearm);
-   // Warm wall sconces and a restrained central fill make the room readable on mobile.
-   const loungeFill=new THREE.PointLight(0xffc58b,1.45,24,2);
-   loungeFill.position.set(cx,5.7,18.5);g.add(loungeFill);
+   // Warm champagne-brass wall sconces and a soft layered fill keep the VIP room legible without glare.
+   const loungeFill=new THREE.PointLight(0xffc58b,1.7,25,2);
+   loungeFill.position.set(cx,5.9,18.5);g.add(loungeFill);
    for(const z of [10,18,26]){
-    const sconceBase=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.20),blackMetal);
+    const sconceBase=new THREE.Mesh(new THREE.BoxGeometry(.18,.68,.22),brass);
     sconceBase.position.set(cx-8.55,4.05,z);g.add(sconceBase);
-    const shade=new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,.32,12),warmGlow);
-    shade.position.set(cx-8.42,4.28,z);g.add(shade);
-    const light=new THREE.PointLight(0xffc58b,1.0,10,2);
-    light.position.set(cx-7.95,4.25,z);g.add(light);
+    const shade=new THREE.Mesh(new THREE.CylinderGeometry(.18,.27,.34,12),warmGlow);
+    shade.position.set(cx-8.40,4.30,z);g.add(shade);
+    const halo=new THREE.PointLight(0xffc58b,1.25,11,2);
+    halo.position.set(cx-7.88,4.30,z);g.add(halo);
    }
    for(const z of [10,18,26]){
-    const light=new THREE.PointLight(0xffbd78,.72,9,2);
-    light.position.set(cx+7.75,4.6,z);g.add(light);
+    const bounce=new THREE.PointLight(0xffbd78,.92,10,2);
+    bounce.position.set(cx+7.72,4.65,z);g.add(bounce);
    }
   }
   // Center aisle stays clear from the doorway to the far end for walk-in navigation.
