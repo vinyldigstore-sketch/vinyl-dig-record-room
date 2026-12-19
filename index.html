@@ -5818,17 +5818,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     [[-.02,3.78,-.05],[.24,3.96,-.06],[.48,4.06,-.07]]
    ];
    limbs.forEach((p,i)=>pineTube(p,.043-i*.0025,i%2?barkLit:bark,30));
-   const twigs=[
-    [[-1.08,1.78,.10],[-1.22,2.00,.11],[-1.26,1.99,.12]],
-    [[-1.48,1.84,.12],[-1.66,2.04,.14],[-1.53,1.98,.13]],
-    [[1.02,2.22,.12],[1.18,2.42,.13],[1.22,2.35,.13]],
-    [[1.48,2.26,.14],[1.66,2.42,.15],[1.52,2.33,.15]],
-    [[-.78,2.54,.08],[-.92,2.76,.09],[-.90,2.72,.09]],
-    [[1.02,2.76,.01],[1.18,2.96,0],[1.20,2.91,-.02]],
-    [[-.48,3.14,-.03],[-.62,3.34,-.04],[-.65,3.29,-.05]],
-    [[.92,3.40,-.06],[1.08,3.58,-.07],[1.08,3.51,-.07]]
-   ];
-   twigs.forEach((p,i)=>pineTube(p,.014,i%2?barkDark:barkLit,20));
+   // No exposed twig tips: secondary twigs are omitted so every branch terminates beneath a foliage pad.
    // Seven asymmetric cloud pads reproduce the distinct layered silhouette of a crafted bonsai.
    const foliagePads=[
     {x:-1.36,y:2.02,z:.12,w:.69,d:.43,seed:1},
