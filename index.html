@@ -5135,9 +5135,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  }
  function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
-  const stone=new THREE.MeshStandardMaterial({color:side<0?0x111b2a:0x21130e,roughness:side<0?.22:.78,metalness:side<0?.42:0});
-  const darkWood=new THREE.MeshStandardMaterial({color:side<0?0x050b16:0x281812,roughness:side<0?.18:.34,metalness:side<0?.34:0});
-  const brass=new THREE.MeshStandardMaterial({color:side<0?0x9db9cb:0xc49a5b,metalness:.72,roughness:.25,emissive:side<0?0x17364d:0x3a2209,emissiveIntensity:side<0?.42:.16});
+  const stone=side<0?new THREE.MeshStandardMaterial({color:0x111b2a,roughness:.22,metalness:.42}):new THREE.MeshPhysicalMaterial({color:0x241710,roughness:.62,metalness:.025,clearcoat:.22,clearcoatRoughness:.48});
+  const darkWood=side<0?new THREE.MeshStandardMaterial({color:0x050b16,roughness:.18,metalness:.34}):new THREE.MeshPhysicalMaterial({color:0x2d1a12,roughness:.42,metalness:.025,clearcoat:.28,clearcoatRoughness:.36});
+  const brass=side<0?new THREE.MeshStandardMaterial({color:0x9db9cb,metalness:.72,roughness:.25,emissive:0x17364d,emissiveIntensity:.42}):new THREE.MeshStandardMaterial({color:0xc49a5b,metalness:.82,roughness:.22,emissive:0x3a2209,emissiveIntensity:.12});
   const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
   const galleryFloorMaterial=side<0?new THREE.MeshPhysicalMaterial({color:0x07111f,metalness:.58,roughness:.16,clearcoat:.92,clearcoatRoughness:.12}):stone;
   const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),galleryFloorMaterial);floor.position.set(cx,-.16,19.8);g.add(floor);
@@ -5167,6 +5167,66 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     }
    }
   }
+  // VIP PHOTOREAL ARCHITECTURAL FINISH — layered walnut paneling, fine brass reveals and ceiling coffers.
+  if(side>0){
+   const panelWalnut=new THREE.MeshPhysicalMaterial({color:0x392216,roughness:.43,metalness:.018,clearcoat:.32,clearcoatRoughness:.34});
+   const panelShadow=new THREE.MeshStandardMaterial({color:0x120b08,roughness:.78});
+   const brassHairline=new THREE.MeshStandardMaterial({color:0xb58a50,metalness:.86,roughness:.24});
+   // Raised inset panels sit just proud of the existing wall frames for real architectural depth.
+   for(const wallSide of [-1,1]){
+    const faceX=cx+wallSide*8.79;
+    for(const z of [8.2,13.2,18.2,23.2,28.2]){
+     const inset=new THREE.Mesh(new THREE.BoxGeometry(.055,3.72,2.12),panelWalnut);
+     inset.position.set(faceX,3.68,z);g.add(inset);
+     for(const y of [1.82,5.54]){
+      const rail=new THREE.Mesh(new THREE.BoxGeometry(.075,.045,2.22),brassHairline);
+      rail.position.set(faceX+wallSide*.045,y,z);g.add(rail);
+     }
+     for(const dz of [-1.08,1.08]){
+      const stile=new THREE.Mesh(new THREE.BoxGeometry(.075,3.78,.045),brassHairline);
+      stile.position.set(faceX+wallSide*.045,3.68,z+dz);g.add(stile);
+     }
+     const lowerShadow=new THREE.Mesh(new THREE.BoxGeometry(.065,.10,2.02),panelShadow);
+     lowerShadow.position.set(faceX+wallSide*.04,1.72,z);g.add(lowerShadow);
+    }
+   }
+   // Far-wall walnut panels frame the listening speakers without obscuring them.
+   for(const x of [-6.4,-3.25,0,3.25,6.4]){
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(2.55,5.65,.065),panelWalnut);
+    panel.position.set(cx+x,3.78,5.205);g.add(panel);
+    for(const y of [1.0,6.55]){
+     const rail=new THREE.Mesh(new THREE.BoxGeometry(2.62,.055,.09),brassHairline);
+     rail.position.set(cx+x,y,5.15);g.add(rail);
+    }
+   }
+   // Continuous skirting and cornice visually join the wall planes to the walnut ceiling.
+   for(const wallSide of [-1,1]){
+    const skirting=new THREE.Mesh(new THREE.BoxGeometry(.18,.28,29.6),panelWalnut);
+    skirting.position.set(cx+wallSide*8.82,.24,19.8);g.add(skirting);
+    const skirtingLine=new THREE.Mesh(new THREE.BoxGeometry(.20,.035,29.6),brassHairline);
+    skirtingLine.position.set(cx+wallSide*8.82,.39,19.8);g.add(skirtingLine);
+    const cornice=new THREE.Mesh(new THREE.BoxGeometry(.24,.22,29.6),panelWalnut);
+    cornice.position.set(cx+wallSide*8.82,7.96,19.8);g.add(cornice);
+   }
+   // Coffered ceiling fields: shallow walnut recesses with fine champagne-brass borders.
+   for(const z of [9.5,14.5,19.5,24.5,29.5]){
+    const coffer=new THREE.Mesh(new THREE.BoxGeometry(15.9,.045,3.65),panelWalnut);
+    coffer.position.set(cx,8.155,z);g.add(coffer);
+    for(const x of [-7.95,7.95]){
+     const edge=new THREE.Mesh(new THREE.BoxGeometry(.035,.028,3.65),brassHairline);
+     edge.position.set(cx+x,8.12,z);g.add(edge);
+    }
+    for(const dz of [-1.825,1.825]){
+     const edge=new THREE.Mesh(new THREE.BoxGeometry(15.9,.028,.035),brassHairline);
+     edge.position.set(cx,8.12,z+dz);g.add(edge);
+    }
+   }
+   // Soft indirect wall grazing reveals grain and moulding; no animated lighting or shadow maps.
+   for(const z of [9,17,25,31]){
+    const wash=new THREE.PointLight(0xffbd7a,.52,8,2);
+    wash.position.set(cx-7.75,5.65,z);g.add(wash);
+   }
+  }
   // VIP inner-left privacy wall: opaque continuous stone surface, no gallery shelving or display panels.
   if(side>0){
    const privacyWall=new THREE.Mesh(new THREE.BoxGeometry(.42,8.45,30.2),stone);
@@ -5187,8 +5247,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const chandelier=new THREE.Group();
    chandelier.position.set(cx,0,21.2);g.add(chandelier);
    const gold=brass;
-   const crystal=new THREE.MeshStandardMaterial({color:0xf8e8c9,roughness:.12,metalness:.08,transparent:true,opacity:.84,emissive:0x6b451b,emissiveIntensity:.28});
-   const darkCrystal=new THREE.MeshStandardMaterial({color:0xd8c39d,roughness:.2,metalness:.18,transparent:true,opacity:.72});
+   const crystal=new THREE.MeshPhysicalMaterial({color:0xf8edda,roughness:.075,metalness:.02,transparent:true,opacity:.94,clearcoat:1,clearcoatRoughness:.045,ior:1.52,reflectivity:1,emissive:0x493018,emissiveIntensity:.10});
+   const darkCrystal=new THREE.MeshPhysicalMaterial({color:0xd8c39d,roughness:.12,metalness:.12,transparent:true,opacity:.88,clearcoat:1,clearcoatRoughness:.06,ior:1.5});
    const stem=new THREE.Mesh(new THREE.CylinderGeometry(.032,.045,2.05,12),gold);
    stem.position.y=7.2;chandelier.add(stem);
    const canopy=new THREE.Mesh(new THREE.CylinderGeometry(.30,.36,.14,24),gold);
@@ -5250,8 +5310,13 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
    const finial=new THREE.Mesh(new THREE.OctahedronGeometry(.19,0),gold);
    finial.position.y=5.28;finial.scale.set(.7,1.8,.7);chandelier.add(finial);
-   const chandelierLight=new THREE.PointLight(0xffd49a,1.65,11,2);
+   const chandelierLight=new THREE.PointLight(0xffd49a,2.1,14,2);
    chandelierLight.position.set(0,6.0,0);chandelier.add(chandelierLight);
+   // Three restrained candle pools add believable warm highlights without expensive real-time shadows.
+   for(const a of [0,Math.PI*2/3,Math.PI*4/3]){
+    const candlePool=new THREE.PointLight(0xffc77e,.34,4.2,2);
+    candlePool.position.set(Math.cos(a)*.98,6.72,Math.sin(a)*.98);chandelier.add(candlePool);
+   }
   }
   if(side<0){
    // SIX-SURFACE IMMERSIVE PROJECTION — four walls, ceiling and reflective floor.
@@ -5593,15 +5658,16 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   }else{
    // VIP PRIVATE LISTENING LOUNGE — dark walnut, oxblood leather and warm low-level lighting.
    // Keep geometry static and deliberately light for mobile performance.
-   const walnut=new THREE.MeshStandardMaterial({color:0x24140e,roughness:.72,metalness:.02});
-   const walnutLight=new THREE.MeshStandardMaterial({color:0x382117,roughness:.66,metalness:.02});
-   const oxblood=new THREE.MeshStandardMaterial({color:0x1d3329,roughness:.66,metalness:.015});
-   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x30483a,roughness:.62,metalness:.015});
+   const walnut=new THREE.MeshPhysicalMaterial({color:0x24140e,roughness:.48,metalness:.025,clearcoat:.32,clearcoatRoughness:.38});
+   const walnutLight=new THREE.MeshPhysicalMaterial({color:0x382117,roughness:.42,metalness:.035,clearcoat:.38,clearcoatRoughness:.32});
+   const oxblood=new THREE.MeshPhysicalMaterial({color:0x183326,roughness:.48,metalness:.01,clearcoat:.42,clearcoatRoughness:.34});
+   const oxbloodHighlight=new THREE.MeshPhysicalMaterial({color:0x294b3a,roughness:.43,metalness:.012,clearcoat:.48,clearcoatRoughness:.30});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
    const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg?v=20261220g');
    rugTexture.colorSpace=THREE.SRGBColorSpace;
-   const rugMat=new THREE.MeshStandardMaterial({map:rugTexture,color:0xffffff,roughness:1});
+   rugTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const rugMat=new THREE.MeshStandardMaterial({map:rugTexture,bumpMap:rugTexture,bumpScale:.035,color:0xffffff,roughness:.96,metalness:0});
    const rugBorder=new THREE.MeshStandardMaterial({color:0x9a7046,roughness:.88});
    const warmGlow=new THREE.MeshStandardMaterial({color:0xe5bd83,emissive:0x8a4d1d,emissiveIntensity:.28,roughness:.48});
    const glass=new THREE.MeshStandardMaterial({color:0x263b30,roughness:.22,metalness:.18});
