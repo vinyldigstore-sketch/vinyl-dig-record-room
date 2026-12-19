@@ -4768,6 +4768,8 @@ function renderMusicMenu(room){
 }
 function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;}
 function startRooftopMusic(videoId,title){
+ rooftopMusicBar.hidden=false;
+ rooftopMusicBar.removeAttribute('hidden');
  rooftopMusicBar.classList.add('open');
  pendingRooftopVideo=videoId;
  ensureRooftopYouTubePlayer();
@@ -4775,12 +4777,13 @@ function startRooftopMusic(videoId,title){
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
 }
-function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');loungePlayerVisibility.textContent='PLAYER SHOW';}
+function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');rooftopMusicBar.hidden=true;loungePlayerVisibility.textContent='PLAYER SHOW';}
 function stopRooftopMusic(){
  pendingRooftopVideo=null;
  try{if(rooftopYouTubePlayer&&rooftopYouTubeReady)rooftopYouTubePlayer.stopVideo();}catch(_){}
  rooftopYouTubePlaying=false;
  rooftopMusicBar.classList.remove('open');
+ rooftopMusicBar.hidden=true;
  refreshRoomAudioIndicator();
 }
 
