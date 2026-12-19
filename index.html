@@ -5839,41 +5839,77 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     {x:.02,y:2.30,z:.14,w:.53,d:.35,seed:6},
     {x:-.12,y:3.72,z:-.06,w:.48,d:.31,seed:7}
    ];
-   const leafGeo=new THREE.SphereGeometry(1,10,7);
-   const leafBuckets=pinePalette.map(()=>[]);
-   const needleGeo=new THREE.ConeGeometry(.012,.16,5);
-   const needleBuckets=pinePalette.map(()=>[]);
+   // Dense Japanese black-pine foliage: many tiny directional leaflets form soft, irregular cloud pads.
+   const foliagePalette=[
+    0x172c20,0x203b29,0x29472f,0x344f32,0x405a38,0x526541
+   ].map(color=>new THREE.MeshStandardMaterial({color,roughness:.94}));
+   const leafletGeo=new THREE.SphereGeometry(1,7,5);
+   const leafletBuckets=foliagePalette.map(()=>[]);
+   const fineNeedleGeo=new THREE.ConeGeometry(.009,.13,4);
+   const fineNeedleBuckets=foliagePalette.map(()=>[]);
+   const padCoreGeo=new THREE.SphereGeometry(1,9,6);
+   const padCoreBuckets=foliagePalette.map(()=>[]);
    foliagePads.forEach((p,index)=>{
-    // Small overlapping leaf cushions with irregular edges, rather than smooth oversized blobs.
-    for(let j=0;j<26;j++){
+    // Darker inner cushions give each cloud depth; the outside remains uneven and airy.
+    for(let j=0;j<18;j++){
      const a=j*2.399+p.seed*.43;
-     const rr=.16+((j*7+index*3)%13)/18;
+     const rr=.10+((j*7+index*3)%11)/24;
      const x=p.x+Math.cos(a)*p.w*rr;
      const z=p.z+Math.sin(a)*p.d*rr;
-     const y=p.y+Math.sin(a*2.1)*.055+((j%4)-1.5)*.018;
-     const scale=.075+((j*5+index)%7)*.009;
-     leafBuckets[(j+index*2)%pinePalette.length].push({x,y,z,sx:scale*1.55,sy:scale*.62,sz:scale});
+     const y=p.y+Math.sin(a*2.1)*.045+((j%4)-1.5)*.014;
+     const sc=.095+((j*5+index)%5)*.012;
+     padCoreBuckets[(j+index*2)%foliagePalette.length].push({x,y,z,sx:sc*1.65,sy:sc*.62,sz:sc});
     }
-    // Fine short needles catch warm highlights around the outside of each foliage pad.
-    for(let n=0;n<34;n++){
+    // Fine leaflets are laid in short overlapping fans, like the dense needle tufts of a mature pine.
+    for(let n=0;n<96;n++){
      const a=n*2.399+p.seed*.61;
-     const rr=.30+((n*5+index)%9)/16;
-     const dir=new THREE.Vector3(Math.cos(a)*.78,.22+((n%4)*.09),Math.sin(a)*.78).normalize();
-     needleBuckets[(n+index)%pinePalette.length].push({
-      x:p.x+Math.cos(a)*p.w*rr,y:p.y+Math.sin(a*1.7)*.06,z:p.z+Math.sin(a)*p.d*rr,
-      dir,scale:.72+((n*3)%6)*.10
+     const rr=.18+((n*7+index*5)%17)/24;
+     const x=p.x+Math.cos(a)*p.w*rr;
+     const z=p.z+Math.sin(a)*p.d*rr;
+     const y=p.y+Math.sin(a*1.7)*.055+((n%5)-2)*.012;
+     const fan=new THREE.Vector3(Math.cos(a)*.72,.20+((n%6)*.055),Math.sin(a)*.72).normalize();
+     const sc=.035+((n*3+index)%5)*.006;
+     leafletBuckets[(n+index*3)%foliagePalette.length].push({
+      x,y,z,dir:fan,sx:sc*1.9,sy:sc*.52,sz:sc*.72
+     });
+    }
+    // Extra short pointed needles around the silhouette create a natural fine edge.
+    for(let n=0;n<72;n++){
+     const a=n*2.399+p.seed*.83;
+     const rr=.62+((n*5+index)%9)/26;
+     const dir=new THREE.Vector3(Math.cos(a)*.82,.18+((n%5)*.07),Math.sin(a)*.82).normalize();
+     fineNeedleBuckets[(n+index*2)%foliagePalette.length].push({
+      x:p.x+Math.cos(a)*p.w*rr,
+      y:p.y+Math.sin(a*1.9)*.06+((n%3)-1)*.015,
+      z:p.z+Math.sin(a)*p.d*rr,dir,scale:.62+((n*3)%6)*.11
      });
     }
    });
    const dummy=new THREE.Object3D();
-   leafBuckets.forEach((items,index)=>{
-    const mesh=new THREE.InstancedMesh(leafGeo,pinePalette[index],items.length);
-    items.forEach((v,i)=>{dummy.position.set(cx+v.x,v.y,5.95+v.z);dummy.rotation.set(0,0,0);dummy.scale.set(v.sx,v.sy,v.sz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+   padCoreBuckets.forEach((items,index)=>{
+    const mesh=new THREE.InstancedMesh(padCoreGeo,foliagePalette[index],items.length);
+    items.forEach((v,i)=>{
+     dummy.position.set(cx+v.x,v.y,5.95+v.z);dummy.rotation.set(0,0,0);
+     dummy.scale.set(v.sx,v.sy,v.sz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    });
     mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
    });
-   needleBuckets.forEach((items,index)=>{
-    const mesh=new THREE.InstancedMesh(needleGeo,pinePalette[index],items.length);
-    items.forEach((v,i)=>{dummy.position.set(cx+v.x,v.y,5.95+v.z);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.dir);dummy.scale.set(.8,v.scale,.8);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+   leafletBuckets.forEach((items,index)=>{
+    const mesh=new THREE.InstancedMesh(leafletGeo,foliagePalette[index],items.length);
+    items.forEach((v,i)=>{
+     dummy.position.set(cx+v.x,v.y,5.95+v.z);
+     dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.dir);
+     dummy.scale.set(v.sx,v.sy,v.sz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
+   });
+   fineNeedleBuckets.forEach((items,index)=>{
+    const mesh=new THREE.InstancedMesh(fineNeedleGeo,foliagePalette[index],items.length);
+    items.forEach((v,i)=>{
+     dummy.position.set(cx+v.x,v.y,5.95+v.z);
+     dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.dir);
+     dummy.scale.set(.78,v.scale,.78);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    });
     mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
    });
    // Exposed surface roots spread over the soil at the base of the trunk.
