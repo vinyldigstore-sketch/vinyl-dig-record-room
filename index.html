@@ -5957,7 +5957,7 @@ function moveToRoomPreset(name){
  applyCSS3DRoomVisibility(onRoof?'rooftop':'lounge');
  camera.position.set(preset.x,preset.y,preset.z);
  yaw=preset.yaw;pitch=preset.pitch;
- if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(true);}
+ if(onRoof){applyRooftopTimeOfDay(currentTimeOfDay);setTimeControlVisible(false);}
  updateCameraLook();
  presetPositionButtons.forEach(button=>{
   const active=button.dataset.presetPosition===name;
