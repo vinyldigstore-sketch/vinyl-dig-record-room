@@ -1542,7 +1542,7 @@ requestAnimationFrame(()=>{
   .then(({GLTFLoader})=>{
    const guest=new THREE.Group();
    // In front of the counter, slightly to the right of its center, facing the bartender.
-   guest.position.set(-3.25,7.46,11.65);
+   guest.position.set(-3.35,7.46,10.85);
    guest.rotation.y=0;
    rooftop.add(guest);
    new GLTFLoader().load('https://vinyldigstore.com/wp-json/vinyl-dig/v1/nurse-model',gltf=>{
@@ -1553,7 +1553,7 @@ requestAnimationFrame(()=>{
     const center=bounds.getCenter(new THREE.Vector3());
     if(!Number.isFinite(size.y)||size.y<=0){console.error('[VINYL DIG] Rooftop guest model has invalid bounds.');return;}
     // Half the previous displayed height.
-    model.scale.setScalar(.825/size.y);
+    model.scale.setScalar(1.25/size.y);
     model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
     // Turn toward the bar counter and bartender.
     model.rotation.y=-Math.PI/2;
