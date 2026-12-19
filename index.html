@@ -4727,11 +4727,13 @@ const rooftopMusicTab=document.getElementById('rooftopMusicTab');
 let activeMusicRoom='lounge';
 const musicSets={
  lounge:{heading:'SELECT YOUR LOUNGE SOUND',genres:[
-  ['JAZZ LOUNGE','JAPANESE JAZZ · VINYL DJ','Mon3lMTllv0'],
-  ["90's HIP-HOP",'DJ MINOYAMA · VINYL ONLY','SohVFe-QHDk'],
-  ['SOUL & FUNK','DJ RILL · LIVE VINYL SET','V35TNsGKGO0'],
-  ['CITY POP','JAPANESE 70s–90s','EAc70qZ02nI'],
-  ['DEEP HOUSE','MARKUS HOMM · LIVE VINYL SET','2-i-beFKSrA']
+  ["90s R&B",'','AGSuuS_n24Q'],
+  ['NEO SOUL','','5ONWAyNsgfU'],
+  ['JAZZ / JAZZ HIP-HOP','','Wx_dhgDBjqw'],
+  ['SOUL / RARE GROOVE','','ZoKSeYOjFfE'],
+  ['TRIP HOP','','g8eOgMTxkw0'],
+  ['CHILL HIP-HOP','','d7LqxspCwsQ'],
+  ['DOWNTEMPO','','rJTnDeCEG8Q']
  ]},
  gallery:{heading:'SELECT YOUR GALLERY MUSIC',genres:[
   ['OPERA ARIAS · INSTRUMENTAL','HALIDONMUSIC · ORCHESTRAL ARIAS','3c29aA8kPzM'],
@@ -4749,15 +4751,16 @@ const musicSets={
  ]}
 };
 function renderMusicMenu(room){
- activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='lounge'?'SOUL · NEO SOUL · JAZZ · JAZZ HIP-HOP · RARE GROOVE · TRIP-HOP · CHILL HIP-HOP · DOWNTEMPO':'DEEP HOUSE · SOULFUL HOUSE · NU DISCO · DISCO HOUSE · AFRO HOUSE · BALEARIC · FUNKY HOUSE';}musicGenreList.innerHTML='';
+ activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='lounge'?'':'DEEP HOUSE · SOULFUL HOUSE · NU DISCO · DISCO HOUSE · AFRO HOUSE · BALEARIC · FUNKY HOUSE';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
  if(room==='gallery'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='GALLERY MUSIC';loungeMusicButton.setAttribute('aria-label','ギャラリーミュージック選曲メニューを開く');}
  else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
  set.genres.forEach((genre,index)=>{
   const button=document.createElement('button');button.type='button';button.className='lounge-genre';button.dataset.video=genre[2];button.dataset.title=genre[0];
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
   const title=document.createElement('strong');title.textContent=genre[0];
-  const description=document.createElement('small');description.textContent=genre[1];
-  button.append(number,title,description);musicGenreList.appendChild(button);
+  if(genre[1]){const description=document.createElement('small');description.textContent=genre[1];button.append(number,title,description);}
+  else{button.append(number,title);}
+  musicGenreList.appendChild(button);
  });
  const visible=room==='rooftop'?rooftopMusicBar.classList.contains('open'):loungeMusicFrame.classList.contains('open');
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
