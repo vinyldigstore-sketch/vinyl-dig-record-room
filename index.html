@@ -1541,7 +1541,9 @@ requestAnimationFrame(()=>{
  import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js')
   .then(({GLTFLoader})=>{
    const seat=new THREE.Group();
-   seat.position.set(3.15,7.46,8.5);
+   // Place the guest directly in front of the rooftop bar, facing the bartender.
+   seat.position.set(-5.5,7.46,12.15);
+   seat.rotation.y=-Math.PI/2;
    rooftop.add(seat);
    const walnut=new THREE.MeshStandardMaterial({color:0x493326,roughness:.48,metalness:.08});
    const brass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.28,metalness:.72});
