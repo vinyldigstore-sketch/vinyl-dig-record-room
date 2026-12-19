@@ -5135,7 +5135,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  }
  function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
-  const stone=new THREE.MeshStandardMaterial({color:side<0?0x111b2a:0xdbc7a7,roughness:side<0?.22:.55,metalness:side<0?.42:0});
+  const stone=new THREE.MeshStandardMaterial({color:side<0?0x111b2a:0x21130e,roughness:side<0?.22:.78,metalness:side<0?.42:0});
   const darkWood=new THREE.MeshStandardMaterial({color:side<0?0x050b16:0x281812,roughness:side<0?.18:.34,metalness:side<0?.34:0});
   const brass=new THREE.MeshStandardMaterial({color:side<0?0x9db9cb:0xc49a5b,metalness:.72,roughness:.25,emissive:side<0?0x17364d:0x3a2209,emissiveIntensity:side<0?.42:.16});
   const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
