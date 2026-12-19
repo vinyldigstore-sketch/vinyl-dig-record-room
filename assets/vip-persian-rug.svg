@@ -28,13 +28,13 @@
       <feColorMatrix in="s" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .12 0"/>
     </filter>
 
-    <pattern id="field" width="176" height="176" patternUnits="userSpaceOnUse" patternTransform="rotate(-2)">
+    <pattern id="field" width="132" height="132" patternUnits="userSpaceOnUse" patternTransform="rotate(-2) scale(0.75)">
       <rect width="176" height="176" fill="#311a1f"/>
       <path d="M-12 136 C24 118 24 85 55 79 C86 74 97 104 128 86 C149 74 145 39 188 11" fill="none" stroke="#76533e" stroke-width="2.3"/>
-      <path d="M10 117 C-4 101 3 82 20 82 C33 90 29 110 10 117Z" fill="#7a4547" stroke="#a98360" stroke-width="1.2"/>
-      <path d="M55 79 C42 61 50 41 67 41 C80 49 74 69 55 79Z" fill="#6b3c41" stroke="#b28a63" stroke-width="1.2"/>
+      <path d="M10 117 C-4 101 3 82 20 82 C33 90 29 110 10 117Z" fill="#704247" stroke="#a98360" stroke-width="1.2"/>
+      <path d="M55 79 C42 61 50 41 67 41 C80 49 74 69 55 79Z" fill="#603a3e" stroke="#9c795b" stroke-width="1.2"/>
       <path d="M95 99 C79 80 88 61 106 61 C118 70 113 90 95 99Z" fill="#7a4547" stroke="#b28a63" stroke-width="1.2"/>
-      <path d="M131 56 C116 39 122 21 140 20 C153 28 149 47 131 56Z" fill="#6e4042" stroke="#aa845d" stroke-width="1.15"/>
+      <path d="M131 56 C116 39 122 21 140 20 C153 28 149 47 131 56Z" fill="#654044" stroke="#aa845d" stroke-width="1.15"/>
       <path d="M13 117 q2 -15 13 -18 M58 79 q1 -15 14 -19 M98 99 q1 -15 13 -18 M133 56 q2 -13 12 -17" fill="none" stroke="#d0ad80" stroke-width="1.1" opacity="0.85"/>
       <path d="M16 27 q-18 -17 1 -26 q14 8 -1 26 M88 14 q-15 -15 0 -24 q14 8 0 24 M159 157 q-15 -15 0 -24 q14 8 0 24" fill="#987153" stroke="#c0a079" stroke-width="1"/>
       <path d="M16 27 q14 -7 18 5 q-9 10 -18 -5 M88 14 q14 -7 18 5 q-9 10 -18 -5 M159 157 q14 -7 18 5 q-9 10 -18 -5" fill="#5a2f35"/>
@@ -44,7 +44,7 @@
       <path d="M-3 55 C29 36 50 44 71 66 C49 89 28 95 -4 82" fill="none" stroke="#5e3539" stroke-width="1" opacity=".35"/>
     </pattern>
 
-    <pattern id="subfield" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(3)">
+    <pattern id="subfield" width="52" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(3) scale(0.82)">
       <rect width="64" height="64" fill="none"/>
       <path d="M32 6 q8 9 16 26 q-8 13 -16 26 Q24 45 16 32 Q24 19 32 6 Z" fill="none" stroke="#987250" stroke-width="1.05" opacity="0.7"/>
       <path d="M32 14 q5 7 9 18 q-4 11 -9 18 q-5 -7 -9 -18 q4 -11 9 -18 Z" fill="#5f3439" stroke="#aa835d" stroke-width="0.85"/>
@@ -52,7 +52,7 @@
       <path d="M0 32 q12 -8 16 0 q-4 8 -16 0 M64 32 q-12 -8 -16 0 q4 8 16 0" fill="#8e6948" opacity="0.82"/>
     </pattern>
 
-    <pattern id="guard" width="56" height="56" patternUnits="userSpaceOnUse">
+    <pattern id="guard" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="scale(0.82)">
       <rect width="56" height="56" fill="#4a272c"/>
       <path d="M28 5 C34 15 40 21 51 28 C40 35 34 41 28 51 C22 41 16 35 5 28 C16 21 22 15 28 5Z" fill="#6c4043" stroke="#a27d59" stroke-width="1.4"/>
       <path d="M28 14 q4 7 10 14 q-6 7 -10 14 q-4 -7 -10 -14 q6 -7 10 -14Z" fill="#af885f" opacity="0.85"/>
