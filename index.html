@@ -5179,7 +5179,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   if(side>0){
    for(let z=7;z<=32;z+=5){
     const rib=new THREE.Mesh(new THREE.BoxGeometry(18,.16,.20),brass);rib.position.set(cx,8.12,z);g.add(rib);
-    const lamp=new THREE.PointLight(0xffc77d,1.35,15,2);lamp.position.set(cx,7.3,z);g.add(lamp);
+    const lamp=new THREE.PointLight(0xffc77d,1.65,18,2);lamp.position.set(cx,7.3,z);g.add(lamp);
    }
   }
   if(side<0){
@@ -5524,16 +5524,17 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Keep geometry static and deliberately light for mobile performance.
    const walnut=new THREE.MeshStandardMaterial({color:0x24140e,roughness:.72,metalness:.02});
    const walnutLight=new THREE.MeshStandardMaterial({color:0x382117,roughness:.66,metalness:.02});
-   const oxblood=new THREE.MeshStandardMaterial({color:0x351713,roughness:.76,metalness:.01});
-   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x51271f,roughness:.72,metalness:.01});
+   const oxblood=new THREE.MeshStandardMaterial({color:0x481d19,roughness:.76,metalness:.01});
+   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x653128,roughness:.72,metalness:.01});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
-   const rugMat=new THREE.MeshStandardMaterial({color:0x493326,roughness:.98});
+   const rugMat=new THREE.MeshStandardMaterial({color:0x38271f,roughness:.98});
    const rugBorder=new THREE.MeshStandardMaterial({color:0x9a7046,roughness:.88});
    const warmGlow=new THREE.MeshStandardMaterial({color:0xe5bd83,emissive:0x8a4d1d,emissiveIntensity:.28,roughness:.48});
    const glass=new THREE.MeshStandardMaterial({color:0x263b30,roughness:.22,metalness:.18});
    // Deep walnut floor finish and a large, muted vintage rug.
-   const floorFinish=new THREE.Mesh(new THREE.BoxGeometry(17.7,.035,29.6),walnutLight);
+   const floorWood=new THREE.MeshStandardMaterial({color:0x1b100b,roughness:.82,metalness:.01});
+   const floorFinish=new THREE.Mesh(new THREE.BoxGeometry(17.7,.035,29.6),floorWood);
    floorFinish.position.set(cx,.015,19.8);g.add(floorFinish);
    const rug=new THREE.Mesh(new THREE.BoxGeometry(11.2,.045,14.5),rugMat);
    rug.position.set(cx,.055,20.3);g.add(rug);
@@ -5641,17 +5642,19 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    plinth.position.set(cx+5.55,1.18,25.95);g.add(plinth);
    const tonearm=new THREE.Mesh(new THREE.BoxGeometry(.72,.045,.055),brass);
    tonearm.position.set(cx+6.08,1.22,25.55);tonearm.rotation.y=-.28;g.add(tonearm);
-   // Warm wall sconces and soft pools of light; no flicker or animated effects.
+   // Warm wall sconces and a restrained central fill make the room readable on mobile.
+   const loungeFill=new THREE.PointLight(0xffc58b,1.45,24,2);
+   loungeFill.position.set(cx,5.7,18.5);g.add(loungeFill);
    for(const z of [10,18,26]){
     const sconceBase=new THREE.Mesh(new THREE.BoxGeometry(.16,.62,.20),blackMetal);
     sconceBase.position.set(cx-8.55,4.05,z);g.add(sconceBase);
     const shade=new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,.32,12),warmGlow);
     shade.position.set(cx-8.42,4.28,z);g.add(shade);
-    const light=new THREE.PointLight(0xffc58b,.62,8,2);
+    const light=new THREE.PointLight(0xffc58b,1.0,10,2);
     light.position.set(cx-7.95,4.25,z);g.add(light);
    }
    for(const z of [10,18,26]){
-    const light=new THREE.PointLight(0xffbd78,.42,7,2);
+    const light=new THREE.PointLight(0xffbd78,.72,9,2);
     light.position.set(cx+7.75,4.6,z);g.add(light);
    }
   }
