@@ -5851,32 +5851,32 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const padCoreBuckets=foliagePalette.map(()=>[]);
    foliagePads.forEach((p,index)=>{
     // Darker inner cushions give each cloud depth; the outside remains uneven and airy.
-    for(let j=0;j<34;j++){
+    for(let j=0;j<48;j++){
      const a=j*2.399+p.seed*.43;
-     const rr=.08+((j*7+index*3)%13)/25;
+     const rr=.05+((j*7+index*3)%13)/27;
      const x=p.x+Math.cos(a)*p.w*rr;
      const z=p.z+Math.sin(a)*p.d*rr;
      const y=p.y+Math.sin(a*2.1)*.045+((j%4)-1.5)*.014;
-     const sc=.115+((j*5+index)%6)*.014;
-     padCoreBuckets[(j+index*2)%foliagePalette.length].push({x,y,z,sx:sc*1.65,sy:sc*.62,sz:sc});
+     const sc=.145+((j*5+index)%6)*.016;
+     padCoreBuckets[(j+index*2)%foliagePalette.length].push({x,y,z,sx:sc*1.65,sy:sc*.82,sz:sc});
     }
     // Fine leaflets are laid in short overlapping fans, like the dense needle tufts of a mature pine.
-    for(let n=0;n<156;n++){
+    for(let n=0;n<190;n++){
      const a=n*2.399+p.seed*.61;
-     const rr=.12+((n*7+index*5)%19)/28;
+     const rr=.08+((n*7+index*5)%19)/30;
      const x=p.x+Math.cos(a)*p.w*rr;
      const z=p.z+Math.sin(a)*p.d*rr;
      const y=p.y+Math.sin(a*1.7)*.055+((n%5)-2)*.012;
      const fan=new THREE.Vector3(Math.cos(a)*.72,.20+((n%6)*.055),Math.sin(a)*.72).normalize();
-     const sc=.046+((n*3+index)%6)*.008;
+     const sc=.052+((n*3+index)%6)*.009;
      leafletBuckets[(n+index*3)%foliagePalette.length].push({
       x,y,z,dir:fan,sx:sc*1.9,sy:sc*.52,sz:sc*.72
      });
     }
     // Extra short pointed needles around the silhouette create a natural fine edge.
-    for(let n=0;n<104;n++){
+    for(let n=0;n<128;n++){
      const a=n*2.399+p.seed*.83;
-     const rr=.68+((n*5+index)%9)/30;
+     const rr=.72+((n*5+index)%9)/32;
      const dir=new THREE.Vector3(Math.cos(a)*.82,.18+((n%5)*.07),Math.sin(a)*.82).normalize();
      fineNeedleBuckets[(n+index*2)%foliagePalette.length].push({
       x:p.x+Math.cos(a)*p.w*rr,
