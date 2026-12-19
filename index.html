@@ -5819,14 +5819,14 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    ];
    limbs.forEach((p,i)=>pineTube(p,.043-i*.0025,i%2?barkLit:bark,30));
    const twigs=[
-    [[-1.08,1.78,.10],[-1.22,2.00,.11],[-1.46,2.08,.13]],
-    [[-1.48,1.84,.12],[-1.66,2.04,.14],[-1.78,2.08,.14]],
-    [[1.02,2.22,.12],[1.18,2.42,.13],[1.42,2.48,.14]],
-    [[1.48,2.26,.14],[1.66,2.42,.15],[1.78,2.44,.16]],
-    [[-.78,2.54,.08],[-.92,2.76,.09],[-1.10,2.84,.10]],
-    [[1.02,2.76,.01],[1.18,2.96,0],[1.40,3.02,-.01]],
-    [[-.48,3.14,-.03],[-.62,3.34,-.04],[-.82,3.40,-.05]],
-    [[.92,3.40,-.06],[1.08,3.58,-.07],[1.28,3.62,-.08]]
+    [[-1.08,1.78,.10],[-1.22,2.00,.11],[-1.34,2.02,.12]],
+    [[-1.48,1.84,.12],[-1.66,2.04,.14],[-1.64,2.01,.13]],
+    [[1.02,2.22,.12],[1.18,2.42,.13],[1.30,2.40,.13]],
+    [[1.48,2.26,.14],[1.66,2.42,.15],[1.64,2.37,.15]],
+    [[-.78,2.54,.08],[-.92,2.76,.09],[-.98,2.76,.09]],
+    [[1.02,2.76,.01],[1.18,2.96,0],[1.28,2.95,-.02]],
+    [[-.48,3.14,-.03],[-.62,3.34,-.04],[-.72,3.32,-.05]],
+    [[.92,3.40,-.06],[1.08,3.58,-.07],[1.16,3.55,-.07]]
    ];
    twigs.forEach((p,i)=>pineTube(p,.014,i%2?barkDark:barkLit,20));
    // Seven asymmetric cloud pads reproduce the distinct layered silhouette of a crafted bonsai.
@@ -5876,7 +5876,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     // Extra short pointed needles around the silhouette create a natural fine edge.
     for(let n=0;n<128;n++){
      const a=n*2.399+p.seed*.83;
-     const rr=.72+((n*5+index)%9)/32;
+     const rr=.58+((n*5+index)%9)/38;
      const dir=new THREE.Vector3(Math.cos(a)*.82,.18+((n%5)*.07),Math.sin(a)*.82).normalize();
      fineNeedleBuckets[(n+index*2)%foliagePalette.length].push({
       x:p.x+Math.cos(a)*p.w*rr,
