@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1160" viewBox="0 0 900 1160">
 <defs>
- <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#351b1e"/><stop offset=".5" stop-color="#492529"/><stop offset="1" stop-color="#2b171b"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#241419"/><stop offset=".5" stop-color="#3b2024"/><stop offset="1" stop-color="#241419"/></linearGradient>
  <pattern id="vine" width="96" height="96" patternUnits="userSpaceOnUse">
-  <path d="M-10 82 C18 76 16 38 43 40 C65 42 57 75 82 72 C101 70 95 38 112 20" fill="none" stroke="#b58a62" stroke-width="2" opacity=".85"/>
-  <path d="M15 66q-18-23 2-28q15 7-2 28M42 40q-6-25 13-25q10 15-13 25M66 70q-2-24 18-20q8 16-18 20M88 49q-17-15-5-28q18 4 5 28" fill="#8a5548" stroke="#d0ae7d" stroke-width="1.4"/>
-  <path d="M27 83q10-17 19-3q-7 14-19 3M57 15q11-17 20-3q-7 14-20 3" fill="#c09a6b" stroke="#4a2928" stroke-width="1"/>
-  <circle cx="44" cy="41" r="3" fill="#e0c49a"/><circle cx="82" cy="72" r="2.5" fill="#e0c49a"/>
-  <path d="M0 0q17 5 13 20q-13-2-13-20M96 96q-17-5-13-20q13 2 13 20" fill="none" stroke="#9c714f" stroke-width="1.5"/>
+  <path d="M-10 82 C18 76 16 38 43 40 C65 42 57 75 82 72 C101 70 95 38 112 20" fill="none" stroke="#8f6b50" stroke-width="2" opacity=".85"/>
+  <path d="M15 66q-18-23 2-28q15 7-2 28M42 40q-6-25 13-25q10 15-13 25M66 70q-2-24 18-20q8 16-18 20M88 49q-17-15-5-28q18 4 5 28" fill="#8a5548" stroke="#a88765" stroke-width="1.4"/>
+  <path d="M27 83q10-17 19-3q-7 14-19 3M57 15q11-17 20-3q-7 14-20 3" fill="#98724f" stroke="#4a2928" stroke-width="1"/>
+  <circle cx="44" cy="41" r="3" fill="#b99a73"/><circle cx="82" cy="72" r="2.5" fill="#b99a73"/>
+  <path d="M0 0q17 5 13 20q-13-2-13-20M96 96q-17-5-13-20q13 2 13 20" fill="none" stroke="#79563f" stroke-width="1.5"/>
  </pattern>
  <pattern id="smallfield" width="48" height="48" patternUnits="userSpaceOnUse">
-  <path d="M24 2q5 12 18 22q-13 10-18 22Q19 34 6 24Q19 14 24 2Z" fill="none" stroke="#a77b55" stroke-width="1.1"/>
-  <path d="M24 9q4 9 11 15q-7 6-11 15q-4-9-11-15q7-6 11-15Z" fill="#754047" stroke="#c29b6d" stroke-width="1"/>
-  <circle cx="24" cy="24" r="3" fill="#d5b487"/>
-  <path d="M0 24q12-9 15 0q-3 9-15 0M48 24q-12-9-15 0q3 9 15 0M24 0q9 12 0 15q-9-3 0-15M24 48q9-12 0-15q-9 3 0 15" fill="#a77a55" stroke="#4a2928" stroke-width="1"/>
+  <path d="M24 2q5 12 18 22q-13 10-18 22Q19 34 6 24Q19 14 24 2Z" fill="none" stroke="#896548" stroke-width="1.1"/>
+  <path d="M24 9q4 9 11 15q-7 6-11 15q-4-9-11-15q7-6 11-15Z" fill="#62363a" stroke="#a17d58" stroke-width="1"/>
+  <circle cx="24" cy="24" r="3" fill="#b4936c"/>
+  <path d="M0 24q12-9 15 0q-3 9-15 0M48 24q-12-9-15 0q3 9 15 0M24 0q9 12 0 15q-9-3 0-15M24 48q9-12 0-15q-9 3 0 15" fill="#8c6749" stroke="#4a2928" stroke-width="1"/>
  </pattern>
  <pattern id="guard" width="42" height="42" patternUnits="userSpaceOnUse">
-  <path d="M21 2 C26 11 32 16 40 21 C32 26 26 31 21 40 C16 31 10 26 2 21 C10 16 16 11 21 2Z" fill="#78434a" stroke="#c5a071" stroke-width="1.6"/>
-  <path d="M21 10q4 7 11 11q-7 4-11 11q-4-7-11-11q7-4 11-11Z" fill="#bd9568"/>
+  <path d="M21 2 C26 11 32 16 40 21 C32 26 26 31 21 40 C16 31 10 26 2 21 C10 16 16 11 21 2Z" fill="#60383b" stroke="#a17d59" stroke-width="1.6"/>
+  <path d="M21 10q4 7 11 11q-7 4-11 11q-4-7-11-11q7-4 11-11Z" fill="#9a7552"/>
  </pattern>
- <radialGradient id="med"><stop stop-color="#a9825b"/><stop offset=".22" stop-color="#6d3c3d"/><stop offset=".72" stop-color="#54282e"/><stop offset="1" stop-color="#351b20"/></radialGradient>
+ <radialGradient id="med"><stop stop-color="#8c684c"/><stop offset=".22" stop-color="#593136"/><stop offset=".72" stop-color="#432329"/><stop offset="1" stop-color="#351b20"/></radialGradient>
 </defs>
 <rect width="900" height="1160" fill="url(#ground)"/>
 <rect x="62" y="62" width="776" height="1036" fill="url(#vine)"/>
@@ -32,23 +32,23 @@
 <rect x="91" y="91" width="718" height="978" fill="none" stroke="#8b6049" stroke-width="4"/>
 <rect x="102" y="102" width="696" height="956" fill="none" stroke="#d0ad7b" stroke-width="1.5"/>
 <!-- restrained floral central medallion -->
-<g transform="translate(450 580)">
- <path d="M0-225 C38-176 105-138 150-78 C190-24 190 24 150 78 C105 138 38 176 0 225 C-38 176-105 138-150 78 C-190 24-190-24-150-78 C-105-138-38-176 0-225Z" fill="url(#med)" stroke="#c8a477" stroke-width="5"/>
- <path d="M0-196 C35-151 89-120 128-68 C161-22 161 22 128 68 C89 120 35 151 0 196 C-35 151-89 120-128 68 C-161 22-161-22-128-68 C-89-120-35-151 0-196Z" fill="none" stroke="#d2b184" stroke-width="2.5"/>
- <path d="M0-155 C30-113 70-87 98-49 C126-10 126 10 98 49 C70 87 30 113 0 155 C-30 113-70 87-98 49 C-126 10-126-10-98-49 C-70-87-30-113 0-155Z" fill="none" stroke="#b98c61" stroke-width="3"/>
- <g fill="#c29a6a" stroke="#48262b" stroke-width="2">
+<g transform="translate(450 580) scale(0.72)">
+ <path d="M0-225 C38-176 105-138 150-78 C190-24 190 24 150 78 C105 138 38 176 0 225 C-38 176-105 138-150 78 C-190 24-190-24-150-78 C-105-138-38-176 0-225Z" fill="url(#med)" stroke="#a88863" stroke-width="5"/>
+ <path d="M0-196 C35-151 89-120 128-68 C161-22 161 22 128 68 C89 120 35 151 0 196 C-35 151-89 120-128 68 C-161 22-161-22-128-68 C-89-120-35-151 0-196Z" fill="none" stroke="#ad8d67" stroke-width="2.5"/>
+ <path d="M0-155 C30-113 70-87 98-49 C126-10 126 10 98 49 C70 87 30 113 0 155 C-30 113-70 87-98 49 C-126 10-126-10-98-49 C-70-87-30-113 0-155Z" fill="none" stroke="#92704f" stroke-width="3"/>
+ <g fill="#98734f" stroke="#48262b" stroke-width="2">
   <path d="M0-142q17 39 55 55q-38 17-55 55q-17-38-55-55q38-16 55-55Z"/>
   <path d="M142 0q-39 17-55 55q-17-38-55-55q38-17 55-55q16 38 55 55Z"/>
   <path d="M0 142q-17-39-55-55q38-17 55-55q17 38 55 55q-38 16-55 55Z"/>
   <path d="M-142 0q39-17 55-55q17 38 55 55q-38 17-55 55q-16-38-55-55Z"/>
  </g>
- <g fill="none" stroke="#e0c49a" stroke-width="2">
+ <g fill="none" stroke="#b99a73" stroke-width="2">
   <path d="M0-205q-22 25 0 48q22-23 0-48M0 205q22-25 0-48q-22 23 0 48M-170 0q25-22 48 0q-23 22-48 0M170 0q-25 22-48 0q23-22 48 0"/>
   <path d="M-105-105q34 3 36 36q-33-2-36-36M105-105q-34 3-36 36q33-2 36-36M-105 105q34-3 36-36q-33 2-36 36M105 105q-34-3-36-36q33 2 36 36"/>
  </g>
- <circle r="48" fill="#3b1e23" stroke="#d4b184" stroke-width="4"/>
- <circle r="31" fill="#916748" stroke="#3b1e23" stroke-width="3"/>
- <circle r="14" fill="#d7b887"/>
+ <circle r="48" fill="#3b1e23" stroke="#a98a65" stroke-width="4"/>
+ <circle r="31" fill="#79583f" stroke="#3b1e23" stroke-width="3"/>
+ <circle r="14" fill="#b4936c"/>
  <circle r="6" fill="#49252a"/>
 </g>
 <rect x="58" y="58" width="784" height="1044" fill="none" stroke="#321a20" stroke-width="2"/>
