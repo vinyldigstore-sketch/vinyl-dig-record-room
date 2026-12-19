@@ -5660,8 +5660,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Keep geometry static and deliberately light for mobile performance.
    const walnut=new THREE.MeshPhysicalMaterial({color:0x24140e,roughness:.48,metalness:.025,clearcoat:.32,clearcoatRoughness:.38});
    const walnutLight=new THREE.MeshPhysicalMaterial({color:0x382117,roughness:.42,metalness:.035,clearcoat:.38,clearcoatRoughness:.32});
-   const oxblood=new THREE.MeshPhysicalMaterial({color:0x183326,roughness:.48,metalness:.01,clearcoat:.42,clearcoatRoughness:.34});
-   const oxbloodHighlight=new THREE.MeshPhysicalMaterial({color:0x294b3a,roughness:.43,metalness:.012,clearcoat:.48,clearcoatRoughness:.30});
+   const oxblood=new THREE.MeshPhysicalMaterial({color:0x321116,roughness:.54,metalness:.01,clearcoat:.32,clearcoatRoughness:.42});
+   const oxbloodHighlight=new THREE.MeshPhysicalMaterial({color:0x54232a,roughness:.48,metalness:.012,clearcoat:.42,clearcoatRoughness:.36});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
    const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg?v=20261220g');
@@ -5770,6 +5770,24 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     for(const sx of [-.62,.62]){const foot=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.16,12),brass);foot.position.set(sx,.04,.34);cabinet.add(foot);}
    }
    makeSpeaker(-4.45);makeSpeaker(4.45);
+   // Dark hand-laid stone feature wall behind the bonsai, inspired by the reference listening room.
+   const featureStone=new THREE.MeshStandardMaterial({color:0x24201b,roughness:.98,metalness:0});
+   const featureStoneAlt=new THREE.MeshStandardMaterial({color:0x302a23,roughness:.96,metalness:0});
+   const featureBacking=new THREE.Mesh(new THREE.BoxGeometry(3.95,5.65,.22),new THREE.MeshStandardMaterial({color:0x100d0a,roughness:1}));
+   featureBacking.position.set(cx,3.55,5.30);g.add(featureBacking);
+   for(let row=0;row<13;row++){
+    const y=1.05+row*.40;
+    let x=-1.84-(row%2)*.22;
+    while(x<1.9){
+     const w=.48+((row*7+Math.round((x+2)*10))%4)*.10;
+     const h=.34+((row*3+Math.round((x+2)*8))%3)*.035;
+     const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,.12),((row+Math.round(x*10))%3===0)?featureStoneAlt:featureStone);
+     block.position.set(cx+x+w/2,y,5.13);g.add(block);
+     x+=w+.025;
+    }
+   }
+   const stoneWash=new THREE.PointLight(0xffc17c,1.05,7,2);
+   stoneWash.position.set(cx,5.95,6.0);g.add(stoneWash);
    // Sculpted Japanese black-pine bonsai with an aged trunk, visible branches and layered needle pads.
    const bonsaiPot=new THREE.Mesh(new THREE.CylinderGeometry(.52,.43,.34,24),walnutLight);bonsaiPot.position.set(cx,.28,5.95);g.add(bonsaiPot);
    const potLip=new THREE.Mesh(new THREE.TorusGeometry(.49,.035,8,32),brass);potLip.rotation.x=Math.PI/2;potLip.position.set(cx,.43,5.95);g.add(potLip);
