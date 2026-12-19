@@ -5711,7 +5711,8 @@ function setOutdoorVisible(show){
   if(button){button.hidden=!outdoorVisible;button.setAttribute('aria-pressed','false');button.classList.remove('active');}
  });
  if(outdoorVisible){
-  setTimeControlVisible(true);
+  // On entering OUTSIDE, keep the compact TIME tab visible; do not auto-expand its controls.
+  setTimeControlVisible(false);
   applyTimeOfDay(currentTimeOfDay);
   scene.fog.near=78;scene.fog.far=360;
   camera.fov=82;camera.updateProjectionMatrix();
