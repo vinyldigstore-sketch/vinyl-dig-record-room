@@ -5549,16 +5549,14 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    sofaSeat.position.set(.04,.79,0);sofa.add(sofaSeat);
    const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(.42,1.34,13.1),oxblood);
    sofaBack.position.set(-.63,1.12,0);sofa.add(sofaBack);
-   // Broad, gently padded back cushions: restrained club-sofa proportions, not round tufts.
-   for(let i=0;i<8;i++){
-    const z=-5.45+i*1.55;
-    const backPad=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),oxblood);
-    backPad.scale.set(.22,.52,.86);
+   // Four long, softly padded back panels create a continuous British club-sofa profile.
+   for(let i=0;i<4;i++){
+    const z=-4.82+i*3.22;
+    const backPad=new THREE.Mesh(new THREE.SphereGeometry(1,20,14),oxblood);
+    backPad.scale.set(.22,.54,1.58);
     backPad.position.set(-.39,1.43,z);sofa.add(backPad);
-    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,1.34),walnutLight);
+    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,2.72),walnutLight);
     topSeam.position.set(-.165,1.91,z);sofa.add(topSeam);
-    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.012,.72,.012),walnutLight);
-    sideSeam.position.set(-.165,1.43,z-.77);sofa.add(sideSeam);
    }
    // Eight softly separated seat pads add tailored upholstery without heavy geometry.
    for(let i=0;i<8;i++){
