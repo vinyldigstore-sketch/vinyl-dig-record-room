@@ -5524,8 +5524,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Keep geometry static and deliberately light for mobile performance.
    const walnut=new THREE.MeshStandardMaterial({color:0x24140e,roughness:.72,metalness:.02});
    const walnutLight=new THREE.MeshStandardMaterial({color:0x382117,roughness:.66,metalness:.02});
-   const oxblood=new THREE.MeshStandardMaterial({color:0x172b23,roughness:.9,metalness:.01});
-   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x263c31,roughness:.88,metalness:.01});
+   const oxblood=new THREE.MeshStandardMaterial({color:0x172b23,roughness:.68,metalness:.015});
+   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x263c31,roughness:.64,metalness:.015});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
    const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg?v=20261220g');
@@ -5547,8 +5547,18 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    sofaBase.position.set(0,.38,0);sofa.add(sofaBase);
    const sofaSeat=new THREE.Mesh(new THREE.BoxGeometry(1.62,.42,12.9),oxbloodHighlight);
    sofaSeat.position.set(.04,.79,0);sofa.add(sofaSeat);
-   const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(.42,1.42,13.1),oxblood);
-   sofaBack.position.set(-.63,1.18,0);sofa.add(sofaBack);
+   const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(.42,1.34,13.1),walnut);
+   sofaBack.position.set(-.63,1.12,0);sofa.add(sofaBack);
+   // Individually upholstered back cushions create a softer, tailored lounge silhouette.
+   for(let i=0;i<8;i++){
+    const z=-5.45+i*1.55;
+    const backPad=new THREE.Mesh(new THREE.BoxGeometry(.38,1.18,1.43),oxblood);
+    backPad.position.set(-.38,1.42,z);sofa.add(backPad);
+    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,1.22),walnutLight);
+    topSeam.position.set(-.178,1.98,z);sofa.add(topSeam);
+    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.94,.018),walnutLight);
+    sideSeam.position.set(-.178,1.43,z-.66);sofa.add(sideSeam);
+   }
    // Eight softly separated seat pads add tailored upholstery without heavy geometry.
    for(let i=0;i<8;i++){
     const z=-5.45+i*1.55;
@@ -5565,6 +5575,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const arm=new THREE.Mesh(new THREE.BoxGeometry(1.75,.86,.52),oxblood);
     arm.position.set(.03,.83,z);sofa.add(arm);
    }
+   // A soft local amber wash reveals the upholstery without brightening the whole room.
+   const sofaAccent=new THREE.PointLight(0xffd4a0,.82,10,2);
+   sofaAccent.position.set(cx-4.65,3.25,18.5);g.add(sofaAccent);
    // Low dark-walnut feet with discreet brass collars lift the sofa from the rug.
    for(const x of [-.55,.55]){
     for(const z of [-5.55,0,5.55]){
