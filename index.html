@@ -5547,24 +5547,24 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    sofaBase.position.set(0,.38,0);sofa.add(sofaBase);
    const sofaSeat=new THREE.Mesh(new THREE.BoxGeometry(1.62,.42,12.9),oxbloodHighlight);
    sofaSeat.position.set(.04,.79,0);sofa.add(sofaSeat);
-   const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(.42,1.34,13.1),walnut);
+   const sofaBack=new THREE.Mesh(new THREE.BoxGeometry(.42,1.34,13.1),oxblood);
    sofaBack.position.set(-.63,1.12,0);sofa.add(sofaBack);
-   // Individually upholstered back cushions create a softer, tailored lounge silhouette.
+   // Broad, gently padded back cushions: restrained club-sofa proportions, not round tufts.
    for(let i=0;i<8;i++){
     const z=-5.45+i*1.55;
-    const backPad=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),oxblood);
-    backPad.scale.set(.25,.64,.73);
+    const backPad=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),oxblood);
+    backPad.scale.set(.22,.52,.86);
     backPad.position.set(-.39,1.43,z);sofa.add(backPad);
-    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,1.16),walnutLight);
-    topSeam.position.set(-.145,1.99,z);sofa.add(topSeam);
-    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.88,.018),walnutLight);
-    sideSeam.position.set(-.145,1.43,z-.65);sofa.add(sideSeam);
+    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,1.34),walnutLight);
+    topSeam.position.set(-.165,1.91,z);sofa.add(topSeam);
+    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.012,.72,.012),walnutLight);
+    sideSeam.position.set(-.165,1.43,z-.77);sofa.add(sideSeam);
    }
    // Eight softly separated seat pads add tailored upholstery without heavy geometry.
    for(let i=0;i<8;i++){
     const z=-5.45+i*1.55;
     const cushion=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),oxbloodHighlight);
-    cushion.scale.set(.73,.20,.77);
+    cushion.scale.set(.72,.17,.82);
     cushion.position.set(.06,1.02,z);sofa.add(cushion);
     const piping=new THREE.Mesh(new THREE.BoxGeometry(1.30,.018,.018),walnutLight);
     piping.position.set(.06,1.195,z-.70);sofa.add(piping);
