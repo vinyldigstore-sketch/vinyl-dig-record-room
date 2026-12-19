@@ -1534,32 +1534,17 @@ function animateRooftopDJ(time){
  rooftopDJFigure.rotation.z=Math.sin(beat*.7)*.008;
 }
 
-// ROOFTOP GUEST — load only after the main room has started rendering.
+// ROOFTOP GUEST — standing and chatting at the front of the bar.
 let rooftopGuestMixer=null;
 const rooftopGuestClock=new THREE.Clock();
 requestAnimationFrame(()=>{
  import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js')
   .then(({GLTFLoader})=>{
-   const seat=new THREE.Group();
-   seat.position.set(3.15,7.46,8.5);
-   rooftop.add(seat);
-   const walnut=new THREE.MeshStandardMaterial({color:0x493326,roughness:.48,metalness:.08});
-   const brass=new THREE.MeshStandardMaterial({color:0xb88d54,roughness:.28,metalness:.72});
-   const upholstery=new THREE.MeshStandardMaterial({color:0x34443d,roughness:.9});
-   const part=(w,h,d,x,y,z,mat)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);seat.add(m);};
-   // Lounge chair faces the bar on the -X side.
-   part(.94,.13,.94,0,.55,0,upholstery);
-   part(.10,.56,.94,.43,.83,0,walnut);
-   part(.12,.52,.13,-.39,.79,-.39,walnut);
-   part(.12,.52,.13,-.39,.79,.39,walnut);
-   part(.09,.12,.86,-.39,.56,0,walnut);
-   for(const x of [-.34,.34])for(const z of [-.34,.34]){
-    const leg=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.48,12),walnut);
-    leg.position.set(x,.27,z);seat.add(leg);
-    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.043,.043,.035,12),brass);
-    foot.position.set(x,.045,z);seat.add(foot);
-   }
-   const root=new THREE.Group();seat.add(root);
+   const guest=new THREE.Group();
+   // In front of the counter, slightly to the right of its center, facing the bartender.
+   guest.position.set(-3.25,7.46,11.65);
+   guest.rotation.y=0;
+   rooftop.add(guest);
    new GLTFLoader().load('https://vinyldigstore.com/wp-json/vinyl-dig/v1/nurse-model',gltf=>{
     const model=gltf.scene;
     model.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=true;}});
@@ -1567,23 +1552,25 @@ requestAnimationFrame(()=>{
     const size=bounds.getSize(new THREE.Vector3());
     const center=bounds.getCenter(new THREE.Vector3());
     if(!Number.isFinite(size.y)||size.y<=0){console.error('[VINYL DIG] Rooftop guest model has invalid bounds.');return;}
-    model.scale.setScalar(1.65/size.y);
+    // Half the previous displayed height.
+    model.scale.setScalar(.825/size.y);
     model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);
+    // Turn toward the bar counter and bartender.
     model.rotation.y=-Math.PI/2;
-    root.add(model);
+    guest.add(model);
     rooftopGuestMixer=new THREE.AnimationMixer(model);
     const clips=gltf.animations||[];
-    const sitDown=clips.find(c=>c.name==='Sit down (chair)');
-    const sitIdle=clips.find(c=>c.name==='Sit idle (chair)');
-    if(sitDown&&sitIdle){
-     const idle=rooftopGuestMixer.clipAction(sitIdle);idle.setLoop(THREE.LoopRepeat,Infinity);
-     rooftopGuestMixer.addEventListener('finished',e=>{if(e.action.getClip()===sitDown)idle.reset().play();});
-     const sit=rooftopGuestMixer.clipAction(sitDown);sit.setLoop(THREE.LoopOnce,1);sit.clampWhenFinished=true;sit.play();
+    const standingIdle=clips.find(c=>c.name==='Idle')||clips.find(c=>/stand.*idle|idle.*stand/i.test(c.name));
+    if(standingIdle){
+     const idle=rooftopGuestMixer.clipAction(standingIdle);
+     idle.setLoop(THREE.LoopRepeat,Infinity);
+     idle.play();
     }else{
-     const idle=clips.find(c=>c.name==='Idle')||clips.find(c=>/sit/i.test(c.name));
-     if(idle)rooftopGuestMixer.clipAction(idle).play();
+     const fallback=clips.find(c=>/idle/i.test(c.name));
+     if(fallback)rooftopGuestMixer.clipAction(fallback).play();
+     else console.warn('[VINYL DIG] No standing idle animation found:',clips.map(c=>c.name));
     }
-    console.info('[VINYL DIG] Rooftop seated guest loaded:',clips.map(c=>c.name));
+    console.info('[VINYL DIG] Rooftop standing guest loaded:',clips.map(c=>c.name));
    },undefined,error=>console.error('[VINYL DIG] Rooftop guest GLB failed to load:',error));
   })
   .catch(error=>console.error('[VINYL DIG] Rooftop guest loader import failed:',error));
