@@ -5831,13 +5831,13 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    twigs.forEach((p,i)=>pineTube(p,.014,i%2?barkDark:barkLit,20));
    // Seven asymmetric cloud pads reproduce the distinct layered silhouette of a crafted bonsai.
    const foliagePads=[
-    {x:-1.36,y:2.02,z:.12,w:.54,d:.35,seed:1},
-    {x:-.78,y:2.70,z:.08,w:.58,d:.37,seed:2},
-    {x:.12,y:3.02,z:.00,w:.62,d:.39,seed:3},
-    {x:1.10,y:2.86,z:-.02,w:.57,d:.36,seed:4},
-    {x:1.34,y:2.22,z:.12,w:.50,d:.34,seed:5},
-    {x:.02,y:2.30,z:.14,w:.53,d:.35,seed:6},
-    {x:-.12,y:3.72,z:-.06,w:.48,d:.31,seed:7}
+    {x:-1.36,y:2.02,z:.12,w:.69,d:.43,seed:1},
+    {x:-.78,y:2.70,z:.08,w:.74,d:.45,seed:2},
+    {x:.12,y:3.02,z:.00,w:.79,d:.48,seed:3},
+    {x:1.10,y:2.86,z:-.02,w:.73,d:.44,seed:4},
+    {x:1.34,y:2.22,z:.12,w:.64,d:.41,seed:5},
+    {x:.02,y:2.30,z:.14,w:.68,d:.43,seed:6},
+    {x:-.12,y:3.72,z:-.06,w:.61,d:.38,seed:7}
    ];
    // Dense Japanese black-pine foliage: many tiny directional leaflets form soft, irregular cloud pads.
    const foliagePalette=[
@@ -5858,7 +5858,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      const z=p.z+Math.sin(a)*p.d*rr;
      const y=p.y+Math.sin(a*2.1)*.045+((j%4)-1.5)*.014;
      const sc=.145+((j*5+index)%6)*.016;
-     padCoreBuckets[(j+index*2)%foliagePalette.length].push({x,y,z,sx:sc*1.65,sy:sc*.82,sz:sc});
+     padCoreBuckets[(j+index*2)%foliagePalette.length].push({x,y,z,sx:sc*1.65,sy:sc*1.02,sz:sc*1.08});
     }
     // Fine leaflets are laid in short overlapping fans, like the dense needle tufts of a mature pine.
     for(let n=0;n<190;n++){
