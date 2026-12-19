@@ -5788,90 +5788,98 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
    const stoneWash=new THREE.PointLight(0xffc17c,1.05,7,2);
    stoneWash.position.set(cx,5.95,6.0);g.add(stoneWash);
-   // Fine Japanese black-pine bonsai: tapered aged trunk, exposed branching and airy needle pads.
-   const bonsaiPot=new THREE.Mesh(new THREE.CylinderGeometry(.52,.43,.34,32),walnutLight);
+   // Reference-inspired Japanese black pine: sculptural S-trunk, visible tapered limbs and finely layered needle clouds.
+   const bonsaiPot=new THREE.Mesh(new THREE.CylinderGeometry(.54,.45,.34,36),walnutLight);
    bonsaiPot.position.set(cx,.28,5.95);g.add(bonsaiPot);
-   const potLip=new THREE.Mesh(new THREE.TorusGeometry(.49,.028,8,40),brass);
+   const potLip=new THREE.Mesh(new THREE.TorusGeometry(.50,.03,8,40),brass);
    potLip.rotation.x=Math.PI/2;potLip.position.set(cx,.43,5.95);g.add(potLip);
-   const soil=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.045,32),new THREE.MeshStandardMaterial({color:0x211b14,roughness:1}));
+   const soil=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.045,32),new THREE.MeshStandardMaterial({color:0x211b14,roughness:1}));
    soil.position.set(cx,.47,5.95);g.add(soil);
    const bark=new THREE.MeshStandardMaterial({color:0x493322,roughness:.96});
    const barkLit=new THREE.MeshStandardMaterial({color:0x76583d,roughness:.92});
-   const barkShadow=new THREE.MeshStandardMaterial({color:0x302116,roughness:1});
+   const barkDark=new THREE.MeshStandardMaterial({color:0x302116,roughness:1});
    const pinePalette=[0x263b2b,0x304a34,0x3b5238,0x1d3327,0x526044].map(color=>new THREE.MeshStandardMaterial({color,roughness:.96}));
-   // Curved trunk narrows naturally toward the apex; small bark ridges add scale.
-   function pineTube(points,radius,material,segments=24){
+   function pineTube(points,radius,material,segments=28){
     const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(cx+p[0],p[1],5.95+p[2])));
-    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,7,false),material);g.add(mesh);return mesh;
+    const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,8,false),material);g.add(mesh);return mesh;
    }
-   pineTube([[0,.48,0],[.04,.86,.02],[-.20,1.30,.02],[-.24,1.78,.04],[.02,2.18,.03],[.28,2.56,.01],[.20,3.02,0],[.02,3.48,-.02],[-.10,3.86,-.03]],.082,bark,40);
-   // Main branches taper as they reach outward, with fine secondary twigs.
+   // A broad-rooted trunk bends alternately left and right, then tapers to a fine leader.
+   pineTube([[0,.49,0],[-.12,.82,.02],[-.34,1.20,.04],[-.28,1.62,.06],[.02,2.00,.05],[.30,2.36,.02],[.34,2.78,0],[.12,3.16,-.02],[-.10,3.55,-.04],[-.04,3.98,-.06],[.08,4.26,-.07]],.105,bark,48);
+   pineTube([[-.08,.78,.01],[-.24,1.12,.03],[-.20,1.46,.04]],.028,barkDark,18);
+   // Primary limbs and finer secondary branches remain visible between foliage tiers.
    const limbs=[
-    [[-.20,1.38,.02],[-.56,1.60,.04],[-.94,1.82,.06],[-1.34,1.96,.08]],
-    [[-.22,1.78,.04],[.18,1.92,.06],[.62,2.12,.08],[1.08,2.24,.10],[1.40,2.32,.10]],
-    [[.02,2.18,.03],[-.34,2.42,.04],[-.72,2.66,.05],[-1.02,2.78,.07]],
-    [[.10,2.48,.02],[.48,2.70,.01],[.86,2.90,0],[1.18,2.98,-.02]],
-    [[.25,2.85,0],[-.05,3.08,-.02],[-.42,3.28,-.03],[-.70,3.36,-.04]],
-    [[.20,3.08,0],[.52,3.30,-.02],[.82,3.48,-.04],[1.04,3.54,-.05]],
-    [[.02,3.44,-.02],[-.20,3.66,-.04],[-.16,3.90,-.05]]
+    [[-.30,1.46,.04],[-.66,1.62,.07],[-1.08,1.78,.10],[-1.48,1.84,.12],[-1.70,1.92,.13]],
+    [[-.25,1.82,.05],[.12,1.96,.08],[.58,2.12,.10],[1.02,2.22,.12],[1.48,2.26,.14]],
+    [[.02,2.08,.05],[-.36,2.36,.06],[-.78,2.54,.08],[-1.12,2.60,.10]],
+    [[.24,2.40,.02],[.62,2.60,.02],[1.02,2.76,.01],[1.42,2.82,0]],
+    [[.28,2.76,0],[-.06,2.98,-.02],[-.48,3.14,-.03],[-.86,3.18,-.04]],
+    [[.16,3.10,-.02],[.52,3.28,-.04],[.92,3.40,-.06],[1.18,3.42,-.07]],
+    [[-.08,3.48,-.04],[-.34,3.72,-.05],[-.48,3.90,-.06]],
+    [[-.02,3.78,-.05],[.24,3.96,-.06],[.48,4.06,-.07]]
    ];
-   limbs.forEach((p,i)=>pineTube(p,.040-i*.0025,i%2?barkLit:bark,28));
+   limbs.forEach((p,i)=>pineTube(p,.043-i*.0025,i%2?barkLit:bark,30));
    const twigs=[
-    [[-.62,1.64,.04],[-.72,1.90,.06],[-.84,2.08,.08]],
-    [[-.94,1.82,.06],[-1.12,2.04,.08],[-1.32,2.10,.09]],
-    [[.62,2.12,.08],[.72,2.34,.09],[.88,2.48,.10]],
-    [[1.08,2.24,.10],[1.28,2.42,.12],[1.46,2.48,.12]],
-    [[-.72,2.66,.05],[-.82,2.88,.06],[-1.00,2.96,.07]],
-    [[.86,2.90,0],[1.04,3.08,-.01],[1.20,3.14,-.02]],
-    [[-.42,3.28,-.03],[-.55,3.48,-.04],[-.70,3.52,-.04]],
-    [[.52,3.30,-.02],[.66,3.50,-.04],[.82,3.58,-.05]]
+    [[-1.08,1.78,.10],[-1.22,2.00,.11],[-1.46,2.08,.13]],
+    [[-1.48,1.84,.12],[-1.66,2.04,.14],[-1.78,2.08,.14]],
+    [[1.02,2.22,.12],[1.18,2.42,.13],[1.42,2.48,.14]],
+    [[1.48,2.26,.14],[1.66,2.42,.15],[1.78,2.44,.16]],
+    [[-.78,2.54,.08],[-.92,2.76,.09],[-1.10,2.84,.10]],
+    [[1.02,2.76,.01],[1.18,2.96,0],[1.40,3.02,-.01]],
+    [[-.48,3.14,-.03],[-.62,3.34,-.04],[-.82,3.40,-.05]],
+    [[.92,3.40,-.06],[1.08,3.58,-.07],[1.28,3.62,-.08]]
    ];
-   twigs.forEach((p,i)=>pineTube(p,.014,i%2?barkShadow:barkLit,18));
-   // Six separated, flattened foliage shelves; their uneven edges keep the tree airy.
+   twigs.forEach((p,i)=>pineTube(p,.014,i%2?barkDark:barkLit,20));
+   // Seven asymmetric cloud pads reproduce the distinct layered silhouette of a crafted bonsai.
    const foliagePads=[
-    {x:-1.18,y:2.08,z:.08,w:.48,d:.31,seed:1},
-    {x:-.66,y:2.78,z:.04,w:.52,d:.34,seed:2},
-    {x:.10,y:3.20,z:-.02,w:.55,d:.34,seed:3},
-    {x:.94,y:3.02,z:-.03,w:.50,d:.32,seed:4},
-    {x:1.18,y:2.40,z:.10,w:.46,d:.30,seed:5},
-    {x:.10,y:2.48,z:.12,w:.46,d:.30,seed:6},
-    {x:-.12,y:3.72,z:-.05,w:.40,d:.26,seed:7}
+    {x:-1.36,y:2.02,z:.12,w:.54,d:.35,seed:1},
+    {x:-.78,y:2.70,z:.08,w:.58,d:.37,seed:2},
+    {x:.12,y:3.02,z:.00,w:.62,d:.39,seed:3},
+    {x:1.10,y:2.86,z:-.02,w:.57,d:.36,seed:4},
+    {x:1.34,y:2.22,z:.12,w:.50,d:.34,seed:5},
+    {x:.02,y:2.30,z:.14,w:.53,d:.35,seed:6},
+    {x:-.12,y:3.72,z:-.06,w:.48,d:.31,seed:7}
    ];
-   const needleGeo=new THREE.ConeGeometry(.018,.22,5);
-   const needleInstances=[];
+   const leafGeo=new THREE.SphereGeometry(1,10,7);
+   const leafBuckets=pinePalette.map(()=>[]);
+   const needleGeo=new THREE.ConeGeometry(.012,.16,5);
+   const needleBuckets=pinePalette.map(()=>[]);
    foliagePads.forEach((p,index)=>{
-    const pad=new THREE.Group();pad.position.set(cx+p.x,p.y,5.95+p.z);g.add(pad);
-    // Sparse overlapping foliage tufts, not large smooth spheres.
-    for(let j=0;j<9;j++){
-     const a=j*Math.PI*2/9+p.seed*.37;
-     const tuft=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),pinePalette[(j+index)%pinePalette.length]);
-     tuft.scale.set(.15+(j%3)*.035,.075+(j%2)*.018,.12+(j%2)*.025);
-     tuft.position.set(Math.cos(a)*p.w*.48,(j%3)*.018,Math.sin(a)*p.d*.45);
-     pad.add(tuft);
+    // Small overlapping leaf cushions with irregular edges, rather than smooth oversized blobs.
+    for(let j=0;j<26;j++){
+     const a=j*2.399+p.seed*.43;
+     const rr=.16+((j*7+index*3)%13)/18;
+     const x=p.x+Math.cos(a)*p.w*rr;
+     const z=p.z+Math.sin(a)*p.d*rr;
+     const y=p.y+Math.sin(a*2.1)*.055+((j%4)-1.5)*.018;
+     const scale=.075+((j*5+index)%7)*.009;
+     leafBuckets[(j+index*2)%pinePalette.length].push({x,y,z,sx:scale*1.55,sy:scale*.62,sz:scale});
     }
-    // Individual short needle sprays fan outward from each foliage shelf.
-    for(let n=0;n<30;n++){
-     const a=(n/30)*Math.PI*2+p.seed*.61;
-     const radial=.18+((n*7+p.seed*3)%11)/20;
-     const px=Math.cos(a)*p.w*radial;
-     const pz=Math.sin(a)*p.d*radial;
-     const py=((n*13+p.seed*5)%9)/100-.025;
-     const direction=new THREE.Vector3(Math.cos(a)*.72,.24+((n%5)*.08),Math.sin(a)*.72).normalize();
-     needleInstances.push({x:p.x+px,y:p.y+py,z:p.z+pz,dir:direction,scale:.62+((n*3)%7)*.09,color:(n+index)%pinePalette.length});
+    // Fine short needles catch warm highlights around the outside of each foliage pad.
+    for(let n=0;n<34;n++){
+     const a=n*2.399+p.seed*.61;
+     const rr=.30+((n*5+index)%9)/16;
+     const dir=new THREE.Vector3(Math.cos(a)*.78,.22+((n%4)*.09),Math.sin(a)*.78).normalize();
+     needleBuckets[(n+index)%pinePalette.length].push({
+      x:p.x+Math.cos(a)*p.w*rr,y:p.y+Math.sin(a*1.7)*.06,z:p.z+Math.sin(a)*p.d*rr,
+      dir,scale:.72+((n*3)%6)*.10
+     });
     }
    });
-   const needles=new THREE.InstancedMesh(needleGeo,pinePalette[1],needleInstances.length);
    const dummy=new THREE.Object3D();
-   needleInstances.forEach((v,i)=>{
-    dummy.position.set(cx+v.x,v.y,5.95+v.z);
-    dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.dir);
-    dummy.scale.set(.72,v.scale,.72);dummy.updateMatrix();needles.setMatrixAt(i,dummy.matrix);
+   leafBuckets.forEach((items,index)=>{
+    const mesh=new THREE.InstancedMesh(leafGeo,pinePalette[index],items.length);
+    items.forEach((v,i)=>{dummy.position.set(cx+v.x,v.y,5.95+v.z);dummy.rotation.set(0,0,0);dummy.scale.set(v.sx,v.sy,v.sz);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+    mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
    });
-   needles.instanceMatrix.needsUpdate=true;g.add(needles);
-   // Fine surface roots extend naturally over the soil.
-   for(let n=0;n<6;n++){
-    const a=n*Math.PI/3;
-    pineTube([[0,.53,0],[Math.cos(a)*.16,.50,Math.sin(a)*.12],[Math.cos(a)*.30,.49,Math.sin(a)*.24],[Math.cos(a)*.40,.49,Math.sin(a)*.32]],.018,barkLit,12);
+   needleBuckets.forEach((items,index)=>{
+    const mesh=new THREE.InstancedMesh(needleGeo,pinePalette[index],items.length);
+    items.forEach((v,i)=>{dummy.position.set(cx+v.x,v.y,5.95+v.z);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.dir);dummy.scale.set(.8,v.scale,.8);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+    mesh.instanceMatrix.needsUpdate=true;g.add(mesh);
+   });
+   // Exposed surface roots spread over the soil at the base of the trunk.
+   for(let n=0;n<7;n++){
+    const a=n*Math.PI*2/7;
+    pineTube([[0,.53,0],[Math.cos(a)*.16,.50,Math.sin(a)*.12],[Math.cos(a)*.31,.49,Math.sin(a)*.24],[Math.cos(a)*.43,.49,Math.sin(a)*.34]],.018,barkLit,14);
    }
    // Compact private bar built into the right wall, with restrained bottle display.
    const barBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.05,8.0),walnut);
