@@ -5552,17 +5552,19 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Individually upholstered back cushions create a softer, tailored lounge silhouette.
    for(let i=0;i<8;i++){
     const z=-5.45+i*1.55;
-    const backPad=new THREE.Mesh(new THREE.BoxGeometry(.38,1.18,1.43),oxblood);
-    backPad.position.set(-.38,1.42,z);sofa.add(backPad);
-    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,1.22),walnutLight);
-    topSeam.position.set(-.178,1.98,z);sofa.add(topSeam);
-    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.94,.018),walnutLight);
-    sideSeam.position.set(-.178,1.43,z-.66);sofa.add(sideSeam);
+    const backPad=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),oxblood);
+    backPad.scale.set(.25,.64,.73);
+    backPad.position.set(-.39,1.43,z);sofa.add(backPad);
+    const topSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.018,1.16),walnutLight);
+    topSeam.position.set(-.145,1.99,z);sofa.add(topSeam);
+    const sideSeam=new THREE.Mesh(new THREE.BoxGeometry(.018,.88,.018),walnutLight);
+    sideSeam.position.set(-.145,1.43,z-.65);sofa.add(sideSeam);
    }
    // Eight softly separated seat pads add tailored upholstery without heavy geometry.
    for(let i=0;i<8;i++){
     const z=-5.45+i*1.55;
-    const cushion=new THREE.Mesh(new THREE.BoxGeometry(1.38,.34,1.48),oxbloodHighlight);
+    const cushion=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),oxbloodHighlight);
+    cushion.scale.set(.73,.20,.77);
     cushion.position.set(.06,1.02,z);sofa.add(cushion);
     const piping=new THREE.Mesh(new THREE.BoxGeometry(1.30,.018,.018),walnutLight);
     piping.position.set(.06,1.195,z-.70);sofa.add(piping);
@@ -5572,8 +5574,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     seam.position.set(.76,1.03,z);sofa.add(seam);
    }
    for(const z of [-5.9,5.9]){
-    const arm=new THREE.Mesh(new THREE.BoxGeometry(1.75,.86,.52),oxblood);
-    arm.position.set(.03,.83,z);sofa.add(arm);
+    const arm=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),oxblood);
+    arm.scale.set(.88,.44,.31);
+    arm.position.set(.03,.84,z);sofa.add(arm);
    }
    // A soft local amber wash reveals the upholstery without brightening the whole room.
    const sofaAccent=new THREE.PointLight(0xffd4a0,1.35,12,2);
