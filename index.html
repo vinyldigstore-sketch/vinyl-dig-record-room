@@ -5524,8 +5524,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Keep geometry static and deliberately light for mobile performance.
    const walnut=new THREE.MeshStandardMaterial({color:0x24140e,roughness:.72,metalness:.02});
    const walnutLight=new THREE.MeshStandardMaterial({color:0x382117,roughness:.66,metalness:.02});
-   const oxblood=new THREE.MeshStandardMaterial({color:0x172b23,roughness:.68,metalness:.015});
-   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x263c31,roughness:.64,metalness:.015});
+   const oxblood=new THREE.MeshStandardMaterial({color:0x1d3329,roughness:.66,metalness:.015});
+   const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x30483a,roughness:.62,metalness:.015});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
    const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg?v=20261220g');
@@ -5576,8 +5576,10 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     arm.position.set(.03,.83,z);sofa.add(arm);
    }
    // A soft local amber wash reveals the upholstery without brightening the whole room.
-   const sofaAccent=new THREE.PointLight(0xffd4a0,.82,10,2);
-   sofaAccent.position.set(cx-4.65,3.25,18.5);g.add(sofaAccent);
+   const sofaAccent=new THREE.PointLight(0xffd4a0,1.35,12,2);
+   sofaAccent.position.set(cx-4.8,3.65,18.5);g.add(sofaAccent);
+   const sofaAccentRear=new THREE.PointLight(0xffc58b,.72,9,2);
+   sofaAccentRear.position.set(cx-7.1,2.9,25.0);g.add(sofaAccentRear);
    // Low dark-walnut feet with discreet brass collars lift the sofa from the rug.
    for(const x of [-.55,.55]){
     for(const z of [-5.55,0,5.55]){
