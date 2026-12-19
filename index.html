@@ -5528,23 +5528,19 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const oxbloodHighlight=new THREE.MeshStandardMaterial({color:0x653128,roughness:.72,metalness:.01});
    const blackMetal=new THREE.MeshStandardMaterial({color:0x090909,roughness:.38,metalness:.42});
    const speakerCone=new THREE.MeshStandardMaterial({color:0x111111,roughness:.48,metalness:.28});
-   const rugMat=new THREE.MeshStandardMaterial({color:0x38271f,roughness:.98});
+   const rugTexture=new THREE.TextureLoader().load('./assets/vip-persian-rug.svg');
+   rugTexture.colorSpace=THREE.SRGBColorSpace;
+   const rugMat=new THREE.MeshStandardMaterial({map:rugTexture,color:0xffffff,roughness:1});
    const rugBorder=new THREE.MeshStandardMaterial({color:0x9a7046,roughness:.88});
    const warmGlow=new THREE.MeshStandardMaterial({color:0xe5bd83,emissive:0x8a4d1d,emissiveIntensity:.28,roughness:.48});
    const glass=new THREE.MeshStandardMaterial({color:0x263b30,roughness:.22,metalness:.18});
-   // Deep walnut floor finish and a large, muted vintage rug.
+   // Deep walnut floor with a photographic-style Persian medallion rug texture.
    const floorWood=new THREE.MeshStandardMaterial({color:0x1b100b,roughness:.82,metalness:.01});
    const floorFinish=new THREE.Mesh(new THREE.BoxGeometry(17.7,.035,29.6),floorWood);
    floorFinish.position.set(cx,.015,19.8);g.add(floorFinish);
-   const rug=new THREE.Mesh(new THREE.BoxGeometry(11.2,.045,14.5),rugMat);
-   rug.position.set(cx,.055,20.3);g.add(rug);
-   for(const w of [11.2,10.75]){
-    const border=new THREE.Mesh(new THREE.BoxGeometry(w,.012,14.5-(11.2-w)),rugBorder);
-    border.position.set(cx,.082,20.3);g.add(border);
-   }
-   // Low-contrast rug medallion: a few flat shapes, no animated detail.
-   const medallion=new THREE.Mesh(new THREE.BoxGeometry(3.2,.018,5.2),walnutLight);
-   medallion.position.set(cx,.085,20.3);g.add(medallion);
+   const rug=new THREE.Mesh(new THREE.PlaneGeometry(11.2,14.5),rugMat);
+   rug.rotation.x=-Math.PI/2;
+   rug.position.set(cx,.083,20.3);g.add(rug);
    // Long oxblood leather sofa running along the left wall, facing the listening system.
    const sofa=new THREE.Group();sofa.position.set(cx-6.55,0,19.3);g.add(sofa);
    const sofaBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,.48,13.2),walnut);
