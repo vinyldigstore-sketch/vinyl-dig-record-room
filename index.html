@@ -1587,6 +1587,20 @@ for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,35.48,entryWalnutLight);
 const entranceDoorHitMeshes=[];
 const entranceDoorLeaves=[];
 let entranceOpen=false;
+// OPAQUE BACKING BEHIND THE EXTERIOR ENTRANCE DOORS.
+// It masks any interior gallery/projection imagery visible through tiny seams.
+// It is hidden whenever the double doors open, preserving the walk-through.
+const entranceOcclusionMaterial=new THREE.MeshStandardMaterial({
+ color:0x21140e,roughness:.82,metalness:.02,
+ transparent:false,opacity:1,depthTest:true,depthWrite:true,
+ side:THREE.DoubleSide
+});
+const entranceOcclusionPanel=new THREE.Mesh(
+ new THREE.PlaneGeometry(5.95,5.95),
+ entranceOcclusionMaterial
+);
+entranceOcclusionPanel.position.set(0,2.98,35.34);
+room.add(entranceOcclusionPanel);
 function entryPart(parent,w,h,d,x,y,z,mat){
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
  mesh.position.set(x,y,z);parent.add(mesh);return mesh;
@@ -1638,6 +1652,8 @@ function makeEntranceLeaf(side){
 makeEntranceLeaf(-1);
 makeEntranceLeaf(1);
 function animateEntrance(){
+ // Keep the interior image mask behind the closed doors; clear it when the doors swing open.
+ entranceOcclusionPanel.visible=!entranceOpen;
  for(const leaf of entranceDoorLeaves){
   leaf.group.visible=true;
   const target=entranceOpen?leaf.openAngle:0;
