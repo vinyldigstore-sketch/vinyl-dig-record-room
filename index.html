@@ -45,7 +45,7 @@ gtag('config', 'G-47E110G8JK', {send_page_view:true, site_section:'virtual_room'
 </script>
 </head>
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><a class="public-home-link" href="https://vinyldigstore.com/" aria-label="VINYL DIG公開サイトのトップページへ戻る">↖ VINYL DIG HOME</a></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><button id="loungeMusicClose" type="button" aria-label="動画を閉じて停止">×</button><div id="loungeMusicVideo" title="VINYL DIG Lounge Music" aria-label="YouTubeラウンジミュージックプレーヤー"></div></div>
-<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">63 RECORDS · 15 SHELVES</div><div id="filters"></div><section id="stage">
+<main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">69 RECORDS · 15 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
 <button id="loungeMusicStopFloating" type="button" aria-label="Stop all room music playback">× STOP MUSIC</button>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
@@ -971,6 +971,86 @@ const records=[
     "https://vinyldigstore.com/2026/12/18/weekly-six-vol04-vince-guaraldi-charlie-brown-christmas/",
     "6RqX76hp7744T2EaXrjYn5"
   ]
+  ,
+  [
+    "BLACK STAR",
+    "Mos Def & Talib Kweli Are Black Star",
+    "1998",
+    "HIP-HOP",
+    "#9b7655",
+    "Mos DefとTalib Kweliの言葉が交差する、90年代NYアンダーグラウンドの重要作。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/black-star-mos-def-talib-kweli.jpg",
+    "https://open.spotify.com/album/707If6cln3gNYJyYkSumGe",
+    "https://vinyldigstore.com/2026/12/20/black-star-mos-def-talib-kweli-vinyl-dig/",
+    "707If6cln3gNYJyYkSumGe",
+    "album"
+  ],
+  [
+    "Sade",
+    "Love Deluxe",
+    "1992",
+    "R&B",
+    "#8b7665",
+    "静けさと情感を重ねた、Sadeの洗練されたサウンドが成熟した一枚。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/sade-love-deluxe.jpg",
+    "https://open.spotify.com/album/6Y8lHGQqTmbE6Hhj1mMCkX",
+    "https://vinyldigstore.com/2026/12/20/sade-love-deluxe-vinyl-dig/",
+    "6Y8lHGQqTmbE6Hhj1mMCkX",
+    "album"
+  ],
+  [
+    "Bill Withers",
+    "Still Bill",
+    "1972",
+    "SOUL",
+    "#9b795d",
+    "温かな歌声と確かなグルーヴ。ソウルの本質を感じさせる名作。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/bill-withers-still-bill.jpg",
+    "https://open.spotify.com/album/0sFuW4rH5mFZUjNKnckO3v",
+    "https://vinyldigstore.com/2026/12/20/bill-withers-still-bill-vinyl-dig/",
+    "0sFuW4rH5mFZUjNKnckO3v",
+    "album"
+  ],
+  [
+    "The Meters",
+    "Rejuvenation",
+    "1974",
+    "FUNK",
+    "#9a704b",
+    "ニューオーリンズの粘りあるリズムとアンサンブルが光るファンクの傑作。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/the-meters-rejuvenation.jpg",
+    "https://open.spotify.com/album/3OoFKxuziLv3B3NxhEJwOW",
+    "https://vinyldigstore.com/2026/12/20/the-meters-rejuvenation-vinyl-dig/",
+    "3OoFKxuziLv3B3NxhEJwOW",
+    "album"
+  ],
+  [
+    "Grant Green",
+    "Idle Moments",
+    "1963",
+    "JAZZ",
+    "#718b91",
+    "余白を生かしたギターと深いアンサンブル。静謐なジャズの名盤。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/grant-green-idle-moments.jpg",
+    "https://open.spotify.com/album/1lDtUlOPGKp56gQ24MvmNG",
+    "https://vinyldigstore.com/2026/12/20/grant-green-idle-moments-vinyl-dig/",
+    "1lDtUlOPGKp56gQ24MvmNG",
+    "album"
+  ],
+  [
+    "Sylvester",
+    "Step II",
+    "1978",
+    "DISCO",
+    "#a77b49",
+    "圧倒的なボーカルと高揚するビートがフロアを動かすディスコ作品。",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/sylvester-step-ii.jpg",
+    "https://open.spotify.com/album/3HWtN8iDFy1vweWocE8J2N",
+    "https://vinyldigstore.com/2026/12/20/sylvester-step-ii-vinyl-dig/",
+    "3HWtN8iDFy1vweWocE8J2N",
+    "album"
+  ]
+
 ];
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
