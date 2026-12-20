@@ -5023,7 +5023,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    b(sideWallWidth,7.85,1.92,cx+wallSide*(doorOpeningWidth/2+sideWallWidth/2),4.48,68,st);
   }
   b(doorOpeningWidth,3.18,1.92,cx,6.82,68,st);
-  b(doorOpeningWidth,.52,1.92,cx,.82,68,st);
+  // Keep the doorway floor-level and continuously connected to the interior floor.
+  // No stone sill or infill is placed across the walk-through opening.
   b(18.65,.20,2.04,cx,8.48,68,stL);
   b(18.8,.16,2.18,cx,8.70,68,gold);
   b(18.45,.24,2.10,cx,8.94,68,stL);
@@ -5181,6 +5182,26 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   const velvet=new THREE.MeshStandardMaterial({color:side<0?0x4a201d:0x263449,roughness:.82});
   const galleryFloorMaterial=side<0?new THREE.MeshPhysicalMaterial({color:0x07111f,metalness:.58,roughness:.16,clearcoat:.92,clearcoatRoughness:.12}):stone;
   const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.28,30),galleryFloorMaterial);floor.position.set(cx,-.16,19.8);g.add(floor);
+  // OPAQUE PALACE INTERIOR RETURN — prevent lounge/gallery image planes from showing through the palace facade.
+  // Split the inner wall around the existing double-door opening; leave the full floor-to-doorway passage clear.
+  {
+   const innerFacadeWall=new THREE.MeshStandardMaterial({
+    color:side<0?0x111b2a:0x241710,
+    roughness:.78,metalness:.02,transparent:false,opacity:1,
+    depthTest:true,depthWrite:true,side:THREE.DoubleSide
+   });
+   const openingWidth=3.55;
+   const pierWidth=(18-openingWidth)/2;
+   for(const wallSide of [-1,1]){
+    const pier=new THREE.Mesh(new THREE.BoxGeometry(pierWidth,8.5,.38),innerFacadeWall);
+    pier.position.set(cx+wallSide*(openingWidth/2+pierWidth/2),4.1,35.08);
+    g.add(pier);
+   }
+   // Solid upper return only; nothing is built across the floor or lower doorway.
+   const lintel=new THREE.Mesh(new THREE.BoxGeometry(openingWidth,3.45,.38),innerFacadeWall);
+   lintel.position.set(cx,6.775,35.08);
+   g.add(lintel);
+  }
   // Tall paneled side walls and a softly illuminated end wall.
   for(const x of [-9,9]){
    const wall=new THREE.Mesh(new THREE.BoxGeometry(.32,8.5,30),stone);wall.position.set(cx+x,4.1,19.8);g.add(wall);
