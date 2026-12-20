@@ -994,6 +994,21 @@ const interiorRearFill=new THREE.PointLight(0xffc895,2.8,28,1.6);
 interiorRearFill.position.set(0,4.2,-8.5);room.add(interiorRearFill);
 const interiorFrontFill=new THREE.PointLight(0xffdcb8,1.6,24,1.7);
 interiorFrontFill.position.set(0,3.6,12.5);room.add(interiorFrontFill);
+// Layered indirect wall-wash lighting: soft pools along both side walls and the rear wall.
+const loungeWallWashLights=[];
+for(const spec of [
+ {x:-7.5,y:2.8,z:-7.2,power:1.15,range:10},
+ {x: 7.5,y:2.8,z:-7.2,power:1.15,range:10},
+ {x:-7.5,y:2.5,z: 0.8,power:.95,range:9},
+ {x: 7.5,y:2.5,z: 0.8,power:.95,range:9},
+ {x:-7.0,y:2.2,z: 8.5,power:.72,range:8},
+ {x: 7.0,y:2.2,z: 8.5,power:.72,range:8}
+]){
+ const light=new THREE.PointLight(0xffbd82,0,spec.range,2);
+ light.position.set(spec.x,spec.y,spec.z);
+ room.add(light);
+ loungeWallWashLights.push({light,power:spec.power});
+}
 function setInteriorTimeLighting(mode){
  const levels={
   MORNING:[1.25,3.2,2.3,1.3],
@@ -1006,6 +1021,8 @@ function setInteriorTimeLighting(mode){
  interiorCeilingFill.intensity=levels[1];
  interiorRearFill.intensity=levels[2];
  interiorFrontFill.intensity=levels[3];
+ const wallWashFactor={MORNING:.72,DAY:.42,EVENING:1.0,NIGHT:1.35}[mode]??1.0;
+ loungeWallWashLights.forEach(({light,power})=>{light.intensity=power*wallWashFactor;});
 }
 // Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
 const musicAccentLights=[];
