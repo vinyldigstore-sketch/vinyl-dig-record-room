@@ -6177,14 +6177,14 @@ document.getElementById('outsideRightDoorViewBtn').addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();setSidePalaceDoorView(1);
 });
 function setPalaceFrontView(){
- // Dedicated exterior preset: centered in front of the expanded left/center/right palace facade.
+ // Dedicated exterior preset: bring the full palace facade into a clear, close mobile-friendly frame.
  pressed.clear();lookActive=false;entranceOpen=false;
  rooftopDJFigure.visible=false;
  rooftop.visible=false;room.visible=true;
  setRooftopNavigation(false);
  setOutdoorVisible(true);
- camera.position.set(0,7.5,82);
- yaw=0;pitch=-.075;
+ camera.position.set(0,8.2,56);
+ yaw=0;pitch=-.045;
  updateCameraLook();
  outsideModeBtn.textContent='⌖ PALACE VIEW';
  outsideModeBtn.setAttribute('aria-label','宮殿前の視点を表示中');
