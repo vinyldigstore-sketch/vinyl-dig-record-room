@@ -5736,6 +5736,31 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     arm.scale.set(.88,.44,.31);
     arm.position.set(.03,.84,z);sofa.add(arm);
    }
+   // VIP CEILING COVE — discreet warm indirect lighting tucked into the ceiling perimeter.
+   // The luminous reveal is visible as a fine champagne line; concealed downwash lights soften the ceiling and walls.
+   const vipCoveMat=new THREE.MeshBasicMaterial({color:0xffc987,toneMapped:false});
+   const vipCoveSegments=[
+    {w:15.8,d:.055,x:cx,y:7.88,z:7.9},
+    {w:15.8,d:.055,x:cx,y:7.88,z:33.0},
+    {w:.055,d:25.1,x:cx-8.0,y:7.88,z:20.45},
+    {w:.055,d:25.1,x:cx+8.0,y:7.88,z:20.45}
+   ];
+   vipCoveSegments.forEach(({w,d,x,y,z})=>{
+    const strip=new THREE.Mesh(new THREE.BoxGeometry(w,.025,d),vipCoveMat);
+    strip.position.set(x,y,z);g.add(strip);
+   });
+   const vipCoveWashLights=[];
+   for(const spec of [
+    {x:cx-6.2,z:11.0,power:1.05},
+    {x:cx+6.2,z:11.0,power:1.05},
+    {x:cx-6.2,z:20.4,power:1.05},
+    {x:cx+6.2,z:20.4,power:1.05},
+    {x:cx-6.2,z:29.2,power:1.05},
+    {x:cx+6.2,z:29.2,power:1.05}
+   ]){
+    const wash=new THREE.PointLight(0xffc58f,spec.power,10,2);
+    wash.position.set(spec.x,7.35,spec.z);g.add(wash);vipCoveWashLights.push(wash);
+   }
    // VIP lighting: keep the private lounge comfortably readable even at NIGHT.
    // Warm local fills are independent of exterior time-of-day lighting.
    const vipCeilingFill=new THREE.PointLight(0xffd5a3,3.0,25,1.55);
