@@ -5175,17 +5175,9 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const inward=x<0?1:-1;
     const frameX=x<0?cx-8.18:cx+8.72;
     for(let z=7;z<=32;z+=5){
-     const frame=new THREE.Mesh(new THREE.BoxGeometry(.09,5.4,2.7),darkWood);
+     // Keep the VIP walls as uninterrupted walnut panels; no repeated picture-frame trim.
+     const frame=new THREE.Mesh(new THREE.BoxGeometry(.045,5.4,2.7),darkWood);
      frame.position.set(frameX,3.7,z);g.add(frame);
-     const trimX=frameX+inward*.07;
-     const topTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
-     topTrim.position.set(trimX,6.45,z);g.add(topTrim);
-     const bottomTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,.09,2.92),brass);
-     bottomTrim.position.set(trimX,.95,z);g.add(bottomTrim);
-     for(const dz of [-1.35,1.35]){
-      const sideTrim=new THREE.Mesh(new THREE.BoxGeometry(.13,5.55,.09),brass);
-      sideTrim.position.set(trimX,3.7,z+dz);g.add(sideTrim);
-     }
     }
    }
   }
@@ -5231,14 +5223,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     for(const z of [8.2,13.2,18.2,23.2,28.2]){
      const inset=new THREE.Mesh(new THREE.BoxGeometry(.055,3.72,2.12),panelWalnut);
      inset.position.set(faceX,3.68,z);g.add(inset);
-     for(const y of [1.82,5.54]){
-      const rail=new THREE.Mesh(new THREE.BoxGeometry(.075,.045,2.22),brassHairline);
-      rail.position.set(faceX+wallSide*.045,y,z);g.add(rail);
-     }
-     for(const dz of [-1.08,1.08]){
-      const stile=new THREE.Mesh(new THREE.BoxGeometry(.075,3.78,.045),brassHairline);
-      stile.position.set(faceX+wallSide*.045,3.68,z+dz);g.add(stile);
-     }
+     // No brass perimeter rails or vertical picture-frame mouldings on the wall panels.
      const lowerShadow=new THREE.Mesh(new THREE.BoxGeometry(.065,.10,2.02),panelShadow);
      lowerShadow.position.set(faceX+wallSide*.04,1.72,z);g.add(lowerShadow);
     }
