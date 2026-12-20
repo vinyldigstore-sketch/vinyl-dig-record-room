@@ -5181,7 +5181,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     }
    }
   }
-  // VIP LEFT-WALL ARTWORK — restrained monochrome ink painting in a slim walnut/brass frame.
+  // VIP LEFT-WALL ARTWORK — one clean, slim walnut frame; no projecting rails or duplicate trim.
   if(side>0){
    const artCanvas=document.createElement('canvas');artCanvas.width=512;artCanvas.height=768;
    const artCtx=artCanvas.getContext('2d');
@@ -5196,36 +5196,23 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
    artCtx.restore();
    const artTexture=new THREE.CanvasTexture(artCanvas);artTexture.colorSpace=THREE.SRGBColorSpace;
-   const artFrame=new THREE.Mesh(new THREE.BoxGeometry(.16,3.55,2.28),darkWood);
+   const artFrameMat=new THREE.MeshStandardMaterial({color:0x2b1a12,roughness:.78,metalness:.02});
+   const artFrame=new THREE.Mesh(new THREE.BoxGeometry(.09,3.42,2.18),artFrameMat);
    artFrame.position.set(cx-8.02,4.42,13.2);g.add(artFrame);
-   const artCanvasMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.92,3.12),new THREE.MeshBasicMaterial({map:artTexture,toneMapped:false}));
+   const artCanvasMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.98,3.22),new THREE.MeshBasicMaterial({map:artTexture,toneMapped:false}));
    artCanvasMesh.rotation.y=Math.PI/2;
-   artCanvasMesh.position.set(cx-7.925,4.42,13.2);g.add(artCanvasMesh);
-   const artFrameEdges=[
-    {y:6.17,z:13.2,w:.09,h:2.34},
-    {y:2.67,z:13.2,w:.09,h:2.34},
-    {y:4.42,z:12.03,w:3.58,h:.09},
-    {y:4.42,z:14.37,w:3.58,h:.09}
-   ];
-   artFrameEdges.forEach(({y,z,w,h})=>{
-    const edge=new THREE.Mesh(new THREE.BoxGeometry(.12,h,w),brass);
-    edge.position.set(cx-7.84,y,z);g.add(edge);
-   });
+   artCanvasMesh.position.set(cx-7.965,4.42,13.2);g.add(artCanvasMesh);
   }
   // VIP PHOTOREAL ARCHITECTURAL FINISH — layered walnut paneling, fine brass reveals and ceiling coffers.
   if(side>0){
-   const panelWalnut=new THREE.MeshPhysicalMaterial({color:0x392216,roughness:.43,metalness:.018,clearcoat:.32,clearcoatRoughness:.34});
+   const panelWalnut=new THREE.MeshStandardMaterial({color:0x392216,roughness:.82,metalness:0});
    const panelShadow=new THREE.MeshStandardMaterial({color:0x120b08,roughness:.78});
    const brassHairline=new THREE.MeshStandardMaterial({color:0xb58a50,metalness:.86,roughness:.24});
    // Raised inset panels sit just proud of the existing wall frames for real architectural depth.
    for(const wallSide of [-1,1]){
     const faceX=cx+wallSide*8.79;
     for(const z of [8.2,13.2,18.2,23.2,28.2]){
-     const inset=new THREE.Mesh(new THREE.BoxGeometry(.055,3.72,2.12),panelWalnut);
-     inset.position.set(faceX,3.68,z);g.add(inset);
-     // No brass perimeter rails or vertical picture-frame mouldings on the wall panels.
-     const lowerShadow=new THREE.Mesh(new THREE.BoxGeometry(.065,.10,2.02),panelShadow);
-     lowerShadow.position.set(faceX+wallSide*.04,1.72,z);g.add(lowerShadow);
+     // Keep the existing walnut wall plane clean: no glossy inset or mirror-like raised panel.
     }
    }
    // Far-wall walnut panels frame the listening speakers without obscuring them.
