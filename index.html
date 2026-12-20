@@ -5864,6 +5864,22 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     for(let n=0;n<7;n++){const a=n*Math.PI*2/7+(i%2)*.22;const spray=new THREE.Mesh(new THREE.ConeGeometry(.105,.48,5),pineNeedles[(i+n)%pineNeedles.length]);spray.position.set(Math.cos(a)*sx*.58,-.035,Math.sin(a)*sz*.58);spray.rotation.z=-Math.cos(a)*.72;spray.rotation.x=Math.sin(a)*.62;pad.add(spray);}
    }
    for(let n=0;n<5;n++){const a=n*Math.PI*2/5;pineBranch([[0,.52,0],[Math.cos(a)*.22,.50,Math.sin(a)*.18],[Math.cos(a)*.40,.49,Math.sin(a)*.32]],.035,pineBarkLight);}
+   // VIP BONSAI ACCENT — concealed warm grazing light to reveal the pine canopy and aged trunk.
+   if(side>0){
+    const bonsaiGlowMat=new THREE.MeshBasicMaterial({color:0xffc77f,toneMapped:false});
+    const bonsaiGlowReveal=new THREE.Mesh(new THREE.BoxGeometry(2.75,.025,.07),bonsaiGlowMat);
+    bonsaiGlowReveal.position.set(cx,6.42,5.12);g.add(bonsaiGlowReveal);
+    const bonsaiCanopyWash=new THREE.PointLight(0xffd09a,1.35,7.5,2);
+    bonsaiCanopyWash.position.set(cx,6.05,5.35);g.add(bonsaiCanopyWash);
+    const bonsaiSideGrazes=[
+     {x:cx-1.65,power:.72},
+     {x:cx+1.65,power:.72}
+    ];
+    bonsaiSideGrazes.forEach(({x,power})=>{
+     const graze=new THREE.PointLight(0xffbd78,power,5.2,2);
+     graze.position.set(x,2.05,6.25);g.add(graze);
+    });
+   }
    // Compact private bar built into the right wall, with restrained bottle display.
    const barBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.05,8.0),walnut);
    barBase.position.set(cx+7.35, .78,14.0);g.add(barBase);
