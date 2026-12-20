@@ -985,6 +985,24 @@ const sideShelfObjects=[];
 
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x17130f,20,48);const camera=new THREE.PerspectiveCamera(68,1,.1,420);camera.position.set(0,3.35,16.5);const exteriorHemisphere=new THREE.HemisphereLight(0xffdfb0,0x21170f,2);scene.add(exteriorHemisphere);const lamp=new THREE.PointLight(0xffb86b,28,25);lamp.position.set(0,6,3);scene.add(lamp);
 const room=new THREE.Group();scene.add(room);const material=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8});
+// Dedicated low-cost interior fills: keep the 1F lounge readable in every time preset.
+const interiorCeilingFill=new THREE.PointLight(0xffd5ad,3.8,34,1.45);
+interiorCeilingFill.position.set(0,5.8,1.5);room.add(interiorCeilingFill);
+const interiorRearFill=new THREE.PointLight(0xffc895,2.8,28,1.6);
+interiorRearFill.position.set(0,4.2,-8.5);room.add(interiorRearFill);
+const interiorFrontFill=new THREE.PointLight(0xffdcb8,1.6,24,1.7);
+interiorFrontFill.position.set(0,3.6,12.5);room.add(interiorFrontFill);
+function setInteriorTimeLighting(mode){
+ const levels={
+  MORNING:[3.2,2.3,1.3],
+  DAY:[2.6,1.8,1.0],
+  EVENING:[3.8,2.8,1.6],
+  NIGHT:[5.2,4.0,2.4]
+ }[mode]||[3.8,2.8,1.6];
+ interiorCeilingFill.intensity=levels[0];
+ interiorRearFill.intensity=levels[1];
+ interiorFrontFill.intensity=levels[2];
+}
 // Subtle music-reactive amber lighting: deliberately restrained to preserve the lounge's walnut-and-brass look.
 const musicAccentLights=[];
 const boothPendantLights=[];
@@ -5983,6 +6001,7 @@ function applyRooftopTimeOfDay(mode){
  roofGold.emissiveIntensity=mode==='DAY'?.08:mode==='MORNING'?.18:mode==='EVENING'?.3:.42;
 }
 function applyTimeOfDay(mode){
+ setInteriorTimeLighting(mode);
  const style=timeOfDayStyles[mode]||timeOfDayStyles.EVENING;
  setMonacoFacadeFill(mode);
  currentTimeOfDay=mode;
