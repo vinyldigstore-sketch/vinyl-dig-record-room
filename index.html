@@ -5761,6 +5761,16 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     const wash=new THREE.PointLight(0xffc58f,spec.power,10,2);
     wash.position.set(spec.x,7.35,spec.z);g.add(wash);vipCoveWashLights.push(wash);
    }
+   // Two discreet recessed ceiling spots create the intimate pools of light seen in the reference.
+   for(const z of [13.2,27.0]){
+    const trim=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.045,24),blackMetal);
+    trim.position.set(cx-2.6,8.10,z);g.add(trim);
+    const aperture=new THREE.Mesh(new THREE.CircleGeometry(.115,24),new THREE.MeshBasicMaterial({color:0xffdfb8,toneMapped:false}));
+    aperture.rotation.x=Math.PI/2;aperture.position.set(cx-2.6,8.075,z);g.add(aperture);
+    const down=new THREE.SpotLight(0xffd3a4,1.55,9,Math.PI/5,.72,1.4);
+    down.position.set(cx-2.6,7.95,z);down.target.position.set(cx-2.6,1.0,z+1.1);
+    g.add(down);g.add(down.target);
+   }
    // VIP lighting: keep the private lounge comfortably readable even at NIGHT.
    // Warm local fills are independent of exterior time-of-day lighting.
    const vipCeilingFill=new THREE.PointLight(0xffd5a3,3.0,25,1.55);
@@ -5864,20 +5874,22 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     for(let n=0;n<7;n++){const a=n*Math.PI*2/7+(i%2)*.22;const spray=new THREE.Mesh(new THREE.ConeGeometry(.105,.48,5),pineNeedles[(i+n)%pineNeedles.length]);spray.position.set(Math.cos(a)*sx*.58,-.035,Math.sin(a)*sz*.58);spray.rotation.z=-Math.cos(a)*.72;spray.rotation.x=Math.sin(a)*.62;pad.add(spray);}
    }
    for(let n=0;n<5;n++){const a=n*Math.PI*2/5;pineBranch([[0,.52,0],[Math.cos(a)*.22,.50,Math.sin(a)*.18],[Math.cos(a)*.40,.49,Math.sin(a)*.32]],.035,pineBarkLight);}
-   // VIP BONSAI ACCENT — concealed warm grazing light to reveal the pine canopy and aged trunk.
+   // VIP BONSAI FEATURE LIGHTING — like a private listening-suite display wall.
+   // Concealed warm grazing light plus a narrow ceiling downlight; no exposed bright LED strip.
    if(side>0){
-    const bonsaiGlowMat=new THREE.MeshBasicMaterial({color:0xffc77f,toneMapped:false});
-    const bonsaiGlowReveal=new THREE.Mesh(new THREE.BoxGeometry(2.75,.025,.07),bonsaiGlowMat);
-    bonsaiGlowReveal.position.set(cx,6.42,5.12);g.add(bonsaiGlowReveal);
-    const bonsaiCanopyWash=new THREE.PointLight(0xffd09a,1.35,7.5,2);
-    bonsaiCanopyWash.position.set(cx,6.05,5.35);g.add(bonsaiCanopyWash);
+    const bonsaiCanopyWash=new THREE.PointLight(0xffc58b,1.55,8.0,2);
+    bonsaiCanopyWash.position.set(cx,6.25,5.65);g.add(bonsaiCanopyWash);
+    const bonsaiTopSpot=new THREE.SpotLight(0xffdfb8,3.2,10,Math.PI/7,.72,1.35);
+    bonsaiTopSpot.position.set(cx,7.72,7.25);
+    bonsaiTopSpot.target.position.set(cx,2.45,5.95);
+    g.add(bonsaiTopSpot);g.add(bonsaiTopSpot.target);
     const bonsaiSideGrazes=[
-     {x:cx-1.65,power:.72},
-     {x:cx+1.65,power:.72}
+     {x:cx-1.85,power:.85},
+     {x:cx+1.85,power:.85}
     ];
     bonsaiSideGrazes.forEach(({x,power})=>{
-     const graze=new THREE.PointLight(0xffbd78,power,5.2,2);
-     graze.position.set(x,2.05,6.25);g.add(graze);
+     const graze=new THREE.PointLight(0xffbd78,power,5.8,2);
+     graze.position.set(x,2.35,6.35);g.add(graze);
     });
    }
    // Compact private bar built into the right wall, with restrained bottle display.
