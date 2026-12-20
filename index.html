@@ -5714,6 +5714,14 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     arm.scale.set(.88,.44,.31);
     arm.position.set(.03,.84,z);sofa.add(arm);
    }
+   // VIP lighting: keep the private lounge comfortably readable even at NIGHT.
+   // Warm local fills are independent of exterior time-of-day lighting.
+   const vipCeilingFill=new THREE.PointLight(0xffd5a3,3.0,25,1.55);
+   vipCeilingFill.position.set(cx-1.2,5.8,17.5);g.add(vipCeilingFill);
+   const vipListeningFill=new THREE.PointLight(0xffc98f,2.1,18,1.7);
+   vipListeningFill.position.set(cx+1.8,4.4,9.0);g.add(vipListeningFill);
+   const vipBarFill=new THREE.PointLight(0xffc58a,1.8,17,1.7);
+   vipBarFill.position.set(cx+6.1,4.0,22.5);g.add(vipBarFill);
    // A soft local amber wash reveals the upholstery without brightening the whole room.
    const sofaAccent=new THREE.PointLight(0xffd4a0,1.35,12,2);
    sofaAccent.position.set(cx-4.8,3.65,18.5);g.add(sofaAccent);
