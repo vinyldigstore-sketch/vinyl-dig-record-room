@@ -5521,7 +5521,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const frameSpots=[];
    const frameLocations=[
     {side:-1,z:13.5,index:0},{side:-1,z:26.1,index:1},
-    {side:1,z:15.6,index:2},{side:1,z:24.0,index:3}
+    // VIP room: replace the synthetic-looking left-wall graphic with the restrained monochrome portrait artwork.
+    {side:1,z:15.6,index:6},{side:1,z:24.0,index:3}
    ];
    frameLocations.forEach(({side,z,index})=>{
     const frameGroup=new THREE.Group();
@@ -5529,7 +5530,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     frameGroup.rotation.y=side<0?Math.PI/2:-Math.PI/2;
     frameGroup.traverse(object=>{object.renderOrder=5;});
     g.add(frameGroup);
-    const w=2.42,h=3.22,rail=.105,depth=.16;
+    const vipLeftArtwork=(side===1&&z===15.6);
+    const w=vipLeftArtwork?1.62:2.42,h=vipLeftArtwork?2.48:3.22,rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);outer.position.z=0;frameGroup.add(outer);
     const canvas=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeGalleryCanvas(index),toneMapped:false}));
     canvas.position.z=.075;frameGroup.add(canvas);
