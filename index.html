@@ -5189,6 +5189,37 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     }
    }
   }
+  // VIP LEFT-WALL ARTWORK — restrained monochrome ink painting in a slim walnut/brass frame.
+  if(side>0){
+   const artCanvas=document.createElement('canvas');artCanvas.width=512;artCanvas.height=768;
+   const artCtx=artCanvas.getContext('2d');
+   artCtx.fillStyle='#d8cbb4';artCtx.fillRect(0,0,512,768);
+   const wash=artCtx.createLinearGradient(0,0,512,768);wash.addColorStop(0,'#e7ddc9');wash.addColorStop(1,'#b9aa91');
+   artCtx.fillStyle=wash;artCtx.fillRect(0,0,512,768);
+   artCtx.save();artCtx.translate(256,360);artCtx.rotate(-.08);
+   for(let n=0;n<34;n++){
+    const x=Math.sin(n*2.31)*115,y=Math.cos(n*1.73)*210;
+    artCtx.beginPath();artCtx.ellipse(x,y,18+(n%6)*8,55+(n%5)*17,.24*Math.sin(n),0,Math.PI*2);
+    artCtx.fillStyle=n%4===0?'rgba(28,25,21,.88)':'rgba(48,42,34,.58)';artCtx.fill();
+   }
+   artCtx.restore();
+   const artTexture=new THREE.CanvasTexture(artCanvas);artTexture.colorSpace=THREE.SRGBColorSpace;
+   const artFrame=new THREE.Mesh(new THREE.BoxGeometry(.16,3.55,2.28),darkWood);
+   artFrame.position.set(cx-8.02,4.42,13.2);g.add(artFrame);
+   const artCanvasMesh=new THREE.Mesh(new THREE.PlaneGeometry(1.92,3.12),new THREE.MeshBasicMaterial({map:artTexture,toneMapped:false}));
+   artCanvasMesh.rotation.y=Math.PI/2;
+   artCanvasMesh.position.set(cx-7.925,4.42,13.2);g.add(artCanvasMesh);
+   const artFrameEdges=[
+    {y:6.17,z:13.2,w:.09,h:2.34},
+    {y:2.67,z:13.2,w:.09,h:2.34},
+    {y:4.42,z:12.03,w:3.58,h:.09},
+    {y:4.42,z:14.37,w:3.58,h:.09}
+   ];
+   artFrameEdges.forEach(({y,z,w,h})=>{
+    const edge=new THREE.Mesh(new THREE.BoxGeometry(.12,h,w),brass);
+    edge.position.set(cx-7.84,y,z);g.add(edge);
+   });
+  }
   // VIP PHOTOREAL ARCHITECTURAL FINISH — layered walnut paneling, fine brass reveals and ceiling coffers.
   if(side>0){
    const panelWalnut=new THREE.MeshPhysicalMaterial({color:0x392216,roughness:.43,metalness:.018,clearcoat:.32,clearcoatRoughness:.34});
