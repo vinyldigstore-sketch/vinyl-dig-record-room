@@ -6030,16 +6030,27 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
      ferrule.position.set(x,.035,z);sofa.add(ferrule);
     }
    }
-   // Matching low cocktail table and understated glassware.
-   const coffeeTop=new THREE.Mesh(new THREE.CylinderGeometry(1.28,1.32,.13,32),walnutLight);
+   // Matching low cocktail table: slim walnut top, fine brass inlay and a restrained tripod foot.
+   const coffeeTop=new THREE.Mesh(new THREE.CylinderGeometry(1.28,1.32,.13,64),walnutLight);
    coffeeTop.position.set(cx-1.35,.78,21.2);g.add(coffeeTop);
-   const coffeeStem=new THREE.Mesh(new THREE.CylinderGeometry(.10,.16,.68,12),blackMetal);
+   const coffeeRim=new THREE.Mesh(new THREE.TorusGeometry(1.235,.012,6,64),brass);
+   coffeeRim.rotation.x=Math.PI/2;coffeeRim.position.set(cx-1.35,.846,21.2);g.add(coffeeRim);
+   const coffeeInlay=new THREE.Mesh(new THREE.TorusGeometry(1.12,.006,5,64),brass);
+   coffeeInlay.rotation.x=Math.PI/2;coffeeInlay.position.set(cx-1.35,.847,21.2);g.add(coffeeInlay);
+   const coffeeStem=new THREE.Mesh(new THREE.CylinderGeometry(.075,.115,.68,24),blackMetal);
    coffeeStem.position.set(cx-1.35,.40,21.2);g.add(coffeeStem);
-   for(const x of [-.72,.72]){
-    const foot=new THREE.Mesh(new THREE.BoxGeometry(.12,.10,.12),blackMetal);
-    foot.position.set(cx-1.35+x,.08,21.2);g.add(foot);
+   const upperCollar=new THREE.Mesh(new THREE.TorusGeometry(.105,.014,6,24),brass);
+   upperCollar.rotation.x=Math.PI/2;upperCollar.position.set(cx-1.35,.70,21.2);g.add(upperCollar);
+   const lowerCollar=new THREE.Mesh(new THREE.TorusGeometry(.125,.012,6,24),brass);
+   lowerCollar.rotation.x=Math.PI/2;lowerCollar.position.set(cx-1.35,.12,21.2);g.add(lowerCollar);
+   for(let i=0;i<3;i++){
+    const a=i*Math.PI*2/3;
+    const foot=new THREE.Mesh(new THREE.CylinderGeometry(.045,.065,.12,12),blackMetal);
+    foot.position.set(cx-1.35+Math.cos(a)*.62,.06,21.2+Math.sin(a)*.62);g.add(foot);
+    const ferrule=new THREE.Mesh(new THREE.CylinderGeometry(.047,.047,.025,12),brass);
+    ferrule.position.set(cx-1.35+Math.cos(a)*.62,.025,21.2+Math.sin(a)*.62);g.add(ferrule);
    }
-   const tumbler=new THREE.Mesh(new THREE.CylinderGeometry(.13,.12,.32,12),new THREE.MeshPhysicalMaterial({color:0xc8b99a,transparent:true,opacity:.42,roughness:.12}));
+   const tumbler=new THREE.Mesh(new THREE.CylinderGeometry(.13,.12,.32,24),new THREE.MeshPhysicalMaterial({color:0xc8b99a,transparent:true,opacity:.42,roughness:.12}));
    tumbler.position.set(cx-.95,.99,20.95);g.add(tumbler);
    // Detailed walnut floor-standing loudspeakers with layered drivers and precision hardware.
    const speakerEdge=new THREE.MeshStandardMaterial({color:0x6b4729,roughness:.34,metalness:.18});
