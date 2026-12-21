@@ -4255,43 +4255,50 @@ const brassTrim=material('#b18a54');
 const creamShade=new THREE.MeshStandardMaterial({color:0xd9b784,emissive:0x6f4520,emissiveIntensity:.35,roughness:.75});
 
 function addSofa(){
- // Low walnut plinth and leather base.
+ // Low walnut plinth and softly upholstered cognac-leather body.
  cube(5.15,.28,1.55,0,.28,8.55,leatherDark);
  cube(4.92,.29,1.42,0,.49,8.48,leather);
- // Three distinct seat cushions.
+ const padGeo=new THREE.SphereGeometry(1,24,16);
+ const seamMat=new THREE.MeshStandardMaterial({color:0x321b16,roughness:.58});
+ const stitchMat=new THREE.MeshStandardMaterial({color:0xc19a72,roughness:.62});
+ function softPad(mat,x,y,z,sx,sy,sz,rot=0){
+  const mesh=new THREE.Mesh(padGeo,mat);
+  mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);mesh.rotation.z=rot;room.add(mesh);return mesh;
+ }
+ function seamLine(points,r=.012,mat=seamMat){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,28,r,6,false),mat);room.add(tube);return tube;
+ }
+ // Three individual, gently crowned seat cushions with rounded edges.
  for(let n=0;n<3;n++){
   const x=-1.62+n*1.62;
-  cube(1.54,.22,1.17,x,.70,8.36,cushionMat);
-  // Fine double piping and hand-finished saddle stitching on each seat pad.
-  cube(1.42,.022,.026,x,.814,7.785,sofaSeam);
-  for(let s=0;s<13;s++){
-   const stitch=cube(.045,.012,.012,x-.61+s*.102,.829,7.778,sofaThread);
-   stitch.rotation.y=.08;
+  softPad(cushionMat,x,.70,8.36,.78,.16,.61);
+  seamLine([[x-.62,.78,7.91],[x-.32,.79,7.78],[x,.80,7.75],[x+.32,.79,7.78],[x+.62,.78,7.91]],.012);
+  // Small, restrained saddle stitches along the front seam.
+  for(let s=0;s<11;s++){
+   const dot=new THREE.Mesh(new THREE.SphereGeometry(.012,6,5),stitchMat);
+   dot.position.set(x-.48+s*.096,.795,7.775);room.add(dot);
   }
-  // Back cushion with a subtle lean, fine edge piping and restrained natural creases.
-  const back=cube(1.54,.91,.34,x,1.14,9.12,leatherLight);
-  back.rotation.x=-.08;
-  cube(1.34,.022,.024,x,1.48,8.944,sofaSeam);
-  cube(1.26,.018,.018,x,1.02,8.944,sofaThread);
+  // Softly rounded back cushion with tailored piping.
+  softPad(leatherLight,x,1.14,9.12,.78,.48,.24,-.035);
+  seamLine([[x-.64,1.43,8.91],[x-.34,1.49,8.89],[x,1.50,8.885],[x+.34,1.49,8.89],[x+.64,1.43,8.91]],.011,stitchMat);
  }
- // Thick upholstered arms and a tailored top roll.
- cube(.42,.83,1.58,-2.37,.79,8.52,leather);
- cube(.42,.83,1.58,2.37,.79,8.52,leather);
- // Fine saddle-stitched lines along the arm tops.
+ // Rounded, generously padded arms; retain the original footprint.
+ softPad(leather,-2.37,.79,8.52,.27,.45,.80);
+ softPad(leather, 2.37,.79,8.52,.27,.45,.80);
+ // Fine double piping follows the upper contour of each arm.
  for(const side of [-1,1]){
-  for(let s=0;s<17;s++){
-   cube(.012,.012,.045,side*2.37,1.207,7.80+s*.09,sofaThread);
-  }
+  seamLine([[side*2.37,1.205,7.91],[side*2.37,1.235,8.18],[side*2.37,1.24,8.52],[side*2.37,1.235,8.86],[side*2.37,1.205,9.12]],.012,stitchMat);
  }
- cube(4.48,.09,.13,0,1.60,9.13,leatherLight);
+ // Slim leather welt across the top of the back, with softened silhouette.
+ softPad(leatherLight,0,1.58,9.13,2.24,.055,.075);
+ // Walnut feet remain discreetly visible beneath the upholstery.
  for(const x of [-2.12,2.12])for(const z of [7.95,9.05]){
   cube(.16,.32,.16,x,.02,z,tableWood);
  }
- // A pair of soft accent pillows.
- const pillow1=cube(.72,.48,.22,-1.72,1.27,8.83,material('#9a7655'));
- pillow1.rotation.z=-.18;
- const pillow2=cube(.72,.48,.22,1.72,1.27,8.83,material('#6a5140'));
- pillow2.rotation.z=.18;
+ // Two softly rounded accent pillows.
+ const pillow1=softPad(material('#9a7655'),-1.72,1.27,8.83,.36,.24,.12,-.18);
+ const pillow2=softPad(material('#6a5140'),1.72,1.27,8.83,.36,.24,.12,.18);
 }
 addSofa();
 
