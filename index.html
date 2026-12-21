@@ -6059,26 +6059,44 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    vipBonsaiTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
    // Place the bonsai display in front of the rear wall and speaker plane so it cannot be occluded.
    // The source asset includes its own dark brick backdrop; keep it narrow and centered.
+   // Framed, softly illuminated walnut feature panel behind the centerpiece.
+   const bonsaiFeature=new THREE.Mesh(new THREE.BoxGeometry(4.45,5.35,.18),new THREE.MeshStandardMaterial({color:0x21130d,roughness:.82}));
+   bonsaiFeature.position.set(cx,3.38,9.12);g.add(bonsaiFeature);
+   const bonsaiFeatureInset=new THREE.Mesh(new THREE.BoxGeometry(4.12,5.02,.035),new THREE.MeshStandardMaterial({color:0x302016,roughness:.9}));
+   bonsaiFeatureInset.position.set(cx,3.38,9.005);g.add(bonsaiFeatureInset);
+   for(const x of [cx-2.12,cx+2.12]){
+    const trim=new THREE.Mesh(new THREE.BoxGeometry(.035,5.16,.045),brass);
+    trim.position.set(x,3.38,8.975);g.add(trim);
+   }
+   const bonsaiFeatureTop=new THREE.Mesh(new THREE.BoxGeometry(4.28,.035,.045),brass);
+   bonsaiFeatureTop.position.set(cx,5.94,8.975);g.add(bonsaiFeatureTop);
+   // The photographic bonsai panel is slightly wider and raised to keep the entire silhouette visible.
    const vipBonsaiImage=new THREE.Mesh(
-    new THREE.PlaneGeometry(3.15,4.00),
+    new THREE.PlaneGeometry(3.55,4.35),
     new THREE.MeshBasicMaterial({map:vipBonsaiTexture,transparent:true,alphaTest:.045,depthWrite:false,toneMapped:false,side:THREE.DoubleSide})
    );
-   vipBonsaiImage.position.set(cx,2.72,8.72);
+   vipBonsaiImage.position.set(cx,3.05,8.70);
    vipBonsaiImage.renderOrder=8;
    g.add(vipBonsaiImage);
-   // A compact, raised walnut console anchors the planter beneath the tree.
-   const bonsaiPlinth=new THREE.Mesh(new THREE.BoxGeometry(2.55,.34,1.12),walnut);
-   bonsaiPlinth.position.set(cx,.43,8.58);g.add(bonsaiPlinth);
-   const bonsaiPlinthTop=new THREE.Mesh(new THREE.BoxGeometry(2.62,.075,1.18),walnutLight);
-   bonsaiPlinthTop.position.set(cx,.635,8.58);g.add(bonsaiPlinthTop);
-   const bonsaiPlinthEdge=new THREE.Mesh(new THREE.BoxGeometry(2.58,.035,1.14),brass);
-   bonsaiPlinthEdge.position.set(cx,.245,8.58);g.add(bonsaiPlinthEdge);
-   const bonsaiPlanter=new THREE.Mesh(new THREE.CylinderGeometry(.63,.52,.34,32),new THREE.MeshStandardMaterial({color:0x171310,roughness:.34,metalness:.12}));
-   bonsaiPlanter.position.set(cx,.84,8.53);g.add(bonsaiPlanter);
-   const bonsaiSoil=new THREE.Mesh(new THREE.CylinderGeometry(.54,.54,.025,32),new THREE.MeshStandardMaterial({color:0x241b12,roughness:1}));
-   bonsaiSoil.position.set(cx,1.016,8.53);g.add(bonsaiSoil);
-   const bonsaiUplight=new THREE.PointLight(0xffc078,1.05,5.2,2);
-   bonsaiUplight.position.set(cx,1.0,9.45);g.add(bonsaiUplight);
+   // A wider floating walnut console gives the planter a clear, intentional focal-point base.
+   const bonsaiPlinth=new THREE.Mesh(new THREE.BoxGeometry(3.35,.42,1.35),walnut);
+   bonsaiPlinth.position.set(cx,.48,8.48);g.add(bonsaiPlinth);
+   const bonsaiPlinthTop=new THREE.Mesh(new THREE.BoxGeometry(3.43,.085,1.42),walnutLight);
+   bonsaiPlinthTop.position.set(cx,.732,8.48);g.add(bonsaiPlinthTop);
+   const bonsaiPlinthEdge=new THREE.Mesh(new THREE.BoxGeometry(3.38,.045,1.38),brass);
+   bonsaiPlinthEdge.position.set(cx,.255,8.48);g.add(bonsaiPlinthEdge);
+   const bonsaiPlinthGlow=new THREE.Mesh(new THREE.BoxGeometry(3.05,.025,.035),new THREE.MeshBasicMaterial({color:0xffbd70,toneMapped:false}));
+   bonsaiPlinthGlow.position.set(cx,.235,7.79);g.add(bonsaiPlinthGlow);
+   const bonsaiPlanter=new THREE.Mesh(new THREE.CylinderGeometry(.66,.54,.38,40),new THREE.MeshStandardMaterial({color:0x171310,roughness:.3,metalness:.16}));
+   bonsaiPlanter.position.set(cx,.965,8.43);g.add(bonsaiPlanter);
+   const bonsaiSoil=new THREE.Mesh(new THREE.CylinderGeometry(.56,.56,.025,40),new THREE.MeshStandardMaterial({color:0x241b12,roughness:1}));
+   bonsaiSoil.position.set(cx,1.168,8.43);g.add(bonsaiSoil);
+   const bonsaiUplight=new THREE.PointLight(0xffbd78,1.45,6.0,2);
+   bonsaiUplight.position.set(cx,1.55,7.85);g.add(bonsaiUplight);
+   const bonsaiWallWash=new THREE.SpotLight(0xffc17d,1.15,7.5,Math.PI/5,.65,1.5);
+   bonsaiWallWash.position.set(cx,6.6,7.9);
+   bonsaiWallWash.target.position.set(cx,2.8,8.8);
+   g.add(bonsaiWallWash);g.add(bonsaiWallWash.target);
    const vipSpeakerTexture=vipImageLoader.load('./assets/vip-speaker-left.webp');
    vipSpeakerTexture.colorSpace=THREE.SRGBColorSpace;
    vipSpeakerTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
