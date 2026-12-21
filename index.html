@@ -6052,94 +6052,23 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
    const tumbler=new THREE.Mesh(new THREE.CylinderGeometry(.13,.12,.32,24),new THREE.MeshPhysicalMaterial({color:0xc8b99a,transparent:true,opacity:.42,roughness:.12}));
    tumbler.position.set(cx-.95,.99,20.95);g.add(tumbler);
-   // Detailed walnut floor-standing loudspeakers with layered drivers and precision hardware.
-   const speakerEdge=new THREE.MeshStandardMaterial({color:0x6b4729,roughness:.34,metalness:.18});
-   const speakerBaffle=new THREE.MeshStandardMaterial({color:0x100f0d,roughness:.54,metalness:.12});
-   const speakerRubber=new THREE.MeshStandardMaterial({color:0x090a0b,roughness:.88,metalness:.02});
-   const speakerConeMat=new THREE.MeshStandardMaterial({color:0x242321,roughness:.66,metalness:.22});
-   const speakerDust=new THREE.MeshPhysicalMaterial({color:0x4b4943,roughness:.26,metalness:.48,clearcoat:.7});
-   function makeSpeaker(x){
-    const cabinet=new THREE.Group();cabinet.position.set(cx+x,0,7.15);g.add(cabinet);
-    const body=new THREE.Mesh(new THREE.BoxGeometry(1.72,3.82,1.28),walnutLight);body.position.y=1.98;cabinet.add(body);
-    const front=new THREE.Mesh(new THREE.BoxGeometry(1.53,3.62,.075),speakerBaffle);front.position.set(0,1.98,.675);cabinet.add(front);
-    for(const sx of [-.79,.79]){
-     const cheek=new THREE.Mesh(new THREE.BoxGeometry(.075,3.72,.12),walnutLight);cheek.position.set(sx,1.98,.69);cabinet.add(cheek);
-     const inlay=new THREE.Mesh(new THREE.BoxGeometry(.018,3.48,.025),speakerEdge);inlay.position.set(sx*.91,1.98,.755);cabinet.add(inlay);
-    }
-    for(const yy of [.18,3.78]){const rail=new THREE.Mesh(new THREE.BoxGeometry(1.66,.055,.11),speakerEdge);rail.position.set(0,yy,.69);cabinet.add(rail);}
-    function driver(y,r){
-     const outer=new THREE.Mesh(new THREE.TorusGeometry(r+.045,.045,10,40),speakerEdge);outer.position.set(0,y,.755);cabinet.add(outer);
-     const rubber=new THREE.Mesh(new THREE.TorusGeometry(r*.91,.035,10,40),speakerRubber);rubber.position.set(0,y,.78);cabinet.add(rubber);
-     const cone=new THREE.Mesh(new THREE.CylinderGeometry(r*.88,r*.58,.095,40,1,true),speakerConeMat);cone.rotation.x=Math.PI/2;cone.position.set(0,y,.79);cabinet.add(cone);
-     const surround=new THREE.Mesh(new THREE.TorusGeometry(r*.80,.018,8,40),speakerDust);surround.position.set(0,y,.835);cabinet.add(surround);
-     const cap=new THREE.Mesh(new THREE.SphereGeometry(r*.24,20,14),speakerDust);cap.scale.set(1,.92,.34);cap.position.set(0,y,.85);cabinet.add(cap);
-     for(let n=0;n<8;n++){const a=n*Math.PI/4;const screw=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.012,8),speakerEdge);screw.rotation.x=Math.PI/2;screw.position.set(Math.cos(a)*(r+.045),y+Math.sin(a)*(r+.045),.80);cabinet.add(screw);}
-    }
-    driver(1.23,.56);driver(2.72,.34);
-    const waveguide=new THREE.Mesh(new THREE.TorusGeometry(.19,.028,10,40),speakerEdge);waveguide.position.set(0,3.34,.76);cabinet.add(waveguide);
-    const tweeter=new THREE.Mesh(new THREE.SphereGeometry(.115,20,14),speakerDust);tweeter.scale.set(1,1,.38);tweeter.position.set(0,3.34,.79);cabinet.add(tweeter);
-    const port=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.07,24),speakerRubber);port.rotation.x=Math.PI/2;port.position.set(0,.48,.75);cabinet.add(port);
-    const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.82,.20,1.38),blackMetal);plinth.position.y=.10;cabinet.add(plinth);
-    for(const sx of [-.62,.62]){const foot=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.16,12),brass);foot.position.set(sx,.04,.34);cabinet.add(foot);}
-   }
-   makeSpeaker(-4.45);makeSpeaker(4.45);
-   // Dark hand-laid stone feature wall behind the bonsai, inspired by the reference listening room.
-   const featureStone=new THREE.MeshStandardMaterial({color:0x24201b,roughness:.98,metalness:0});
-   const featureStoneAlt=new THREE.MeshStandardMaterial({color:0x302a23,roughness:.96,metalness:0});
-   const featureBacking=new THREE.Mesh(new THREE.BoxGeometry(3.95,5.65,.22),new THREE.MeshStandardMaterial({color:0x100d0a,roughness:1}));
-   featureBacking.position.set(cx,3.55,5.30);g.add(featureBacking);
-   for(let row=0;row<13;row++){
-    const y=1.05+row*.40;
-    let x=-1.84-(row%2)*.22;
-    while(x<1.9){
-     const w=.48+((row*7+Math.round((x+2)*10))%4)*.10;
-     const h=.34+((row*3+Math.round((x+2)*8))%3)*.035;
-     const block=new THREE.Mesh(new THREE.BoxGeometry(w,h,.12),((row+Math.round(x*10))%3===0)?featureStoneAlt:featureStone);
-     block.position.set(cx+x+w/2,y,5.13);g.add(block);
-     x+=w+.025;
-    }
-   }
-   const stoneWash=new THREE.PointLight(0xffc17c,1.05,7,2);
-   stoneWash.position.set(cx,5.95,6.0);g.add(stoneWash);
-   // Sculpted Japanese black-pine bonsai with an aged trunk, visible branches and layered needle pads.
-   const bonsaiPot=new THREE.Mesh(new THREE.CylinderGeometry(.52,.43,.34,24),walnutLight);bonsaiPot.position.set(cx,.28,5.95);g.add(bonsaiPot);
-   const potLip=new THREE.Mesh(new THREE.TorusGeometry(.49,.035,8,32),brass);potLip.rotation.x=Math.PI/2;potLip.position.set(cx,.43,5.95);g.add(potLip);
-   const soil=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.045,24),new THREE.MeshStandardMaterial({color:0x211b14,roughness:1}));soil.position.set(cx,.47,5.95);g.add(soil);
-   const pineBark=new THREE.MeshStandardMaterial({color:0x493322,roughness:.96});
-   const pineBarkLight=new THREE.MeshStandardMaterial({color:0x73553a,roughness:.92});
-   const pineNeedles=[0x263b2b,0x304a34,0x3b5238,0x1d3327].map(color=>new THREE.MeshStandardMaterial({color,roughness:.94}));
-   function pineBranch(points,radius,mat){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(cx+p[0],p[1],5.95+p[2])));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,18,radius,7,false),mat);g.add(mesh);}
-   pineBranch([[0,.49,0],[.03,1.0,.02],[-.16,1.55,.02],[-.10,2.15,.04],[.13,2.85,.02],[.04,3.48,0]],.105,pineBark);
-   pineBranch([[-.12,1.55,0],[-.55,1.82,.02],[-1.05,2.12,.05],[-1.42,2.34,.08]],.065,pineBarkLight);
-   pineBranch([[-.08,2.05,.02],[.48,2.26,.03],[.98,2.55,.06],[1.34,2.72,.08]],.062,pineBark);
-   pineBranch([[.02,2.65,.02],[-.38,2.98,.04],[-.72,3.28,.05],[-.95,3.45,.06]],.05,pineBarkLight);
-   pineBranch([[.08,2.95,0],[.46,3.22,-.02],[.82,3.48,-.04],[1.02,3.62,-.05]],.045,pineBark);
-   pineBranch([[0,3.22,0],[-.18,3.62,0],[-.12,3.95,.02]],.038,pineBarkLight);
-   const pads=[[-1.30,2.42,.08,.68,.30,.50],[-.68,3.34,.05,.72,.32,.52],[0,3.98,.02,.64,.30,.48],[.88,3.70,-.04,.72,.31,.52],[1.28,2.84,.08,.68,.30,.50],[.18,2.88,.12,.70,.30,.50]];
-   for(let i=0;i<pads.length;i++){
-    const [px,py,pz,sx,sy,sz]=pads[i];const pad=new THREE.Group();pad.position.set(cx+px,py,5.95+pz);g.add(pad);
-    const crown=new THREE.Mesh(new THREE.SphereGeometry(1,18,12),pineNeedles[i%pineNeedles.length]);crown.scale.set(sx,sy,sz);pad.add(crown);
-    for(let n=0;n<7;n++){const a=n*Math.PI*2/7+(i%2)*.22;const spray=new THREE.Mesh(new THREE.ConeGeometry(.105,.48,5),pineNeedles[(i+n)%pineNeedles.length]);spray.position.set(Math.cos(a)*sx*.58,-.035,Math.sin(a)*sz*.58);spray.rotation.z=-Math.cos(a)*.72;spray.rotation.x=Math.sin(a)*.62;pad.add(spray);}
-   }
-   for(let n=0;n<5;n++){const a=n*Math.PI*2/5;pineBranch([[0,.52,0],[Math.cos(a)*.22,.50,Math.sin(a)*.18],[Math.cos(a)*.40,.49,Math.sin(a)*.32]],.035,pineBarkLight);}
-   // VIP BONSAI FEATURE LIGHTING — like a private listening-suite display wall.
-   // Concealed warm grazing light plus a narrow ceiling downlight; no exposed bright LED strip.
-   if(side>0){
-    const bonsaiCanopyWash=new THREE.PointLight(0xffc58b,1.55,8.0,2);
-    bonsaiCanopyWash.position.set(cx,6.25,5.65);g.add(bonsaiCanopyWash);
-    const bonsaiTopSpot=new THREE.SpotLight(0xffdfb8,3.2,10,Math.PI/7,.72,1.35);
-    bonsaiTopSpot.position.set(cx,7.72,7.25);
-    bonsaiTopSpot.target.position.set(cx,2.45,5.95);
-    g.add(bonsaiTopSpot);g.add(bonsaiTopSpot.target);
-    const bonsaiSideGrazes=[
-     {x:cx-1.85,power:.85},
-     {x:cx+1.85,power:.85}
-    ];
-    bonsaiSideGrazes.forEach(({x,power})=>{
-     const graze=new THREE.PointLight(0xffbd78,power,5.8,2);
-     graze.position.set(x,2.35,6.35);g.add(graze);
-    });
-   }
+   // VIP IMAGE ASSETS — use the exact cropped reference images rather than procedural stand-ins.
+   const vipImageLoader=new THREE.TextureLoader();
+   const vipBonsaiTexture=vipImageLoader.load('./assets/vip-bonsai.webp');
+   vipBonsaiTexture.colorSpace=THREE.SRGBColorSpace;
+   vipBonsaiTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const vipBonsaiImage=new THREE.Mesh(
+    new THREE.PlaneGeometry(4.25,3.80),
+    new THREE.MeshBasicMaterial({map:vipBonsaiTexture,transparent:true,alphaTest:.025,depthWrite:false,toneMapped:false})
+   );
+   vipBonsaiImage.position.set(cx,2.52,5.29);
+   vipBonsaiImage.renderOrder=3;
+   g.add(vipBonsaiImage);
+   const vipSpeakerMaterial=(path)=>{const texture=vipImageLoader.load(path);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return new THREE.MeshBasicMaterial({map:texture,toneMapped:false});};
+   const vipSpeakerLeft=new THREE.Mesh(new THREE.PlaneGeometry(1.72,3.82),vipSpeakerMaterial('./assets/vip-speaker-left.webp'));
+   vipSpeakerLeft.position.set(cx-4.45,1.98,7.86);g.add(vipSpeakerLeft);
+   const vipSpeakerRight=new THREE.Mesh(new THREE.PlaneGeometry(1.72,3.82),vipSpeakerMaterial('./assets/vip-speaker-right.webp'));
+   vipSpeakerRight.position.set(cx+4.45,1.98,7.86);g.add(vipSpeakerRight);
    // Compact private bar built into the right wall, with restrained bottle display.
    const barBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.05,8.0),walnut);
    barBase.position.set(cx+7.35, .78,14.0);g.add(barBase);
