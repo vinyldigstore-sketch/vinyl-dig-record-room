@@ -3982,7 +3982,7 @@ for(let row=0;row<30;row++){
 // REAL PHOTO RUG — locally hosted alongside the 3D room to avoid cross-origin WebGL texture blocking.
 const rugTextureLoader=new THREE.TextureLoader();
 const rugTexture=rugTextureLoader.load(
- './assets/vinyl-dig-reference-rug.jpg',
+ './assets/vinyl-dig-lounge-persian-rug.svg?v=20261222a',
  ()=>console.info('Reference-photo rug loaded.'),
  undefined,
  error=>console.error('Reference-photo rug failed to load:',error)
@@ -3991,6 +3991,8 @@ rugTexture.colorSpace=THREE.SRGBColorSpace;
 rugTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
 const realRugMaterial=new THREE.MeshStandardMaterial({
  map:rugTexture,
+ bumpMap:rugTexture,
+ bumpScale:.018,
  color:0xffffff,
  roughness:1,
  metalness:0,
