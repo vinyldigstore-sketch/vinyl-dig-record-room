@@ -4278,6 +4278,12 @@ function addSofa(){
    mark.position.set(x-w/2+.10+i*((w-.20)/(count-1)),y,z);room.add(mark);
   }
  }
+ const leatherCrease=new THREE.MeshStandardMaterial({color:0x4b281f,roughness:.68});
+ const leatherHighlight=new THREE.MeshStandardMaterial({color:0x9a654a,roughness:.54});
+ function softCrease(points,mat=leatherCrease,r=.009){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const line=new THREE.Mesh(new THREE.TubeGeometry(curve,18,r,5,false),mat);room.add(line);
+ }
  // Three broad, individually upholstered seat pads — clearly separated, not spherical.
  for(let n=0;n<3;n++){
   const x=-1.62+n*1.62;
@@ -4286,11 +4292,18 @@ function addSofa(){
   const welt=new THREE.Mesh(new THREE.BoxGeometry(1.30,.018,.018),sofaSeam);
   welt.position.set(x,.81,7.775);room.add(welt);
   stitchRow(x,.824,7.766,1.22,13);
+  // Fine front-face leather folds add depth without changing cushion dimensions.
+  softCrease([[x-.48,.65,7.779],[x-.35,.635,7.779],[x-.22,.65,7.779]],leatherCrease,.007);
+  softCrease([[x+.20,.66,7.779],[x+.34,.645,7.779],[x+.48,.66,7.779]],leatherHighlight,.006);
   // Three distinct, gently reclined back cushions with tailored piping.
   const back=roundedUpholstery(leatherLight,1.54,.91,.34,x,1.14,9.12,.18,.055);
   back.rotation.x=-.08;
   const topStitch=new THREE.Mesh(new THREE.BoxGeometry(1.30,.012,.012),stitchMat);
   topStitch.position.set(x,1.48,8.925);room.add(topStitch);
+  // Subtle natural leather compression creases and soft highlight folds.
+  softCrease([[x-.48,1.28,9.295],[x-.35,1.25,9.297],[x-.20,1.27,9.297]],leatherCrease,.008);
+  softCrease([[x+.24,1.20,9.295],[x+.36,1.18,9.297],[x+.49,1.21,9.295]],leatherCrease,.008);
+  softCrease([[x-.42,1.31,9.296],[x-.31,1.30,9.297]],leatherHighlight,.006);
  }
  // Full-height rounded arms, retaining the established width and placement.
  roundedUpholstery(leather,.42,.83,1.58,-2.37,.79,8.52,.17,.055);
