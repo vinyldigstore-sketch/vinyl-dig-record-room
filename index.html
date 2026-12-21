@@ -6059,16 +6059,32 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    vipBonsaiTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
    const vipBonsaiImage=new THREE.Mesh(
     new THREE.PlaneGeometry(4.25,3.80),
-    new THREE.MeshBasicMaterial({map:vipBonsaiTexture,transparent:true,alphaTest:.025,depthWrite:false,toneMapped:false})
+    new THREE.MeshBasicMaterial({map:vipBonsaiTexture,transparent:true,alphaTest:.045,depthWrite:false,toneMapped:false,side:THREE.DoubleSide})
    );
-   vipBonsaiImage.position.set(cx,2.52,5.29);
+   vipBonsaiImage.position.set(cx,2.52,5.18);
    vipBonsaiImage.renderOrder=3;
    g.add(vipBonsaiImage);
-   const vipSpeakerMaterial=(path)=>{const texture=vipImageLoader.load(path);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return new THREE.MeshBasicMaterial({map:texture,toneMapped:false});};
-   const vipSpeakerLeft=new THREE.Mesh(new THREE.PlaneGeometry(1.72,3.82),vipSpeakerMaterial('./assets/vip-speaker-left.webp'));
+   // Ground the bonsai visually with a low walnut display plinth and a dark ceramic planter.
+   const bonsaiPlinth=new THREE.Mesh(new THREE.BoxGeometry(2.05,.22,.92),walnut);
+   bonsaiPlinth.position.set(cx,.17,5.28);g.add(bonsaiPlinth);
+   const bonsaiPlinthTop=new THREE.Mesh(new THREE.BoxGeometry(2.12,.065,.98),walnutLight);
+   bonsaiPlinthTop.position.set(cx,.312,5.28);g.add(bonsaiPlinthTop);
+   const bonsaiPlanter=new THREE.Mesh(new THREE.CylinderGeometry(.63,.52,.34,32),new THREE.MeshStandardMaterial({color:0x171310,roughness:.34,metalness:.12}));
+   bonsaiPlanter.position.set(cx,.50,5.20);g.add(bonsaiPlanter);
+   const bonsaiSoil=new THREE.Mesh(new THREE.CylinderGeometry(.54,.54,.025,32),new THREE.MeshStandardMaterial({color:0x241b12,roughness:1}));
+   bonsaiSoil.position.set(cx,.676,5.20);g.add(bonsaiSoil);
+   const vipSpeakerTexture=vipImageLoader.load('./assets/vip-speaker-left.webp');
+   vipSpeakerTexture.colorSpace=THREE.SRGBColorSpace;
+   vipSpeakerTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+   const vipSpeakerMaterial=new THREE.MeshBasicMaterial({map:vipSpeakerTexture,toneMapped:false,side:THREE.DoubleSide});
+   const vipSpeakerGeometry=new THREE.PlaneGeometry(1.72,3.82);
+   const vipSpeakerLeft=new THREE.Mesh(vipSpeakerGeometry,vipSpeakerMaterial);
    vipSpeakerLeft.position.set(cx-4.45,1.98,7.86);g.add(vipSpeakerLeft);
-   const vipSpeakerRight=new THREE.Mesh(new THREE.PlaneGeometry(1.72,3.82),vipSpeakerMaterial('./assets/vip-speaker-right.webp'));
-   vipSpeakerRight.position.set(cx+4.45,1.98,7.86);g.add(vipSpeakerRight);
+   // Reuse the same verified speaker asset and mirror it for a true matching pair.
+   const vipSpeakerRight=new THREE.Mesh(vipSpeakerGeometry,vipSpeakerMaterial);
+   vipSpeakerRight.position.set(cx+4.45,1.98,7.86);
+   vipSpeakerRight.scale.x=-1;
+   g.add(vipSpeakerRight);
    // Compact private bar built into the right wall, with restrained bottle display.
    const barBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.05,8.0),walnut);
    barBase.position.set(cx+7.35, .78,14.0);g.add(barBase);
