@@ -4328,16 +4328,48 @@ addSofa();
 
 function addLoungeChair(x,z,angle){
  const g=new THREE.Group();
+ const thread=new THREE.MeshStandardMaterial({color:0xc19a72,roughness:.62});
+ const seam=new THREE.MeshStandardMaterial({color:0x3b211b,roughness:.64});
+ function padded(mat,w,h,d,px,py,pz,r=.10,b=.035){
+  const rr=Math.min(r,w/2-.002,h/2-.002);
+  const s=new THREE.Shape();
+  s.moveTo(-w/2+rr,-h/2);s.lineTo(w/2-rr,-h/2);
+  s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+rr);
+  s.lineTo(w/2,h/2-rr);s.quadraticCurveTo(w/2,h/2,w/2-rr,h/2);
+  s.lineTo(-w/2+rr,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-rr);
+  s.lineTo(-w/2,-h/2+rr);s.quadraticCurveTo(-w/2,-h/2,-w/2+rr,-h/2);
+  const geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:b,bevelThickness:b,curveSegments:8});
+  geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,mat);m.position.set(px,py,pz-d/2);g.add(m);return m;
+ }
+ function seamLine(points,mat=thread,r=.009){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  const m=new THREE.Mesh(new THREE.TubeGeometry(curve,20,r,5,false),mat);g.add(m);
+ }
+ // Tailored walnut plinth and softly crowned seat cushion.
  const base=new THREE.Mesh(new THREE.BoxGeometry(1.62,.27,1.48),leatherDark);
  base.position.set(0,.36,0);g.add(base);
- const seat=new THREE.Mesh(new THREE.BoxGeometry(1.48,.23,1.20),cushionMat);
- seat.position.set(0,.57,-.06);g.add(seat);
- const back=new THREE.Mesh(new THREE.BoxGeometry(1.5,.95,.32),leatherLight);
- back.position.set(0,1.04,.55);back.rotation.x=-.1;g.add(back);
- for(const sx of [-.72,.72]){
-  const arm=new THREE.Mesh(new THREE.BoxGeometry(.22,.62,1.35),leather);
-  arm.position.set(sx,.72,0);g.add(arm);
+ padded(cushionMat,1.48,.25,1.20,0,.57,-.06,.13,.045);
+ // Seat welt, stitching and subtle leather creases.
+ seamLine([[-.60,.68,-.665],[-.30,.685,-.675],[0,.69,-.68],[.30,.685,-.675],[.60,.68,-.665]],seam,.011);
+ for(let i=0;i<13;i++){
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(.010,6,5),thread);
+  dot.position.set(-.56+i*.093,.695,-.675);g.add(dot);
  }
+ seamLine([[-.43,.51,-.674],[-.30,.50,-.674],[-.18,.515,-.674]],seam,.007);
+ seamLine([[.18,.515,-.674],[.30,.50,-.674],[.43,.51,-.674]],thread,.006);
+ // Distinct, gently reclined back cushion with fine piping and natural folds.
+ const back=padded(leatherLight,1.50,.95,.32,0,1.04,.55,.16,.05);
+ back.rotation.x=-.10;
+ seamLine([[-.62,1.43,.382],[-.32,1.47,.38],[0,1.48,.38],[.32,1.47,.38],[.62,1.43,.382]],thread,.009);
+ seamLine([[-.48,1.18,.382],[-.36,1.16,.382],[-.23,1.18,.382]],seam,.007);
+ seamLine([[.22,1.20,.382],[.36,1.17,.382],[.49,1.19,.382]],seam,.007);
+ // Rounded padded arms, keeping the original footprint and height.
+ for(const sx of [-.72,.72]){
+  padded(leather,.24,.66,1.35,sx,.72,0,.10,.04);
+  seamLine([[sx-.07,1.045,-.52],[sx,1.06,-.20],[sx,1.06,.20],[sx+.07,1.045,.52]],thread,.008);
+ }
+ // Four discreet walnut feet.
  for(const sx of [-.62,.62])for(const sz of [-.55,.52]){
   const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.32,.12),tableWood);
   leg.position.set(sx,.04,sz);g.add(leg);
