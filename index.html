@@ -2185,11 +2185,11 @@ for(const side of [-1,1]){
   ctx.fillStyle='#c5a574';ctx.font='34px Georgia';ctx.fillText(subtitle,500,196);
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
   const frame=new THREE.Mesh(new THREE.BoxGeometry(2.95,.78,.10),wingGold);
-  // Mount the plaque on the front face of the entrance porch, forward of the stone lintel so it cannot be occluded.
-  frame.position.set(x,5.72,65.18);palace.add(frame);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(2.84,.68),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,depthWrite:false}));
-  face.rotation.y=Math.PI;face.scale.x=-1;face.position.set(x,5.72,65.105);palace.add(face);
-  const wash=new THREE.PointLight(0xffc987,.7,3.8,2);wash.position.set(x,6.16,64.78);palace.add(wash);
+  // Pull the plaque clearly toward the forecourt camera and render it above facade geometry.
+  frame.position.set(x,5.72,63.85);palace.add(frame);frame.renderOrder=100;frame.material.depthTest=false;
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(2.84,.68),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));
+  face.rotation.y=Math.PI;face.scale.x=-1;face.position.set(x,5.72,63.78);palace.add(face);face.renderOrder=101;
+  const wash=new THREE.PointLight(0xffc987,.7,3.8,2);wash.position.set(x,6.16,63.45);palace.add(wash);
  }
  // Center each compact plaque directly over the matching double-door arch.
  addPalaceRoomPlaque(-36.5,'GALLERY','VINYL ARCHIVE');
