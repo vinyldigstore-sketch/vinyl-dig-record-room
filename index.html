@@ -6315,6 +6315,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   if(side===-1){
    loungeMusicLabel.textContent=loungeMusicPlaying?'GALLERY MUSIC':'LOUNGE MUSIC';
    loungeMusicButton.setAttribute('aria-label',loungeMusicPlaying?'ギャラリーミュージック再生中':'VINYL DIGのラウンジBGMを再生');
+  }else if(side===1){
+   loungeMusicLabel.textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');
   }
   sideRoomGroups.forEach(item=>item.group.visible=false);
   sidePalaceDoors[side<0?0:1].open=false;
