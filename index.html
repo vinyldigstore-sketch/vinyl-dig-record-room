@@ -6109,40 +6109,160 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    vipSpeakerRight.position.set(cx+4.45,1.98,7.86);
    vipSpeakerRight.scale.x=-1;
    g.add(vipSpeakerRight);
-   // Compact private bar built into the right wall, with restrained bottle display.
-   const barBase=new THREE.Mesh(new THREE.BoxGeometry(1.65,1.05,8.0),walnut);
-   barBase.position.set(cx+7.35, .78,14.0);g.add(barBase);
-   const barCounter=new THREE.Mesh(new THREE.BoxGeometry(1.9,.14,8.2),brass);
-   barCounter.position.set(cx+7.25,1.36,14.0);g.add(barCounter);
-   const barBack=new THREE.Mesh(new THREE.BoxGeometry(.22,3.25,8.0),walnutLight);
-   barBack.position.set(cx+8.35,2.95,14.0);g.add(barBack);
-   for(let shelf=0;shelf<2;shelf++){
-    const shelfBoard=new THREE.Mesh(new THREE.BoxGeometry(1.25,.10,7.4),walnutLight);
-    shelfBoard.position.set(cx+7.62,2.55+shelf*1.45,14.0);g.add(shelfBoard);
-    const shelfGlow=new THREE.PointLight(0xffc17d,.48,5.2,2);
-    shelfGlow.position.set(cx+7.42,2.43+shelf*1.45,14.0);g.add(shelfGlow);
-    for(let i=0;i<7;i++){
-     const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.12,.15,.62+(i%3)*.10,10),glass);
-     bottle.position.set(cx+7.48,2.92+shelf*1.45,10.9+i*1.03);g.add(bottle);
-     const neck=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.18,8),brass);
-     neck.position.set(cx+7.48,3.30+shelf*1.45+(i%3)*.10,10.9+i*1.03);g.add(neck);
-    }
+   // VIP PRIVATE BAR — layered walnut cabinetry, illuminated bottle niches and realistic glassware.
+   const barGroup=new THREE.Group();
+   barGroup.position.set(cx+7.05,0,14.0);g.add(barGroup);
+   const barCabinetMat=new THREE.MeshPhysicalMaterial({color:0x24140d,roughness:.42,metalness:.025,clearcoat:.42,clearcoatRoughness:.35});
+   const barWalnutTop=new THREE.MeshPhysicalMaterial({color:0x55351f,roughness:.34,metalness:.08,clearcoat:.58,clearcoatRoughness:.26});
+   const brassDetail=new THREE.MeshStandardMaterial({color:0xb18a50,roughness:.29,metalness:.82});
+   const bottleGreen=new THREE.MeshPhysicalMaterial({color:0x174b35,roughness:.12,metalness:.04,transparent:true,opacity:.96,transmission:.24,thickness:.18,clearcoat:1});
+   const bottleAmber=new THREE.MeshPhysicalMaterial({color:0x8b4a18,roughness:.14,metalness:.03,transparent:true,opacity:.96,transmission:.18,thickness:.16,clearcoat:1});
+   const bottleClear=new THREE.MeshPhysicalMaterial({color:0xd8dfd4,roughness:.08,metalness:0,transparent:true,opacity:.42,transmission:.88,thickness:.22,clearcoat:1});
+   const labelMat=new THREE.MeshStandardMaterial({color:0xd6c39b,roughness:.82});
+   const barBody=new THREE.Mesh(new THREE.BoxGeometry(1.72,1.18,8.0),barCabinetMat);
+   barBody.position.set(.18,.72,0);barGroup.add(barBody);
+   const barTop=new THREE.Mesh(new THREE.BoxGeometry(2.02,.16,8.26),barWalnutTop);
+   barTop.position.set(-.03,1.39,0);barGroup.add(barTop);
+   for(const z of [-3.9,3.9]){
+    const endPanel=new THREE.Mesh(new THREE.BoxGeometry(1.78,1.18,.10),barWalnutTop);
+    endPanel.position.set(.18,.72,z);barGroup.add(endPanel);
    }
-   // Turntable on a low console near the right-front corner, visible on entry.
-   const console=new THREE.Mesh(new THREE.BoxGeometry(2.8,.72,1.65),walnut);
-   console.position.set(cx+5.65,.55,26.0);g.add(console);
-   const consoleTop=new THREE.Mesh(new THREE.BoxGeometry(2.92,.10,1.75),walnutLight);
-   consoleTop.position.set(cx+5.65,.96,26.0);g.add(consoleTop);
-   const platter=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.07,32),blackMetal);
-   platter.position.set(cx+5.55,1.06,25.95);g.add(platter);
-   const record=new THREE.Mesh(new THREE.CylinderGeometry(.50,.50,.018,32),new THREE.MeshStandardMaterial({color:0x171717,roughness:.48}));
-   record.position.set(cx+5.55,1.105,25.95);g.add(record);
-   const label=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.022,20),warmGlow);
-   label.position.set(cx+5.55,1.125,25.95);g.add(label);
-   const plinth=new THREE.Mesh(new THREE.BoxGeometry(1.45,.10,1.10),blackMetal);
-   plinth.position.set(cx+5.55,1.18,25.95);g.add(plinth);
-   const tonearm=new THREE.Mesh(new THREE.BoxGeometry(.72,.045,.055),brass);
-   tonearm.position.set(cx+6.08,1.22,25.55);tonearm.rotation.y=-.28;g.add(tonearm);
+   // Fine brass edge, recessed kick plate and cabinet door reveals.
+   const counterEdge=new THREE.Mesh(new THREE.BoxGeometry(2.03,.025,8.28),brassDetail);
+   counterEdge.position.set(-.03,1.475,0);barGroup.add(counterEdge);
+   const kick=new THREE.Mesh(new THREE.BoxGeometry(1.48,.13,7.78),blackMetal);
+   kick.position.set(.28,.12,0);barGroup.add(kick);
+   for(let n=0;n<8;n++){
+    const seam=new THREE.Mesh(new THREE.BoxGeometry(.012,.82,.012),brassDetail);
+    seam.position.set(-.70,.72,-3.45+n*.985);barGroup.add(seam);
+    const pull=new THREE.Mesh(new THREE.BoxGeometry(.045,.16,.035),brassDetail);
+    pull.position.set(-.70,.78,-3.45+n*.985+.39);barGroup.add(pull);
+   }
+   // Backlit display wall and two floating shelves.
+   const barBack=new THREE.Mesh(new THREE.BoxGeometry(.18,3.55,8.0),barCabinetMat);
+   barBack.position.set(1.02,2.95,0);barGroup.add(barBack);
+   const nicheInset=new THREE.Mesh(new THREE.BoxGeometry(.035,3.10,7.52),new THREE.MeshStandardMaterial({color:0x100a07,roughness:.9}));
+   nicheInset.position.set(.915,2.95,0);barGroup.add(nicheInset);
+   for(let shelf=0;shelf<2;shelf++){
+    const y=2.32+shelf*1.48;
+    const board=new THREE.Mesh(new THREE.BoxGeometry(1.28,.105,7.48),barWalnutTop);
+    board.position.set(.36,y,0);barGroup.add(board);
+    const brassLip=new THREE.Mesh(new THREE.BoxGeometry(.035,.045,7.42),brassDetail);
+    brassLip.position.set(-.29,y-.045,0);barGroup.add(brassLip);
+    const led=new THREE.Mesh(new THREE.BoxGeometry(.045,.025,7.20),new THREE.MeshBasicMaterial({color:0xffc887,toneMapped:false}));
+    led.position.set(.28,y-.075,0);barGroup.add(led);
+    const shelfLight=new THREE.PointLight(0xffbd78,.52,4.8,2);
+    shelfLight.position.set(-.02,y-.18,0);barGroup.add(shelfLight);
+   }
+   // Individual bottles: rounded shoulders, necks, lips, foil and small front labels.
+   function addVipBottle(z,y,kind,scale=1){
+    const material=kind===0?bottleGreen:(kind===1?bottleAmber:bottleClear);
+    const bottle=new THREE.Group();bottle.position.set(.03,y,z);bottle.scale.setScalar(scale);barGroup.add(bottle);
+    const body=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.48,20,1),material);
+    body.position.y=.29;bottle.add(body);
+    const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.105,20,12),material);
+    shoulder.scale.set(1,.58,1);shoulder.position.y=.535;bottle.add(shoulder);
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(.043,.055,.19,16),material);
+    neck.position.y=.68;bottle.add(neck);
+    const lip=new THREE.Mesh(new THREE.CylinderGeometry(.048,.048,.035,16),brassDetail);
+    lip.position.y=.79;bottle.add(lip);
+    const foil=new THREE.Mesh(new THREE.CylinderGeometry(.045,.046,.105,16),kind===1?brassDetail:new THREE.MeshStandardMaterial({color:0x9a7a42,roughness:.36,metalness:.62}));
+    foil.position.y=.72;bottle.add(foil);
+    const label=new THREE.Mesh(new THREE.PlaneGeometry(.14,.17),labelMat);
+    label.position.set(0,.31,.121);bottle.add(label);
+    const labelLine=new THREE.Mesh(new THREE.PlaneGeometry(.085,.012),brassDetail);
+    labelLine.position.set(0,.32,.123);bottle.add(labelLine);
+   }
+   for(let shelf=0;shelf<2;shelf++){
+    for(let n=0;n<7;n++)addVipBottle(-3.05+n*1.01, shelf===0?2.39:3.87, (n+shelf)%3, .88+(n%3)*.07);
+   }
+   // A restrained pair of cut-crystal tumblers and a decanter on the counter.
+   const crystal=new THREE.MeshPhysicalMaterial({color:0xdfe7e0,transparent:true,opacity:.34,roughness:.08,metalness:0,transmission:.92,thickness:.25,clearcoat:1});
+   for(let n=0;n<2;n++){
+    const glassCup=new THREE.Mesh(new THREE.CylinderGeometry(.105,.085,.24,24,1,true),crystal);
+    glassCup.position.set(-.36,1.60,-2.75+n*.46);barGroup.add(glassCup);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.025,24),crystal);
+    base.position.set(-.36,1.48,-2.75+n*.46);barGroup.add(base);
+   }
+   const decanter=new THREE.Mesh(new THREE.SphereGeometry(.19,24,16),bottleClear);
+   decanter.scale.set(.85,1.1,.85);decanter.position.set(-.28,1.68,2.85);barGroup.add(decanter);
+   const decanterNeck=new THREE.Mesh(new THREE.CylinderGeometry(.055,.08,.22,18),bottleClear);
+   decanterNeck.position.set(-.28,1.88,2.85);barGroup.add(decanterNeck);
+   const decanterStopper=new THREE.Mesh(new THREE.SphereGeometry(.075,16,12),brassDetail);
+   decanterStopper.position.set(-.28,2.02,2.85);barGroup.add(decanterStopper);
+   // Premium turntable console: substantial walnut cabinet, floating brass reveal and real feet.
+   const consoleGroup=new THREE.Group();consoleGroup.position.set(cx+5.65,0,26.0);g.add(consoleGroup);
+   const consoleBody=new THREE.Mesh(new THREE.BoxGeometry(3.35,.92,2.12),barCabinetMat);
+   consoleBody.position.y=.73;consoleGroup.add(consoleBody);
+   const consoleTop=new THREE.Mesh(new THREE.BoxGeometry(3.48,.13,2.24),barWalnutTop);
+   consoleTop.position.y=1.245;consoleGroup.add(consoleTop);
+   const consoleInlay=new THREE.Mesh(new THREE.BoxGeometry(3.35,.018,2.12),brassDetail);
+   consoleInlay.position.y=1.315;consoleGroup.add(consoleInlay);
+   const consoleSurface=new THREE.Mesh(new THREE.BoxGeometry(3.30,.025,2.07),barWalnutTop);
+   consoleSurface.position.y=1.337;consoleGroup.add(consoleSurface);
+   for(const x of [-1.38,1.38])for(const z of [-.82,.82]){
+    const leg=new THREE.Mesh(new THREE.BoxGeometry(.12,.48,.12),blackMetal);
+    leg.position.set(x,.25,z);consoleGroup.add(leg);
+    const footCap=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.035,16),brassDetail);
+    footCap.position.set(x,.035,z);consoleGroup.add(footCap);
+   }
+   // Turntable chassis with isolation feet, satin-black top plate and brushed-metal controls.
+   const deck=new THREE.Group();deck.position.set(-.12,1.36,-.02);consoleGroup.add(deck);
+   const deckBase=new THREE.Mesh(new THREE.BoxGeometry(1.78,.16,1.58),blackMetal);
+   deckBase.position.y=.11;deck.add(deckBase);
+   const deckTop=new THREE.Mesh(new THREE.BoxGeometry(1.72,.035,1.52),new THREE.MeshPhysicalMaterial({color:0x17191a,roughness:.24,metalness:.48,clearcoat:.75}));
+   deckTop.position.y=.21;deck.add(deckTop);
+   for(const x of [-.73,.73])for(const z of [-.61,.61]){
+    const isolator=new THREE.Mesh(new THREE.CylinderGeometry(.075,.085,.10,20),new THREE.MeshStandardMaterial({color:0x171717,roughness:.62}));
+    isolator.position.set(x,.025,z);deck.add(isolator);
+    const footRing=new THREE.Mesh(new THREE.TorusGeometry(.067,.009,6,20),brassDetail);
+    footRing.rotation.x=Math.PI/2;footRing.position.set(x,.065,z);deck.add(footRing);
+   }
+   // Layered platter, rubber mat and playable-looking vinyl with fine groove rings.
+   const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.10,20),brassDetail);
+   spindle.position.y=.255;deck.add(spindle);
+   const platter=new THREE.Mesh(new THREE.CylinderGeometry(.625,.625,.075,64),new THREE.MeshStandardMaterial({color:0x55595a,roughness:.28,metalness:.78}));
+   platter.position.y=.275;deck.add(platter);
+   const platterRim=new THREE.Mesh(new THREE.TorusGeometry(.612,.012,8,64),new THREE.MeshStandardMaterial({color:0xb4b7b4,roughness:.22,metalness:.85}));
+   platterRim.rotation.x=Math.PI/2;platterRim.position.y=.316;deck.add(platterRim);
+   const mat=new THREE.Mesh(new THREE.CylinderGeometry(.575,.575,.012,64),new THREE.MeshStandardMaterial({color:0x242424,roughness:.94}));
+   mat.position.y=.319;deck.add(mat);
+   const record=new THREE.Mesh(new THREE.CylinderGeometry(.535,.535,.014,64),new THREE.MeshPhysicalMaterial({color:0x090a0b,roughness:.28,metalness:.18,clearcoat:.55,clearcoatRoughness:.22}));
+   record.position.y=.333;deck.add(record);
+   const grooves=new THREE.Mesh(new THREE.TorusGeometry(.43,.003,4,96),new THREE.MeshStandardMaterial({color:0x55585a,roughness:.36,metalness:.35}));
+   grooves.rotation.x=Math.PI/2;grooves.position.y=.342;deck.add(grooves);
+   for(const radius of [.36,.39,.46,.49]){const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,.0018,4,96),new THREE.MeshStandardMaterial({color:0x3b3d3e,roughness:.42,metalness:.28}));ring.rotation.x=Math.PI/2;ring.position.y=.342;deck.add(ring);}
+   const centerLabel=new THREE.Mesh(new THREE.CircleGeometry(.115,32),new THREE.MeshStandardMaterial({color:0x9b7440,roughness:.7}));
+   centerLabel.rotation.x=-Math.PI/2;centerLabel.position.y=.344;deck.add(centerLabel);
+   const spindleTip=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.025,16),brassDetail);
+   spindleTip.position.y=.365;deck.add(spindleTip);
+   // S-shaped tonearm, counterweight, pivot housing and stylus.
+   const pivot=new THREE.Mesh(new THREE.CylinderGeometry(.16,.18,.12,32),brassDetail);
+   pivot.position.set(.70,.29,-.47);deck.add(pivot);
+   const pivotCap=new THREE.Mesh(new THREE.CylinderGeometry(.10,.10,.045,24),blackMetal);
+   pivotCap.position.set(.70,.37,-.47);deck.add(pivotCap);
+   const tonearmPath=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(.70,.40,-.47),new THREE.Vector3(.82,.43,-.32),new THREE.Vector3(.78,.43,-.05),new THREE.Vector3(.60,.425,.18),new THREE.Vector3(.38,.405,.27)
+   ]);
+   const tonearm=new THREE.Mesh(new THREE.TubeGeometry(tonearmPath,32,.018,8,false),brassDetail);deck.add(tonearm);
+   const counterweight=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.16,20),blackMetal);
+   counterweight.rotation.z=Math.PI/2;counterweight.position.set(.81,.40,-.48);deck.add(counterweight);
+   const headshell=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,.065),blackMetal);
+   headshell.position.set(.34,.40,.29);headshell.rotation.y=-.22;deck.add(headshell);
+   const stylus=new THREE.Mesh(new THREE.ConeGeometry(.018,.055,10),brassDetail);
+   stylus.position.set(.30,.365,.31);deck.add(stylus);
+   // Start/stop control, speed selector, pitch slider and machined metal buttons.
+   for(const [x,z] of [[-.72,-.55],[-.72,.55]]){
+    const button=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.035,20),brassDetail);
+    button.position.set(x,.255,z);deck.add(button);
+   }
+   const speedWindow=new THREE.Mesh(new THREE.BoxGeometry(.16,.018,.07),new THREE.MeshBasicMaterial({color:0xffbd73,toneMapped:false}));
+   speedWindow.position.set(-.72,.255,.12);deck.add(speedWindow);
+   const pitchSlot=new THREE.Mesh(new THREE.BoxGeometry(.28,.018,.035),blackMetal);
+   pitchSlot.position.set(-.47,.255,.55);deck.add(pitchSlot);
+   const pitchKnob=new THREE.Mesh(new THREE.BoxGeometry(.045,.045,.065),brassDetail);
+   pitchKnob.position.set(-.48,.285,.55);deck.add(pitchKnob);
+   // Keep all custom-detail additions static and low-poly friendly for mobile.
    // Warm champagne-brass wall sconces and a soft layered fill keep the VIP room legible without glare.
    const loungeFill=new THREE.PointLight(0xffc58b,1.7,25,2);
    loungeFill.position.set(cx,5.9,18.5);g.add(loungeFill);
