@@ -1877,6 +1877,9 @@ room.add(outdoorGroup);
   b(w-.18,.055,.10,x,y+h*.23,z-.25,gold);
  }
  function column(x,base,height,z,r=.22){
+  // Add a stepped stone shoe that sinks slightly below the floor datum and visually anchors the shaft.
+  c(r*2.35,r*2.55,.34,x,base-.02,z,stL,32);
+  c(r*2.05,r*2.18,.10,x,base+.17,z,gold,32);
   c(r*1.55,r*1.72,.28,x,base+.14,z,gold);
   c(r*1.18,r*1.18,.18,x,base+.36,z,stL,24);
   c(r,r*1.1,height-.82,x,base+height/2,z,stL,40);
