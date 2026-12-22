@@ -4981,7 +4981,8 @@ const musicSets={
 function renderMusicMenu(room){
  activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='rooftop'?'DEEP HOUSE · NU DISCO · DISCO HOUSE · AFRO HOUSE · BALEARIC · FUNKY HOUSE':room==='vip'?'NEO SOUL · RARE GROOVE · JAZZ FUSION · 90s R&B':'OPERA · CLASSICAL';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
  if(room==='gallery'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='GALLERY MUSIC';loungeMusicButton.setAttribute('aria-label','ギャラリーミュージック選曲メニューを開く');}
- else if(room==='vip'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='VIP ROOM MUSIC';loungeMusicButton.setAttribute('aria-label','VIPルーム専用ミュージック選曲メニューを開く');}\n else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
+ else if(room==='vip'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='VIP ROOM MUSIC';loungeMusicButton.setAttribute('aria-label','VIPルーム専用ミュージック選曲メニューを開く');}
+ else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
  set.genres.forEach((genre,index)=>{
   const button=document.createElement('button');button.type='button';button.className='lounge-genre';button.dataset.video=genre[2];button.dataset.title=genre[0];
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
@@ -5078,9 +5079,9 @@ if(window.YT&&window.YT.Player){
 }
 function startLoungeMusic(videoId,title){
  loungeMusicFrame.classList.add('open');
- const galleryMode=activeMusicRoom==='gallery';
- loungeMusicLabel.textContent=galleryMode?'GALLERY MUSIC':'LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label',galleryMode?'ギャラリーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
+ const galleryMode=activeMusicRoom==='gallery';const vipMode=activeMusicRoom==='vip';
+ loungeMusicLabel.textContent=galleryMode?'GALLERY MUSIC':vipMode?'VIP ROOM MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',galleryMode?'ギャラリーミュージック選曲メニューを開く':vipMode?'VIPルーム専用ミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent=title;
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';
@@ -5096,8 +5097,8 @@ function stopLoungeMusic(){
  if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
  setLoungePlaybackActive(false);
  loungeMusicFrame.classList.remove('open');
- loungeMusicLabel.textContent=activeSideRoom===-1?'GALLERY MUSIC':'LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label',activeSideRoom===-1?'ギャラリーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
+ loungeMusicLabel.textContent=activeSideRoom===-1?'GALLERY MUSIC':activeSideRoom===1?'VIP ROOM MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',activeSideRoom===-1?'ギャラリーミュージック選曲メニューを開く':activeSideRoom===1?'VIPルーム専用ミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent='';
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.remove('active'));
  loungePlayerVisibility.textContent='PLAYER HIDE';
