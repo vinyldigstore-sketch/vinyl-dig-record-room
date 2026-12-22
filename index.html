@@ -2053,14 +2053,15 @@ for(const side of [-1,1]){
 // Twin domed towers with drums, green copper roofs and finials.
  for(const side of [-1,1]){
   const x=side*7.1;
-  // Seat both companion dome towers directly onto the sloped mansard roof; the prior 0.24m gap made them appear suspended.
-  c(2.25,2.42,1.65,x,14.71,68,stL,36);
-  c(2.34,2.34,.20,x,15.57,68,gold);
-  dome(2.28,3.35,x,15.65,68,roof);
-  c(.70,.84,.7,x,18.93,68,gold);
-  dome(.68,.94,x,19.23,68,roofL);
-  c(.12,.16,1.0,x,20.25,68,goldL,16);ball(.19,x,20.85,68,goldL,1.5);
-  for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,16.0,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
+  // Lower the entire side-tower assembly to the actual wing-roof datum (top y=12.56).
+  // The former drum bottom was y=13.885, leaving a visible ~1.33m air gap above the roof.
+  c(2.25,2.42,1.65,x,13.38,68,stL,36);
+  c(2.34,2.34,.20,x,14.24,68,gold);
+  dome(2.28,3.35,x,14.32,68,roof);
+  c(.70,.84,.7,x,17.60,68,gold);
+  dome(.68,.94,x,17.90,68,roofL);
+  c(.12,.16,1.0,x,18.92,68,goldL,16);ball(.19,x,19.52,68,goldL,1.5);
+  for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,14.67,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
   const tx=side*11.35;c(.80,.95,1.08,tx,13.40,68,stL);dome(.88,1.18,tx,13.95,68,roofL);c(.10,.14,.80,tx,15.0,68,goldL,16);
  }
  // Central green dome, lantern and crown.
