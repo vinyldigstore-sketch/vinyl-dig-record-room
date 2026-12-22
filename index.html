@@ -2064,13 +2064,13 @@ for(const side of [-1,1]){
   for(let j=0;j<10;j++){const rib=new THREE.Mesh(new THREE.TorusGeometry(2.08,.035,6,28,Math.PI),gold);rib.position.set(x,14.67,68);rib.rotation.y=j*Math.PI/10;palace.add(rib);}
   const tx=side*11.35;c(.80,.95,1.08,tx,13.40,68,stL);dome(.88,1.18,tx,13.95,68,roofL);c(.10,.14,.80,tx,15.0,68,goldL,16);
  }
- // Central green dome, lantern and crown.
- c(3.68,3.94,1.62,0,15.02,68,stL,40);
- c(3.82,3.82,.20,0,15.91,68,gold);
- dome(3.82,3.58,0,16.00,68,roof);
- c(1.0,1.18,.84,0,19.38,68,gold);
- dome(1.02,1.18,0,19.77,68,roofL);
- c(.15,.20,1.05,0,20.88,68,goldL,16);ball(.23,0,21.50,68,goldL,1.5);
+ // Central green dome, lantern and crown — slightly refined proportions keep a clear hierarchy over the two side domes.
+ c(3.48,3.72,1.54,0,15.00,68,stL,40);
+ c(3.58,3.58,.20,0,15.82,68,gold);
+ dome(3.58,3.38,0,15.91,68,roof);
+ c(.92,1.08,.78,0,19.05,68,gold);
+ dome(.94,1.08,0,19.42,68,roofL);
+ c(.14,.18,.94,0,20.43,68,goldL,16);ball(.21,0,21.02,68,goldL,1.5);
  // Central clock face on the upper facade, facing the arrival court.
  const clockR=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,.16,48),goldL);clockR.rotation.x=Math.PI/2;clockR.position.set(0,12.0,66.78);palace.add(clockR);
  const clockF=new THREE.Mesh(new THREE.CylinderGeometry(.83,.83,.17,48),new THREE.MeshStandardMaterial({color:0xe9dcc1,roughness:.48}));clockF.rotation.x=Math.PI/2;clockF.position.set(0,12.0,66.64);palace.add(clockF);
