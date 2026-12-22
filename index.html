@@ -2185,14 +2185,14 @@ for(const side of [-1,1]){
   ctx.fillStyle='#c5a574';ctx.font='34px Georgia';ctx.fillText(subtitle,500,196);
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
   const frame=new THREE.Mesh(new THREE.BoxGeometry(3.68,1.02,.10),wingGold);
-  frame.position.set(x,9.12,66.68);palace.add(frame);
+  frame.position.set(x,7.05,66.68);palace.add(frame);
   const face=new THREE.Mesh(new THREE.PlaneGeometry(3.55,.92),new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide}));
-  face.rotation.y=Math.PI;face.scale.x=-1;face.position.set(x,9.12,66.615);palace.add(face);
-  const wash=new THREE.PointLight(0xffc987,.7,4.5,2);wash.position.set(x,9.58,65.95);palace.add(wash);
+  face.rotation.y=Math.PI;face.scale.x=-1;face.position.set(x,7.05,66.615);palace.add(face);
+  const wash=new THREE.PointLight(0xffc987,.7,4.5,2);wash.position.set(x,7.52,65.95);palace.add(wash);
  }
- // Center each sign directly above its corresponding side entrance, not on the outer facade wings.
- addPalaceRoomPlaque(-36.5,'GALLERY','VINYL ARCHIVE');
- addPalaceRoomPlaque(36.5,'VIP ROOM','PRIVATE LISTENING');
+ // Put each plaque at the highlighted doorway-header height, one above the left and right entrance.
+ addPalaceRoomPlaque(-9.0,'GALLERY','VINYL ARCHIVE');
+ addPalaceRoomPlaque(9.0,'VIP ROOM','PRIVATE LISTENING');
 }
 const extMaterial=(color,roughness=.55,metalness=.05,extra={})=>new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});
 const extAsphalt=extMaterial(0x202633,.25,.22);
