@@ -6361,7 +6361,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
   updateCameraLook();
  }
- function leaveSideRoom(){
+ function leaveSideRoom(viaGalleryPortal=false){
   const side=activeSideRoom;
   // RETURN OUTSIDE changes the view only. Keep gallery audio playing until HOME is pressed.
   activeSideRoom=0;
@@ -6379,7 +6379,12 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   setOutdoorVisible(true);
   // The side-room exit returns to the OUTSIDE palace view, not the 1F lounge.
   applyCSS3DRoomVisibility('outside');
-  camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
+  if(side===-1&&viaGalleryPortal){
+   // Paired portal: emerge just outside the matching west-pavilion exterior doors.
+   camera.position.set(-36.5,2.8,68.8);yaw=0;pitch=-.035;
+  }else{
+   camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
+  }
   outsideModeBtn.textContent='⌖ PALACE VIEW';
   outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
   updateCameraLook();
@@ -6901,7 +6906,7 @@ function updateMovement(){
   const zMin=sideBounds?(activeSideRoom===-1?1.4:6):(onRoof?-22.5:-1.15);
   const zMax=sideBounds?(activeSideRoom===-1?36:33):(onRoof?34.0:282.0);
   camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed));
-  if(activeSideRoom===-1&&galleryExitDoors[0]?.open&&camera.position.z>34.9){leaveSideRoom();}
+  if(activeSideRoom===-1&&galleryExitDoors[0]?.open&&camera.position.z>34.9){leaveSideRoom(true);}
  }
 }
 function updateCameraLook(){
