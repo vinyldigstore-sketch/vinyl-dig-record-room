@@ -6460,13 +6460,11 @@ function setOutdoorVisible(show){
  const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
  if(loungeMusicTab)loungeMusicTab.hidden=outdoorVisible||rooftop.visible;
- // The OUTSIDE view must not show any first-floor lounge objects through the palace doors.
- // WebGL room geometry is hidden as a group; CSS3D artwork is switched individually
- // because CSS3DRenderer does not respect the visibility of its Three.js ancestors.
- room.visible=!outdoorVisible;
+ // CSS3DRenderer is a separate DOM layer and ignores the palace's WebGL depth.
+ // Keep the CSS3D layer active so record sleeves remain visible inside the lounge through the open doors.
+ // Hide only the corridor wall posters that otherwise float beyond the palace facade.
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
- applyCSS3DRoomVisibility(outdoorVisible?'outside':'lounge');
  passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
  // CSS3D artwork does not participate in the WebGL depth buffer.
  // Hide every lounge record sleeve while OUTSIDE, including the rear-wall shelves
