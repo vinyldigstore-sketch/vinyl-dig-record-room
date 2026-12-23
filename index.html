@@ -2941,10 +2941,15 @@ for(const side of [-1,1]){
   const wall=new THREE.MeshStandardMaterial({color:spec.wall,roughness:.78}),wood=new THREE.MeshStandardMaterial({color:spec.wood,roughness:.58}),accent=new THREE.MeshStandardMaterial({color:spec.accent,metalness:.62,roughness:.3,emissive:spec.accent,emissiveIntensity:.08}),floor=new THREE.MeshStandardMaterial({color:0x241d18,roughness:.72}),dark=new THREE.MeshStandardMaterial({color:0x090a0c,roughness:.45}),warm=new THREE.MeshStandardMaterial({color:spec.light,emissive:spec.light,emissiveIntensity:.5});
   const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
   box(6.05,.22,13.1,0,-.12,0,floor);box(6.05,.18,13.1,0,6.35,0,wood);
-  for(const x of [-3,3])box(.18,6.35,13.1,x,3.05,0,wall);
+  const inwardX=-3*spec.side;
+  box(.18,6.35,13.1,-inwardX,3.05,0,wall);
   box(6.05,6.35,.18,0,3.05,-6.48,wall);
-  box(1.72,6.35,.18,-2.16,3.05,6.48,wall);box(1.72,6.35,.18,2.16,3.05,6.48,wall);box(2.6,2.85,.18,0,4.925,6.48,wall);
+  box(6.05,6.35,.18,0,3.05,6.48,wall);
   box(6.05,.16,.20,0,.28,6.38,accent);
+  // Road-facing wall is split around the entrance on the inward-facing side of each townhouse.
+  box(.18,6.35,5.25,inwardX,3.05,-3.94,wall);
+  box(.18,6.35,5.25,inwardX,3.05,3.94,wall);
+  box(.18,2.85,2.6,inwardX,4.925,0,wall);
   for(const side of [-1,1])for(const y of [1.25,2.55,3.85]){
    const sx=side*2.55;box(.58,.10,8.9,sx,y,-.25,accent);
    for(let n=0;n<15;n++)box(.34,.82,.035,sx-side*.10,y+.46,-4.15+n*.55,n%4===0?accent:wood);
@@ -2962,9 +2967,9 @@ for(const side of [-1,1]){
   const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.75,.69),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));sign.position.set(0,5,-6.365);g.add(sign);
   const ceiling=new THREE.PointLight(spec.light,1.65,12,2);ceiling.position.set(0,5.75,0);g.add(ceiling);
   for(const z of [-3.5,0,3.5]){const l=new THREE.PointLight(spec.light,.34,4,2);l.position.set(0,3.5,z);g.add(l);}
-  const door=new THREE.Mesh(new THREE.BoxGeometry(1.42,2.78,.12),wood);door.position.set(0,1.48,6.43);door.userData.genreHouse=spec.id;g.add(door);genreHouseDoorHits.push(door);
-  for(const x of [-.58,.58])box(.045,2.55,.045,x,1.48,6.34,accent);box(1.35,.055,.05,0,.22,6.33,accent);
-  const handle=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),accent);handle.position.set(.48,1.45,6.30);g.add(handle);
+  const door=new THREE.Mesh(new THREE.BoxGeometry(.12,2.78,1.42),wood);door.position.set(inwardX,1.48,0);door.userData.genreHouse=spec.id;g.add(door);genreHouseDoorHits.push(door);
+  for(const z of [-.58,.58])box(.045,2.55,.045,inwardX,1.48,z,accent);box(.05,.055,1.35,inwardX,.22,0,accent);
+  const handle=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),accent);handle.position.set(inwardX,1.45,.48);g.add(handle);
   genreHouseRooms.push({spec,group:g});
  }
  genreHouseSpecs.forEach(buildGenreHouseRoom);
