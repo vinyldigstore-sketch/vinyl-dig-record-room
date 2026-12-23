@@ -1655,14 +1655,8 @@ const entryBrass=material('#b99055');
 const entryGlass=new THREE.MeshStandardMaterial({color:0x78847c,metalness:.12,roughness:.28,transparent:true,opacity:.30,depthWrite:false});
 const entryDarkGlass=new THREE.MeshStandardMaterial({color:0x54483b,metalness:.10,roughness:.30,transparent:true,opacity:.34,depthWrite:false,emissive:0x24170d,emissiveIntensity:.22});
 const entryWall=material('#211b16');
-// The palace facade now surrounds the original hinged double doors.
-// Retain the brass-framed glazed transom immediately above the doors.
-cube(5.55,.08,.18,0,5.90,35.53,entryBrass);
-cube(5.55,.08,.18,0,6.92,35.53,entryBrass);
-cube(.08,1.02,.18,-2.78,6.41,35.53,entryBrass);
-cube(.08,1.02,.18,2.78,6.41,35.53,entryBrass);
-cube(5.38,.86,.035,0,6.41,35.52,entryGlass);
-for(let n=0;n<7;n++)cube(.035,.82,.05,-2.3+n*.765,6.41,35.48,entryWalnutLight);
+// The unnecessary rectangular brass transom frame above the palace entrance has been removed.
+// The original hinged double doors and surrounding palace facade remain unchanged.
 
 const entranceDoorHitMeshes=[];
 const entranceDoorLeaves=[];
