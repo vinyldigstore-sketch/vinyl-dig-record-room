@@ -5542,22 +5542,26 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    const exitBrass=new THREE.MeshStandardMaterial({color:0xd7b879,metalness:.78,roughness:.22,emissive:0x49300d,emissiveIntensity:.22});
    const exitWalnut=new THREE.MeshStandardMaterial({color:0x51301d,roughness:.32,metalness:.08});
    const exitLeaves=[];
+   // Match the double doors to the full 4.8 m wall opening; the previous 2.16 m pair left large black gaps.
    for(const sign of [-1,1]){
-    const hinge=new THREE.Group();hinge.position.x=sign*1.08;exitFrame.add(hinge);
-    // Each leaf occupies its own half of the 2.16 m opening; the old full-width leaves overlapped at the centre.
-    const leafCenter=-sign*.54;
-    const leaf=new THREE.Mesh(new THREE.BoxGeometry(1.08,4.15,.18),exitWalnut);leaf.position.set(leafCenter,2.12,0);hinge.add(leaf);
-    const inset=new THREE.Mesh(new THREE.BoxGeometry(.86,3.78,.045),darkWood);inset.position.set(leafCenter,2.12,-.115);hinge.add(inset);
-    for(const y of [.38,1.98,3.82]){
-     const rail=new THREE.Mesh(new THREE.BoxGeometry(.90,.055,.05),exitBrass);rail.position.set(leafCenter,y,-.15);hinge.add(rail);
+    const hinge=new THREE.Group();hinge.position.x=sign*2.4;exitFrame.add(hinge);
+    const leafCenter=-sign*1.2;
+    const leaf=new THREE.Mesh(new THREE.BoxGeometry(2.4,4.05,.18),exitWalnut);leaf.position.set(leafCenter,2.075,0);hinge.add(leaf);
+    const inset=new THREE.Mesh(new THREE.BoxGeometry(2.12,3.72,.045),darkWood);inset.position.set(leafCenter,2.075,-.115);hinge.add(inset);
+    for(const y of [.38,1.98,3.78]){
+     const rail=new THREE.Mesh(new THREE.BoxGeometry(2.18,.06,.05),exitBrass);rail.position.set(leafCenter,y,-.15);hinge.add(rail);
     }
-    for(const x of [-.38,.38]){
-     const stile=new THREE.Mesh(new THREE.BoxGeometry(.055,3.68,.05),exitBrass);stile.position.set(leafCenter+x,2.12,-.15);hinge.add(stile);
+    for(const x of [-.98,.98]){
+     const stile=new THREE.Mesh(new THREE.BoxGeometry(.06,3.62,.05),exitBrass);stile.position.set(leafCenter+x,2.075,-.15);hinge.add(stile);
     }
-    const pull=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),exitBrass);pull.position.set(-sign*.43,2.1,-.22);hinge.add(pull);
+    const pull=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),exitBrass);pull.position.set(-sign*1.0,2.06,-.22);hinge.add(pull);
     exitLeaves.push({group:hinge,openAngle:sign<0?1.18:-1.18});
    }
-   const exitHit=new THREE.Mesh(new THREE.PlaneGeometry(4.3,4.2),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+   // Brass jambs finish the wall-to-door transition on both sides of the opening.
+   for(const x of [-2.42,2.42]){
+    const jamb=new THREE.Mesh(new THREE.BoxGeometry(.16,4.2,.42),exitBrass);jamb.position.set(x,2.1,0);exitFrame.add(jamb);
+   }
+   const exitHit=new THREE.Mesh(new THREE.PlaneGeometry(4.8,4.2),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
    exitHit.position.set(0,2.12,-.24);exitFrame.add(exitHit);exitHit.userData.galleryExitDoor=true;
    galleryExitDoorHitMeshes.push(exitHit);galleryExitDoors.push({leaves:exitLeaves,open:false});
    const lintelTrim=new THREE.Mesh(new THREE.BoxGeometry(4.85,.16,.42),exitBrass);lintelTrim.position.set(cx,4.28,34.55);g.add(lintelTrim);
