@@ -5378,7 +5378,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  const sideEntranceStone=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
  const sideEntranceTrim=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
  for(const side of [-1,1]){
-  const cx=side*36.5,wallZ=66.40;
+  const cx=side*36.5,wallZ=66.85; // behind the door leaves in mirrored palace-local space
   // Two solid stone piers frame the door without crossing its swing or opening.
   for(const dx of [-2.55,2.55]){
    const pier=new THREE.Mesh(new THREE.BoxGeometry(3.25,7.9,.42),sideEntranceStone);
