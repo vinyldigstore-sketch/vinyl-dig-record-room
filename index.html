@@ -2645,8 +2645,12 @@ for(const side of [-1,1]){
  const building=new THREE.Group();
  building.position.set(23.7,0,124.75);
  outdoorGroup.add(building);
- // Main cream-stone volume, with a stepped mansard silhouette.
- extBox(building,6.6,6.7,13.8,0,3.35,0,facade);
+ // Hollow shell; preserve the exterior mansard and mouldings.
+ extBox(building,.28,6.35,13.35,3.16,3.18,0,facade);
+ extBox(building,6.05,6.35,.28,0,3.18,-6.68,facade);extBox(building,6.05,6.35,.28,0,3.18,6.68,facade);
+ extBox(building,6.6,.28,13.35,0,6.42,0,facade);extBox(building,6.6,.24,13.35,0,.12,0,facade);
+ extBox(building,.28,6.35,4.55,-3.16,3.18,-4.38,facade);extBox(building,.28,6.35,4.55,-3.16,3.18,4.38,facade);
+ extBox(building,.28,1.85,4.0,-3.16,5.42,0,facade);
  extBox(building,6.95,.22,14.1,0,6.55,0,trim);
  extBox(building,6.9,.55,14.0,0,6.95,0,roof);
  extBox(building,5.9,.62,12.8,0,7.48,0,roof);
@@ -2664,9 +2668,9 @@ for(const side of [-1,1]){
   extBox(building,.12,2.05,.16,-3.38,4.72,z-1.12,trim);
   extBox(building,.12,2.05,.16,-3.38,4.72,z+1.12,trim);
  }
- // Ground-floor cafe frontage with warm-lit glazing and striped canopy.
+ // Ground-floor frontage; central bay remains open as an entrance.
  for(const z of [-4.35,0,4.35]){
-  extBox(building,.14,2.35,2.35,-3.36,1.55,z,glass);
+  if(z!==0)extBox(building,.14,2.35,2.35,-3.36,1.55,z,glass);
   extBox(building,.22,.18,2.55,-3.43,2.78,z,trim);
   extBox(building,.72,.16,2.72,-3.70,2.62,z,awning);
   extBox(building,.10,.62,2.42,-3.82,2.25,z,trim);
@@ -2682,6 +2686,18 @@ for(const side of [-1,1]){
  }
  extBox(building,.22,.24,13.9,-3.42,.18,0,extGold);
 }
+// HIP-HOP ROOM — first independent genre interior.
+const hipHopRoomGroup=new THREE.Group();hipHopRoomGroup.position.set(23.7,0,124.75);hipHopRoomGroup.visible=false;scene.add(hipHopRoomGroup);
+const hhWall=new THREE.MeshStandardMaterial({color:0x211a17,roughness:.9}),hhFloor=new THREE.MeshStandardMaterial({color:0x49372a,roughness:.95}),hhBrass=new THREE.MeshStandardMaterial({color:0xb28a50,metalness:.55,roughness:.38}),hhBlack=new THREE.MeshStandardMaterial({color:0x111111,roughness:.7}),hhSleeve=new THREE.MeshStandardMaterial({color:0xd8c7aa,roughness:.8});
+function hhBox(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);hipHopRoomGroup.add(m);return m;}
+hhBox(6,.18,12.6,0,.02,0,hhFloor);hhBox(6,.22,12.6,0,6.48,0,hhWall);hhBox(.22,6.25,12.6,3.02,3.2,0,hhWall);hhBox(6,6.25,.22,0,3.2,-6.28,hhWall);hhBox(6,6.25,.22,0,3.2,6.28,hhWall);hhBox(.22,6.25,1.95,-3.02,3.2,-2.05,hhWall);hhBox(.22,6.25,1.95,-3.02,3.2,2.05,hhWall);
+for(let row=0;row<3;row++){hhBox(.16,.10,9.2,2.72,1.05+row*1.55,0,hhBrass);for(let col=0;col<12;col++)hhBox(.08,1.05,.58,2.62,1.62+row*1.55,-4.15+col*.75,(row+col)%3===0?hhBlack:hhSleeve);}
+hhBox(1.55,.22,3,-1.95,1.05,0,hhBlack);hhBox(.72,.12,.72,-2.02,1.23,-.88,hhBrass);hhBox(.72,.12,.72,-2.02,1.23,.88,hhBrass);hhBox(.46,.16,.82,-1.98,1.24,0,hhSleeve);for(const z of [-1.65,1.65]){hhBox(.72,2.25,.72,-2.45,1.25,z,hhBlack);hhBox(.42,.42,.08,-2.02,1.55,z,hhBrass);}
+const hhLight=new THREE.PointLight(0xffb66d,1.8,12,2);hhLight.position.set(-.4,4.7,0);hipHopRoomGroup.add(hhLight);
+let hipHopRoomActive=false;
+function enterHipHopRoom(){hipHopRoomActive=true;hipHopRoomGroup.visible=true;setOutdoorVisible(false);camera.position.set(20.9,1.65,124.75);yaw=Math.PI/2;pitch=-.025;outsideModeBtn.textContent='↩ RETURN OUTSIDE';outsideModeBtn.setAttribute('aria-label','OUTSIDEへ戻る');updateCameraLook();}
+function leaveHipHopRoom(){hipHopRoomActive=false;hipHopRoomGroup.visible=false;camera.position.set(17.7,2,124.75);yaw=-Math.PI/2;pitch=-.035;setOutdoorVisible(true);outsideModeBtn.textContent='⌖ PALACE VIEW';outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');updateCameraLook();}
+const hipHopDoorHit=new THREE.Mesh(new THREE.PlaneGeometry(2.2,3),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));hipHopDoorHit.rotation.y=-Math.PI/2;hipHopDoorHit.position.set(20.32,1.55,124.75);scene.add(hipHopDoorHit);
 // SINGLE MONACO TOWNHOUSE — mirrored test building on the left side.
 {
  const facade=extMaterial(0xe8d8bd,.78,.02);
@@ -3036,7 +3052,7 @@ function addMonacoShopfrontFinish(x,z,mirrored,labels){
   }
  }
 }
-addMonacoShopfrontFinish(23.7,124.75,false,['CAFÉ ROYAL','MAISON','GALERIE']);
+addMonacoShopfrontFinish(23.7,124.75,false,['HIP-HOP','RECORDS','VINYL']);
 addMonacoShopfrontFinish(-23.7,124.75,true,['CAFÉ ROYAL','MAISON','GALERIE']);
 addMonacoShopfrontFinish(23.7,105.75,false,['ATELIER','PARFUM','JOAILLERIE']);
 addMonacoShopfrontFinish(-23.7,105.75,true,['ATELIER','PARFUM','JOAILLERIE']);
@@ -6603,6 +6619,7 @@ function setPalaceFrontView(){
 }
 outsideModeBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
+ if(hipHopRoomActive){leaveHipHopRoom();return;}
  if(activeSideRoom!==0){leaveSideRoom();return;}
  if(outdoorVisible){setPalaceFrontView();return;}
  toggleOutdoorMode();
@@ -6754,6 +6771,7 @@ presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
 }));
 function resetToHome(){
  // HOME is the universal stop-and-return action, including when the camera is OUTSIDE.
+ if(hipHopRoomActive)leaveHipHopRoom();
  stopAllRoomMusic();
  closeArticleReader();
  pressed.clear();lookActive=false;entranceOpen=false;
@@ -6808,6 +6826,7 @@ canvas.addEventListener('pointerup',e=>{
   entrancePointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height*2-1));
   entranceRaycaster.setFromCamera(entrancePointer,camera);
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
+  else if(entranceRaycaster.intersectObject(hipHopDoorHit,false).length){enterHipHopRoom();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false).length){
    const hit=entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false)[0].object;
@@ -6852,12 +6871,12 @@ function updateMovement(){
   const speed=.105;
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
-  const sideBounds=activeSideRoom!==0;
-  const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
-  const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
+  const sideBounds=activeSideRoom!==0,hipBounds=hipHopRoomActive;
+  const xMin=hipBounds?15.8:(sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1));
+  const xMax=hipBounds?27.4:(sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1));
   camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
-  const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
-  const zMax=sideBounds?33:(onRoof?34.0:282.0);
+  const zMin=hipBounds?118.8:(sideBounds?6:(onRoof?-22.5:-1.15));
+  const zMax=hipBounds?130.7:(sideBounds?33:(onRoof?34.0:282.0));
   camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed));
  }
 }
