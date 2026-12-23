@@ -5602,7 +5602,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    }
   }
   if(side<0){
-   // SIX-SURFACE IMMERSIVE PROJECTION — four walls, ceiling and reflective floor.
+   // FIVE-SURFACE IMMERSIVE PROJECTION — two side walls, far wall, ceiling and reflective floor; entry remains open.
    // One shared procedural artwork shader keeps the scene animated without video assets.
    const projectionUniforms={uTime:{value:0},uScene:{value:0}};
    const projectionVertex=`
@@ -5719,9 +5719,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Left and right walls.
    projectionMaterials.push(makeProjection(29.5,8.1,[cx-8.79,4.1,19.8],[0,Math.PI/2,0]));
    projectionMaterials.push(makeProjection(29.5,8.1,[cx+8.79,4.1,19.8],[0,-Math.PI/2,0]));
-   // Far wall and the open-entry-side visual plane, placed behind the user's approach boundary.
+   // Far wall only. Keep the gallery entrance side fully open behind the double doors.
    projectionMaterials.push(makeProjection(17.5,8.1,[cx,4.1,5.19],[0,0,0]));
-   projectionMaterials.push(makeProjection(17.5,8.1,[cx,4.1,34.38],[0,Math.PI,0]));
    // Ceiling and floor: the same artwork wraps across the horizontal surfaces.
    projectionMaterials.push(makeProjection(17.5,29.3,[cx,8.17,19.8],[Math.PI/2,0,0]));
    projectionMaterials.push(makeProjection(17.5,29.3,[cx,.025,19.8],[-Math.PI/2,0,0]));
