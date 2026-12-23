@@ -5396,6 +5396,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  }
  function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
+  // The gallery shell was 31.35m behind its palace doorway; align its open end with the door.
+  if(side<0)g.position.z=31.35;
   const stone=side<0?new THREE.MeshStandardMaterial({color:0x111b2a,roughness:.22,metalness:.42}):new THREE.MeshPhysicalMaterial({color:0x241710,roughness:.62,metalness:.025,clearcoat:.22,clearcoatRoughness:.48});
   const darkWood=side<0?new THREE.MeshStandardMaterial({color:0x050b16,roughness:.18,metalness:.34}):new THREE.MeshPhysicalMaterial({color:0x2d1a12,roughness:.42,metalness:.025,clearcoat:.28,clearcoatRoughness:.36});
   const brass=side<0?new THREE.MeshStandardMaterial({color:0x9db9cb,metalness:.72,roughness:.25,emissive:0x17364d,emissiveIntensity:.42}):new THREE.MeshStandardMaterial({color:0xc49a5b,metalness:.82,roughness:.22,emissive:0x3a2209,emissiveIntensity:.12});
@@ -6315,7 +6317,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // CSS3D artwork in the main lounge ignores WebGL wall occlusion.
   // Switch its room ownership off while inside either annex, preventing gallery records from bleeding through VIP walls.
   applyCSS3DRoomVisibility(side<0?'side-gallery':'side-vip');
-  camera.position.set(side*36.5,2.8,31.2);yaw=0;pitch=-.035;
+  camera.position.set(side*36.5,2.8,side<0?62.55:31.2);yaw=0;pitch=-.035;
   outsideModeBtn.textContent='↩ RETURN OUTSIDE';
   outsideModeBtn.setAttribute('aria-label','宮殿前へ戻る');
   updateCameraLook();
@@ -6852,8 +6854,8 @@ function updateMovement(){
   const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
   const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
   camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
-  const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
-  const zMax=sideBounds?33:(onRoof?34.0:282.0);
+  const zMin=sideBounds?(activeSideRoom<0?37.4:6):(onRoof?-22.5:-1.15);
+  const zMax=sideBounds?(activeSideRoom<0?64.2:33):(onRoof?34.0:282.0);
   camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed));
  }
 }
