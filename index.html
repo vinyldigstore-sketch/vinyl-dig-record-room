@@ -5554,7 +5554,26 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     for(const x of [-.98,.98]){
      const stile=new THREE.Mesh(new THREE.BoxGeometry(.06,3.62,.05),exitBrass);stile.position.set(leafCenter+x,2.075,-.15);hinge.add(stile);
     }
-    const pull=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),exitBrass);pull.position.set(-sign*1.0,2.06,-.22);hinge.add(pull);
+    // Match the VIP entrance's layered walnut panels and fine brass mouldings, scaled to this wider leaf.
+    const doorPanel=(w,h,d,x,y,z,mat)=>{
+     const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);hinge.add(mesh);return mesh;
+    };
+    for(const panelSpec of [[1.78,.72,3.18],[1.78,.82,2.05],[1.78,.82,.92]]){
+     const [w,h,y]=panelSpec;
+     doorPanel(w,h,.035,leafCenter,y,-.178,exitWalnut);
+     doorPanel(w-.14,h-.14,.028,leafCenter,y,-.205,darkWood);
+     for(const edgeY of [y-h/2,y+h/2]){
+      doorPanel(w+.035,.035,.035,leafCenter,edgeY,-.228,exitBrass);
+     }
+     for(const edgeX of [leafCenter-w/2,leafCenter+w/2]){
+      doorPanel(.035,h,.035,edgeX,y,-.228,exitBrass);
+     }
+    }
+    // Fine vertical brass fluting echoes the VIP room door's central detailing.
+    for(let flute=-2;flute<=2;flute++){
+     doorPanel(.018,2.95,.018,leafCenter+flute*.105,2.075,-.235,exitBrass);
+    }
+    const pull=new THREE.Mesh(new THREE.SphereGeometry(.105,14,12),exitBrass);pull.position.set(-sign*1.0,2.06,-.26);hinge.add(pull);
     exitLeaves.push({group:hinge,openAngle:sign<0?1.18:-1.18});
    }
    // Brass jambs finish the wall-to-door transition on both sides of the opening.
