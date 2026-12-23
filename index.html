@@ -5373,6 +5373,28 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   sconce.position.set(0,3.9,-.55);doorway.add(sconce);
   sidePalaceDoors.push({leaves,open:false});
  }
+ // SIDE ENTRANCE SURROUNDS — close the exposed dark voids around each paired door.
+ // palace.scale.z is mirrored, so these coordinates stay in the palace's local facade space.
+ const sideEntranceStone=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
+ const sideEntranceTrim=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
+ for(const side of [-1,1]){
+  const cx=side*36.5,wallZ=66.40;
+  // Two solid stone piers frame the door without crossing its swing or opening.
+  for(const dx of [-2.55,2.55]){
+   const pier=new THREE.Mesh(new THREE.BoxGeometry(3.25,7.9,.42),sideEntranceStone);
+   pier.position.set(cx+dx,4.05,wallZ);palace.add(pier);
+   const face=new THREE.Mesh(new THREE.BoxGeometry(3.02,7.55,.055),sideEntranceTrim);
+   face.position.set(cx+dx,4.05,wallZ-.245);palace.add(face);
+  }
+  // The upper infill closes the gap above the arch; the doorway itself remains fully open.
+  const upper=new THREE.Mesh(new THREE.BoxGeometry(1.85,3.05,.42),sideEntranceStone);
+  upper.position.set(cx,6.78,wallZ);palace.add(upper);
+  const upperFace=new THREE.Mesh(new THREE.BoxGeometry(1.62,2.78,.055),sideEntranceTrim);
+  upperFace.position.set(cx,6.78,wallZ-.245);palace.add(upperFace);
+  // Continuous stone sill ties both piers together beneath the threshold.
+  const sill=new THREE.Mesh(new THREE.BoxGeometry(8.35,.34,.58),sideEntranceStone);
+  sill.position.set(cx,.17,wallZ);palace.add(sill);
+ }
  function animateSidePalaceDoors(){
   for(const door of galleryExitDoors){
    for(const leaf of door.leaves){const target=door.open?leaf.openAngle:0;leaf.group.rotation.y+=(target-leaf.group.rotation.y)*.10;}
