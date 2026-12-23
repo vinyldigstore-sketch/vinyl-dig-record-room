@@ -6881,7 +6881,8 @@ canvas.addEventListener('pointerup',e=>{
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(activeSideRoom===-1&&entranceRaycaster.intersectObjects(galleryExitDoorHitMeshes,false).length){
-   setGalleryDoorOpen(true);
+   // Interior gallery door tap toggles both paired leaves open/closed.
+   setGalleryDoorOpen(!galleryExitDoors[0]?.open);
   }
   else if(entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false).length){
    const hit=entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false)[0].object;
