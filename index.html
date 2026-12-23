@@ -6466,8 +6466,10 @@ function setOutdoorVisible(show){
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
  passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
- // Hide both the WebGL backing plates and CSS3D sleeves on the left/right lounge racks while outside.
- sideShelfObjects.forEach(object=>{
+ // CSS3D artwork does not participate in the WebGL depth buffer.
+ // Hide every lounge record sleeve while OUTSIDE, including the rear-wall shelves
+ // that would otherwise render over the closed entrance doors.
+ domCovers.forEach(object=>{
   const idx=object.userData.idx;
   const genreVisible=active==='ALL'||records[idx][3].includes(active);
   object.visible=!outdoorVisible&&genreVisible;
