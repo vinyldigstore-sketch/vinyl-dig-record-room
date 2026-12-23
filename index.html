@@ -1843,8 +1843,11 @@ room.add(outdoorGroup);
   surround.position.set(x,y,z-.07);palace.add(surround);
   // Re-seat the glass slightly forward, so the pale stone surround remains visible.
   pane.position.z=z-.18;
-  // Removed the box-like straight side and horizontal trims from both palace wings.
-  // Keep the arched stone surround, curved gold archivolt, glazing and window details.
+  // Restore the original slim straight window-frame trims around each arched window.
+  b(.14,h+.12,.22,x-w/2-.075,y,z-.11,stL);
+  b(.14,h+.12,.22,x+w/2+.075,y,z-.11,stL);
+  b(w+.48,.18,.30,x,y-h/2-.08,z-.13,stL);
+  b(w+.44,.13,.28,x,y+h/2+.04,z-.13,gold);
   const pts=[];
   for(let i=0;i<=32;i++){const a=Math.PI-i*Math.PI/32;pts.push(new THREE.Vector3(x+Math.cos(a)*(r+.10),y+h/2-r+Math.sin(a)*(r+.10),z-.22));}
   const arc=new THREE.CatmullRomCurve3(pts);
