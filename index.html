@@ -5390,6 +5390,11 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  const galleryExitDoors=[];
  const galleryExitDoorHitMeshes=[];
  let activeSideRoom=0; // -1 gallery, +1 VIP, 0 outside
+ // The gallery's exterior and interior leaves are one paired entrance: keep their animation states synchronized.
+ function setGalleryDoorOpen(open){
+  if(sidePalaceDoors[0])sidePalaceDoors[0].open=open;
+  if(galleryExitDoors[0])galleryExitDoors[0].open=open;
+ }
  function animateGalleryArt(t){
   if(activeSideRoom!==-1)return;
   galleryArtObjects.forEach(art=>{
@@ -6340,6 +6345,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
  buildSideRoom(-1);buildSideRoom(1);
  function enterSideRoom(side){
   activeSideRoom=side;
+  if(side===-1)setGalleryDoorOpen(true);
   sideRoomGroups.forEach(item=>item.group.visible=item.side===side);
   // Hide only the three interior navigation tabs while inside either side annex.
   document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=true;});
@@ -6366,7 +6372,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    loungeMusicLabel.textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');
   }
   sideRoomGroups.forEach(item=>item.group.visible=false);
-  sidePalaceDoors[side<0?0:1].open=false;
+  if(side===-1)setGalleryDoorOpen(false);
+  else sidePalaceDoors[1].open=false;
   // Restore the three interior tabs when returning to the OUTSIDE palace area / main lounge.
   document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=false;});
   setOutdoorVisible(true);
@@ -6841,13 +6848,14 @@ canvas.addEventListener('pointerup',e=>{
   if(entranceRaycaster.intersectObject(djPhotoHit,false).length){openDJPlayer();}
   else if(entranceRaycaster.intersectObjects(upperDoorHitMeshes,false).length){upperDoorOpen=!upperDoorOpen;}
   else if(activeSideRoom===-1&&entranceRaycaster.intersectObjects(galleryExitDoorHitMeshes,false).length){
-   galleryExitDoors[0].open=true;
+   setGalleryDoorOpen(true);
   }
   else if(entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false).length){
    const hit=entranceRaycaster.intersectObjects(sidePalaceDoorHitMeshes,false)[0].object;
    const side=hit.userData.sidePalaceDoor;
    const doorIndex=side<0?0:1;
-   sidePalaceDoors[doorIndex].open=true;
+   if(side===-1)setGalleryDoorOpen(true);
+   else sidePalaceDoors[doorIndex].open=true;
    enterSideRoom(side);
   }
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
