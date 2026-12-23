@@ -2924,6 +2924,63 @@ for(const side of [-1,1]){
  extBox(building,.22,.24,13.9,-3.42,.18,0,extGold);
 }
 
+
+ // SIX GENRE HOUSES — lightweight, walk-in listening interiors inside the six existing townhouses.
+ const genreHouseSpecs=[
+  {id:1,name:'HIP-HOP ROOM',x:23.7,z:124.75,side:1,wall:0x17191d,wood:0x38271d,accent:0xb58a50,light:0xffb56b,detail:'GOLDEN ERA · NEW YORK'},
+  {id:2,name:'R&B ROOM',x:-23.7,z:124.75,side:-1,wall:0x281a20,wood:0x4a2730,accent:0xc18a72,light:0xffa8a0,detail:'SLOW JAMS · 90s / 00s'},
+  {id:3,name:'SOUL ROOM',x:23.7,z:105.75,side:1,wall:0x282016,wood:0x50351f,accent:0xc69b5b,light:0xffc77d,detail:'MOTOWN · STAX · DEEP SOUL'},
+  {id:4,name:'FUNK ROOM',x:-23.7,z:105.75,side:-1,wall:0x292016,wood:0x51301b,accent:0xd18b42,light:0xffa84d,detail:'DEEP GROOVES · 70s'},
+  {id:5,name:'JAZZ ROOM',x:23.7,z:86.75,side:1,wall:0x17202a,wood:0x30271f,accent:0x9bafbd,light:0xffd09a,detail:'BLUE NOTE · IMPROVISATION'},
+  {id:6,name:'DISCO ROOM',x:-23.7,z:86.75,side:-1,wall:0x211a25,wood:0x34222c,accent:0xd8b56e,light:0xffd36e,detail:'STUDIO 54 · DANCE CULTURE'}
+ ];
+ const genreHouseDoorHits=[],genreHouseRooms=[];
+ let activeGenreRoom=0;
+ function buildGenreHouseRoom(spec){
+  const g=new THREE.Group();g.name='OUTSIDE_'+spec.name.replace(/ /g,'_');g.position.set(spec.x,0,spec.z);outdoorGroup.add(g);
+  const wall=new THREE.MeshStandardMaterial({color:spec.wall,roughness:.78}),wood=new THREE.MeshStandardMaterial({color:spec.wood,roughness:.58}),accent=new THREE.MeshStandardMaterial({color:spec.accent,metalness:.62,roughness:.3,emissive:spec.accent,emissiveIntensity:.08}),floor=new THREE.MeshStandardMaterial({color:0x241d18,roughness:.72}),dark=new THREE.MeshStandardMaterial({color:0x090a0c,roughness:.45}),warm=new THREE.MeshStandardMaterial({color:spec.light,emissive:spec.light,emissiveIntensity:.5});
+  const box=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;};
+  box(6.05,.22,13.1,0,-.12,0,floor);box(6.05,.18,13.1,0,6.35,0,wood);
+  for(const x of [-3,3])box(.18,6.35,13.1,x,3.05,0,wall);
+  box(6.05,6.35,.18,0,3.05,-6.48,wall);
+  box(1.72,6.35,.18,-2.16,3.05,6.48,wall);box(1.72,6.35,.18,2.16,3.05,6.48,wall);box(2.6,2.85,.18,0,4.925,6.48,wall);
+  box(6.05,.16,.20,0,.28,6.38,accent);
+  for(const side of [-1,1])for(const y of [1.25,2.55,3.85]){
+   const sx=side*2.55;box(.58,.10,8.9,sx,y,-.25,accent);
+   for(let n=0;n<15;n++)box(.34,.82,.035,sx-side*.10,y+.46,-4.15+n*.55,n%4===0?accent:wood);
+  }
+  box(2.65,.72,1.05,0,.48,-4.65,wood);box(2.15,.08,.88,0,.88,-4.65,accent);
+  for(const x of [-1.95,1.95]){
+   box(.72,2.25,.62,x,1.13,-4.95,dark);
+   const woofer=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.055,20),accent);woofer.rotation.x=Math.PI/2;woofer.position.set(x,1.30,-4.62);g.add(woofer);
+   const tweeter=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.06,16),warm);tweeter.rotation.x=Math.PI/2;tweeter.position.set(x,1.92,-4.61);g.add(tweeter);
+  }
+  const platter=new THREE.Mesh(new THREE.CylinderGeometry(.38,.38,.045,32),dark);platter.position.set(-.42,1.02,-4.62);g.add(platter);
+  const record=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.018,32),new THREE.MeshStandardMaterial({color:0x111214,roughness:.28,metalness:.25}));record.position.set(-.42,1.055,-4.62);g.add(record);
+  box(2.85,.055,.08,0,5.48,-6.34,accent);
+  const c=document.createElement('canvas');c.width=768;c.height=192;const ctx=c.getContext('2d');ctx.fillStyle='#17130f';ctx.fillRect(0,0,768,192);ctx.strokeStyle='#b99055';ctx.lineWidth=5;ctx.strokeRect(8,8,752,176);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f0dfc2';ctx.font='600 43px Georgia';ctx.fillText(spec.name,384,78);ctx.fillStyle='#c69b5b';ctx.font='22px Arial';ctx.fillText(spec.detail,384,135);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.75,.69),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));sign.position.set(0,5,-6.365);g.add(sign);
+  const ceiling=new THREE.PointLight(spec.light,1.65,12,2);ceiling.position.set(0,5.75,0);g.add(ceiling);
+  for(const z of [-3.5,0,3.5]){const l=new THREE.PointLight(spec.light,.34,4,2);l.position.set(0,3.5,z);g.add(l);}
+  const door=new THREE.Mesh(new THREE.BoxGeometry(1.42,2.78,.12),wood);door.position.set(0,1.48,6.43);door.userData.genreHouse=spec.id;g.add(door);genreHouseDoorHits.push(door);
+  for(const x of [-.58,.58])box(.045,2.55,.045,x,1.48,6.34,accent);box(1.35,.055,.05,0,.22,6.33,accent);
+  const handle=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),accent);handle.position.set(.48,1.45,6.30);g.add(handle);
+  genreHouseRooms.push({spec,group:g});
+ }
+ genreHouseSpecs.forEach(buildGenreHouseRoom);
+ function enterGenreHouse(id){
+  const item=genreHouseRooms.find(v=>v.spec.id===id);if(!item)return;
+  activeGenreRoom=id;pressed.clear();lookActive=false;camera.position.set(item.spec.x,1.65,item.spec.z+3.65);yaw=0;pitch=-.035;updateCameraLook();
+  outsideModeBtn.textContent='↩ RETURN OUTSIDE';outsideModeBtn.setAttribute('aria-label',item.spec.name+'からOUTSIDEへ戻る');
+  document.querySelectorAll('#presetPositionTags button').forEach(b=>b.hidden=true);
+ }
+ function leaveGenreHouse(){
+  const item=genreHouseRooms.find(v=>v.spec.id===activeGenreRoom);if(!item)return;
+  const spec=item.spec;activeGenreRoom=0;pressed.clear();camera.position.set(spec.x+(spec.side<0?9:-9),3.0,spec.z+8.5);yaw=spec.side<0?Math.PI/2:-Math.PI/2;pitch=-.06;
+  outsideModeBtn.textContent='⌖ PALACE VIEW';outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
+  document.querySelectorAll('#presetPositionTags button').forEach(b=>b.hidden=false);updateCameraLook();
+ }
+
 // MONACO TOWNHOUSE FACADE FINISH — decorative stone mouldings on all six existing buildings.
 // The detailing is added as a separate child group; building footprints and positions remain unchanged.
 function addMonacoFacadeDetails(x,z,mirrored=false){
@@ -6603,6 +6660,7 @@ function setPalaceFrontView(){
 }
 outsideModeBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
+ if(activeGenreRoom!==0){leaveGenreHouse();return;}
  if(activeSideRoom!==0){leaveSideRoom();return;}
  if(outdoorVisible){setPalaceFrontView();return;}
  toggleOutdoorMode();
@@ -6816,6 +6874,7 @@ canvas.addEventListener('pointerup',e=>{
    sidePalaceDoors[doorIndex].open=true;
    enterSideRoom(side);
   }
+  else if(entranceRaycaster.intersectObjects(genreHouseDoorHits,false).length){const hit=entranceRaycaster.intersectObjects(genreHouseDoorHits,false)[0].object;enterGenreHouse(hit.userData.genreHouse);}
   else if(entranceRaycaster.intersectObjects(entranceDoorHitMeshes,false).length)toggleEntrance();
  }
  stopLook();
@@ -6852,12 +6911,13 @@ function updateMovement(){
   const speed=.105;
   const fx=Math.sin(yaw),fz=-Math.cos(yaw);
   const rx=Math.cos(yaw),rz=Math.sin(yaw);
-  const sideBounds=activeSideRoom!==0;
-  const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
-  const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
+  const sideBounds=activeSideRoom!==0,genreBounds=activeGenreRoom!==0;
+  const genreItem=genreBounds?genreHouseRooms.find(item=>item.spec.id===activeGenreRoom):null;
+  const xMin=genreBounds?genreItem.spec.x-2.55:(sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1));
+  const xMax=genreBounds?genreItem.spec.x+2.55:(sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1));
   camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*forward+rx*strafe)*speed));
-  const zMin=sideBounds?6:(onRoof?-22.5:-1.15);
-  const zMax=sideBounds?33:(onRoof?34.0:282.0);
+  const zMin=genreBounds?genreItem.spec.z-5.8:(sideBounds?6:(onRoof?-22.5:-1.15));
+  const zMax=genreBounds?genreItem.spec.z+5.6:(sideBounds?33:(onRoof?34.0:282.0));
   camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*forward+rz*strafe)*speed));
  }
 }
