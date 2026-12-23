@@ -3656,14 +3656,21 @@ for(let row=0;row<2;row++)for(let col=0;col<4;col++){
 }
 
 // Studio monitors at both ends of the booth.
+// Keep these separate from the lounge shell so OUTSIDE can hide only the monitors.
+const loungeStudioMonitorGroup=new THREE.Group();
+room.add(loungeStudioMonitorGroup);
 function addMonitor(x){
- cube(.42,.63,.42,x,1.42,-2.38,black);
+ const monitor=new THREE.Group();
+ monitor.position.x=x;
+ const cabinet=new THREE.Mesh(new THREE.BoxGeometry(.42,.63,.42),black);
+ cabinet.position.set(0,1.42,-2.38);monitor.add(cabinet);
  for(const y of [1.28,1.55]){
   const cone=new THREE.Mesh(new THREE.CylinderGeometry(.105,.105,.035,32),metal);
-  cone.rotation.x=Math.PI/2;cone.position.set(x,y,-2.15);room.add(cone);
+  cone.rotation.x=Math.PI/2;cone.position.set(0,y,-2.15);monitor.add(cone);
   const inner=new THREE.Mesh(new THREE.CylinderGeometry(.058,.058,.04,32),black);
-  inner.rotation.x=Math.PI/2;inner.position.set(x,y,-2.125);room.add(inner);
+  inner.rotation.x=Math.PI/2;inner.position.set(0,y,-2.125);monitor.add(inner);
  }
+ loungeStudioMonitorGroup.add(monitor);
 }
 addMonitor(-2.02);
 addMonitor(2.02);
@@ -6347,7 +6354,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
   // Restore the three interior tabs when returning to the OUTSIDE palace area / main lounge.
   document.querySelectorAll('#presetPositionTags [data-preset-position="entrance"],#presetPositionTags [data-preset-position="dj"],#presetPositionTags [data-preset-position="lounge"]').forEach(button=>{button.hidden=false;});
   setOutdoorVisible(true);
-  applyCSS3DRoomVisibility('lounge');
+  // The side-room exit returns to the OUTSIDE palace view, not the 1F lounge.
+  applyCSS3DRoomVisibility('outside');
   camera.position.set(side*36.5,4.0,49.5);yaw=0;pitch=-.055;
   outsideModeBtn.textContent='⌖ PALACE VIEW';
   outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
@@ -6465,6 +6473,11 @@ function setOutdoorVisible(show){
  // Hide only the corridor wall posters that otherwise float beyond the palace facade.
  cssRenderer.domElement.style.display='block';
  cssRenderer.domElement.style.visibility='visible';
+ // Switch only the individual lounge display objects; never hide the room or palace groups.
+ applyCSS3DRoomVisibility(outdoorVisible?'outside':'lounge');
+ loungeStudioMonitorGroup.visible=!outdoorVisible;
+ djGroup.visible=false; // the placeholder DJ model remains disabled in both views
+ djPhotoHit.visible=!outdoorVisible;
  passagePosterObjects.forEach(poster=>{poster.element.style.display=outdoorVisible?'none':'block';});
  // CSS3D artwork does not participate in the WebGL depth buffer.
  // Hide every lounge record sleeve while OUTSIDE, including the rear-wall shelves
