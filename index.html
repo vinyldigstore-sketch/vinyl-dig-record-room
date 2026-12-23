@@ -5769,6 +5769,11 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Left and right walls.
    projectionMaterials.push(makeProjection(29.5,8.1,[cx-8.79,4.1,19.8],[0,Math.PI/2,0]));
    projectionMaterials.push(makeProjection(29.5,8.1,[cx+8.79,4.1,19.8],[0,-Math.PI/2,0]));
+   // Restore projection on the rear exit wall: both side piers and the upper lintel.
+   // Keep the projection plane just inside the wall so it remains visible from the gallery.
+   projectionMaterials.push(makeProjection(6.8,8.1,[cx-5.9,4.1,34.625],[0,0,0]));
+   projectionMaterials.push(makeProjection(6.8,8.1,[cx+5.9,4.1,34.625],[0,0,0]));
+   projectionMaterials.push(makeProjection(4.8,4.1,[cx,6.225,34.625],[0,0,0]));
    // Full projection remains on the gallery's far artwork wall.
    projectionMaterials.push(makeProjection(17.5,8.1,[cx,4.1,5.19],[0,0,0]));
    // Ceiling and floor: the same artwork wraps across the horizontal surfaces.
