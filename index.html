@@ -2078,10 +2078,12 @@ for(const side of [-1,1]){
    b(11.6,.18,.30,side*9.0,y+.15,66.78,stL);
   }
  }
- for(const y of [9.40,9.92,14.45]){
+ for(const y of [9.40,9.92]){
   b(24,.12,.34,0,y,66.78,gold);
   b(23.6,.18,.30,0,y+.15,66.78,stL);
  }
+ // Removed the unnecessary high horizontal beam behind the three palace domes.
+ // Keep the lower facade cornices and all dome structures intact.
  // Warm facade sconces and uplights.
  for(const x of [-5.8,-2.8,2.8,5.8]){b(.16,.62,.16,x,5.5,65.72,gold);ball(.17,x,5.92,65.70,goldL,1.2);const L=new THREE.PointLight(0xffc16d,1.2,5.5,2);L.position.set(x,5.5,64.9);palace.add(L);}
  for(const x of [-10.2,-7,0,7,10.2]){const L=new THREE.PointLight(0xffbd6d,1.8,7,2);L.position.set(x,.75,65.2);palace.add(L);}
