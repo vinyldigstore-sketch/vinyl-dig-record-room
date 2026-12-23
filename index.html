@@ -2975,13 +2975,18 @@ for(const side of [-1,1]){
  genreHouseSpecs.forEach(buildGenreHouseRoom);
  function enterGenreHouse(id){
   const item=genreHouseRooms.find(v=>v.spec.id===id);if(!item)return;
-  activeGenreRoom=id;pressed.clear();lookActive=false;camera.position.set(item.spec.x,1.65,item.spec.z+3.65);yaw=0;pitch=-.035;updateCameraLook();
+  activeGenreRoom=id;pressed.clear();lookActive=false;
+  // Hide only the selected townhouse's exterior shell and trim while viewing its interior.
+  outdoorGroup.children.forEach(child=>{if(child!==item.group&&Math.abs(child.position.x-item.spec.x)<.02&&Math.abs(child.position.z-item.spec.z)<.02)child.visible=false;});
+  camera.position.set(item.spec.x,1.65,item.spec.z+3.65);yaw=0;pitch=-.035;updateCameraLook();
   outsideModeBtn.textContent='↩ RETURN OUTSIDE';outsideModeBtn.setAttribute('aria-label',item.spec.name+'からOUTSIDEへ戻る');
   document.querySelectorAll('#presetPositionTags button').forEach(b=>b.hidden=true);
  }
  function leaveGenreHouse(){
   const item=genreHouseRooms.find(v=>v.spec.id===activeGenreRoom);if(!item)return;
-  const spec=item.spec;activeGenreRoom=0;pressed.clear();camera.position.set(spec.x+(spec.side<0?9:-9),3.0,spec.z+8.5);yaw=spec.side<0?Math.PI/2:-Math.PI/2;pitch=-.06;
+  const spec=item.spec;activeGenreRoom=0;pressed.clear();
+  outdoorGroup.children.forEach(child=>{if(Math.abs(child.position.x-spec.x)<.02&&Math.abs(child.position.z-spec.z)<.02)child.visible=true;});
+  camera.position.set(spec.x+(spec.side<0?9:-9),3.0,spec.z+8.5);yaw=spec.side<0?Math.PI/2:-Math.PI/2;pitch=-.06;
   outsideModeBtn.textContent='⌖ PALACE VIEW';outsideModeBtn.setAttribute('aria-label','宮殿前の視点へ切り替える');
   document.querySelectorAll('#presetPositionTags button').forEach(b=>b.hidden=false);updateCameraLook();
  }
