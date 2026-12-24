@@ -7028,39 +7028,35 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>pressed.clear());
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
-function moveCameraStep(direction){
- const forward=direction==='forward'?1:direction==='back'?-1:0;
- const strafe=direction==='right'?1:direction==='left'?-1:0;
- const len=Math.hypot(forward,strafe)||1;
- const f=forward/len,st=strafe/len,step=.9;
- const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
- const sideBounds=activeSideRoom!==0;
- const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
- const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
- const onRoof=rooftop.visible;
- const zMin=sideBounds?(activeSideRoom===-1?1.4:6):(onRoof?-22.5:-1.15);
- const zMax=sideBounds?(activeSideRoom===-1?36:33):(onRoof?34.0:282.0);
- camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*f+rx*st)*step));
- camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*f+rz*st)*step));
+// Shared movement input: every room uses the same pressed-key state and updateMovement loop.
+const activeMovePointers=new Map();
+function releaseMovePointer(pointerId){
+ const key=activeMovePointers.get(pointerId);
+ if(!key)return;
+ pressed.delete(key);
+ activeMovePointers.delete(pointerId);
 }
 moveButtons.forEach(btn=>{
- const keys=movementAliases[btn.dataset.move];
- const down=e=>{
-  e.preventDefault();e.stopPropagation();
-  keys.forEach(k=>pressed.add(k));
-  try{btn.setPointerCapture(e.pointerId)}catch(_){}
- };
- const up=e=>{
-  e.preventDefault();e.stopPropagation();
-  keys.forEach(k=>pressed.delete(k));
-  if(e.type==='pointerup')moveCameraStep(btn.dataset.move);
- };
- btn.addEventListener('pointerdown',down);
- btn.addEventListener('pointerup',up);
- btn.addEventListener('pointercancel',up);
- btn.addEventListener('lostpointercapture',e=>keys.forEach(k=>pressed.delete(k)));
- btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});
+ const direction=btn.dataset.move;
+ const key=movementAliases[direction]?.[1];
+ if(!key)return;
+ btn.style.touchAction='none';
+ btn.addEventListener('pointerdown',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  activeMovePointers.set(event.pointerId,key);
+  pressed.add(key);
+ });
+ btn.addEventListener('pointerup',event=>{
+  event.preventDefault();
+  event.stopPropagation();
+  releaseMovePointer(event.pointerId);
+ });
+ btn.addEventListener('pointercancel',event=>releaseMovePointer(event.pointerId));
+ btn.addEventListener('lostpointercapture',event=>releaseMovePointer(event.pointerId));
 });
+window.addEventListener('pointerup',event=>releaseMovePointer(event.pointerId));
+window.addEventListener('pointercancel',event=>releaseMovePointer(event.pointerId));
 function updateMovement(){
  const onRoof=rooftop.visible;
  let forward=0,strafe=0;
