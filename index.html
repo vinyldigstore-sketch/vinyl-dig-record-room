@@ -6902,7 +6902,7 @@ function setRooftopNavigation(show){
  const topControls=document.getElementById('stageTopControls');
  if(loungeMusicBar)loungeMusicBar.hidden=!!show||outdoorVisible;
  if(loungeMusicTab)loungeMusicTab.hidden=!!show||outdoorVisible;
- if(rooftopMusicBar)rooftopMusicBar.hidden=!show;
+ if(rooftopMusicBar)rooftopMusicBar.hidden=!show||!rooftopMusicBar.classList.contains('open');
  if(rooftopMusicTab)rooftopMusicTab.hidden=!show;
  if(topControls)topControls.classList.toggle('rooftop-mode',!!show);
  const outsideButton=document.getElementById('outsideModeBtn');
