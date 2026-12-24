@@ -5051,7 +5051,10 @@ function restoreRooftopPlayerPosition(){
  try{
   const saved=JSON.parse(localStorage.getItem(rooftopPlayerPositionKey)||'null');
   if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)&&Number.isFinite(saved.width)){
-   const width=Math.max(220,Math.min(640,saved.width,window.innerWidth-16));
+   const viewportWidth=Math.min(window.innerWidth,window.visualViewport?.width||window.innerWidth);
+   const touchLayout=window.matchMedia('(pointer: coarse)').matches;
+   const maxWidth=touchLayout?Math.min(330,viewportWidth-20):Math.min(640,viewportWidth-16);
+   const width=Math.max(Math.min(220,maxWidth),Math.min(maxWidth,saved.width));
    rooftopMusicBar.style.width=width+'px';
    rooftopMusicBar.style.left=Math.max(0,Math.min(window.innerWidth-width,saved.left))+'px';
    rooftopMusicBar.style.top=Math.max(0,Math.min(window.innerHeight-width*9/16,saved.top))+'px';
