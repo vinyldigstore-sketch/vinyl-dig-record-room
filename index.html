@@ -1930,9 +1930,18 @@ room.add(outdoorGroup);
  b(12.6,4.35,2.0,0,12.02,68,st);
  b(13.0,.25,2.2,0,14.30,68,gold);
  b(13.15,.32,2.2,0,14.58,68,stL);
- // The arched windows and decorative frames on both front palace wings
- // are intentionally removed. Solid facade panels behind them remain visible.
- // Central entrance, clock pavilion, domes, columns and upper dormer windows are untouched.
+ // Symmetrical ground and upper-floor arched windows.
+ for(let i=0;i<10;i++){const x=-10+i*2.22;if(Math.abs(x)>=3.0)archWin(x,3.18,1.15,2.75,66.88,true);}
+ for(let i=0;i<10;i++){
+  const x=-10+i*2.22;
+  if(Math.abs(x)>=2.5){
+   archWin(x,7.25,1.15,2.75,66.86,true);
+   // Bring the second-floor brass muntins forward of the glazing so the grid remains clearly visible.
+   b(.052,2.48,.075,x,7.25,66.79,gold);
+   b(.98,.065,.075,x,6.88,66.79,gold);
+   b(.98,.065,.075,x,7.86,66.79,gold);
+  }
+ }
  // MONACO-INSPIRED REAR FACADE — terrace-facing side of the palace.
 const rearFaceZ=69.12;
 // The rear facade is built upward from the rooftop deck surface (7.44m).
