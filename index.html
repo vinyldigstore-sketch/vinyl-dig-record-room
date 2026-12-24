@@ -7038,6 +7038,26 @@ moveButtons.forEach(btn=>{
  btn.addEventListener('pointercancel',up);
  btn.addEventListener('lostpointercapture',up);
 });
+ // Mobile Safari may release a short press before the next animation frame.
+ // A tap therefore also advances the camera by one deliberate step.
+ moveButtons.forEach(btn=>btn.addEventListener('click',e=>{
+  if(e.detail===0)return;
+  e.preventDefault();e.stopPropagation();
+  const direction=btn.dataset.move;
+  const forward=direction==='forward'?1:direction==='back'?-1:0;
+  const strafe=direction==='right'?1:direction==='left'?-1:0;
+  const len=Math.hypot(forward,strafe)||1;
+  const f=forward/len,st=strafe/len,step=.72;
+  const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
+  const sideBounds=activeSideRoom!==0;
+  const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
+  const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
+  const onRoof=rooftop.visible;
+  const zMin=sideBounds?(activeSideRoom===-1?1.4:6):(onRoof?-22.5:-1.15);
+  const zMax=sideBounds?(activeSideRoom===-1?36:33):(onRoof?34.0:282.0);
+  camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*f+rx*st)*step));
+  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*f+rz*st)*step));
+ }));
 function updateMovement(){
  const onRoof=rooftop.visible;
  let forward=0,strafe=0;
