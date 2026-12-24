@@ -5155,16 +5155,19 @@ function startRooftopMusic(videoId,title){
  rooftopMusicBar.classList.add('open');
  pendingRooftopVideo=videoId;
  rooftopYouTubePlaying=false;
- const embedParams=new URLSearchParams({autoplay:'1',playsinline:'1',rel:'0',enablejsapi:'1',origin:window.location.origin});
- rooftopMusicPlayer.src='https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?'+embedParams.toString();
+ ensureRooftopYouTubePlayer();
+ if(rooftopYouTubeReady&&rooftopYouTubePlayer){
+  rooftopYouTubePlayer.loadVideoById(videoId);
+ }
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
 }
 function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');rooftopMusicBar.hidden=true;loungePlayerVisibility.textContent='PLAYER SHOW';}
 function stopRooftopMusic(){
  pendingRooftopVideo=null;
- rooftopMusicPlayer.removeAttribute('src');
- rooftopMusicPlayer.src='about:blank';
+ if(rooftopYouTubePlayer&&rooftopYouTubeReady){
+  try{rooftopYouTubePlayer.stopVideo();rooftopYouTubePlayer.clearVideo();}catch(_){}
+ }
  rooftopYouTubePlaying=false;
  rooftopMusicBar.classList.remove('open');
  rooftopMusicBar.hidden=true;
