@@ -7028,36 +7028,39 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>pressed.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>pressed.clear());
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&djPlayerModal.classList.contains('open'))closeDJPlayer()});
+function moveCameraStep(direction){
+ const forward=direction==='forward'?1:direction==='back'?-1:0;
+ const strafe=direction==='right'?1:direction==='left'?-1:0;
+ const len=Math.hypot(forward,strafe)||1;
+ const f=forward/len,st=strafe/len,step=.9;
+ const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
+ const sideBounds=activeSideRoom!==0;
+ const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
+ const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
+ const onRoof=rooftop.visible;
+ const zMin=sideBounds?(activeSideRoom===-1?1.4:6):(onRoof?-22.5:-1.15);
+ const zMax=sideBounds?(activeSideRoom===-1?36:33):(onRoof?34.0:282.0);
+ camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*f+rx*st)*step));
+ camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*f+rz*st)*step));
+}
 moveButtons.forEach(btn=>{
- const direction=btn.dataset.move;
- const keys=movementAliases[direction];
- const down=e=>{e.preventDefault();e.stopPropagation();keys.forEach(k=>pressed.add(k));try{btn.setPointerCapture(e.pointerId)}catch(_){}};
- const up=e=>{e.preventDefault();keys.forEach(k=>pressed.delete(k))};
+ const keys=movementAliases[btn.dataset.move];
+ const down=e=>{
+  e.preventDefault();e.stopPropagation();
+  keys.forEach(k=>pressed.add(k));
+  try{btn.setPointerCapture(e.pointerId)}catch(_){}
+ };
+ const up=e=>{
+  e.preventDefault();e.stopPropagation();
+  keys.forEach(k=>pressed.delete(k));
+  if(e.type==='pointerup')moveCameraStep(btn.dataset.move);
+ };
  btn.addEventListener('pointerdown',down);
  btn.addEventListener('pointerup',up);
  btn.addEventListener('pointercancel',up);
- btn.addEventListener('lostpointercapture',up);
+ btn.addEventListener('lostpointercapture',e=>keys.forEach(k=>pressed.delete(k)));
+ btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();});
 });
- // Mobile Safari may release a short press before the next animation frame.
- // A tap therefore also advances the camera by one deliberate step.
- moveButtons.forEach(btn=>btn.addEventListener('click',e=>{
-  if(e.detail===0)return;
-  e.preventDefault();e.stopPropagation();
-  const direction=btn.dataset.move;
-  const forward=direction==='forward'?1:direction==='back'?-1:0;
-  const strafe=direction==='right'?1:direction==='left'?-1:0;
-  const len=Math.hypot(forward,strafe)||1;
-  const f=forward/len,st=strafe/len,step=.72;
-  const fx=Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=Math.sin(yaw);
-  const sideBounds=activeSideRoom!==0;
-  const xMin=sideBounds?activeSideRoom*36.5-7.8:(outdoorVisible?-60:-9.1);
-  const xMax=sideBounds?activeSideRoom*36.5+7.8:(outdoorVisible?60:9.1);
-  const onRoof=rooftop.visible;
-  const zMin=sideBounds?(activeSideRoom===-1?1.4:6):(onRoof?-22.5:-1.15);
-  const zMax=sideBounds?(activeSideRoom===-1?36:33):(onRoof?34.0:282.0);
-  camera.position.x=Math.max(xMin,Math.min(xMax,camera.position.x+(fx*f+rx*st)*step));
-  camera.position.z=Math.max(zMin,Math.min(zMax,camera.position.z+(fz*f+rz*st)*step));
- }));
 function updateMovement(){
  const onRoof=rooftop.visible;
  let forward=0,strafe=0;
