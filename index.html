@@ -1851,6 +1851,57 @@ room.add(outdoorGroup);
  scene.add(palace); // Keep the exterior facade visible while the first-floor room is hidden on the rooftop.
  palace.scale.z=-1;
  palace.position.z=102.3; // aligns the exterior facade with the existing lounge doors at z≈35.8
+
+// OUTSIDE PALACE SEARCHLIGHTS — seven slow, sweeping volumetric beams above the roofline.
+const palaceSearchlights=new THREE.Group();
+palaceSearchlights.name='OUTSIDE_PALACE_SEARCHLIGHTS';
+palaceSearchlights.visible=false;
+palace.add(palaceSearchlights);
+const searchlightBeamMaterial=new THREE.MeshBasicMaterial({
+ color:0xffe3b0,transparent:true,opacity:.105,depthWrite:false,
+ blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false
+});
+const searchlightCoreMaterial=new THREE.MeshBasicMaterial({
+ color:0xfff1d4,transparent:true,opacity:.13,depthWrite:false,
+ blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false
+});
+const searchlightRigs=[];
+for(let i=0;i<7;i++){
+ const x=-5.4+i*1.8;
+ const rig=new THREE.Group();
+ rig.position.set(x,14.78,68);
+ rig.rotation.z=(i-3)*.105;
+ rig.rotation.x=(i-3)*.025;
+ const beam=new THREE.Mesh(new THREE.ConeGeometry(2.25,31,20,1,true),searchlightBeamMaterial);
+ beam.geometry.translate(0,15.5,0);
+ beam.renderOrder=4;
+ rig.add(beam);
+ const core=new THREE.Mesh(new THREE.ConeGeometry(.30,30,16,1,true),searchlightCoreMaterial);
+ core.geometry.translate(0,15,0);
+ core.renderOrder=5;
+ rig.add(core);
+ const housing=new THREE.Mesh(
+  new THREE.CylinderGeometry(.19,.24,.22,16),
+  new THREE.MeshStandardMaterial({color:0x29231c,metalness:.72,roughness:.3,emissive:0x4b321b,emissiveIntensity:.22})
+ );
+ housing.position.y=.12;
+ rig.add(housing);
+ const lens=new THREE.Mesh(
+  new THREE.CircleGeometry(.16,16),
+  new THREE.MeshBasicMaterial({color:0xffe7bc})
+ );
+ lens.rotation.x=-Math.PI/2;
+ lens.position.y=.245;
+ rig.add(lens);
+ palaceSearchlights.add(rig);
+ searchlightRigs.push({rig,phase:i*.72,base:(i-3)*.105});
+}
+function animatePalaceSearchlights(time){
+ for(const item of searchlightRigs){
+  item.rig.rotation.z=item.base+Math.sin(time*.34+item.phase)*.105;
+  item.rig.rotation.x=Math.sin(time*.23+item.phase*.8)*.045+(item.phase-2.16)*.012;
+ }
+}
  const st=new THREE.MeshStandardMaterial({color:0xd9c7a8,roughness:.68});
  const stL=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.52});
  const stD=new THREE.MeshStandardMaterial({color:0x8e7558,roughness:.78});
@@ -7135,7 +7186,7 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});bar.append(document.getElementById('loungeMusicStopFloating'));
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;palaceSearchlights.visible=exteriorVisible;animatePalaceSearchlights(performance.now()*.001);outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script>
 <script>
 (function(){
