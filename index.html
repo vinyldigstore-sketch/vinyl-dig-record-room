@@ -49,7 +49,7 @@ gtag('config', 'G-JD0PPYYTG5', {send_page_view:true, site_section:'virtual_room'
 <canvas id="view"></canvas>
 <button id="loungeMusicStopFloating" type="button" aria-label="Stop all room music playback">× STOP MUSIC</button>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
-<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ラウンジミュージックを再生" aria-expanded="false" hidden>♫ LOUNGE MUSIC</button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
+<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーミュージック選曲メニューを開く" aria-expanded="false" hidden>♫ ROOFTOP BAR MUSIC</button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
 <div id="presetPositionTags" aria-label="プリセット位置">
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
@@ -58,13 +58,13 @@ gtag('config', 'G-JD0PPYYTG5', {send_page_view:true, site_section:'virtual_room'
  <button type="button" id="outsideHighViewBtn" hidden aria-pressed="false">100M HIGH VIEW</button>
 </div>
 <div id="timeOfDayControl" aria-label="屋外の時間帯切替" hidden><span class="time-control-label">TIME OF DAY</span><div class="time-control-buttons"><button type="button" data-time="MORNING">☀ 朝</button><button type="button" data-time="DAY">☼ 昼</button><button type="button" data-time="EVENING">夕方</button><button type="button" data-time="NIGHT">☾ 夜</button></div><button type="button" id="timeOfDayClose" aria-label="時間帯タブを非表示">×</button></div><button type="button" id="timeOfDayReopen" hidden>☼ TIME</button>
-<div id="loungeMusicMenu" aria-label="ラウンジミュージック選曲" hidden>
+<div id="loungeMusicMenu" aria-label="ミュージック選曲" hidden>
  <div class="lounge-menu-heading"><span id="musicMenuHeading">SELECT YOUR LOUNGE SOUND</span><button type="button" id="loungeMenuClose" aria-label="選曲メニューを閉じる">×</button></div>
   <div id="musicGenreDescription" class="music-genre-description"></div>
  <div id="musicGenreList"></div>
  <div class="lounge-menu-actions"><button type="button" id="loungePlayerVisibility">PLAYER HIDE</button><button type="button" id="loungeMusicStop">STOP MUSIC</button></div>
 </div>
-<aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内Spotifyプレーヤー" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">再生・停止はこのプレーヤー内で各自操作してください。自動再生やサイト全体への音声配信は行いません。<a id="loungeSpotifyOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Spotifyで開く ↗</a></div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside><aside id="rooftopMusicBar" aria-label="ルーフトップバー専用ミュージック" hidden><div id="rooftopMusicDragHandle" aria-label="プレーヤーをドラッグして移動">VINYL DIG&nbsp; · &nbsp;DRAG TO MOVE</div><button type="button" id="rooftopPlayerClose" aria-label="動画プレーヤーを非表示">×</button><div id="rooftopMusicResizeHandle" role="button" tabindex="0" aria-label="プレーヤーのサイズを変更" title="ドラッグしてサイズ変更"></div><iframe id="rooftopMusicPlayer" title="ROOFTOP BAR MUSIC" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></aside></aside>
+<aside id="loungeSpotifyBar" aria-label="ラウンジSpotifyプレーヤー"><div class="lounge-spotify-panel"><div class="lounge-spotify-top"><div><div class="lounge-spotify-title">VINYL DIG · LOUNGE RADIO</div><div id="loungeSpotifyMessage">レコードを選ぶと、ここで再生できます</div></div><button id="loungeSpotifyStop" type="button" aria-label="Spotify再生を停止">■ 停止</button></div><iframe id="recordSpotifyEmbed" title="ラウンジ内Spotifyプレーヤー" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="lounge-spotify-note">再生・停止はこのプレーヤー内で各自操作してください。自動再生やサイト全体への音声配信は行いません。<a id="loungeSpotifyOpenLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Spotifyで開く ↗</a></div></div><button id="loungeSpotifyTab" class="lounge-spotify-tab" type="button" aria-expanded="false"><span>NOW PLAYING</span><span class="tab-track" id="loungeSpotifyTabTrack">Spotify Player</span><span id="loungeSpotifyChevron">▲</span></button></aside></aside>
 
 <div id="movePad" aria-label="移動コントローラー">
  <div class="move-pad-heading"><div class="move-label">MOVE</div><button type="button" id="movePadHide" aria-label="移動コントローラーを非表示">×</button></div>
@@ -5023,74 +5023,7 @@ const loungeMusicMenu=document.getElementById('loungeMusicMenu');
 const loungePlayerVisibility=document.getElementById('loungePlayerVisibility');
 const musicGenreList=document.getElementById('musicGenreList');
 const musicMenuHeading=document.getElementById('musicMenuHeading');
-const rooftopMusicBar=document.getElementById('rooftopMusicBar');
-const rooftopMusicPlayer=document.getElementById('rooftopMusicPlayer');
-const rooftopMusicDragHandle=document.getElementById('rooftopMusicDragHandle');
-const rooftopMusicResizeHandle=document.getElementById('rooftopMusicResizeHandle');
-const rooftopPlayerPositionKey='vinylDigRooftopPlayerPosition';
-function clampRooftopPlayer(){
- const rect=rooftopMusicBar.getBoundingClientRect();
- const left=Math.max(0,Math.min(window.innerWidth-rect.width,rect.left));
- const top=Math.max(0,Math.min(window.innerHeight-rect.height,rect.top));
- rooftopMusicBar.style.left=left+'px';rooftopMusicBar.style.top=top+'px';
- rooftopMusicBar.style.right='auto';rooftopMusicBar.style.transform='none';
-}
-function saveRooftopPlayerPosition(){
- const rect=rooftopMusicBar.getBoundingClientRect();
- try{localStorage.setItem(rooftopPlayerPositionKey,JSON.stringify({left:rect.left,top:rect.top,width:rect.width}));}catch(_){}
-}
-function restoreRooftopPlayerPosition(){
- try{
-  const saved=JSON.parse(localStorage.getItem(rooftopPlayerPositionKey)||'null');
-  if(saved&&Number.isFinite(saved.left)&&Number.isFinite(saved.top)&&Number.isFinite(saved.width)){
-   const viewportWidth=Math.min(window.innerWidth,window.visualViewport?.width||window.innerWidth);
-   const touchLayout=window.innerWidth<=600||window.matchMedia('(pointer: coarse)').matches;
-   const maxWidth=touchLayout?Math.min(330,viewportWidth-20):Math.min(640,viewportWidth-16);
-   const width=Math.max(Math.min(220,maxWidth),Math.min(maxWidth,saved.width));
-   rooftopMusicBar.style.width=width+'px';
-   rooftopMusicBar.style.left=Math.max(0,Math.min(window.innerWidth-width,saved.left))+'px';
-   rooftopMusicBar.style.top=Math.max(0,Math.min(window.innerHeight-width*9/16,saved.top))+'px';
-   rooftopMusicBar.style.right='auto';rooftopMusicBar.style.transform='none';
-  }
- }catch(_){}
-}
-function bindRooftopPlayerPointer(handle,mode){
- let gesture=null;
- handle.addEventListener('pointerdown',event=>{
-  if(event.button!==undefined&&event.button!==0)return;
-  event.preventDefault();event.stopPropagation();
-  const rect=rooftopMusicBar.getBoundingClientRect();
-  gesture={id:event.pointerId,mode,startX:event.clientX,startY:event.clientY,left:rect.left,top:rect.top,width:rect.width};
-  try{handle.setPointerCapture(event.pointerId)}catch(_){}
- });
- handle.addEventListener('pointermove',event=>{
-  if(!gesture||gesture.id!==event.pointerId)return;
-  event.preventDefault();
-  const dx=event.clientX-gesture.startX,dy=event.clientY-gesture.startY;
-  if(gesture.mode==='move'){
-   const left=Math.max(0,Math.min(window.innerWidth-rooftopMusicBar.offsetWidth,gesture.left+dx));
-   const top=Math.max(0,Math.min(window.innerHeight-rooftopMusicBar.offsetHeight,gesture.top+dy));
-   rooftopMusicBar.style.left=left+'px';rooftopMusicBar.style.top=top+'px';
-  }else{
-   const maxWidth=window.innerWidth<=600?Math.min(330,window.innerWidth-20):Math.min(640,window.innerWidth-16);
-   const width=Math.max(Math.min(220,maxWidth),Math.min(maxWidth,window.innerWidth-gesture.left-8,gesture.width+dx));
-   const boundedWidth=Math.min(width,Math.max(Math.min(220,maxWidth),(window.innerHeight-gesture.top-8)*16/9));
-   rooftopMusicBar.style.width=boundedWidth+'px';
-   rooftopMusicBar.style.height='auto';
-  }
- });
- const finish=event=>{
-  if(!gesture||gesture.id!==event.pointerId)return;
-  gesture=null;clampRooftopPlayer();saveRooftopPlayerPosition();
- };
- handle.addEventListener('pointerup',finish);
- handle.addEventListener('pointercancel',finish);
-}
-bindRooftopPlayerPointer(rooftopMusicDragHandle,'move');
-bindRooftopPlayerPointer(rooftopMusicResizeHandle,'resize');
-restoreRooftopPlayerPosition();
-window.addEventListener('resize',()=>{if(rooftopMusicBar.style.left){clampRooftopPlayer();saveRooftopPlayerPosition();}});
-
+const rooftopMusicBar=null;
 const rooftopMusicTab=document.getElementById('rooftopMusicTab');
 let activeMusicRoom='lounge';
 const musicSets={
@@ -5116,12 +5049,24 @@ const musicSets={
   ['OPERA ARIAS & CHORUSES','HALIDONMUSIC · VOCAL HIGHLIGHTS','CBJpkXxpvLU'],
   ['OPERA CLASSICS','CORDLESS MUSIC · ICONIC ARIAS','swxBQ1NCf7A']
  ]},
+ rooftop:{heading:'SELECT YOUR ROOFTOP BAR SOUND',genres:[
+  ['HOUSE','TOOLROOM RECORDS · IBIZA HOUSE / TECH HOUSE MIX','32OLrk36W1w'],
+  ['DEEP HOUSE','MAZ · LIVE FROM DEFECTED HQ · DEEP HOUSE MIX','I0NLHgtxfcE'],
+  ['DISCO HOUSE','DEFECTED × GLITTERBOX · SUMMER SOUNDTRACK MIX','Byb0DLtNN_0'],
+  ['TECH HOUSE','LEX LUCA · IBIZA TECH HOUSE / DEEP HOUSE SET','1Z0XYvRqBSs'],
+  ['TECHNO','PERC · BOILER ROOM LONDON','8s86Z9aVhjM'],
+  ['MELODIC TECHNO','ADRIATIQUE · CERCLE · MELODIC HOUSE & TECHNO','CQZYzGO8QlM'],
+  ['EDM / FESTIVAL','ALESSO · TOMORROWLAND 2024 · OFFICIAL DJ SET','07p-uHtAaOo'],
+  ['PROGRESSIVE HOUSE','MISS MONIQUE · CERCLE · PROGRESSIVE / MELODIC','QPPFM8NyuaQ'],
+  ['TRANCE','ARMIN VAN BUUREN · A STATE OF TRANCE · CLASSICS SET','Uht6xAGabCA']
+ ]},
 };
 function renderMusicMenu(room){
- activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='vip'?'NEO SOUL · RARE GROOVE · JAZZ FUSION · 90s R&B':'OPERA · CLASSICAL';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
+ activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='rooftop'?'HOUSE · EDM · TECHNO · PROGRESSIVE · TRANCE':room==='vip'?'NEO SOUL · RARE GROOVE · JAZZ FUSION · 90s R&B':'OPERA · CLASSICAL';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
  if(room==='gallery'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='GALLERY MUSIC';loungeMusicButton.setAttribute('aria-label','ギャラリーミュージック選曲メニューを開く');}
  else if(room==='vip'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='VIP ROOM MUSIC';loungeMusicButton.setAttribute('aria-label','VIPルーム専用ミュージック選曲メニューを開く');}
  else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
+ else if(room==='rooftop'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='ROOFTOP BAR MUSIC';loungeMusicButton.setAttribute('aria-label','ルーフトップバーミュージック選曲メニューを開く');}
  set.genres.forEach((genre,index)=>{
   const button=document.createElement('button');button.type='button';button.className='lounge-genre';button.dataset.video=genre[2];button.dataset.title=genre[0];
   const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
@@ -5134,28 +5079,6 @@ function renderMusicMenu(room){
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
 }
 function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;}
-function startRooftopMusic(videoId,title){
- if(!/^[a-zA-Z0-9_-]{11}$/.test(videoId))return;
- const frame=document.getElementById('rooftopMusicPlayer');
- if(!frame)return;
- rooftopMusicBar.hidden=false;
- rooftopMusicBar.removeAttribute('hidden');
- rooftopMusicBar.classList.add('open');
- rooftopYouTubePlaying=false;
- frame.src='https://www.youtube.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&playsinline=1&rel=0&modestbranding=1';
- musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
- loungePlayerVisibility.textContent='PLAYER HIDE';loungeMusicMenu.hidden=true;
-}
-function hideRooftopPlayer(){rooftopMusicBar.classList.remove('open');rooftopMusicBar.hidden=true;loungePlayerVisibility.textContent='PLAYER SHOW';}
-function stopRooftopMusic(){
- const frame=document.getElementById('rooftopMusicPlayer');
- if(frame)frame.removeAttribute('src');
- rooftopYouTubePlaying=false;
- rooftopMusicBar.classList.remove('open');
- rooftopMusicBar.hidden=true;
- refreshRoomAudioIndicator();
-}
-
 let loungeMusicPlaying=false;
 let loungeMusicCurrent='';
 let loungeYouTubePlayer=null;
@@ -5218,9 +5141,9 @@ if(window.YT&&window.YT.Player){
 }
 function startLoungeMusic(videoId,title){
  loungeMusicFrame.classList.add('open');
- const galleryMode=activeMusicRoom==='gallery';const vipMode=activeMusicRoom==='vip';
- loungeMusicLabel.textContent=galleryMode?'GALLERY MUSIC':vipMode?'VIP ROOM MUSIC':'LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label',galleryMode?'ギャラリーミュージック選曲メニューを開く':vipMode?'VIPルーム専用ミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
+ const galleryMode=activeMusicRoom==='gallery';const vipMode=activeMusicRoom==='vip';const rooftopMode=activeMusicRoom==='rooftop';
+ loungeMusicLabel.textContent=galleryMode?'GALLERY MUSIC':vipMode?'VIP ROOM MUSIC':rooftopMode?'ROOFTOP BAR MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',galleryMode?'ギャラリーミュージック選曲メニューを開く':vipMode?'VIPルーム専用ミュージック選曲メニューを開く':rooftopMode?'ルーフトップバーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent=title;
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.toggle('active',button.dataset.title===title));
  loungePlayerVisibility.textContent='PLAYER HIDE';
@@ -5236,8 +5159,8 @@ function stopLoungeMusic(){
  if(loungeYouTubePlayer&&loungeYouTubeReady)loungeYouTubePlayer.stopVideo();
  setLoungePlaybackActive(false);
  loungeMusicFrame.classList.remove('open');
- loungeMusicLabel.textContent=activeSideRoom===-1?'GALLERY MUSIC':activeSideRoom===1?'VIP ROOM MUSIC':'LOUNGE MUSIC';
- loungeMusicButton.setAttribute('aria-label',activeSideRoom===-1?'ギャラリーミュージック選曲メニューを開く':activeSideRoom===1?'VIPルーム専用ミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
+ loungeMusicLabel.textContent=activeMusicRoom==='rooftop'?'ROOFTOP BAR MUSIC':activeSideRoom===-1?'GALLERY MUSIC':activeSideRoom===1?'VIP ROOM MUSIC':'LOUNGE MUSIC';
+ loungeMusicButton.setAttribute('aria-label',activeSideRoom===-1?'ギャラリーミュージック選曲メニューを開く':activeSideRoom===1?'VIPルーム専用ミュージック選曲メニューを開く':activeMusicRoom==='rooftop'?'ルーフトップバーミュージック選曲メニューを開く':'ラウンジミュージック選曲メニューを開く');
  loungeMusicCurrent='';
  musicGenreList.querySelectorAll('.lounge-genre').forEach(button=>button.classList.remove('active'));
  loungePlayerVisibility.textContent='PLAYER HIDE';
@@ -5249,9 +5172,9 @@ loungeMusicButton.addEventListener('click',e=>{
 });
 rooftopMusicTab.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(!loungeMusicMenu.hidden&&activeMusicRoom==='lounge'){loungeMusicMenu.hidden=true;return;}openMusicMenu('lounge');
+ if(!loungeMusicMenu.hidden&&activeMusicRoom==='rooftop'){loungeMusicMenu.hidden=true;return;}openMusicMenu('rooftop');
 });
-document.getElementById('rooftopPlayerClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();hideRooftopPlayer();});
+
  document.getElementById('loungeMenuClose').addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();loungeMusicMenu.hidden=true;
 });
@@ -5267,7 +5190,7 @@ loungePlayerVisibility.addEventListener('click',e=>{
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
 });
 document.getElementById('loungeMusicStop').addEventListener('click',e=>{
- e.preventDefault();e.stopPropagation();if(activeMusicRoom==='rooftop')stopRooftopMusic();else stopLoungeMusic();
+ e.preventDefault();e.stopPropagation();stopLoungeMusic();
 });
 document.getElementById('loungeMusicClose').addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
@@ -6882,8 +6805,8 @@ function setRooftopNavigation(show){
  const topControls=document.getElementById('stageTopControls');
  if(loungeMusicBar)loungeMusicBar.hidden=!!show||outdoorVisible;
  if(loungeMusicTab)loungeMusicTab.hidden=!!show||outdoorVisible;
- if(rooftopMusicBar)rooftopMusicBar.hidden=!show||!rooftopMusicBar.classList.contains('open');
- if(rooftopMusicTab)rooftopMusicTab.hidden=!show;
+ if(rooftopMusicBar)rooftopMusicBar.hidden=true;
+ if(rooftopMusicTab){rooftopMusicTab.hidden=!show;rooftopMusicTab.textContent='♫ ROOFTOP BAR MUSIC';rooftopMusicTab.setAttribute('aria-label','ルーフトップバーミュージック選曲メニューを開く');}
  if(topControls)topControls.classList.toggle('rooftop-mode',!!show);
  const outsideButton=document.getElementById('outsideModeBtn');
  const presetTags=document.getElementById('presetPositionTags');
