@@ -6589,10 +6589,11 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    // Stand the vinyl upright; its Y-axis remains the spin axis before the 90-degree tilt.
    record.rotation.z=Math.PI/2;
    holo.add(record);
-   const vinylMat=new THREE.MeshStandardMaterial({color:0x101820,roughness:.32,metalness:.62,emissive:0x07131b,emissiveIntensity:.32});
-   const grooveMat=new THREE.MeshBasicMaterial({color:0x4a8290,transparent:true,opacity:.34,depthWrite:false});
-   const labelMat=new THREE.MeshBasicMaterial({color:0x172c35,transparent:true,opacity:.92});
-   const cyanMat=new THREE.MeshBasicMaterial({color:0x65d9e8,transparent:true,opacity:.58,depthWrite:false});
+   // Aqua translucent holographic vinyl: light cyan glass-like surface, kept lightweight.
+   const vinylMat=new THREE.MeshPhysicalMaterial({color:0x8feeff,roughness:.2,metalness:.08,transparent:true,opacity:.46,clearcoat:.72,clearcoatRoughness:.18,side:THREE.DoubleSide,depthWrite:false});
+   const grooveMat=new THREE.MeshBasicMaterial({color:0x9beeff,transparent:true,opacity:.52,depthWrite:false});
+   const labelMat=new THREE.MeshBasicMaterial({color:0x8feaff,transparent:true,opacity:.42,depthWrite:false});
+   const cyanMat=new THREE.MeshBasicMaterial({color:0x8beeff,transparent:true,opacity:.68,depthWrite:false});
    const disc=new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,.055,48,1),vinylMat);
    disc.castShadow=false;disc.receiveShadow=false;record.add(disc);
    for(const radius of [.36,.48,.60,.72,.82]){
