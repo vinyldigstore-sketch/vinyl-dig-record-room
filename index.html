@@ -1872,7 +1872,7 @@ for(let i=0;i<7;i++){
  rig.position.set(x,14.78,68);
  rig.rotation.z=(i-3)*.105;
  rig.rotation.x=(i-3)*.025;
- const beam=new THREE.Mesh(new THREE.ConeGeometry(1.02,31,20,1,true),searchlightBeamMaterial);
+ const beam=new THREE.Mesh(new THREE.ConeGeometry(2.25,31,20,1,true),searchlightBeamMaterial);
  beam.geometry.translate(0,15.5,0);
  beam.renderOrder=4;
  rig.add(beam);
