@@ -49,7 +49,7 @@ gtag('config', 'G-JD0PPYYTG5', {send_page_view:true, site_section:'virtual_room'
 <canvas id="view"></canvas>
 <button id="loungeMusicStopFloating" type="button" aria-label="Stop all room music playback">× STOP MUSIC</button>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
-<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーの音楽を再生" aria-expanded="false" hidden>♫ ROOFTOP MUSIC <span id="rooftopMusicChevron">▲</span></button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
+<div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ラウンジミュージックを再生" aria-expanded="false" hidden>♫ LOUNGE MUSIC</button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
 <div id="presetPositionTags" aria-label="プリセット位置">
  <button type="button" data-preset-position="rooftop" aria-pressed="false">ROOFTOP BAR</button>
  <button type="button" data-preset-position="ground" aria-pressed="false">1F LOUNGE</button>
@@ -5116,17 +5116,9 @@ const musicSets={
   ['OPERA ARIAS & CHORUSES','HALIDONMUSIC · VOCAL HIGHLIGHTS','CBJpkXxpvLU'],
   ['OPERA CLASSICS','CORDLESS MUSIC · ICONIC ARIAS','swxBQ1NCf7A']
  ]},
- rooftop:{heading:'SELECT YOUR ROOFTOP SOUND',genres:[
-  ['DEEP HOUSE','JONAS SAALBACH · SUMMER ROOFTOP SESSION · PORTUGAL','iGJITijG_4o'],
-  ['NU DISCO','MUSIC BY PATRICIO · MADRID · VINYL SESSION','XQFXGOeQrXg'],
-  ['DISCO HOUSE','NEVER DULL · BOOK CLUB RADIO · BROOKLYN','HdQOJQOhpbI'],
-  ['AFRO HOUSE','DJ SHINSKI · MAASAI MARA EDITION','1NnxfjIC8Jg'],
-  ['BALEARIC','COREY JONES · FUNKY DEEP HOUSE & BALEARIC VINYL','g9kA81HUiWk'],
-  ['FUNKY HOUSE','BOOKSHELF SESSIONS · VINYL DJ SET','XG2VSGWNSu4']
- ]}
 };
 function renderMusicMenu(room){
- activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='rooftop'?'DEEP HOUSE · NU DISCO · DISCO HOUSE · AFRO HOUSE · BALEARIC · FUNKY HOUSE':room==='vip'?'NEO SOUL · RARE GROOVE · JAZZ FUSION · 90s R&B':'OPERA · CLASSICAL';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
+ activeMusicRoom=room;const set=musicSets[room];musicMenuHeading.textContent=set.heading;const genreDescription=document.getElementById('musicGenreDescription');if(genreDescription){genreDescription.textContent=room==='vip'?'NEO SOUL · RARE GROOVE · JAZZ FUSION · 90s R&B':'OPERA · CLASSICAL';genreDescription.hidden=room==='lounge';}musicGenreList.innerHTML='';
  if(room==='gallery'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='GALLERY MUSIC';loungeMusicButton.setAttribute('aria-label','ギャラリーミュージック選曲メニューを開く');}
  else if(room==='vip'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='VIP ROOM MUSIC';loungeMusicButton.setAttribute('aria-label','VIPルーム専用ミュージック選曲メニューを開く');}
  else if(room==='lounge'){loungeMusicButton.querySelector('#loungeMusicLabel').textContent='LOUNGE MUSIC';loungeMusicButton.setAttribute('aria-label','VINYL DIGのラウンジBGMを再生');}
@@ -5138,7 +5130,7 @@ function renderMusicMenu(room){
   else{button.append(number,title);}
   musicGenreList.appendChild(button);
  });
- const visible=room==='rooftop'?rooftopMusicBar.classList.contains('open'):loungeMusicFrame.classList.contains('open');
+ const visible=loungeMusicFrame.classList.contains('open');
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
 }
 function openMusicMenu(room){renderMusicMenu(room);loungeMusicMenu.hidden=false;}
@@ -5257,7 +5249,7 @@ loungeMusicButton.addEventListener('click',e=>{
 });
 rooftopMusicTab.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(!loungeMusicMenu.hidden&&activeMusicRoom==='rooftop'){loungeMusicMenu.hidden=true;return;}openMusicMenu('rooftop');
+ if(!loungeMusicMenu.hidden&&activeMusicRoom==='lounge'){loungeMusicMenu.hidden=true;return;}openMusicMenu('lounge');
 });
 document.getElementById('rooftopPlayerClose').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();hideRooftopPlayer();});
  document.getElementById('loungeMenuClose').addEventListener('click',e=>{
@@ -5266,13 +5258,10 @@ document.getElementById('rooftopPlayerClose').addEventListener('click',e=>{e.pre
 loungeMusicMenu.addEventListener('click',e=>{
  e.stopPropagation();
  const choice=e.target.closest('.lounge-genre');
- if(choice){if(activeMusicRoom==='rooftop')startRooftopMusic(choice.dataset.video,choice.dataset.title);else startLoungeMusic(choice.dataset.video,choice.dataset.title);return;}
+ if(choice){startLoungeMusic(choice.dataset.video,choice.dataset.title);return;}
 });
 loungePlayerVisibility.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- if(activeMusicRoom==='rooftop'){
-  const visible=rooftopMusicBar.classList.toggle('open');loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';return;
- }
  if(!loungeMusicPlaying)return;
  const visible=loungeMusicFrame.classList.toggle('open');
  loungePlayerVisibility.textContent=visible?'PLAYER HIDE':'PLAYER SHOW';
