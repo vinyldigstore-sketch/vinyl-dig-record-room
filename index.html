@@ -6586,6 +6586,8 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    holo.position.set(cx,0,19.3);
    g.add(holo);
    const record=new THREE.Group();
+   // Stand the vinyl upright; its Y-axis remains the spin axis before the 90-degree tilt.
+   record.rotation.z=Math.PI/2;
    holo.add(record);
    const vinylMat=new THREE.MeshStandardMaterial({color:0x101820,roughness:.32,metalness:.62,emissive:0x07131b,emissiveIntensity:.32});
    const grooveMat=new THREE.MeshBasicMaterial({color:0x4a8290,transparent:true,opacity:.34,depthWrite:false});
