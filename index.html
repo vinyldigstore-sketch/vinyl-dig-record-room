@@ -2631,69 +2631,7 @@ extPlane(outdoorGroup,12.4,57,0,-.205,112.75,estateGarden);
 // A broad pale-stone central walk leads the eye toward the palace.
 extPlane(outdoorGroup,2.6,57,0,-.188,112.75,estatePaving);
 
- // VINYL DIG OUTSIDE — GRAND CHRISTMAS FIR on the central garden promenade; seasonal lighting is night-only.
- const outsideChristmasTree=new THREE.Group();
- outsideChristmasTree.name='OUTSIDE_GRAND_CHRISTMAS_TREE';
- outsideChristmasTree.position.set(0,-.16,108);
- outdoorGroup.add(outsideChristmasTree);
- const christmasStone=new THREE.MeshStandardMaterial({color:0xd8c8ad,roughness:.52,metalness:.12});
- const christmasGold=new THREE.MeshStandardMaterial({color:0xc49a5b,roughness:.28,metalness:.72,emissive:0x4b2c0c,emissiveIntensity:.18});
- const firMaterials=[
-  new THREE.MeshStandardMaterial({color:0x123d2d,roughness:.92}),
-  new THREE.MeshStandardMaterial({color:0x185039,roughness:.9}),
-  new THREE.MeshStandardMaterial({color:0x1c5a40,roughness:.9})
- ];
- const firTrunkMat=new THREE.MeshStandardMaterial({color:0x503522,roughness:1});
- const treeBase=new THREE.Mesh(new THREE.CylinderGeometry(1.38,1.52,.38,48),christmasStone);
- treeBase.position.y=.19;outsideChristmasTree.add(treeBase);
- const treeBaseTrim=new THREE.Mesh(new THREE.TorusGeometry(1.34,.055,8,64),christmasGold);
- treeBaseTrim.rotation.x=Math.PI/2;treeBaseTrim.position.y=.39;outsideChristmasTree.add(treeBaseTrim);
- const firTrunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.34,7.55,16),firTrunkMat);
- firTrunk.position.y=4.0;outsideChristmasTree.add(firTrunk);
- [
-  {r:3.45,h:3.45,y:2.05,mat:firMaterials[0]},
-  {r:2.82,h:3.35,y:3.75,mat:firMaterials[1]},
-  {r:2.12,h:3.20,y:5.45,mat:firMaterials[2]},
-  {r:1.32,h:2.65,y:7.05,mat:firMaterials[1]}
- ].forEach(tier=>{
-  const mesh=new THREE.Mesh(new THREE.ConeGeometry(tier.r,tier.h,12,3),tier.mat);
-  mesh.position.y=tier.y;mesh.rotation.y=Math.PI/12;outsideChristmasTree.add(mesh);
- });
- const treeTopper=new THREE.Mesh(new THREE.OctahedronGeometry(.62,0),christmasGold);
- treeTopper.position.y=8.75;treeTopper.scale.set(.78,1.35,.78);outsideChristmasTree.add(treeTopper);
- const christmasBulbColors=[
-  {color:0xffdca0,emissive:0xffb64d},
-  {color:0xffe6bd,emissive:0xffd18a},
-  {color:0xc94d3d,emissive:0x7a160d}
- ];
- const christmasTreeLights=[];
- const christmasBulbGeometry=new THREE.SphereGeometry(.105,10,8);
- for(let i=0;i<112;i++){
-  const u=i/111,y=.95+u*7.35,radius=3.18*(1-u)+.16,angle=u*Math.PI*15;
-  const colors=christmasBulbColors[i%3];
-  const bulbMaterial=new THREE.MeshStandardMaterial({...colors,emissiveIntensity:0,roughness:.25,metalness:.16});
-  const bulb=new THREE.Mesh(christmasBulbGeometry,bulbMaterial);
-  bulb.position.set(Math.cos(angle)*radius,y,Math.sin(angle)*radius);
-  outsideChristmasTree.add(bulb);
-  christmasTreeLights.push({material:bulbMaterial,phase:i*.31});
- }
- const christmasTreeGlowLights=[];
- for(const y of [2.4,4.6,6.7]){
-  const glow=new THREE.PointLight(0xffbd70,0,7,2);
-  glow.position.set(0,y,0);outsideChristmasTree.add(glow);christmasTreeGlowLights.push(glow);
- }
- function animateOutsideChristmasTree(time){
-  const night=currentTimeOfDay==='NIGHT';
-  christmasTreeLights.forEach(({material,phase})=>{
-   const pulse=.5+.5*Math.sin(time*3.0+phase);
-   material.emissiveIntensity=night?(0.35+pulse*2.25):0;
-  });
-  christmasTreeGlowLights.forEach((light,index)=>{
-   light.intensity=night?(1.0+1.35*(.5+.5*Math.sin(time*2.1+index*1.7))):0;
-  });
- }
-
-for(const side of [-1,1]){
+ for(const side of [-1,1]){
  extBox(outdoorGroup,.075,.035,57,side*6.05,-.166,112.75,estateGold);
  // Long formal planting beds with clipped green borders and flower-color accents.
  for(const z of [88,98,128]){
@@ -7285,7 +7223,7 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});bar.append(document.getElementById('loungeMusicStopFloating'));
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;animateOutsideChristmasTree(t);updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script>
 <script>
 (function(){
