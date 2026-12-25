@@ -5604,17 +5604,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
    });
   });
  }
- function animateVIPHologram(t){
-  if(activeSideRoom!==1)return;
-  const room=sideRoomGroups.find(item=>item.side===1)?.group;
-  const holo=room?.userData?.vipHologram;
-  if(!holo)return;
-  holo.position.y=2.45+Math.sin(t*1.05)*.10;
-  holo.userData.record.rotation.y=t*.48;
-  holo.userData.projection.rotation.z=t*-.16;
-  holo.userData.halo.rotation.z=t*.11;
- }
- function buildSideRoom(side){
+function buildSideRoom(side){
   const cx=side*36.5,g=new THREE.Group();scene.add(g);g.visible=false;
   const stone=side<0?new THREE.MeshStandardMaterial({color:0x111b2a,roughness:.22,metalness:.42}):new THREE.MeshPhysicalMaterial({color:0x241710,roughness:.62,metalness:.025,clearcoat:.22,clearcoatRoughness:.48});
   const darkWood=side<0?new THREE.MeshStandardMaterial({color:0x050b16,roughness:.18,metalness:.34}):new THREE.MeshPhysicalMaterial({color:0x2d1a12,roughness:.42,metalness:.025,clearcoat:.28,clearcoatRoughness:.36});
@@ -6578,47 +6568,7 @@ timeOfDayReopen.addEventListener('click',e=>{e.preventDefault();e.stopPropagatio
     bounce.position.set(cx+7.72,4.65,z);g.add(bounce);
    }
   }
-  // VIP HOLOGRAM RECORD — one lightweight, self-contained display above the central listening table.
-  // Static geometry; no particles, shadow maps, post-processing, or additional lights.
-  if(side>0){
-   const holo=new THREE.Group();
-   holo.name='vipHologramRecord';
-   holo.position.set(cx,0,19.3);
-   g.add(holo);
-   const record=new THREE.Group();
-   // Stand the vinyl upright; its Y-axis remains the spin axis before the 90-degree tilt.
-   record.rotation.z=Math.PI/2;
-   holo.add(record);
-   // Aqua translucent holographic vinyl: light cyan glass-like surface, kept lightweight.
-   const vinylMat=new THREE.MeshPhysicalMaterial({color:0x8feeff,roughness:.2,metalness:.08,transparent:true,opacity:.46,clearcoat:.72,clearcoatRoughness:.18,side:THREE.DoubleSide,depthWrite:false});
-   const grooveMat=new THREE.MeshBasicMaterial({color:0x9beeff,transparent:true,opacity:.52,depthWrite:false});
-   const labelMat=new THREE.MeshBasicMaterial({color:0x8feaff,transparent:true,opacity:.42,depthWrite:false});
-   const cyanMat=new THREE.MeshBasicMaterial({color:0x8beeff,transparent:true,opacity:.68,depthWrite:false});
-   const disc=new THREE.Mesh(new THREE.CylinderGeometry(.92,.92,.055,48,1),vinylMat);
-   disc.castShadow=false;disc.receiveShadow=false;record.add(disc);
-   for(const radius of [.36,.48,.60,.72,.82]){
-    const groove=new THREE.Mesh(new THREE.TorusGeometry(radius,.004,4,48),grooveMat);
-    groove.rotation.x=Math.PI/2;groove.position.y=.031;record.add(groove);
-   }
-   const label=new THREE.Mesh(new THREE.CylinderGeometry(.235,.235,.058,32),labelMat);
-   label.position.y=.004;record.add(label);
-   const labelRing=new THREE.Mesh(new THREE.TorusGeometry(.205,.006,4,32),cyanMat);
-   labelRing.rotation.x=Math.PI/2;labelRing.position.y=.036;record.add(labelRing);
-   const spindle=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.066,12),cyanMat);
-   spindle.position.y=.004;record.add(spindle);
-   const rim=new THREE.Mesh(new THREE.TorusGeometry(.94,.012,4,48),cyanMat);
-   rim.rotation.x=Math.PI/2;rim.position.y=.002;record.add(rim);
-   const projection=new THREE.Mesh(new THREE.TorusGeometry(1.12,.009,4,64),cyanMat);
-   projection.rotation.x=Math.PI/2;projection.position.y=-.20;holo.add(projection);
-   const halo=new THREE.Mesh(new THREE.TorusGeometry(1.02,.004,4,64),grooveMat);
-   halo.rotation.x=Math.PI/2;halo.position.y=-.28;holo.add(halo);
-   holo.userData.record=record;
-   holo.userData.projection=projection;
-   holo.userData.halo=halo;
-   holo.position.y=2.45;
-   g.userData.vipHologram=holo;
-  }
-  // Center aisle stays clear from the doorway to the far end for walk-in navigation.
+// Center aisle stays clear from the doorway to the far end for walk-in navigation.
   sideRoomGroups.push({side,group:g});
   return g;
  }
@@ -7335,7 +7285,7 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});bar.append(document.getElementById('loungeMusicStopFloating'));
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;animateOutsideChristmasTree(t);updateMovement();updateCameraLook();animateGalleryArt(t);animateVIPHologram(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;animateOutsideChristmasTree(t);updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script>
 <script>
 (function(){
