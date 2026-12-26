@@ -1845,6 +1845,28 @@ const outdoorGroup=new THREE.Group();
 outdoorGroup.visible=false;
 room.add(outdoorGroup);
 
+// OUTSIDE HOLOGRAPHIC DOME — one lightweight geodesic shell enclosing the full estate.
+// Kept separate from the walkable world so it never changes collision, movement or building visibility.
+const outsideHologramShell=new THREE.Group();
+outsideHologramShell.name='OUTSIDE_HOLOGRAM_SHELL';
+outsideHologramShell.visible=false;
+outsideHologramShell.position.set(0,10,82);
+const outsideHologramMesh=new THREE.Mesh(
+ new THREE.SphereGeometry(112,32,22),
+ new THREE.MeshBasicMaterial({
+  color:0x65cfff,
+  wireframe:true,
+  transparent:true,
+  opacity:.30,
+  depthWrite:false,
+  side:THREE.DoubleSide,
+  toneMapped:false
+ })
+);
+outsideHologramMesh.renderOrder=8;
+outsideHologramShell.add(outsideHologramMesh);
+scene.add(outsideHologramShell);
+
 
  // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
  const palace=new THREE.Group();
@@ -6628,6 +6650,7 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
+ outsideHologramShell.visible=outdoorVisible;
  const loungeMusicBar=document.getElementById('loungeSpotifyBar');
  const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
