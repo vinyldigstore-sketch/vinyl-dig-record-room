@@ -1851,37 +1851,6 @@ const outsideHologramShell=new THREE.Group();
 outsideHologramShell.name='OUTSIDE_HOLOGRAM_SHELL';
 outsideHologramShell.visible=false;
 outsideHologramShell.position.set(0,10,82);
-// Seven-color mosaic fill: each triangular face receives one evenly distributed hue.
-const outsideHologramColorGeometry=new THREE.SphereGeometry(112,72,48).toNonIndexed();
-const outsideHologramPalette=[
- new THREE.Color(0xff3038), // red
- new THREE.Color(0xff8a24), // orange
- new THREE.Color(0xffdf24), // yellow
- new THREE.Color(0x27d65b), // green
- new THREE.Color(0x20c9e8), // cyan
- new THREE.Color(0x168cff), // blue
- new THREE.Color(0xc53bdf)  // violet
-];
-const outsideHologramFaceColors=[];
-for(let face=0;face<outsideHologramColorGeometry.attributes.position.count/3;face++){
- const color=outsideHologramPalette[(face*5+Math.floor(face/72))%7];
- for(let vertex=0;vertex<3;vertex++) outsideHologramFaceColors.push(color.r,color.g,color.b);
-}
-outsideHologramColorGeometry.setAttribute('color',new THREE.Float32BufferAttribute(outsideHologramFaceColors,3));
-const outsideHologramColorMesh=new THREE.Mesh(
- outsideHologramColorGeometry,
- new THREE.MeshBasicMaterial({
-  vertexColors:true,
-  transparent:true,
-  opacity:.17,
-  depthWrite:false,
-  side:THREE.DoubleSide,
-  toneMapped:false
- })
-);
-outsideHologramColorMesh.renderOrder=7;
-outsideHologramShell.add(outsideHologramColorMesh);
-
 const outsideHologramMesh=new THREE.Mesh(
  new THREE.SphereGeometry(112,72,48),
  new THREE.MeshBasicMaterial({
