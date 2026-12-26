@@ -1845,7 +1845,8 @@ const outdoorGroup=new THREE.Group();
 outdoorGroup.visible=false;
 room.add(outdoorGroup);
 
-// VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
+
+ // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
  const palace=new THREE.Group();
  scene.add(palace); // Keep the exterior facade visible while the first-floor room is hidden on the rooftop.
  palace.scale.z=-1;
@@ -6627,7 +6628,6 @@ timeOfDayButtons.forEach(button=>button.addEventListener('click',e=>{
 let outdoorVisible=false;
 function setOutdoorVisible(show){
  outdoorVisible=!!show;
- outsideHologramShell.visible=outdoorVisible;
  const loungeMusicBar=document.getElementById('loungeSpotifyBar');
  const loungeMusicTab=document.getElementById('loungeMusic');
  if(loungeMusicBar)loungeMusicBar.hidden=outdoorVisible||rooftop.visible;
