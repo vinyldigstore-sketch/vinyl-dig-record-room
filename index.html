@@ -1845,29 +1845,7 @@ const outdoorGroup=new THREE.Group();
 outdoorGroup.visible=false;
 room.add(outdoorGroup);
 
-// OUTSIDE HOLOGRAPHIC DOME — restored blue wireframe shell.
- // Kept separate from the walkable world so it never changes collision or movement.
- const outsideHologramShell=new THREE.Group();
- outsideHologramShell.name='OUTSIDE_HOLOGRAM_SHELL';
- outsideHologramShell.visible=false;
- outsideHologramShell.position.set(0,10,82);
- const outsideHologramMesh=new THREE.Mesh(
-  new THREE.SphereGeometry(112,72,48),
-  new THREE.MeshBasicMaterial({
-   color:0x65cfff,
-   wireframe:false,
-   transparent:true,
-   opacity:.30,
-   depthWrite:false,
-   side:THREE.DoubleSide,
-   toneMapped:false
-  })
- );
- outsideHologramMesh.renderOrder=8;
- outsideHologramShell.add(outsideHologramMesh);
- scene.add(outsideHologramShell);
-
- // VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
+// VINYL DIG GRAND PALACE — an actual walkable 3D architectural facade.
  const palace=new THREE.Group();
  scene.add(palace); // Keep the exterior facade visible while the first-floor room is hidden on the rooftop.
  palace.scale.z=-1;
