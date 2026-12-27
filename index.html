@@ -5928,7 +5928,7 @@ function buildSideRoom(side){
    // The six projection surfaces remain active and visible around each artwork.
    const frameGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.86,roughness:.2,emissive:0x2b1d0c,emissiveIntensity:.12});
    const frameInner=new THREE.MeshStandardMaterial({color:0x090d16,metalness:.42,roughness:.28});
-   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE","WATER SERPENTS","THE DANCERS","NOIR PORTRAIT","FINE WIND, CLEAR MORNING","THE GREAT WAVE","CAFÉ TERRACE AT NIGHT","SUNFLOWERS","GOLDEN EMBRACE"];
+   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE","WATER SERPENTS","THE DANCERS","NOIR PORTRAIT","FINE WIND, CLEAR MORNING","THE GREAT WAVE","CAFÉ TERRACE AT NIGHT","SUNFLOWERS","GOLDEN EMBRACE","PORTRAIT OF DR. GACHET"];
    const galleryTextureLoader=new THREE.TextureLoader();
    const galleryImageUrls=[
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-chrome-couture.jpeg",
@@ -5942,7 +5942,8 @@ function buildSideRoom(side){
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-great-wave.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-cafe-terrace.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-sunflowers.jpeg",
-    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-golden-embrace.jpeg"
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-golden-embrace.jpeg",
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-van-gogh-portrait-dr-gachet-1890.jpg"
    ];
    function makeGalleryCanvas(index){
     const texture=galleryTextureLoader.load(galleryImageUrls[index],undefined,undefined,error=>{
@@ -5967,7 +5968,8 @@ function buildSideRoom(side){
     "KATSUSHIKA HOKUSAI  /  c.1831",
     "VINCENT VAN GOGH  /  1888",
     "VINCENT VAN GOGH  /  1888",
-    "ARTIST ATTRIBUTION UNCONFIRMED"
+    "ARTIST ATTRIBUTION UNCONFIRMED",
+    "VINCENT VAN GOGH  /  1890"
    ];
    function makeArtworkPlaque(title,index){
     const canvas=document.createElement('canvas');canvas.width=640;canvas.height=112;
@@ -5982,7 +5984,7 @@ function buildSideRoom(side){
    const frameLocations=[
     {side:-1,z:13.5,index:0},{side:-1,z:26.1,index:1},
     // VIP room: replace the synthetic-looking left-wall graphic with the restrained monochrome portrait artwork.
-    {side:1,z:15.6,index:6},{side:1,z:24.0,index:3}
+    {side:1,z:15.6,index:6},{side:1,z:24.0,index:12}
    ];
    frameLocations.forEach(({side,z,index})=>{
     const frameGroup=new THREE.Group();
