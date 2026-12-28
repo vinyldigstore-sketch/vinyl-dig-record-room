@@ -5983,8 +5983,8 @@ function buildSideRoom(side){
    const frameSpots=[];
    const frameLocations=[
     {side:-1,z:13.5,index:0},{side:-1,z:26.1,index:1},
-    // VIP room: replace the synthetic-looking left-wall graphic with the restrained monochrome portrait artwork.
-    {side:1,z:15.6,index:6},{side:1,z:24.0,index:12}
+    // Keep the NOIR PORTRAIT on the gallery end wall only; remove its duplicate side-wall placement.
+    {side:1,z:24.0,index:12}
    ];
    frameLocations.forEach(({side,z,index})=>{
     const frameGroup=new THREE.Group();
