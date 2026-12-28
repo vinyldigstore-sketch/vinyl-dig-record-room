@@ -6834,7 +6834,9 @@ outsideModeBtn.addEventListener('click',e=>{
 });
 roofLoungeNavBtn.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
- stopRooftopMusic();
+ // stopRooftopMusic was not defined and caused a ReferenceError before navigation.
+ // Stop room audio through the existing shared handler, then return to the 1F preset.
+ stopAllRoomMusic();
  loungeMusicMenu.hidden=true;
  moveToRoomPreset('ground');
 });
