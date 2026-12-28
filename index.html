@@ -5928,7 +5928,7 @@ function buildSideRoom(side){
    // The six projection surfaces remain active and visible around each artwork.
    const frameGold=new THREE.MeshStandardMaterial({color:0xc5a36a,metalness:.86,roughness:.2,emissive:0x2b1d0c,emissiveIntensity:.12});
    const frameInner=new THREE.MeshStandardMaterial({color:0x090d16,metalness:.42,roughness:.28});
-   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE","WATER SERPENTS","THE DANCERS","NOIR PORTRAIT","FINE WIND, CLEAR MORNING","THE GREAT WAVE","CAFÉ TERRACE AT NIGHT","SUNFLOWERS","GOLDEN EMBRACE","PORTRAIT OF DR. GACHET"];
+   const artworkTitles=["CHROME COUTURE","GOLDEN FUTURE","FUTURE ICON","DIVINE MACHINE","WATER SERPENTS","THE DANCERS","NOIR PORTRAIT","FINE WIND, CLEAR MORNING","THE GREAT WAVE","CAFÉ TERRACE AT NIGHT","SUNFLOWERS","GOLDEN EMBRACE","PORTRAIT OF DR. GACHET","LE GRAND EIGER, SOLEIL LEVANT"];
    const galleryTextureLoader=new THREE.TextureLoader();
    const galleryImageUrls=[
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-chrome-couture.jpeg",
@@ -5943,7 +5943,8 @@ function buildSideRoom(side){
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-cafe-terrace.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-sunflowers.jpeg",
     "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-golden-embrace.jpeg",
-    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-van-gogh-portrait-dr-gachet-1890.jpg"
+    "https://vinyldigstore.com/wp-content/uploads/2026/12/vinyl-dig-gallery-van-gogh-portrait-dr-gachet-1890.jpg",
+    "https://img.getdailyart.com/86156/DREoEqz7Zv_retina.jpg"
    ];
    function makeGalleryCanvas(index){
     const texture=galleryTextureLoader.load(galleryImageUrls[index],undefined,undefined,error=>{
@@ -5969,7 +5970,8 @@ function buildSideRoom(side){
     "VINCENT VAN GOGH  /  1888",
     "VINCENT VAN GOGH  /  1888",
     "ARTIST ATTRIBUTION UNCONFIRMED",
-    "VINCENT VAN GOGH  /  1890"
+    "VINCENT VAN GOGH  /  1890",
+    "ALEXANDRE CALAME  /  1844"
    ];
    function makeArtworkPlaque(title,index){
     const canvas=document.createElement('canvas');canvas.width=640;canvas.height=112;
@@ -5984,7 +5986,7 @@ function buildSideRoom(side){
    const frameLocations=[
     {side:-1,z:13.5,index:0},{side:-1,z:26.1,index:1},
     // Keep the NOIR PORTRAIT on the gallery end wall only; remove its duplicate side-wall placement.
-    {side:1,z:24.0,index:12}
+    {side:1,z:24.0,index:12},{side:1,z:15.6,index:13}
    ];
    frameLocations.forEach(({side,z,index})=>{
     const frameGroup=new THREE.Group();
@@ -5993,7 +5995,7 @@ function buildSideRoom(side){
     frameGroup.traverse(object=>{object.renderOrder=5;});
     g.add(frameGroup);
     const vipLeftArtwork=(side===1&&z===15.6);
-    const w=vipLeftArtwork?1.62:2.42,h=vipLeftArtwork?2.48:3.22,rail=.105,depth=.16;
+    const w=vipLeftArtwork?3.72:2.42,h=vipLeftArtwork?2.82:3.22,rail=.105,depth=.16;
     const outer=new THREE.Mesh(new THREE.BoxGeometry(w+.22,h+.22,.10),frameInner);outer.position.z=0;frameGroup.add(outer);
     const canvas=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:makeGalleryCanvas(index),toneMapped:false}));
     canvas.position.z=.075;frameGroup.add(canvas);
