@@ -58,6 +58,14 @@ jobs:
           test -s dist/public/404.html
           echo 'SPA fallback page generated for GitHub Pages deep links.'
 
+      - name: Upload staging build artifact (no deployment)
+        uses: actions/upload-artifact@v4
+        with:
+          name: record-room-pages-staging-build
+          path: replit-source/artifacts/3d-game/dist/public/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Verify generated asset paths
         working-directory: replit-source/artifacts/3d-game
         run: |
