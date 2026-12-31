@@ -46,7 +46,10 @@ jobs:
           BASE_PATH: '/vinyl-dig-record-room/'
           NODE_ENV: production
           VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
-        run: pnpm --filter @workspace/3d-game run build
+        run: |
+          test -n "$VITE_SPOTIFY_CLIENT_ID" || { echo 'Spotify Client ID repository variable is missing.'; exit 1; }
+          echo 'Spotify Client ID repository variable is present (value hidden).'
+          pnpm --filter @workspace/3d-game run build
 
       - name: Create GitHub Pages SPA fallback (staging build only)
         working-directory: replit-source/artifacts/3d-game
