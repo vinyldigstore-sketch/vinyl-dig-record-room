@@ -6,6 +6,7 @@ on:
       - staging/record-room-replit-source-2026-12-31
     paths:
       - .github/workflows/import-replit-source.yml
+      - migration-input/record-room-source-2026-12-31.zip
 
 permissions:
   contents: write
@@ -19,13 +20,11 @@ jobs:
         with:
           ref: staging/record-room-replit-source-2026-12-31
 
-      - name: Download and verify source archive
+      - name: Verify staged source archive
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --retry 3 \
-            'https://raw.githubusercontent.com/vinyldigstore-sketch/my-dj-room-replit-source-backup/exports/record-room-source-2026-12-31/record-room-source-2026-12-31.zip' \
-            --output /tmp/record-room-source-2026-12-31.zip
+          cp migration-input/record-room-source-2026-12-31.zip /tmp/record-room-source-2026-12-31.zip
           echo '473c6960c38f4366aadd85a7d15f55a25107f8ef71f1f095927ddebc6301caaf  /tmp/record-room-source-2026-12-31.zip' | sha256sum --check
           unzip -t /tmp/record-room-source-2026-12-31.zip
 
