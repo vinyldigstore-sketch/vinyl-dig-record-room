@@ -6739,6 +6739,73 @@ function setOutdoorVisible(show){
   outsideModeBtn.textContent='↗ OUTSIDE';
  }
 }
+
+/* TEMPORARY 2027 NEW YEAR FIREWORKS — OUTSIDE palace sky only; expires 2027-01-04 JST. */
+const newYearFireworksGroup=new THREE.Group();
+newYearFireworksGroup.name='VINYL_DIG_2027_NEW_YEAR_FIREWORKS';
+scene.add(newYearFireworksGroup);
+const newYearBurstSpecs=[
+ {x:-13,y:35,z:27,color:0xffd27a,phase:0},
+ {x:0,y:42,z:25,color:0xfff0c2,phase:1.7},
+ {x:13,y:36,z:28,color:0xe9b7ff,phase:3.4}
+];
+const newYearBursts=newYearBurstSpecs.map(spec=>{
+ const count=84,positions=new Float32Array(count*3),colors=new Float32Array(count*3),velocities=[];
+ const base=new THREE.Color(spec.color);
+ for(let i=0;i<count;i++){
+  const u=(i+.5)/count,theta=i*2.3999632297,phi=Math.acos(1-2*u);
+  const speed=8.5+(i%7)*.72;
+  const vx=Math.sin(phi)*Math.cos(theta),vy=Math.cos(phi),vz=Math.sin(phi)*Math.sin(theta);
+  velocities.push([vx*speed,vy*speed,vz*speed]);
+  const c=base.clone().lerp(new THREE.Color(0xffffff),((i*17)%11)/22);
+  colors[i*3]=c.r;colors[i*3+1]=c.g;colors[i*3+2]=c.b;
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+ geometry.setAttribute('color',new THREE.BufferAttribute(colors,3));
+ const material=new THREE.PointsMaterial({size:1.05,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+ const points=new THREE.Points(geometry,material);
+ newYearFireworksGroup.add(points);
+ return {spec,points,velocities};
+});
+const newYearTextCanvas=document.createElement('canvas');
+newYearTextCanvas.width=1400;newYearTextCanvas.height=360;
+const newYearTextCtx=newYearTextCanvas.getContext('2d');
+newYearTextCtx.textAlign='center';newYearTextCtx.textBaseline='middle';
+newYearTextCtx.shadowColor='rgba(255,190,80,.95)';newYearTextCtx.shadowBlur=34;
+newYearTextCtx.font='600 104px Georgia,serif';newYearTextCtx.fillStyle='#f8dfaa';
+newYearTextCtx.fillText('HAPPY NEW YEAR',700,112);
+newYearTextCtx.shadowBlur=42;newYearTextCtx.font='300 190px Georgia,serif';
+newYearTextCtx.fillStyle='#fff1ce';newYearTextCtx.fillText('2027',700,265);
+const newYearTextTexture=new THREE.CanvasTexture(newYearTextCanvas);
+newYearTextTexture.colorSpace=THREE.SRGBColorSpace;
+const newYearTextMaterial=new THREE.SpriteMaterial({map:newYearTextTexture,transparent:true,depthWrite:false,opacity:.98});
+const newYearText=new THREE.Sprite(newYearTextMaterial);
+newYearText.position.set(0,49,19);newYearText.scale.set(37,9.5,1);
+newYearFireworksGroup.add(newYearText);
+let newYearFireworksActive=false;
+function updateNewYearFireworks(time){
+ const jstDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const active=outdoorVisible&&jstDate<='2027-01-04';
+ newYearFireworksGroup.visible=active;
+ if(!active){newYearFireworksActive=false;return;}
+ newYearFireworksActive=true;
+ newYearBursts.forEach(({spec,points,velocities})=>{
+  const cycle=((time+spec.phase)%8+8)%8;
+  const age=cycle<.22?0:cycle-.22;
+  const positions=points.geometry.attributes.position.array;
+  for(let i=0;i<velocities.length;i++){
+   const v=velocities[i],k=i*3;
+   positions[k]=spec.x+v[0]*age;
+   positions[k+1]=spec.y+v[1]*age-4.9*age*age;
+   positions[k+2]=spec.z+v[2]*age*.48;
+  }
+  points.geometry.attributes.position.needsUpdate=true;
+  points.material.opacity=cycle<.22?0:Math.max(0,1-age/3.8);
+  points.material.size=cycle<.22?0.1:Math.max(.12,1.05-age*.16);
+ });
+ newYearText.material.opacity=.82+.16*(.5+.5*Math.sin(time*1.4));
+}
 function syncOutdoorVisibility(){
  // Opening the entrance must not switch the lounge into OUTSIDE mode.
  // Switch only after the camera itself crosses the exterior threshold.
@@ -7239,7 +7306,7 @@ async function syncSupabaseArticleLinks(){
 syncSupabaseArticleLinks().catch(error=>console.warn('[VINYL DIG] Supabase article-link sync unavailable; existing room links remain active.',error));
 
 const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO SOUL","ROCK"],genres=['ALL',...GENRE_MASTER],bar=document.querySelector('#filters');let active='ALL';genres.forEach(g=>{const b=document.createElement('button');b.textContent=g;b.dataset.genreFilter=g;b.className=g==='ALL'?'active':'';b.onclick=()=>{active=g;bar.querySelectorAll('[data-genre-filter]').forEach(q=>q.classList.toggle('active',q===b));clickable.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)));domCovers.forEach(o=>o.visible=(!outdoorVisible||!o.userData.sideShelf)&&(active==='ALL'||records[o.userData.idx][3].split(' / ').includes(active)))};bar.append(b)});bar.append(document.getElementById('loungeMusicStopFloating'));
-(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;palaceSearchlights.visible=exteriorVisible;animatePalaceSearchlights(t);outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
+(function animate(){requestAnimationFrame(animate);const t=performance.now()*.001;updateMovement();updateCameraLook();animateGalleryArt(t);animateMusicAtmosphere(t);animateDJ(t);animateEntrance();animateUpperDoor();animateSidePalaceDoors();animateShoppers(t);animateRooftopDJ(t);syncOutdoorVisibility();const exteriorVisible=entranceOpen||outdoorVisible;palaceSearchlights.visible=exteriorVisible;animatePalaceSearchlights(t);updateNewYearFireworks(t);outsideViewPanel.visible=false;outdoorGroup.visible=exteriorVisible;palace.visible=exteriorVisible||rooftop.visible;if(exteriorVisible){scene.fog.near=78;scene.fog.far=360;if(!outdoorVisible){applyTimeOfDay(currentTimeOfDay);}}else{scene.fog.near=20;scene.fog.far=48;if(!rooftop.visible){stage.style.backgroundImage='';stage.style.backgroundSize='';stage.style.backgroundPosition='';stage.style.backgroundRepeat='';stage.style.backgroundColor='';}}outsideDoormenGroup.visible=outdoorVisible;outsideApron.visible=exteriorVisible;outsideWarmWash.visible=exteriorVisible;palaceKeyLight.visible=exteriorVisible;palaceRimLight.visible=exteriorVisible;renderer.render(scene,camera);cssRenderer.render(scene,camera)})();
 </script>
 <script>
 (function(){
