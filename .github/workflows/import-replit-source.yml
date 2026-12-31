@@ -24,13 +24,8 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --location --retry 3 \
-            'https://codeload.github.com/vinyldigstore-sketch/my-dj-room-replit-source-backup/legacy.zip/refs/heads/exports%2Frecord-room-source-2026-12-31' \
-            --output /tmp/source-repository.zip
-          mkdir -p /tmp/source-repository
-          unzip -q /tmp/source-repository.zip -d /tmp/source-repository
-          archive="$(find /tmp/source-repository -type f -name 'record-room-source-2026-12-31.zip' -print -quit)"
-          test -n "$archive"
-          cp "$archive" /tmp/record-room-source-2026-12-31.zip
+            'https://raw.githubusercontent.com/vinyldigstore-sketch/my-dj-room-replit-source-backup/exports/record-room-source-2026-12-31/record-room-source-2026-12-31.zip' \
+            --output /tmp/record-room-source-2026-12-31.zip
           echo '473c6960c38f4366aadd85a7d15f55a25107f8ef71f1f095927ddebc6301caaf  /tmp/record-room-source-2026-12-31.zip' | sha256sum --check
           unzip -t /tmp/record-room-source-2026-12-31.zip
 
