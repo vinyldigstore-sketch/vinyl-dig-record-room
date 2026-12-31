@@ -1,0 +1,6 @@
+- [VINYL DIG project boundary](record-room-boundary.md) — THE RECORD ROOM may read only the signed-in user's collection; never change other sites, schema, or RLS.
+- [VINYL DIG public catalog](vinyl-dig-public-catalog.md) — public `records` is the shared catalog; anonymous reads must be limited to published rows and never include private tables.
+- [Spotify iframe lifecycle](spotify-iframe-lifecycle.md) — Spotify's controller may replace its mount element; isolate player errors and guard asynchronous teardown.
+- [Spotify streaming boundaries](spotify-streaming-boundaries.md) — keep Spotify auth separate from Supabase, never sync playback to turntable visuals, and honor personal-use policy.
+- [WordPress article Spotify embeds](article-spotify-wp-rest.md) — public article HTML is CORS-blocked, but the site's slug-based REST endpoint is browser-accessible.
+- [TypeScript source verification](typescript-source-verification.md) — Node’s native type stripping does not resolve this app’s extensionless TS imports; use Vite’s SSR module loader.

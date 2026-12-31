@@ -21,15 +21,58 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: replit-source
     steps:
-      - name: Checkout main
+      - name: Check out main
         uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: replit-source/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build production GitHub Pages site
+        env:
+          PORT: '4173'
+          BASE_PATH: '/vinyl-dig-record-room/'
+          NODE_ENV: production
+          VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          test -n "$VITE_SPOTIFY_CLIENT_ID" || { echo 'Missing VITE_SPOTIFY_CLIENT_ID repository variable.'; exit 1; }
+          test -n "$VITE_SUPABASE_URL" || { echo 'Missing VITE_SUPABASE_URL repository variable or secret.'; exit 1; }
+          test -n "$VITE_SUPABASE_ANON_KEY$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Missing Supabase public anon or publishable key repository variable/secret.'; exit 1; }
+          pnpm --filter @workspace/3d-game run build
+
+      - name: Create GitHub Pages SPA fallback
+        working-directory: replit-source/artifacts/3d-game
+        run: |
+          cp dist/public/index.html dist/public/404.html
+          test -s dist/public/404.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: replit-source/artifacts/3d-game/dist/public/
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
