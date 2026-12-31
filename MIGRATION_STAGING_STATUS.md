@@ -18,14 +18,15 @@ Date: 2026-12-31
 
 ## Verification status
 - Archive integrity: passed.
+- Auth handoff tests: passed, 7/7, using Node.js 22.16.0 with `--experimental-strip-types`.
 - Dependency installation: blocked; Corepack could not reach `registry.npmjs.org` (DNS/network error `EAI_AGAIN`).
-- Typecheck/build: not run.
-- Auth handoff tests: not verified in this environment. Do not treat prior 7/7 claim as a passing result.
+- Typecheck/build: not run because dependencies are unavailable.
+- The earlier statement that tests were not verified is superseded by this successful direct test run. The test run does not replace typecheck or production build.
 
 ## Migration blockers / next steps
 1. Establish a reliable binary-capable transfer path for all archive files.
 2. Import the complete source tree into this staging branch, preserving binary assets and file paths.
 3. Review GitHub Pages base-path configuration separately from Replit runtime configuration.
-4. Run dependency installation, auth tests, typecheck, and production build in a network-enabled environment.
+4. Run dependency installation, typecheck, and production build in a network-enabled environment.
 5. Review Supabase and Spotify redirect URI requirements before any deployment.
 6. Only after explicit review should any production deployment or Pages publishing be considered.
