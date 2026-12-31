@@ -21,56 +21,33 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: replit-source
     steps:
-      - name: Check out main
+      - name: Check out current main (preserve authentication handoff)
         uses: actions/checkout@v4
-
-      - name: Set up pnpm
-        uses: pnpm/action-setup@v4
         with:
-          version: 10
-          run_install: false
+          path: current
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Check out selected Dec 29 Eiger-fix backup
+        uses: actions/checkout@v4
         with:
-          node-version: 22
-          cache: pnpm
-          cache-dependency-path: replit-source/pnpm-lock.yaml
+          ref: backup/after-eiger-image-fix-20261229
+          path: site
 
-      - name: Install locked dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build production GitHub Pages site
-        env:
-          PORT: '4173'
-          BASE_PATH: '/vinyl-dig-record-room/'
-          NODE_ENV: production
-          VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
-          VITE_SUPABASE_URL: 'https://jogisbfsyjeqxduaebhy.supabase.co'
-          VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE'
+      - name: Preserve current Supabase authentication handoff
         run: |
-          test -n "$VITE_SPOTIFY_CLIENT_ID" || { echo 'Missing VITE_SPOTIFY_CLIENT_ID repository variable.'; exit 1; }
-          test -n "$VITE_SUPABASE_URL" || { echo 'Missing VITE_SUPABASE_URL.'; exit 1; }
-          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Missing Supabase publishable key.'; exit 1; }
-          pnpm --filter @workspace/3d-game run build
-
-      - name: Create GitHub Pages SPA fallback
-        working-directory: replit-source/artifacts/3d-game
-        run: |
-          cp dist/public/index.html dist/public/404.html
-          test -s dist/public/404.html
+          mkdir -p site/auth/handoff
+          cp current/auth/handoff/index.html site/auth/handoff/index.html
+          test -s site/auth/handoff/index.html
+          test -s site/index.html
+          test -d site/assets
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site files
+      - name: Upload restored static room
         uses: actions/upload-pages-artifact@v3
         with:
-          path: replit-source/artifacts/3d-game/dist/public/
+          path: site/
 
       - name: Deploy to GitHub Pages
         id: deployment
