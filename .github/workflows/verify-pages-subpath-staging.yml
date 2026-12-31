@@ -1,0 +1,58 @@
+name: Verify GitHub Pages subpath build (staging only)
+
+on:
+  push:
+    branches:
+      - staging/record-room-replit-source-2026-12-31
+    paths:
+      - 'replit-source/**'
+      - '.github/workflows/verify-pages-subpath-staging.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pages-subpath:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: replit-source
+    steps:
+      - name: Check out staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: staging/record-room-replit-source-2026-12-31
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: replit-source/pnpm-lock.yaml
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build for GitHub project-site subpath (no deployment)
+        env:
+          PORT: '4173'
+          BASE_PATH: '/vinyl-dig-record-room/'
+          NODE_ENV: production
+        run: pnpm --filter @workspace/3d-game run build
+
+      - name: Verify generated asset paths
+        working-directory: replit-source/artifacts/3d-game
+        run: |
+          test -s dist/public/index.html
+          grep -F '/vinyl-dig-record-room/assets/' dist/public/index.html
+          if grep -F 'src="/assets/' dist/public/index.html; then
+            echo 'Root-relative asset path found; expected project subpath.'
+            exit 1
+          fi
+          echo 'GitHub Pages subpath asset paths verified.'
