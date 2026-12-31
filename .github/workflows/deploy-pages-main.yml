@@ -50,13 +50,12 @@ jobs:
           BASE_PATH: '/vinyl-dig-record-room/'
           NODE_ENV: production
           VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
-          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_SUPABASE_URL: 'https://jogisbfsyjeqxduaebhy.supabase.co'
+          VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE'
         run: |
           test -n "$VITE_SPOTIFY_CLIENT_ID" || { echo 'Missing VITE_SPOTIFY_CLIENT_ID repository variable.'; exit 1; }
-          test -n "$VITE_SUPABASE_URL" || { echo 'Missing VITE_SUPABASE_URL repository variable or secret.'; exit 1; }
-          test -n "$VITE_SUPABASE_ANON_KEY$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Missing Supabase public anon or publishable key repository variable/secret.'; exit 1; }
+          test -n "$VITE_SUPABASE_URL" || { echo 'Missing VITE_SUPABASE_URL.'; exit 1; }
+          test -n "$VITE_SUPABASE_PUBLISHABLE_KEY" || { echo 'Missing Supabase publishable key.'; exit 1; }
           pnpm --filter @workspace/3d-game run build
 
       - name: Create GitHub Pages SPA fallback
