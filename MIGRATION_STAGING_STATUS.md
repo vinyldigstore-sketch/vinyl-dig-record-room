@@ -30,3 +30,15 @@ Date: 2026-12-31
 4. Run dependency installation, typecheck, and production build in a network-enabled environment.
 5. Review Supabase and Spotify redirect URI requirements before any deployment.
 6. Only after explicit review should any production deployment or Pages publishing be considered.
+
+
+## 2026-12-31 source import result
+
+- GitHub Actions run: https://github.com/vinyldigstore-sketch/vinyl-dig-record-room/actions/runs/52869714402
+- Result: success (archive verification, ZIP integrity check, extraction, and staging-only commit all succeeded).
+- Imported source directory: `replit-source/`
+- Imported file count observed in Git tree: 244
+- Staging commit: `dbc6867`
+- Source archive SHA-256 was checked in the workflow against the previously verified value before extraction.
+- This confirms source import only. Dependency installation, full typecheck, production build, GitHub Pages migration, and public deployment have not been performed.
+- Replit production and GitHub `main` remain unchanged.
