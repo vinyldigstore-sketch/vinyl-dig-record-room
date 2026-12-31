@@ -6971,9 +6971,10 @@ function setRooftopNavigation(show){
    greeting.remove();
    return;
   }
-  const inLounge=!!loungeButton?.classList.contains('active')&&!rooftop.visible&&!outdoorVisible;
+  const inLounge=!rooftop.visible&&!outdoorVisible;
   greeting.hidden=!inLounge;
  };
+ window.refreshTemporaryNewYearLounge=update;
  update();
  const expiryTimer=window.setInterval(()=>{
   if(!document.getElementById('newYear2027Lounge')){window.clearInterval(expiryTimer);return;}
@@ -7014,6 +7015,7 @@ function moveToRoomPreset(name){
   button.classList.toggle('active',active);
   button.setAttribute('aria-pressed',String(active));
  });
+ window.refreshTemporaryNewYearLounge?.();
 }
 presetPositionButtons.forEach(button=>button.addEventListener('click',e=>{
  e.preventDefault();e.stopPropagation();
