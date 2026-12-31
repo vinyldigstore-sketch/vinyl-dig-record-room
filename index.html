@@ -6785,8 +6785,8 @@ newYearText.position.set(0,49,19);newYearText.scale.set(37,9.5,1);
 newYearFireworksGroup.add(newYearText);
 let newYearFireworksActive=false;
 function updateNewYearFireworks(time){
- const jstDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
- const active=outdoorVisible&&jstDate<='2027-01-04';
+ const newYearDeadline=Date.parse('2027-01-05T00:00:00+09:00');
+ const active=outdoorVisible&&Date.now()<newYearDeadline;
  newYearFireworksGroup.visible=active;
  if(!active){newYearFireworksActive=false;return;}
  newYearFireworksActive=true;
