@@ -35,6 +35,18 @@
 #presetPositionTags.lounge-mode button[data-preset-position="ground"]{grid-column:2}
 #presetPositionTags.lounge-mode #timeOfDayReopen{grid-column:3;border:1px solid #d6ad70;border-radius:22px;background:#17130fe8;color:#f0d5ad;font-weight:600;box-shadow:0 3px 12px #0008}
 @media(max-width:600px){#presetPositionTags.lounge-mode{top:58px!important;left:10px!important;right:10px!important;gap:6px}#presetPositionTags.lounge-mode button[data-preset-position="rooftop"],#presetPositionTags.lounge-mode button[data-preset-position="ground"],#presetPositionTags.lounge-mode #timeOfDayReopen{height:42px;padding:6px 2px;font-size:9px;letter-spacing:0}}
+
+/* TEMPORARY 2027 NEW YEAR LOUNGE CELEBRATION — expires after 2027-01-04 JST */
+#newYear2027Lounge{position:absolute;z-index:8;left:50%;top:49%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 34px));padding:clamp(15px,3vw,28px) 18px;text-align:center;pointer-events:none;color:#f5dfb7;background:radial-gradient(ellipse at center,rgba(25,18,12,.68),rgba(12,9,7,.12) 72%,transparent 100%);text-shadow:0 2px 18px #000,0 0 26px rgba(214,173,112,.35);animation:newYearLoungeGlow 4s ease-in-out infinite}
+#newYear2027Lounge[hidden]{display:none!important}
+#newYear2027Lounge .new-year-rule{height:1px;width:58%;margin:0 auto;background:linear-gradient(90deg,transparent,#d6ad70, #fff0c9,#d6ad70,transparent);box-shadow:0 0 12px #d6ad70}
+#newYear2027Lounge .new-year-eyebrow{margin:13px 0 5px;font:600 9px/1.5 Arial,sans-serif;letter-spacing:.28em;color:#d9bd8e}
+#newYear2027Lounge .new-year-year{font:300 clamp(58px,12vw,108px)/.98 Georgia,'Times New Roman',serif;letter-spacing:.09em;color:#f7e5c3}
+#newYear2027Lounge .new-year-greeting{margin-top:8px;font:500 clamp(16px,3.5vw,25px)/1.3 Georgia,'Times New Roman',serif;letter-spacing:.22em;color:#fff0d2}
+#newYear2027Lounge .new-year-subtitle{margin:10px 0 14px;font:500 8px/1.5 Arial,sans-serif;letter-spacing:.24em;color:#d6ad70}
+@keyframes newYearLoungeGlow{0%,100%{opacity:.88;filter:drop-shadow(0 0 5px rgba(214,173,112,.12))}50%{opacity:1;filter:drop-shadow(0 0 15px rgba(214,173,112,.34))}}
+@media(max-width:600px){#newYear2027Lounge{top:51%;width:calc(100% - 22px);padding:14px 8px}#newYear2027Lounge .new-year-eyebrow{font-size:7px;letter-spacing:.2em}#newYear2027Lounge .new-year-year{font-size:clamp(58px,17vw,82px)}#newYear2027Lounge .new-year-greeting{font-size:16px;letter-spacing:.16em}#newYear2027Lounge .new-year-subtitle{font-size:7px;letter-spacing:.16em}}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JD0PPYYTG5"></script>
 <script>
@@ -47,6 +59,14 @@ gtag('config', 'G-JD0PPYYTG5', {send_page_view:true, site_section:'virtual_room'
 <body><header><div><div class="logo">VINYL DIG</div><div class="tag">THE ART OF DISCOVERY.</div></div><a class="public-home-link" href="https://vinyldigstore.com/" aria-label="VINYL DIG公開サイトのトップページへ戻る">↖ VINYL DIG HOME</a></header><div id="loungeMusicFrame" aria-label="VINYL DIG ラウンジBGM"><div id="loungeMusicDragHandle" aria-label="プレーヤーをドラッグして移動">VINYL DIG&nbsp; · &nbsp;DRAG TO MOVE</div><button id="loungeMusicClose" type="button" aria-label="動画を閉じて停止">×</button><div id="loungeMusicResizeHandle" role="button" tabindex="0" aria-label="プレーヤーのサイズを変更" title="ドラッグしてサイズ変更"></div><div id="loungeMusicVideo" title="VINYL DIG Lounge Music" aria-label="YouTubeラウンジミュージックプレーヤー"></div></div>
 <main><h1>VIRTUAL RECORD ROOM</h1><div class="sub">DIG DEEPER. HEAR DIFFERENT.</div><div class="sub" id="roomLayout">THREE-SIDED LISTENING LOUNGE</div><div class="sub" id="recordCount">75 RECORDS · 15 SHELVES</div><div id="filters"></div><section id="stage">
 <canvas id="view"></canvas>
+<div id="newYear2027Lounge" aria-label="2027 Happy New Year" aria-live="polite">
+ <div class="new-year-rule"></div>
+ <div class="new-year-eyebrow">VINYL DIG · NEW YEAR CELEBRATION</div>
+ <div class="new-year-year">2027</div>
+ <div class="new-year-greeting">HAPPY NEW YEAR</div>
+ <div class="new-year-subtitle">A NEW YEAR. A NEW JOURNEY.</div>
+ <div class="new-year-rule"></div>
+</div>
 <button id="loungeMusicStopFloating" type="button" aria-label="Stop all room music playback">× STOP MUSIC</button>
 <div class="hint">SWIPE TO LOOK · ARROWS TO MOVE · HOME TO RESET · OUTSIDE · CASINO ENTRANCE · TAP DJ TO WATCH</div>
 <div id="stageTopControls"><button id="outsideModeBtn" type="button" aria-label="屋外エリアへ出る／宮殿前の視点へ切替">↗ OUTSIDE</button><button id="roofLoungeNavBtn" type="button" aria-label="1階ラウンジへ移動" hidden>⌂ 1F LOUNGE</button><button id="loungeMusic" type="button" aria-label="VINYL DIGのラウンジBGMを再生"><span class="music-dot"></span><span id="loungeMusicLabel">LOUNGE MUSIC</span></button><button id="rooftopMusicTab" type="button" aria-label="ルーフトップバーミュージック選曲メニューを開く" aria-expanded="false" hidden>♫ ROOFTOP BAR MUSIC</button><button id="homeViewBtn" type="button" aria-label="最初の位置に戻る">⌂ HOME</button></div>
@@ -6940,6 +6960,26 @@ function setRooftopNavigation(show){
   timeToggle.classList.add('active');
  }
 }
+// The New Year greeting is visible only in the 1F lounge and is removed after Jan 4, 2027 (Japan time).
+(function initTemporaryNewYearLounge(){
+ const greeting=document.getElementById('newYear2027Lounge');
+ const loungeButton=document.querySelector('[data-preset-position="ground"]');
+ if(!greeting)return;
+ const update=()=>{
+  const jstDate=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(jstDate>='2027-01-05'){
+   greeting.remove();
+   return;
+  }
+  const inLounge=!!loungeButton?.classList.contains('active')&&!rooftop.visible&&!outdoorVisible;
+  greeting.hidden=!inLounge;
+ };
+ update();
+ const expiryTimer=window.setInterval(()=>{
+  if(!document.getElementById('newYear2027Lounge')){window.clearInterval(expiryTimer);return;}
+  update();
+ },30000);
+})();
 function moveToRoomPreset(name){
  const preset=ROOM_POSITION_PRESETS[name];
  if(!preset)return;
