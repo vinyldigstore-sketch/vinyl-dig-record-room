@@ -43,3 +43,13 @@ Date: 2026-12-31
 - The Supabase magic-link handoff route is based on Vite `BASE_URL`; its GitHub Pages subpath behavior needs a dedicated build/route smoke test.
 - No browser-level visual or interaction test has yet been run. The successful Actions run proves install, auth unit tests, typechecks, and Vite build only.
 - No Pages deployment workflow, Pages settings, main branch, or Replit production deployment was changed during this review.
+
+## GitHub Pages subpath build verification — passed
+- Workflow run: https://github.com/vinyldigstore-sketch/vinyl-dig-record-room/actions/runs/52870431182
+- Result: success.
+- Built with `BASE_PATH=/vinyl-dig-record-room/`.
+- Locked dependencies installed successfully (525 packages).
+- Production Vite build succeeded (669 modules transformed).
+- Generated `dist/public/index.html` verified to reference assets under `/vinyl-dig-record-room/assets/`; no root-relative `/assets/` script path was found.
+- This was a build and output-path check only. No browser preview, route fallback, authentication round-trip, or actual GitHub Pages deployment was performed.
+- The Three.js bundle warning remains: `vendor-three` is 752.37 kB minified (192.72 kB gzip).
