@@ -1,0 +1,118 @@
+.record-detail-header {
+  display: grid;
+  grid-template-columns: minmax(76px, 96px) minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+  padding: 18px 0 19px;
+  border-bottom: 1px solid rgba(226, 205, 169, .16);
+}
+
+.record-detail-cover {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid rgba(226, 205, 169, .2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+}
+
+.record-detail-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.record-detail-cover-mark {
+  width: 22px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(243, 226, 195, .75);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(243, 226, 195, .08), 0 0 0 17px rgba(243, 226, 195, .05);
+}
+
+.record-detail-copy { min-width: 0; }
+
+.record-detail-label {
+  margin: 0 0 6px;
+  color: #a98c5b;
+  font: 8px/1.5 var(--app-font-mono, 'DM Mono', monospace);
+  letter-spacing: .13em;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.record-detail-title {
+  margin: 0;
+  color: #ede1cc;
+  font: 500 19px/1.25 var(--app-font-serif, 'Shippori Mincho', serif);
+  overflow-wrap: anywhere;
+}
+
+.record-detail-artist {
+  margin: 5px 0 0;
+  color: #9b8c79;
+  font: 12px/1.5 var(--app-font-serif, 'Shippori Mincho', serif);
+}
+
+.record-detail-description {
+  margin: 10px 0 0;
+  color: #b8a991;
+  font: 10px/1.75 var(--app-font-serif, 'Shippori Mincho', serif);
+  overflow-wrap: anywhere;
+}
+.record-detail-description.is-unregistered { color: #796e5f; }
+
+.record-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+  color: #827463;
+  font: 8px/1.5 var(--app-font-mono, 'DM Mono', monospace);
+  letter-spacing: .08em;
+}
+
+.record-detail-meta span {
+  padding: 3px 6px;
+  border: 1px solid rgba(226, 205, 169, .15);
+}
+
+.record-detail-meta .record-detail-rarity {
+  color: #d0b47c;
+  border-color: rgba(208, 180, 124, .3);
+}
+.record-detail-meta .is-unregistered { color: #716556; }
+
+.record-detail-article-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #d0b47c;
+  font: 8px/1.5 var(--app-font-mono, 'DM Mono', monospace);
+  letter-spacing: .07em;
+  text-decoration: none;
+}
+
+.record-detail-article-link:hover,
+.record-detail-article-link:focus-visible {
+  color: #f0d99f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.record-detail-article-link.is-unregistered {
+  color: #716556;
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .record-detail-header {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .record-detail-title { font-size: 18px; }
+}
