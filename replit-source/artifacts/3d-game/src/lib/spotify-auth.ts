@@ -62,18 +62,31 @@ export class SpotifyAuthError extends Error {
   }
 }
 
-export function getSpotifyRedirectUri(origin = window.location.origin): string | null {
+function getSpotifyCallbackPath(basePath = import.meta.env?.BASE_URL ?? '/'): string {
+  const normalizedBase = basePath.startsWith('/') ? basePath : `/${basePath}`;
+  const directory = normalizedBase.endsWith('/') ? normalizedBase : `${normalizedBase}/`;
+  return `${directory}spotify/callback`;
+}
+
+export function getSpotifyRedirectUri(
+  origin = window.location.origin,
+  basePath = import.meta.env?.BASE_URL ?? '/',
+): string | null {
   try {
     const parsed = new URL(origin);
+    const hostname = parsed.hostname.toLowerCase();
+    const isAllowedHost =
+      replitPreviewHostnamePattern.test(hostname) ||
+      hostname === replitProductionHostname ||
+      hostname === 'vinyldigstore-sketch.github.io';
     if (
       parsed.protocol !== 'https:' ||
       parsed.username ||
       parsed.password ||
       parsed.port ||
-      !(replitPreviewHostnamePattern.test(parsed.hostname) ||
-        parsed.hostname.toLowerCase() === replitProductionHostname)
+      !isAllowedHost
     ) return null;
-    return new URL(SPOTIFY_CALLBACK_PATH, parsed.origin).toString();
+    return new URL(getSpotifyCallbackPath(basePath), parsed.origin).toString();
   } catch {
     return null;
   }
@@ -423,6 +436,9 @@ export function isInvalidGrant(error: unknown): error is SpotifyAuthError {
   return error instanceof SpotifyAuthError && error.providerCode === 'invalid_grant';
 }
 
-export function isSpotifyCallbackUrl(url: URL): boolean {
-  return url.pathname === SPOTIFY_CALLBACK_PATH;
+export function isSpotifyCallbackUrl(
+  url: URL,
+  basePath = import.meta.env?.BASE_URL ?? '/',
+): boolean {
+  return url.pathname === getSpotifyCallbackPath(basePath);
 }
