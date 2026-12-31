@@ -45,6 +45,7 @@ jobs:
           PORT: '4173'
           BASE_PATH: '/vinyl-dig-record-room/'
           NODE_ENV: production
+          VITE_SPOTIFY_CLIENT_ID: ${{ vars.VITE_SPOTIFY_CLIENT_ID }}
         run: pnpm --filter @workspace/3d-game run build
 
       - name: Create GitHub Pages SPA fallback (staging build only)
