@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>VINYL DIG · THE RECORD ROOM</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 20%,#29251e,#10100f 65%);color:#eee;font-family:Arial,"Noto Sans JP",sans-serif}.card{width:min(100%,520px);padding:36px 30px;border:1px solid #776448;border-radius:16px;background:rgba(20,19,17,.94);box-shadow:0 24px 80px #0008;text-align:center}.kicker{font-size:11px;letter-spacing:.2em;color:#c6a878}.card h1{font-family:Georgia,serif;font-size:26px;font-weight:400;letter-spacing:.04em;margin:20px 0 14px}.card p{color:#c8c3ba;line-height:1.8;font-size:14px}.dot{display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:#c6a878;animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.25}}a{display:inline-block;margin-top:20px;color:#d9bd8e;text-decoration:none;border-bottom:1px solid #8e7957;padding-bottom:4px}.error{color:#e6b5a9!important}
+</style>
+</head>
+<body>
+<main class="card" role="status" aria-live="polite">
+<div class="kicker">VINYL DIG · THE RECORD ROOM</div>
+<h1 id="heading">ログイン状態を確認しています</h1>
+<p id="message"><span class="dot"></span>一回限りの認証情報を確認しています。画面を閉じずにお待ちください。</p>
+<a id="back" href="../" hidden>レコードルームへ戻る</a>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://jogisbfsyjeqxduaebhy.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_pSkU62wy-HysJsXveZL8TQ_zrE7XYHE';
+const heading=document.getElementById('heading');
+const message=document.getElementById('message');
+const back=document.getElementById('back');
+function fail(text){heading.textContent='ログインを完了できませんでした';message.textContent=text;message.className='error';back.hidden=false;}
+const fragment=location.hash;
+history.replaceState(null,'',location.pathname);
+let tokenHash='';
+try{
+ const params=new URLSearchParams(fragment.startsWith('#')?fragment.slice(1):fragment);
+ const entries=[...params.entries()];
+ const values=params.getAll('token_hash');
+ if(entries.length!==1||entries[0]?.[0]!=='token_hash'||values.length!==1)throw new Error('invalid');
+ tokenHash=values[0].trim();
+ if(!tokenHash||tokenHash.length>2048||/[\u0000-\u0020\u007f]/.test(tokenHash))throw new Error('invalid');
+}catch{fail('引き継ぎ情報がありません、または形式が正しくありません。MY RECORD COLLECTIONからもう一度お試しください。');}
+if(tokenHash){
+ try{
+  const client=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data,error}=await client.auth.verifyOtp({token_hash:tokenHash,type:'magiclink'});
+  if(error||!data?.session)throw new Error('expired');
+  heading.textContent='ログインしました';
+  message.textContent='3D RECORD ROOMへ移動しています。';
+  location.replace(new URL('../',location.href).toString());
+ }catch{
+  fail('引き継ぎリンクが無効・期限切れ・使用済みの可能性があります。MY RECORD COLLECTIONから新しいリンクを発行してください。');
+ }
+}
+</script>
+</body>
+</html>
