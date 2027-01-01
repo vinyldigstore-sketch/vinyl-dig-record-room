@@ -7274,4 +7274,16 @@ const GENRE_MASTER=["HIP-HOP","R&B","SOUL","FUNK","JAZZ","DISCO","CITY POP","NEO
     });
   });
 })();
-</script></body></html>
+</script><script id="vd-embed-height-bridge">
+(function(){
+  if(!window.parent||window.parent===window)return;
+  var last=0,queued=false;
+  function report(){queued=false;var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);if(Math.abs(h-last)<8)return;last=h;window.parent.postMessage({type:'VD_EMBED_HEIGHT',height:h},'*');}
+  function schedule(){if(queued)return;queued=true;requestAnimationFrame(report);}
+  new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,characterData:true});
+  window.addEventListener('load',schedule);window.addEventListener('resize',schedule);
+  if('ResizeObserver'in window){new ResizeObserver(schedule).observe(document.documentElement);}
+  setTimeout(schedule,0);setTimeout(schedule,500);setTimeout(schedule,1500);setTimeout(schedule,3000);
+})();
+</script>
+</body></html>
