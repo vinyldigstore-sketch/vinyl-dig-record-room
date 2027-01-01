@@ -33,6 +33,13 @@ jobs:
           ref: backup/after-eiger-image-fix-20261229
           path: site
 
+      - name: Verify deployed room header has no public home link
+        run: |
+          if grep -Fq 'VINYL DIG HOME' site/index.html; then
+            echo 'Unexpected public home link found in deployment source.'
+            exit 1
+          fi
+
       - name: Preserve current Supabase authentication handoff
         run: |
           mkdir -p site/auth/handoff
