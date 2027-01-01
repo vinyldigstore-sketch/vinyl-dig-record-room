@@ -609,6 +609,35 @@ function RoomScene({
     texture.wrapT = RepeatWrapping;
     return texture;
   }, []);
+  const newYearHologramTexture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 320;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.shadowColor = '#58eaff';
+    context.shadowBlur = 34;
+    context.fillStyle = 'rgba(177, 249, 255, 0.98)';
+    context.font = '600 112px Georgia, serif';
+    context.fillText('HAPPY NEW YEAR', 512, 112);
+    context.shadowBlur = 42;
+    context.fillStyle = '#f5dfaa';
+    context.font = '500 124px Georgia, serif';
+    context.fillText('2027', 512, 242);
+    context.shadowBlur = 0;
+    context.strokeStyle = 'rgba(111, 229, 255, 0.7)';
+    context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(175, 178);
+    context.lineTo(849, 178);
+    context.stroke();
+    const texture = new CanvasTexture(canvas);
+    texture.colorSpace = SRGBColorSpace;
+    return texture;
+  }, []);
   const loungeWalnutTexture = useMemo(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 256;
@@ -805,6 +834,16 @@ function RoomScene({
       <spotLight position={[-3.8, 5.2, 1.4]} angle={0.58} penumbra={0.8} intensity={72} color="#e8bd79" castShadow />
       <pointLight position={[3.4, 2.7, -1.4]} intensity={19} color="#c9764a" />
       <pointLight position={[-3.4, 1.8, -1.8]} intensity={13} color="#d9a861" />
+      {/* New Year hologram: a transparent emissive canvas plane, fixed to the lounge feature wall. */}
+      {newYearHologramTexture && (
+        <group position={[0, 3.05, -2.39]}>
+          <mesh>
+            <planeGeometry args={[4.7, 1.47]} />
+            <meshBasicMaterial map={newYearHologramTexture} transparent opacity={0.92} depthWrite={false} toneMapped={false} />
+          </mesh>
+          <pointLight position={[0, -0.12, 0.42]} color="#64dcff" intensity={1.8} distance={4.5} />
+        </group>
+      )}
 
       <mesh position={[0, 2.15, -2.55]} receiveShadow>
         <boxGeometry args={[9.4, 5.4, 0.2]} />
