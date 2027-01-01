@@ -1235,15 +1235,26 @@ try{
   'tatsuro-yamashita-for-you-weekly-six-vol08':['1982','#66899a','鮮やかなサウンドと名曲が並ぶ山下達郎のシティポップ名盤。']
  };
  const normalizeRoomRecord=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
- let addedVol08=0;
+ let replacedVol08=0,removedDuplicates=0,addedVol08=0;
  for(const row of vol08Rows||[]){
-  if(records.some(record=>normalizeRoomRecord(record[0])===normalizeRoomRecord(row.artist)&&normalizeRoomRecord(record[1])===normalizeRoomRecord(row.album)))continue;
+  const artistKey=normalizeRoomRecord(row.artist);
+  const albumKey=normalizeRoomRecord(row.album);
+  // Prefer the published WEEKLY SIX edition over any older archive copy.
+  // FOR YOU is matched by album title too, because legacy catalog artist labels
+  // may use the Romanized name while the current article uses Japanese.
+  const matches=[];
+  for(let i=0;i<records.length;i++){
+   const existing=records[i];
+   const sameAlbum=normalizeRoomRecord(existing[1])===albumKey;
+   const sameArtist=normalizeRoomRecord(existing[0])===artistKey;
+   if(sameAlbum&&(sameArtist||row.article_slug==='tatsuro-yamashita-for-you-weekly-six-vol08'))matches.push(i);
+  }
   const detail=vol08Details[row.article_slug]||['—','#75664f','VINYL DIG WEEKLY SIX selection.'];
   const isTatsuroForYou=row.article_slug==='tatsuro-yamashita-for-you-weekly-six-vol08';
   const spotifyType=isTatsuroForYou?'playlist':(['album','track'].includes(row.spotify_type)?row.spotify_type:'');
   const spotifyId=isTatsuroForYou?'4fchabAoPQMIffNqwSgNEn':(spotifyType&&row.spotify_id?row.spotify_id:'');
   const spotifyUrl=spotifyId?'https://open.spotify.com/'+spotifyType+'/'+spotifyId:'';
-  records.push([
+  const weeklyRecord=[
    row.artist||'Unknown Artist',
    row.album||'Untitled',
    detail[0],
@@ -1255,12 +1266,20 @@ try{
    row.article_url||'',
    spotifyId,
    spotifyType
-  ]);
-  addedVol08++;
+  ];
+  if(matches.length){
+   const keepIndex=matches[0];
+   records[keepIndex]=weeklyRecord;
+   for(let j=matches.length-1;j>=1;j--){records.splice(matches[j],1);removedDuplicates++;}
+   replacedVol08++;
+  }else{
+   records.push(weeklyRecord);
+   addedVol08++;
+  }
  }
  const count=document.querySelector('#recordCount');
  if(count)count.textContent=records.length+' RECORDS · '+Math.ceil(records.length/5)+' SHELVES';
- console.info('[VINYL DIG] WEEKLY SIX Vol.08 loaded into Virtual Room:',{fetched:vol08Rows?.length||0,added:addedVol08,total:records.length});
+ console.info('[VINYL DIG] WEEKLY SIX Vol.08 prioritized in Virtual Room:',{fetched:vol08Rows?.length||0,replaced:replacedVol08,duplicatesRemoved:removedDuplicates,added:addedVol08,total:records.length});
 }catch(error){
  console.warn('[VINYL DIG] WEEKLY SIX Vol.08 could not be loaded; keeping the existing room archive.',error);
 }
