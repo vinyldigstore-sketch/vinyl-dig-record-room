@@ -1205,6 +1205,60 @@ const records=[
     "https://vinyldigstore.com/2026/12/27/yurie-kokubu-relief-72-hours/","6Flte85iZhB31faD8mWRl5","album"
   ]
 ];
+
+// WEEKLY SIX Vol.08 — load the six published records before building the 3D shelves.
+try{
+ const vol08Slugs=[
+  'gang-starr-moment-of-truth-weekly-six-vol08',
+  'mary-j-blige-my-life-weekly-six-vol08',
+  'curtis-mayfield-curtis-weekly-six-vol08',
+  'kool-the-gang-celebrate-weekly-six-vol08',
+  'ramsey-lewis-sun-goddess-weekly-six-vol08',
+  'tatsuro-yamashita-for-you-weekly-six-vol08'
+ ];
+ const {data:vol08Rows,error:vol08Error}=await vinylDigSupabase
+  .from('records')
+  .select('artist,album,genre,article_slug,article_url,cover_image_url,spotify_id,spotify_type,is_published')
+  .eq('is_published',true)
+  .in('article_slug',vol08Slugs);
+ if(vol08Error)throw vol08Error;
+ const vol08Details={
+  'gang-starr-moment-of-truth-weekly-six-vol08':['1998','#766b5b','DJ Premierの硬質なビートとGuruの語りが結実したGang Starrの代表作。'],
+  'mary-j-blige-my-life-weekly-six-vol08':['1994','#806b72','90年代R&Bの感情表現を深めたMary J. Bligeの重要作。'],
+  'curtis-mayfield-curtis-weekly-six-vol08':['1970','#8a765d','Curtis Mayfieldのソロ・デビューを飾る、ソウルの名盤。'],
+  'kool-the-gang-celebrate-weekly-six-vol08':['1980','#8c7651','ファンクの躍動感と祝祭感が広がるKool & The Gangの代表作。'],
+  'ramsey-lewis-sun-goddess-weekly-six-vol08':['1974','#687b78','ジャズ、ファンク、ソウルが溶け合うRamsey Lewisの名作。'],
+  'tatsuro-yamashita-for-you-weekly-six-vol08':['1982','#66899a','鮮やかなサウンドと名曲が並ぶ山下達郎のシティポップ名盤。']
+ };
+ const normalizeRoomRecord=value=>String(value||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+ let addedVol08=0;
+ for(const row of vol08Rows||[]){
+  if(records.some(record=>normalizeRoomRecord(record[0])===normalizeRoomRecord(row.artist)&&normalizeRoomRecord(record[1])===normalizeRoomRecord(row.album)))continue;
+  const detail=vol08Details[row.article_slug]||['—','#75664f','VINYL DIG WEEKLY SIX selection.'];
+  const spotifyType=['album','track'].includes(row.spotify_type)?row.spotify_type:'';
+  const spotifyId=spotifyType&&row.spotify_id?row.spotify_id:'';
+  const spotifyUrl=spotifyId?'https://open.spotify.com/'+spotifyType+'/'+spotifyId:'';
+  records.push([
+   row.artist||'Unknown Artist',
+   row.album||'Untitled',
+   detail[0],
+   row.genre||'OTHER',
+   detail[1],
+   detail[2],
+   row.cover_image_url||'',
+   spotifyUrl,
+   row.article_url||'',
+   spotifyId,
+   spotifyType
+  ]);
+  addedVol08++;
+ }
+ const count=document.querySelector('#recordCount');
+ if(count)count.textContent=records.length+' RECORDS · '+Math.ceil(records.length/5)+' SHELVES';
+ console.info('[VINYL DIG] WEEKLY SIX Vol.08 loaded into Virtual Room:',{fetched:vol08Rows?.length||0,added:addedVol08,total:records.length});
+}catch(error){
+ console.warn('[VINYL DIG] WEEKLY SIX Vol.08 could not be loaded; keeping the existing room archive.',error);
+}
 const canvas=document.querySelector('#view'),stage=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 const cssRenderer=new CSS3DRenderer();
 cssRenderer.domElement.style.position='absolute';
