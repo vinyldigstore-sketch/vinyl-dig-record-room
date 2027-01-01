@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - backup/after-eiger-image-fix-20261229
   workflow_dispatch:
 
 permissions:
@@ -23,36 +22,27 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Check out current main (preserve authentication handoff)
+      - name: Check out current main source
         uses: actions/checkout@v4
         with:
-          path: current
-
-      - name: Check out selected Dec 29 Eiger-fix backup
-        uses: actions/checkout@v4
-        with:
-          ref: backup/after-eiger-image-fix-20261229
+          ref: main
           path: site
 
-      - name: Verify deployed room header has no public home link
+      - name: Verify current main deployment source
         run: |
+          test -s site/index.html
+          test -s site/auth/handoff/index.html
+          test -d site/assets
           if grep -Fq 'VINYL DIG HOME' site/index.html; then
             echo 'Unexpected public home link found in deployment source.'
             exit 1
           fi
-
-      - name: Preserve current Supabase authentication handoff
-        run: |
-          mkdir -p site/auth/handoff
-          cp current/auth/handoff/index.html site/auth/handoff/index.html
-          test -s site/auth/handoff/index.html
-          test -s site/index.html
-          test -d site/assets
+          grep -Fq 'VINYL_DIG_2027_NEW_YEAR_FIREWORKS' site/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload restored static room
+      - name: Upload current main static room
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/
