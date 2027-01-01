@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - backup/after-eiger-image-fix-20261229
   workflow_dispatch:
 
 permissions:
