@@ -834,14 +834,14 @@ function RoomScene({
       <spotLight position={[-3.8, 5.2, 1.4]} angle={0.58} penumbra={0.8} intensity={72} color="#e8bd79" castShadow />
       <pointLight position={[3.4, 2.7, -1.4]} intensity={19} color="#c9764a" />
       <pointLight position={[-3.4, 1.8, -1.8]} intensity={13} color="#d9a861" />
-      {/* New Year hologram: a transparent emissive canvas plane, fixed to the lounge feature wall. */}
+      {/* New Year hologram: floating in front of the lounge sofa, facing the room entrance. */}
       {newYearHologramTexture && (
-        <group position={[0, 3.05, -2.39]}>
+        <group position={[1.8, 2.05, 3.48]}>
           <mesh>
-            <planeGeometry args={[4.7, 1.47]} />
-            <meshBasicMaterial map={newYearHologramTexture} transparent opacity={0.92} depthWrite={false} toneMapped={false} />
+            <planeGeometry args={[3.7, 1.16]} />
+            <meshBasicMaterial map={newYearHologramTexture} transparent opacity={0.98} depthWrite={false} toneMapped={false} />
           </mesh>
-          <pointLight position={[0, -0.12, 0.42]} color="#64dcff" intensity={1.8} distance={4.5} />
+          <pointLight position={[0, -0.08, 0.38]} color="#64dcff" intensity={2.2} distance={4.8} />
         </group>
       )}
 
